@@ -1,0 +1,138 @@
+/**
+ * The collect CLI's flags and its runs, with fake adapters over fixtures
+ * (TEST_DATABASE_URL for the runs).
+ */
+import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { z } from "zod";
+
+import {
+	type SeededDatabase,
+	seededTestDatabase,
+	testAdminUrl,
+} from "#/test/database.server";
+import { chainPrice, fakeAdapter, noRoutes } from "#/test/fake-adapter.server";
+import { parseCliArgs, runCli, UsageError } from "./cli.server";
+
+describe("parseCliArgs", () => {
+	test("reads one Source with fixtures, a forced status and a date", () => {
+		expect(
+			parseCliArgs([
+				"--source",
+				"tesco-xapi",
+				"--fixtures",
+				"--fixture-status",
+				"403",
+				"--date",
+				"2026-12-20",
+			]),
+		).toEqual({
+			sources: ["tesco-xapi"],
+			fixtures: true,
+			fixtureStatus: 403,
+			date: "2026-12-20",
+		});
+	});
+
+	test.each([
+		[[]],
+		[["--all"]],
+		[["--source", "a", "--all", "--fixtures"]],
+		[["--source", "a", "--fixture-status", "403"]],
+		[["--source", "a", "--fixtures", "--fixture-status", "abc"]],
+		[["--source", "a", "--date", "2026-13-40"]],
+		[["--source", "a", "--fixtures", "--zip", "/no/such.zip"]],
+		[["--source", "a", "--bogus"]],
+	])("refuses %p", (argv) => {
+		expect(() => parseCliArgs(argv)).toThrow(UsageError);
+	});
+});
+
+let database: SeededDatabase;
+let root: string;
+beforeAll(async () => {
+	root = await mkdtemp(join(tmpdir(), "basket-cli-"));
+	await mkdir(join(root, "asda-algolia", "fixtures"), { recursive: true });
+	await writeFile(
+		join(root, "asda-algolia", "fixtures", "search.json"),
+		'{"pence":125}',
+	);
+	if (!testAdminUrl) return;
+	database = await seededTestDatabase("cli_test");
+});
+afterAll(async () => {
+	await rm(root, { recursive: true });
+	if (testAdminUrl) await database.drop();
+});
+
+const asda = fakeAdapter(
+	"asda-algolia",
+	async function* (ctx) {
+		const res = await ctx.http.request({
+			url: "https://asda.test/search?q=milk",
+		});
+		const { pence } = z
+			.object({ pence: z.number() })
+			.parse(JSON.parse(new TextDecoder().decode(res.body)));
+		yield chainPrice("cli-1", pence);
+	},
+	{ fixtureKey: () => "search.json" },
+);
+const noFixtures = fakeAdapter("aldi-search", async function* () {
+	yield chainPrice("never", 1);
+});
+
+describe.skipIf(!testAdminUrl)("runCli", () => {
+	test("--all --fixtures runs every adapter that has fixtures and prints each Run as JSON", async () => {
+		const lines: string[] = [];
+		const { runs, exitCode } = await runCli(
+			{ sources: "all", fixtures: true, date: "2026-12-20" },
+			{
+				db: database.db,
+				routes: noRoutes,
+				adapters: [asda, noFixtures],
+				fixturesRoot: root,
+				print: (l) => lines.push(l),
+			},
+		);
+		expect(exitCode).toBe(0);
+		expect(runs.map((r) => r.outcome)).toEqual(["ok"]);
+		expect(JSON.parse(lines[0] ?? "{}")).toMatchObject({
+			source: "asda-algolia",
+			outcome: "ok",
+			pricesSeen: 1,
+		});
+	});
+
+	test("collect.one-attempt-per-run: --fixture-status 403 sends one request, ends blocked and reports it", async () => {
+		const lines: string[] = [];
+		const { runs, exitCode } = await runCli(
+			{ sources: ["asda-algolia"], fixtures: true, fixtureStatus: 403 },
+			{
+				db: database.db,
+				routes: noRoutes,
+				adapters: [asda],
+				fixturesRoot: root,
+				print: (l) => lines.push(l),
+			},
+		);
+		expect(exitCode).toBe(3);
+		expect(runs[0]).toMatchObject({
+			outcome: "blocked",
+			stopStatus: 403,
+			requestsByStatus: { "403": 1 },
+		});
+		expect(lines[0]).toContain('"stopReason":"http_403"');
+	});
+
+	test("an unknown slug is a usage error", async () => {
+		await expect(
+			runCli(
+				{ sources: ["nope"], fixtures: true },
+				{ db: database.db, routes: noRoutes, adapters: [asda] },
+			),
+		).rejects.toBeInstanceOf(UsageError);
+	});
+});

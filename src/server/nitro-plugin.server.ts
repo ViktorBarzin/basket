@@ -9,7 +9,8 @@
  *   events to the event pipeline with the key, errors to GlitchTip with the
  *   DSN. Every ERROR log line, console.error included, is reported too, so an
  *   error a framework only logs still reaches GlitchTip;
- * - /metrics is served on METRICS_PORT, which the ingress does not route;
+ * - /metrics is served on METRICS_PORT, which the ingress does not route,
+ *   with the basket_source_* gauges read from Postgres at scrape time;
  * - the realtime LISTEN connection opens at boot, so its gauges mean
  *   something before the first SSE subscriber, unless the connection budget
  *   turns realtime off;
@@ -23,7 +24,7 @@ import {
 	onErrorRecord,
 	setLogService,
 } from "@viktorbarzin/log";
-import { startMetricsServer } from "@viktorbarzin/metrics";
+import { getRegistry, startMetricsServer } from "@viktorbarzin/metrics";
 import { installShutdown } from "@viktorbarzin/runtime";
 import {
 	closeAndFlush,
@@ -44,6 +45,7 @@ import {
 	serviceInfo,
 	telemetrySettings,
 } from "./env.server";
+import { registerSourceGauges } from "./metrics/gauges.server";
 import { realtime } from "./realtime.server";
 
 export default definePlugin(() => {
@@ -67,6 +69,9 @@ export default definePlugin(() => {
 		});
 		onErrorRecord(reportLoggedError);
 	}
+	// basket_source_* gauges, read from Postgres at scrape time.
+	if (databaseConfigured())
+		registerSourceGauges(getRegistry(), () => pool.getDb());
 	const metrics = startMetricsServer({ port: metricsPort() });
 	if (databaseConfigured() && realtimeEnabled())
 		void realtime.start().catch(() => {});

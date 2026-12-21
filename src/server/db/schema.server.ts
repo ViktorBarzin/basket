@@ -3,30 +3,359 @@
  * this app's own tables. `bun run db:generate` writes migrations to drizzle/.
  * Migrations are additive (expand, then contract in a later release), so the
  * previous image stays a working rollback.
+ *
+ * The price tables follow specs/001-prices/data-model.md, the canonical model
+ * for Country, Chain, Store, Source, Run, Product, Product type and Price.
+ * Money is in minor units (pence, euro cents). Dates are calendar dates in
+ * the Country's time zone, kept as ISO strings (`mode: "string"`).
  */
+import { type SQL, sql } from "drizzle-orm";
 import {
+	type AnyPgColumn,
+	bigint,
+	boolean,
+	check,
+	customType,
+	date,
 	index,
+	integer,
+	numeric,
+	pgEnum,
 	pgTable,
 	text,
 	timestamp,
+	unique,
+	uniqueIndex,
 	uuid,
-	varchar,
 } from "drizzle-orm/pg-core";
 
 export * from "@viktorbarzin/auth/schema";
 
-export const items = pgTable(
-	"items",
+/**
+ * jsonb that Postgres sees as JSON. Drizzle's own `jsonb` on bun-sql sends
+ * the value already stringified, and Bun encodes that string again, so
+ * Postgres stores a JSON string instead of an object; SQL such as
+ * `row_to_json` or `->>` then reads the wrong thing. This type sends JSON
+ * text and casts it in SQL (`::text::jsonb`), so Bun does not encode it.
+ */
+const jsonb = customType<{ data: unknown; driverData: unknown }>({
+	dataType: () => "jsonb",
+	toDriver: (value) => sql`${JSON.stringify(value)}::text::jsonb`,
+	fromDriver: (value) => value,
+});
+
+const createdAt = () =>
+	timestamp("created_at", { withTimezone: true, mode: "date" })
+		.defaultNow()
+		.notNull();
+
+export const sourceKind = pgEnum("source_kind", [
+	"in_store",
+	"online",
+	"leaflet",
+	"receipt",
+]);
+export const sourceCoverage = pgEnum("source_coverage", [
+	"snapshot",
+	"partial",
+]);
+export const sourceTransport = pgEnum("source_transport", [
+	"direct",
+	"impersonate",
+	"browser",
+	"none",
+]);
+export const sourceEgress = pgEnum("source_egress", ["direct", "london"]);
+export const runOutcome = pgEnum("run_outcome", [
+	"running",
+	"ok",
+	"empty",
+	"blocked",
+	"failed",
+]);
+export const sizeUnit = pgEnum("size_unit", ["g", "ml", "piece"]);
+export const typeSource = pgEnum("type_source", ["rule", "claude", "shopper"]);
+export const typeOrigin = pgEnum("type_origin", ["seed", "claude", "shopper"]);
+export const priceKind = pgEnum("price_kind", ["shelf", "promo", "card"]);
+
+export const country = pgTable("country", {
+	/** `GB` or `BG`. */
+	code: text("code").primaryKey(),
+	/** `GBP` or `EUR`. */
+	currency: text("currency").notNull(),
+	/** `Europe/London` or `Europe/Sofia`. */
+	timeZone: text("time_zone").notNull(),
+});
+
+export const chain = pgTable(
+	"chain",
 	{
 		id: uuid("id").primaryKey().defaultRandom(),
-		/** The owner's OIDC `sub` (the dev user's name in development). */
-		ownerSub: varchar("owner_sub", { length: 255 }).notNull(),
-		title: text("title").notNull(),
-		createdAt: timestamp("created_at", { withTimezone: true, mode: "date" })
-			.defaultNow()
-			.notNull(),
+		countryCode: text("country_code")
+			.notNull()
+			.references(() => country.code),
+		slug: text("slug").notNull(),
+		name: text("name").notNull(),
+		/** Null when the Chain has no Card price. */
+		loyaltyCardName: text("loyalty_card_name"),
+		/** ЕИК of the company in the gov file name. */
+		kzpEik: text("kzp_eik").unique(),
 	},
-	(table) => [index("items_owner_sub_idx").on(table.ownerSub)],
+	(t) => [unique("chain_country_slug_unique").on(t.countryCode, t.slug)],
 );
 
-export type Item = typeof items.$inferSelect;
+export const store = pgTable(
+	"store",
+	{
+		id: uuid("id").primaryKey().defaultRandom(),
+		chainId: uuid("chain_id")
+			.notNull()
+			.references(() => chain.id),
+		name: text("name").notNull(),
+		/** Gov file: the full `Търговски обект` string. A rename is a new Store. */
+		externalKey: text("external_key"),
+		/** EKATTE code (BG). */
+		settlementCode: text("settlement_code"),
+		city: text("city").notNull(),
+		address: text("address"),
+		/** The Shopper who added it (UK Stores come from Shoppers). */
+		addedBySub: text("added_by_sub"),
+		createdAt: createdAt(),
+	},
+	(t) => [
+		unique("store_chain_external_key_unique").on(t.chainId, t.externalKey),
+		index("store_settlement_idx").on(t.settlementCode),
+	],
+);
+
+export const watchedSettlement = pgTable("watched_settlement", {
+	/** EKATTE; `68134` (Sofia) is seeded. */
+	settlementCode: text("settlement_code").primaryKey(),
+	addedAt: timestamp("added_at", { withTimezone: true, mode: "date" })
+		.defaultNow()
+		.notNull(),
+});
+
+export const source = pgTable("source", {
+	id: uuid("id").primaryKey().defaultRandom(),
+	slug: text("slug").notNull().unique(),
+	countryCode: text("country_code")
+		.notNull()
+		.references(() => country.code),
+	/** Null for the gov file, which holds many Chains. */
+	chainId: uuid("chain_id").references(() => chain.id),
+	kind: sourceKind("kind").notNull(),
+	coverage: sourceCoverage("coverage").notNull(),
+	transport: sourceTransport("transport").notNull(),
+	egress: sourceEgress("egress").notNull().default("direct"),
+	/** False stops scheduling. */
+	enabled: boolean("enabled").notNull().default(true),
+	freshnessDays: integer("freshness_days").notNull().default(2),
+	maxRequests: integer("max_requests").notNull().default(400),
+	requestDelayMs: integer("request_delay_ms").notNull().default(1000),
+	/** pg-boss cron in the Country's time zone; null: never scheduled. */
+	schedule: text("schedule"),
+	retiredOn: date("retired_on", { mode: "string" }),
+	/** Source-specific constants, validated by the adapter's zod schema. */
+	settings: jsonb("settings")
+		.$type<Record<string, unknown>>()
+		.notNull()
+		.default(sql`'{}'::jsonb`),
+});
+
+export const run = pgTable(
+	"run",
+	{
+		id: uuid("id").primaryKey().defaultRandom(),
+		sourceId: uuid("source_id")
+			.notNull()
+			.references(() => source.id),
+		/** Copied from the Source, so snapshot Runs can be unique per day. */
+		coverage: sourceCoverage("coverage").notNull(),
+		forDate: date("for_date", { mode: "string" }).notNull(),
+		startedAt: timestamp("started_at", { withTimezone: true, mode: "date" })
+			.defaultNow()
+			.notNull(),
+		finishedAt: timestamp("finished_at", {
+			withTimezone: true,
+			mode: "date",
+		}),
+		outcome: runOutcome("outcome").notNull().default("running"),
+		pricesSeen: integer("prices_seen").notNull().default(0),
+		pricesChanged: integer("prices_changed").notNull().default(0),
+		productsNew: integer("products_new").notNull().default(0),
+		/** Items the adapter could not read, skipped one by one. */
+		itemsSkipped: integer("items_skipped").notNull().default(0),
+		/** `{"200": 180, "403": 1}`; `timeout` and `network` are keys too. */
+		requestsByStatus: jsonb("requests_by_status")
+			.$type<Record<string, number>>()
+			.notNull()
+			.default(sql`'{}'::jsonb`),
+		stopStatus: integer("stop_status"),
+		stopReason: text("stop_reason"),
+		archiveKey: text("archive_key"),
+	},
+	(t) => [
+		uniqueIndex("run_snapshot_day_unique")
+			.on(t.sourceId, t.forDate)
+			.where(sql`${t.coverage} = 'snapshot'`),
+		index("run_source_started_idx").on(t.sourceId, t.startedAt),
+	],
+);
+
+export const kzpFile = pgTable("kzp_file", {
+	fileDate: date("file_date", { mode: "string" }).primaryKey(),
+	/** `kzp/<date>.zip`. */
+	archiveKey: text("archive_key").notNull(),
+	bytes: bigint("bytes", { mode: "number" }).notNull(),
+	sha256: text("sha256").notNull(),
+	fetchedAt: timestamp("fetched_at", { withTimezone: true, mode: "date" })
+		.defaultNow()
+		.notNull(),
+	loadedRunId: uuid("loaded_run_id").references(() => run.id),
+});
+
+export const productType = pgTable(
+	"product_type",
+	{
+		id: uuid("id").primaryKey().defaultRandom(),
+		slug: text("slug").notNull().unique(),
+		nameEn: text("name_en").notNull(),
+		nameBg: text("name_bg").notNull(),
+		unit: sizeUnit("unit").notNull(),
+		/** Size band in `unit`. */
+		bandMin: numeric("band_min", { mode: "number" }).notNull(),
+		bandMax: numeric("band_max", { mode: "number" }).notNull(),
+		/** 1 to 101 for the seeded КЗП types. */
+		kzpCategory: integer("kzp_category").unique(),
+		searchTermsEn: text("search_terms_en")
+			.array()
+			.notNull()
+			.default(sql`'{}'::text[]`),
+		searchTermsBg: text("search_terms_bg")
+			.array()
+			.notNull()
+			.default(sql`'{}'::text[]`),
+		/** Always active for UK sources. */
+		ukStaple: boolean("uk_staple").notNull().default(false),
+		origin: typeOrigin("origin").notNull(),
+		createdAt: createdAt(),
+	},
+	(t) => [check("product_type_band_check", sql`${t.bandMin} <= ${t.bandMax}`)],
+);
+
+export const product = pgTable(
+	"product",
+	{
+		id: uuid("id").primaryKey().defaultRandom(),
+		chainId: uuid("chain_id")
+			.notNull()
+			.references(() => chain.id),
+		/** The Chain's own code (gov file code, Tesco TPNB, Algolia objectID). */
+		code: text("code").notNull(),
+		name: text("name").notNull(),
+		brand: text("brand"),
+		/** In `size_unit`, per pack. */
+		sizeQuantity: numeric("size_quantity", { mode: "number" }),
+		/** Null: no unit price, left out of comparisons. */
+		sizeUnit: sizeUnit("size_unit"),
+		packCount: integer("pack_count").notNull().default(1),
+		ean: text("ean"),
+		productTypeId: uuid("product_type_id").references(() => productType.id),
+		/** `shopper` is never overwritten automatically. */
+		typeSource: typeSource("type_source"),
+		typeAssignedAt: timestamp("type_assigned_at", {
+			withTimezone: true,
+			mode: "date",
+		}),
+		/** Set when the same code appears with a new size. */
+		supersededBy: uuid("superseded_by").references(
+			(): AnyPgColumn => product.id,
+		),
+		/** The source's last product record, for re-parsing. */
+		raw: jsonb("raw").$type<unknown>().notNull().default(sql`'{}'::jsonb`),
+		firstSeenRunId: uuid("first_seen_run_id").references(() => run.id),
+		createdAt: createdAt(),
+	},
+	(t) => [
+		uniqueIndex("product_chain_code_current_unique")
+			.on(t.chainId, t.code)
+			.where(sql`${t.supersededBy} is null`),
+		index("product_type_idx").on(t.productTypeId),
+	],
+);
+
+export const typeCorrection = pgTable("type_correction", {
+	id: uuid("id").primaryKey().defaultRandom(),
+	productId: uuid("product_id")
+		.notNull()
+		.references(() => product.id),
+	fromTypeId: uuid("from_type_id").references(() => productType.id),
+	toTypeId: uuid("to_type_id")
+		.notNull()
+		.references(() => productType.id),
+	/** Who moved it. */
+	shopperSub: text("shopper_sub").notNull(),
+	createdAt: createdAt(),
+});
+
+/** Treats a null `store_id` (the whole Chain) as one value in the open-row index. */
+const anyStore: SQL = sql`coalesce(store_id, '00000000-0000-0000-0000-000000000000'::uuid)`;
+
+export const price = pgTable(
+	"price",
+	{
+		id: bigint("id", { mode: "number" })
+			.primaryKey()
+			.generatedAlwaysAsIdentity(),
+		productId: uuid("product_id")
+			.notNull()
+			.references(() => product.id),
+		/** Null: applies to every Store of the Chain (most online Prices). */
+		storeId: uuid("store_id").references(() => store.id),
+		sourceId: uuid("source_id")
+			.notNull()
+			.references(() => source.id),
+		kind: priceKind("kind").notNull(),
+		amountMinor: integer("amount_minor").notNull(),
+		/** True for gov-file Promo prices (research R7). */
+		mayIncludeCard: boolean("may_include_card").notNull().default(false),
+		validFrom: date("valid_from", { mode: "string" }),
+		validTo: date("valid_to", { mode: "string" }),
+		/** First day this amount was seen. */
+		seenFrom: date("seen_from", { mode: "string" }).notNull(),
+		/** Last day before the amount changed or the Product left a snapshot. */
+		seenTo: date("seen_to", { mode: "string" }),
+		/** Partial sources only: last day seen. */
+		lastSeenOn: date("last_seen_on", { mode: "string" }),
+		/** Receipt Prices (002): the latest Receipt line that saw this amount. */
+		receiptLineId: uuid("receipt_line_id"),
+		/** The run that opened it. */
+		runId: uuid("run_id").references(() => run.id),
+	},
+	(t) => [
+		check("price_amount_positive", sql`${t.amountMinor} > 0`),
+		uniqueIndex("price_open_row_unique")
+			.on(t.productId, anyStore, t.sourceId, t.kind)
+			.where(sql`${t.seenTo} is null`),
+		index("price_history_idx").on(t.productId, t.seenFrom),
+		index("price_source_open_idx")
+			.on(t.sourceId)
+			.where(sql`${t.seenTo} is null`),
+	],
+);
+
+export type Country = typeof country.$inferSelect;
+export type Chain = typeof chain.$inferSelect;
+export type Store = typeof store.$inferSelect;
+export type Source = typeof source.$inferSelect;
+export type Run = typeof run.$inferSelect;
+export type ProductType = typeof productType.$inferSelect;
+export type Product = typeof product.$inferSelect;
+export type Price = typeof price.$inferSelect;
+export type SourceKind = (typeof sourceKind.enumValues)[number];
+export type SourceCoverage = (typeof sourceCoverage.enumValues)[number];
+export type SourceTransport = (typeof sourceTransport.enumValues)[number];
+export type RunOutcome = (typeof runOutcome.enumValues)[number];
+export type SizeUnit = (typeof sizeUnit.enumValues)[number];
+export type PriceKind = (typeof priceKind.enumValues)[number];

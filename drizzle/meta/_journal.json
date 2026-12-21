@@ -8,6 +8,27 @@
       "when": 1792219176653,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797893208237,
+      "tag": "0001_prices",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797893209298,
+      "tag": "0002_current_price",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797893210526,
+      "tag": "0003_drop_items",
+      "breakpoints": true
     }
   ]
 }

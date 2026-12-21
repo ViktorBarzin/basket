@@ -1,0 +1,390 @@
+/**
+ * The run engine against a real Postgres (TEST_DATABASE_URL) with fake
+ * adapters: the Run record, its end states, skipping, the snapshot rerun,
+ * abandoned Runs, types.assign and the realtime event.
+ */
+import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { SQL } from "bun";
+import { and, eq } from "drizzle-orm";
+import { z } from "zod";
+
+import { app } from "#/app.config";
+import { priceKeys, sourceKeys } from "#/lib/query-keys";
+import {
+	type SeededDatabase,
+	seededTestDatabase,
+	testAdminUrl,
+} from "#/test/database.server";
+import {
+	chainPrice,
+	fakeAdapter,
+	noRoutes,
+	yieldAll,
+} from "#/test/fake-adapter.server";
+import { price, product, run, source } from "../db/schema.server";
+import { chainIdBySlug, sourceIdBySlug } from "../db/seed.server";
+import { ParseError } from "./errors.server";
+import { BATCH_SIZE, runSource } from "./run.server";
+
+let database: SeededDatabase;
+let listen: SQL;
+let fixtures: string;
+const events: { to: string | null; event: { keys: unknown[] } }[] = [];
+
+beforeAll(async () => {
+	if (!testAdminUrl) return;
+	database = await seededTestDatabase("run_test");
+	listen = new SQL({ url: database.url, max: 1, idleTimeout: 0 });
+	await listen.listen(app.realtimeChannel, (payload) =>
+		events.push(JSON.parse(payload)),
+	);
+	fixtures = await mkdtemp(join(tmpdir(), "basket-run-"));
+	await writeFile(
+		join(fixtures, "page.json"),
+		'{"items":[{"code":"a","pence":120}]}',
+	);
+});
+
+afterAll(async () => {
+	if (!testAdminUrl) return;
+	await listen.close();
+	await database.drop();
+	await rm(fixtures, { recursive: true });
+});
+
+const fixtureMode = () => ({ kind: "fixtures" as const, dir: fixtures });
+
+async function waitFor(pred: () => boolean, timeoutMs = 5_000): Promise<void> {
+	const deadline = Date.now() + timeoutMs;
+	while (!pred()) {
+		if (Date.now() > deadline) throw new Error("timed out");
+		await Bun.sleep(20);
+	}
+}
+
+describe.skipIf(!testAdminUrl)("run engine", () => {
+	test("collect.records-run: an ok Run counts Prices, changes, new Products and requests", async () => {
+		const adapter = fakeAdapter(
+			"asda-algolia",
+			async function* (ctx) {
+				const res = await ctx.http.request({ url: "https://asda.test/page" });
+				const body = z
+					.object({
+						items: z.array(z.object({ code: z.string(), pence: z.number() })),
+					})
+					.parse(JSON.parse(new TextDecoder().decode(res.body)));
+				for (const item of body.items) yield chainPrice(item.code, item.pence);
+				yield chainPrice("b", 250, { kind: "promo" });
+			},
+			{ fixtureKey: () => "page.json" },
+		);
+		const finished = await runSource({
+			db: database.db,
+			adapter,
+			forDate: "2026-12-01",
+			mode: fixtureMode(),
+			routes: noRoutes,
+			activeTypes: [],
+		});
+		expect(finished).toMatchObject({
+			outcome: "ok",
+			forDate: "2026-12-01",
+			pricesSeen: 2,
+			pricesChanged: 2,
+			productsNew: 2,
+			itemsSkipped: 0,
+			requestsByStatus: { "200": 1 },
+			stopStatus: null,
+			stopReason: null,
+		});
+		expect(finished.finishedAt).toBeInstanceOf(Date);
+	});
+
+	test("collect.records-run: ok needs at least one Price; none is empty", async () => {
+		const finished = await runSource({
+			db: database.db,
+			adapter: fakeAdapter("iceland-algolia", () => yieldAll([])),
+			forDate: "2026-12-01",
+			mode: fixtureMode(),
+			routes: noRoutes,
+			activeTypes: [],
+		});
+		expect(finished.outcome).toBe("empty");
+		expect(finished.pricesSeen).toBe(0);
+	});
+
+	test("collect.one-attempt-per-run: a 403 ends blocked with stop_status, keeping the Prices seen before", async () => {
+		let afterBlock = 0;
+		const adapter = fakeAdapter("aldi-search", async function* (ctx) {
+			yield chainPrice("aldi-1", 99);
+			await ctx.http.request({ url: "https://aldi.test/1" });
+			try {
+				await ctx.http.request({ url: "https://aldi.test/2" });
+			} finally {
+				afterBlock += 1;
+			}
+		});
+		const finished = await runSource({
+			db: database.db,
+			adapter,
+			forDate: "2026-12-01",
+			mode: { kind: "fixtures", dir: fixtures, forcedStatus: 403 },
+			routes: noRoutes,
+			activeTypes: [],
+		});
+		expect(finished).toMatchObject({
+			outcome: "blocked",
+			stopStatus: 403,
+			stopReason: "http_403",
+			requestsByStatus: { "403": 1 },
+			pricesSeen: 1,
+		});
+		expect(afterBlock).toBe(0);
+	});
+
+	test("collect.records-run: an item that fails to parse is skipped and counted", async () => {
+		const adapter = fakeAdapter("morrisons-ws", async function* (ctx) {
+			yield chainPrice("m-1", 120);
+			ctx.skip("no price");
+			yield chainPrice("m-2", 0);
+			yield chainPrice("", 100);
+			yield chainPrice("m-3", 130);
+		});
+		const finished = await runSource({
+			db: database.db,
+			adapter,
+			forDate: "2026-12-01",
+			mode: fixtureMode(),
+			routes: noRoutes,
+			activeTypes: [],
+		});
+		expect(finished).toMatchObject({
+			outcome: "ok",
+			pricesSeen: 2,
+			itemsSkipped: 3,
+		});
+	});
+
+	test.each([
+		["a ParseError", new ParseError("items missing")],
+		[
+			"a zod error",
+			(() => {
+				const r = z.object({ items: z.array(z.string()) }).safeParse({});
+				return r.error;
+			})(),
+		],
+	])("collect.records-run: %s ends failed with parse_error", async (_, err) => {
+		const finished = await runSource({
+			db: database.db,
+			adapter: fakeAdapter("waitrose-content", async function* () {
+				yield chainPrice("w-1", 300);
+				throw err;
+			}),
+			forDate: "2026-12-01",
+			mode: fixtureMode(),
+			routes: noRoutes,
+			activeTypes: [],
+		});
+		expect(finished.outcome).toBe("failed");
+		expect(finished.stopReason).toStartWith("parse_error: ");
+	});
+
+	test("collect.london-fallback: egress london with no proxy ends failed egress_unavailable with no request", async () => {
+		await database.db
+			.update(source)
+			.set({ egress: "london" })
+			.where(eq(source.slug, "sainsburys-api"));
+		let called = false;
+		const finished = await runSource({
+			db: database.db,
+			adapter: fakeAdapter("sainsburys-api", async function* () {
+				called = true;
+				yield chainPrice("s-1", 100);
+			}),
+			forDate: "2026-12-01",
+			mode: { kind: "live" },
+			routes: noRoutes,
+			activeTypes: [],
+		});
+		expect(called).toBe(false);
+		expect(finished).toMatchObject({
+			outcome: "failed",
+			stopReason: "egress_unavailable",
+			requestsByStatus: {},
+		});
+	});
+
+	test("an impersonate Source with no sidecar URL ends failed transport_unavailable", async () => {
+		const finished = await runSource({
+			db: database.db,
+			adapter: fakeAdapter("tesco-xapi", () => yieldAll([chainPrice("t", 1)])),
+			forDate: "2026-12-01",
+			mode: { kind: "live" },
+			routes: noRoutes,
+			activeTypes: [],
+		});
+		expect(finished).toMatchObject({
+			outcome: "failed",
+			stopReason: "transport_unavailable",
+		});
+	});
+
+	test("collect.records-run: a snapshot Source rerun for the same for_date replaces its own Run", async () => {
+		const sourceId = await sourceIdBySlug(database.db, "kzp-file");
+		const adapter = (amount: number) =>
+			fakeAdapter(
+				"kzp-file",
+				() =>
+					yieldAll([
+						{
+							...chainPrice("k-1", amount),
+							chainKey: "131129282",
+						},
+					]),
+				{ coverage: "snapshot" },
+			);
+		const first = await runSource({
+			db: database.db,
+			adapter: adapter(100),
+			forDate: "2026-12-05",
+			mode: fixtureMode(),
+			routes: noRoutes,
+			activeTypes: [],
+		});
+		const second = await runSource({
+			db: database.db,
+			adapter: adapter(110),
+			forDate: "2026-12-05",
+			mode: fixtureMode(),
+			routes: noRoutes,
+			activeTypes: [],
+		});
+		expect(second.id).toBe(first.id);
+		const runs = await database.db
+			.select()
+			.from(run)
+			.where(and(eq(run.sourceId, sourceId), eq(run.forDate, "2026-12-05")));
+		expect(runs).toHaveLength(1);
+		expect(runs[0]?.outcome).toBe("ok");
+	});
+
+	test("collect.records-run: an older running Run is marked failed with abandoned", async () => {
+		const sourceId = await sourceIdBySlug(database.db, "lidl-gb");
+		const [stale] = await database.db
+			.insert(run)
+			.values({ sourceId, coverage: "partial", forDate: "2026-11-30" })
+			.returning();
+		await runSource({
+			db: database.db,
+			adapter: fakeAdapter("lidl-gb", () => yieldAll([chainPrice("l-1", 89)])),
+			forDate: "2026-12-01",
+			mode: fixtureMode(),
+			routes: noRoutes,
+			activeTypes: [],
+		});
+		const [after] = await database.db
+			.select()
+			.from(run)
+			.where(eq(run.id, stale?.id ?? ""));
+		expect(after).toMatchObject({ outcome: "failed", stopReason: "abandoned" });
+		expect(after?.finishedAt).toBeInstanceOf(Date);
+	});
+
+	test("collect.records-run: new Products queue types.assign for their Chain", async () => {
+		const queued: string[][] = [];
+		const run1 = await runSource({
+			db: database.db,
+			adapter: fakeAdapter("ms-plp", () =>
+				yieldAll([chainPrice("ms-1", 200), chainPrice("ms-2", 210)]),
+			),
+			forDate: "2026-12-01",
+			mode: fixtureMode(),
+			routes: noRoutes,
+			activeTypes: [],
+			onNewProducts: async (chainIds) => {
+				queued.push(chainIds);
+			},
+		});
+		expect(run1.productsNew).toBe(2);
+		expect(queued).toEqual([[await chainIdBySlug(database.db, "GB", "ms")]]);
+		const run2 = await runSource({
+			db: database.db,
+			adapter: fakeAdapter("ms-plp", () => yieldAll([chainPrice("ms-1", 200)])),
+			forDate: "2026-12-02",
+			mode: fixtureMode(),
+			routes: noRoutes,
+			activeTypes: [],
+			onNewProducts: async (chainIds) => {
+				queued.push(chainIds);
+			},
+		});
+		expect(run2.productsNew).toBe(0);
+		expect(queued).toHaveLength(1);
+	});
+
+	test("collect.records-run: the end of the run publishes priceKeys.all and sourceKeys.all to null after its writes", async () => {
+		events.length = 0;
+		let runVisible = false;
+		const finished = await runSource({
+			db: database.db,
+			adapter: fakeAdapter("ocado-cdp", () =>
+				yieldAll([chainPrice("o-1", 150)]),
+			),
+			forDate: "2026-12-01",
+			mode: fixtureMode(),
+			routes: noRoutes,
+			activeTypes: [],
+		});
+		await waitFor(() => events.length > 0);
+		const [row] = await database.db
+			.select()
+			.from(run)
+			.where(eq(run.id, finished.id));
+		runVisible = row?.outcome === "ok";
+		expect(runVisible).toBe(true);
+		expect(events[0]).toMatchObject({
+			to: null,
+			event: {
+				type: "invalidate",
+				keys: [priceKeys.all, sourceKeys.all],
+				source: null,
+			},
+		});
+	});
+
+	test("writes go in transactions of at most 5,000 observations", async () => {
+		expect(BATCH_SIZE).toBe(5_000);
+		const many = Array.from({ length: 7 }, (_, i) =>
+			chainPrice(`batch-${i}`, 100 + i),
+		);
+		const finished = await runSource({
+			db: database.db,
+			adapter: fakeAdapter("lidl-gb-leaflet", () => yieldAll(many)),
+			forDate: "2026-12-01",
+			mode: fixtureMode(),
+			routes: noRoutes,
+			activeTypes: [],
+			batchSize: 3,
+		});
+		expect(finished).toMatchObject({
+			outcome: "ok",
+			pricesSeen: 7,
+			productsNew: 7,
+		});
+		const chainId = await chainIdBySlug(database.db, "GB", "lidl");
+		const rows = await database.db
+			.select()
+			.from(product)
+			.where(eq(product.chainId, chainId));
+		expect(rows.filter((r) => r.code.startsWith("batch-"))).toHaveLength(7);
+		const prices = await database.db
+			.select()
+			.from(price)
+			.where(eq(price.runId, finished.id));
+		expect(prices).toHaveLength(7);
+	});
+});

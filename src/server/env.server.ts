@@ -292,3 +292,49 @@ export function authConfig(db: () => AuthDb): AppAuthConfig {
 		devUser: isDevOrTest() ? env("DEV_USER") : null,
 	};
 }
+
+export interface ClaudeAgentSettings {
+	/** CLAUDE_AGENT_URL: claude-agent-service's restricted pod. */
+	url: string;
+	/** CLAUDE_AGENT_TOKEN, or the file at CLAUDE_AGENT_TOKEN_FILE. */
+	token: string;
+}
+
+/**
+ * claude-agent-service (contracts/claude-calls.md), or null when either the
+ * URL or the token is missing; Claude jobs then fail without a call.
+ */
+export function claudeAgentSettings(): ClaudeAgentSettings | null {
+	const url = env("CLAUDE_AGENT_URL");
+	const token = secret("CLAUDE_AGENT_TOKEN");
+	if (url === null || token === null) return null;
+	return { url: url.replace(/\/+$/, ""), token };
+}
+
+/** The sources' outside routes; each is null when unset. */
+export interface CollectRoutes {
+	/** FETCH_SIDECAR_URL: the curl_cffi sidecar, for `impersonate` Sources. */
+	fetchSidecarUrl: string | null;
+	/** CHROME_CDP_URL: chrome-service, for `browser` Sources. */
+	chromeCdpUrl: string | null;
+	/** LONDON_PROXY_URL: the London egress, for Sources with egress `london`. */
+	londonProxyUrl: string | null;
+}
+
+export function collectRoutes(): CollectRoutes {
+	return {
+		fetchSidecarUrl: env("FETCH_SIDECAR_URL"),
+		chromeCdpUrl: env("CHROME_CDP_URL"),
+		londonProxyUrl: secret("LONDON_PROXY_URL"),
+	};
+}
+
+/** JOB_POOL_MAX: the worker's one pool, shared by pg-boss and Drizzle. Default 3. */
+export function jobPoolMax(): number {
+	const raw = env("JOB_POOL_MAX");
+	if (raw === null) return 3;
+	const value = Number(raw);
+	if (!Number.isInteger(value) || value < 1)
+		throw new Error(`JOB_POOL_MAX must be a whole number >= 1 (got "${raw}")`);
+	return value;
+}

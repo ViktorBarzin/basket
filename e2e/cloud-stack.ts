@@ -18,6 +18,7 @@ import { freePort } from "@viktorbarzin/auth/testing";
 import { migratedTestDatabase } from "@viktorbarzin/pg/testing";
 
 import { app } from "../src/app.config";
+import { seed, writeType } from "./types-control";
 
 const APP_DIR = resolve(import.meta.dir, "..");
 const adminUrl = process.env.TEST_DATABASE_URL;
@@ -35,6 +36,7 @@ const database = await migratedTestDatabase({
 	lockKey: app.migrationLockKey,
 	prefix: "e2e_cloud",
 });
+await seed(database.client);
 
 const appPort = await freePort();
 const appOrigin = `http://127.0.0.1:${appPort}`;
@@ -168,6 +170,11 @@ const control = Bun.serve({
 				: {};
 		if (pathname === "/login-as") {
 			loginAs = typeof body.email === "string" ? body.email : null;
+			return Response.json({ ok: true });
+		}
+		if (pathname === "/silent-type") {
+			// A Product type written without NOTIFY; realtime is off here anyway.
+			await writeType(database.client, String(body.title), false);
 			return Response.json({ ok: true });
 		}
 		if (pathname === "/connections") {

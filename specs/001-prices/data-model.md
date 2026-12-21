@@ -71,7 +71,7 @@ Gov-file Prices are written only for Stores in a watched settlement (research R7
 | freshness_days | int | default 2; 14 for receipt sources; leaflet Prices use their own `valid_to` |
 | max_requests | int | per run, default 400 |
 | request_delay_ms | int | default 1000; 3000 for tmarketonline.bg |
-| schedule | text | pg-boss cron, in the Country's time zone |
+| schedule | text null | pg-boss cron, in the Country's time zone; null for receipt Sources and Sources with no route |
 | retired_on | date null | `2027-08-09` for `kzp-file` |
 | settings | jsonb | source-specific constants (Algolia app and key, Aldi service point, M&S store id); validated by the source's zod schema |
 
@@ -83,18 +83,20 @@ Gov-file Prices are written only for Stores in a watched settlement (research R7
 |---|---|---|
 | id | uuid PK | |
 | source_id | uuid FK source | |
+| coverage | enum `snapshot`, `partial` | copied from the Source, so the unique index below can name snapshot Runs |
 | for_date | date | the day collected (gov file: the ZIP's date) |
 | started_at, finished_at | timestamptz | `finished_at` null while running |
 | outcome | enum `running`, `ok`, `empty`, `blocked`, `failed` | `ok` needs at least one Price seen |
 | prices_seen | int | |
 | prices_changed | int | intervals opened |
 | products_new | int | |
+| items_skipped | int | items the adapter could not read, or that failed the engine's checks; the run goes on |
 | requests_by_status | jsonb | `{"200": 180, "403": 1}`; `timeout` and `network` are keys too |
 | stop_status | int null | the 401, 403 or 429 that stopped it |
-| stop_reason | text null | `http_403`, `egress_unavailable`, `parse_error: ...`, `budget_exhausted` |
+| stop_reason | text null | `http_403`, `egress_unavailable`, `transport_unavailable`, `archive_unavailable`, `parse_error: ...`, `budget_exhausted` (the outcome stays `ok` or `empty`), `timeout`, `network: ...`, `abandoned` |
 | archive_key | text null | bucket key of the archived file (gov ZIP, leaflet PDF) |
 
-Unique `(source_id, for_date)` for snapshot sources, so a retried day replaces its own Run. State transitions: `running` to exactly one of the four end states. A worker that dies leaves `running`; the next run of the source marks an older `running` Run as `failed` with reason `abandoned`.
+Unique `(source_id, for_date) where coverage = 'snapshot'`, so a retried day replaces its own Run. State transitions: `running` to exactly one of the four end states. A worker that dies leaves `running`; the next run of the source marks an older `running` Run as `failed` with reason `abandoned`.
 
 ## kzp_file
 
@@ -176,11 +178,11 @@ Audit of type.shopper-corrects; the Product row holds the current type.
 | receipt_line_id | uuid null | receipt Prices (002): the latest Receipt line that saw this amount |
 | run_id | uuid FK run null | the run that opened it |
 
-Indexes: open rows `(product_id, store_id, source_id, kind) where seen_to is null` unique; `(product_id, seen_from)` for history.
+Indexes: open rows `(product_id, coalesce(store_id, nil uuid), source_id, kind) where seen_to is null` unique (a null Store counts as one value); `(product_id, seen_from)` for history.
 
 **Unit price** (price.unit-price) is computed, not stored: `amount_minor / (size_quantity * pack_count)` scaled to per kg, per L or per piece. Products without a size have none.
 
-**Current Price** (one SQL function, `current_price(as_of, valid_on)`, used by every comparison): an open row whose last sighting is fresh on `as_of` (today) and whose validity covers `valid_on` (today on the type page, the Trip date in a Split):
+**Current Price** (one SQL function, `current_price(as_of, valid_on)`, used by every comparison; `price_status(as_of, valid_on)` returns the same open rows with `fresh` and `valid` flags, so stale rows can be shown with a label): an open row whose last sighting is fresh on `as_of` (today) and whose validity covers `valid_on` (today on the type page, the Trip date in a Split):
 - last sighting is `last_seen_on` for partial sources (receipt sources are partial, so a Price from a Receipt of the last 14 days is fresh: price.receipt-is-in-store), and the source's latest `ok` Run date for snapshot sources;
 - fresh when `as_of - last sighting <= freshness_days` (fresh.stale-after-limit), or for leaflets when `as_of <= valid_to`;
 - valid when `valid_from <= valid_on` (or null) and `valid_on <= valid_to` (or null).

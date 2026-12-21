@@ -9,6 +9,7 @@ import { startMockAuthentik } from "@viktorbarzin/auth/testing";
 import { migratedTestDatabase } from "@viktorbarzin/pg/testing";
 
 import { app } from "../src/app.config";
+import { seed, writeType } from "./types-control";
 
 const APP_DIR = resolve(import.meta.dir, "..");
 const adminUrl = process.env.TEST_DATABASE_URL;
@@ -24,6 +25,7 @@ const database = await migratedTestDatabase({
 	lockKey: app.migrationLockKey,
 	prefix: "e2e_test",
 });
+await seed(database.client);
 const mock = await startMockAuthentik({
 	clientId: app.slug,
 	usersGroup: app.usersGroup,
@@ -88,10 +90,13 @@ const control = Bun.serve({
 			return Response.json({ ok: true });
 		}
 		if (pathname === "/silent-item") {
-			// A row written without NOTIFY: only a resync can show it.
-			const user = mock.users.get(String(body.username));
-			if (!user) return new Response("no such user", { status: 404 });
-			await database.client`insert into items (owner_sub, title) values (${user.uid}, ${String(body.title)})`;
+			// A Product type written without NOTIFY: only a resync can show it.
+			await writeType(database.client, String(body.title), false);
+			return Response.json({ ok: true });
+		}
+		if (pathname === "/published-type") {
+			// A Product type written with the event a collection run sends.
+			await writeType(database.client, String(body.title), true);
 			return Response.json({ ok: true });
 		}
 		if (pathname === "/kill-listen") {

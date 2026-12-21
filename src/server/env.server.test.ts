@@ -19,10 +19,13 @@ import { app } from "#/app.config";
 import {
 	authConfig,
 	bucketSettings,
+	claudeAgentSettings,
 	cloudAuthConfig,
 	cloudSettings,
+	collectRoutes,
 	connectionBudget,
 	isCloud,
+	jobPoolMax,
 	realtimeEnabled,
 	serverErrorDsn,
 	serviceInfo,
@@ -375,5 +378,84 @@ describe("bucket", () => {
 	])("S3_BUCKET without %s is a configuration error", (name) => {
 		setEnv({ ...bucket, [name]: undefined });
 		expect(() => bucketSettings()).toThrow(name);
+	});
+});
+
+describe("collection settings", () => {
+	const names = [
+		"CLAUDE_AGENT_URL",
+		"CLAUDE_AGENT_TOKEN",
+		"CLAUDE_AGENT_TOKEN_FILE",
+		"FETCH_SIDECAR_URL",
+		"CHROME_CDP_URL",
+		"LONDON_PROXY_URL",
+		"JOB_POOL_MAX",
+	];
+	const clear = () =>
+		setEnv(Object.fromEntries(names.map((name) => [name, undefined])));
+
+	test("every setting is optional", () => {
+		clear();
+		expect(claudeAgentSettings()).toBeNull();
+		expect(collectRoutes()).toEqual({
+			fetchSidecarUrl: null,
+			chromeCdpUrl: null,
+			londonProxyUrl: null,
+		});
+		expect(jobPoolMax()).toBe(3);
+	});
+
+	test("Claude needs both the URL and the token", () => {
+		clear();
+		setEnv({ CLAUDE_AGENT_URL: "http://claude.test:8080/" });
+		expect(claudeAgentSettings()).toBeNull();
+		setEnv({ CLAUDE_AGENT_TOKEN: "t0ken" });
+		expect(claudeAgentSettings()).toEqual({
+			url: "http://claude.test:8080",
+			token: "t0ken",
+		});
+	});
+
+	test("the Claude token may come from a file", async () => {
+		clear();
+		const dir = await mkdtemp(join(tmpdir(), "basket-env-"));
+		try {
+			const file = join(dir, "token");
+			await writeFile(file, "from-file\n");
+			setEnv({
+				CLAUDE_AGENT_URL: "http://claude.test",
+				CLAUDE_AGENT_TOKEN_FILE: file,
+			});
+			expect(claudeAgentSettings()?.token).toBe("from-file");
+		} finally {
+			await rm(dir, { recursive: true });
+		}
+	});
+
+	test("the routes and the pool size come from the environment", () => {
+		clear();
+		setEnv({
+			FETCH_SIDECAR_URL: "http://127.0.0.1:8081",
+			CHROME_CDP_URL: "ws://chrome.test:9222",
+			LONDON_PROXY_URL: "http://proxy.test:3128",
+			JOB_POOL_MAX: "5",
+		});
+		expect(collectRoutes()).toEqual({
+			fetchSidecarUrl: "http://127.0.0.1:8081",
+			chromeCdpUrl: "ws://chrome.test:9222",
+			londonProxyUrl: "http://proxy.test:3128",
+		});
+		expect(jobPoolMax()).toBe(5);
+	});
+
+	test.each([
+		"0",
+		"-1",
+		"two",
+		"1.5",
+	])("JOB_POOL_MAX=%p is a configuration error", (value) => {
+		clear();
+		setEnv({ JOB_POOL_MAX: value });
+		expect(() => jobPoolMax()).toThrow("JOB_POOL_MAX");
 	});
 });

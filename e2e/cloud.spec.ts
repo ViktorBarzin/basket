@@ -2,7 +2,7 @@
  * Cloud mode in a real browser, through the fake edge in e2e/cloud-stack.ts:
  * sign-in through the edge's links, the owner-only admin page, no
  * access-request pages, and on a nano database (realtime off) a write still
- * shows in this tab and reaches another by refetching.
+ * reaches every tab by refetching.
  */
 import { type Browser, expect, type Page, test } from "@playwright/test";
 
@@ -111,24 +111,23 @@ test("the pending and access-request pages are not used on Cloud", async ({
 	expect(new URL(owner.url()).pathname).toBe("/admin");
 });
 
-test("with realtime off, a write shows in this tab and reaches another by refetching", async ({
+test("with realtime off, a write reaches every tab by refetching", async ({
 	browser,
 }) => {
 	const streams: string[] = [];
 	const a = await visitAs(browser, "writer@example.com", "/", streams);
 	const b = await visitAs(browser, "writer@example.com", "/", streams);
-	await expect(a.getByTestId("no-items")).toBeVisible();
-	await expect(b.getByTestId("no-items")).toBeVisible();
+	for (const page of [a, b]) {
+		await page.getByLabel("Search Product types").fill("nano database");
+		await expect(page.getByTestId("no-types")).toBeVisible();
+	}
 
-	await a.getByLabel("New item").fill("written on a nano database");
-	await a.getByRole("button", { name: "Add" }).click();
-	await expect(a.getByTestId("items")).toContainText(
-		"written on a nano database",
-	);
-	await expect(b.getByTestId("items")).toContainText(
-		"written on a nano database",
-		{ timeout: app.pollMs + 5_000 },
-	);
+	await call("/silent-type", { title: "written on a nano database" });
+	for (const page of [a, b])
+		await expect(page.getByTestId("type-result")).toHaveText(
+			["written on a nano database"],
+			{ timeout: app.pollMs + 5_000 },
+		);
 	expect(streams).toEqual([]);
 	expect(await call("/connections")).toEqual({ listen: 0 });
 });

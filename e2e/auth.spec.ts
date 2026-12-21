@@ -21,17 +21,23 @@ test("a signed-out visitor sees the home page with a sign-in link", async ({
 	expect(errors).toEqual([]);
 });
 
-test("a member signs in through the provider and sees the list", async ({
+test("a member signs in through the provider and searches the Product types", async ({
 	browser,
 }) => {
 	await addUser("member@example.com", [app.usersGroup]);
 	const page = await signedInPage(browser, "member@example.com");
 	const errors = collectErrors(page);
 	await expect(page.getByTestId("username")).toHaveText("member@example.com");
-	await expect(page.getByTestId("no-items")).toBeVisible();
-	await page.getByLabel("New item").fill("hello");
-	await page.getByRole("button", { name: "Add" }).click();
-	await expect(page.getByTestId("items")).toContainText("hello");
+	await expect(page.getByTestId("type-search")).toBeVisible();
+	await page.getByLabel("Search Product types").fill("semi-skimmed");
+	await expect(page.getByTestId("type-result")).toHaveText([
+		"semi-skimmed milk, 2 pints",
+	]);
+	await page.getByRole("button", { name: "Bulgaria" }).click();
+	await page.getByLabel("Search Product types").fill("прясно мляко");
+	await expect(page.getByTestId("type-result").first()).toContainText(
+		"Прясно мляко",
+	);
 	expect(errors).toEqual([]);
 });
 

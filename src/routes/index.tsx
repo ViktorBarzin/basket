@@ -1,21 +1,20 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { CLIENT_ID_HEADER, clientId } from "@viktorbarzin/realtime/client";
 import { useRealtimeInvalidation } from "@viktorbarzin/realtime/react";
-import { type FormEvent, useState } from "react";
+import { useState } from "react";
 
 import { app } from "#/app.config";
 import { Button } from "#/components/ui/button";
 import { Input } from "#/components/ui/input";
-import { itemKeys } from "#/lib/query-keys";
+import { typeKeys } from "#/lib/query-keys";
 import { getAccessStatus, type PageAccess } from "#/server/access.functions";
-import { addItem, listItems } from "#/server/items.functions";
+import { searchTypes } from "#/server/prices.functions";
 
 /**
  * The home page. Signed-out visitors see a landing page with a sign-in link
  * (the link comes from the auth object: the app's own on Authentik, the
  * edge's on Cloud), so a public App answers / with 200. People waiting for
- * approval go to /pending, members see their items.
+ * approval go to /pending, members search the Product types.
  */
 export const Route = createFileRoute("/")({
 	loader: async () => {
@@ -29,7 +28,7 @@ export const Route = createFileRoute("/")({
 function Home() {
 	const status = Route.useLoaderData();
 	return status.signedIn ? (
-		<Items status={status} />
+		<TypeSearch status={status} />
 	) : (
 		<Landing signInUrl={status.signInUrl} />
 	);
@@ -47,32 +46,24 @@ function Landing({ signInUrl }: { signInUrl: string }) {
 	);
 }
 
-function Items({ status }: { status: PageAccess }) {
+const COUNTRIES = [
+	{ code: "GB", label: "UK" },
+	{ code: "BG", label: "Bulgaria" },
+] as const;
+
+function TypeSearch({ status }: { status: PageAccess }) {
 	const queryClient = useQueryClient();
-	const [title, setTitle] = useState("");
-	// Other tabs' writes arrive over SSE; when the connection budget keeps
-	// realtime off, the list refetches every app.pollMs instead.
+	const [country, setCountry] = useState<"GB" | "BG">("GB");
+	const [q, setQ] = useState("");
+	// Collection runs and type changes arrive over SSE (shared data, topic
+	// null); when the connection budget keeps realtime off, the list
+	// refetches every app.pollMs instead.
 	useRealtimeInvalidation({ queryClient, enabled: status.realtime });
-	const items = useQuery({
-		queryKey: itemKeys.all,
-		queryFn: () => listItems(),
+	const types = useQuery({
+		queryKey: typeKeys.search(country, q.trim()),
+		queryFn: () => searchTypes({ data: { country, q: q.trim() } }),
 		refetchInterval: status.realtime ? false : app.pollMs,
 	});
-	const add = useMutation({
-		mutationFn: (next: string) =>
-			addItem({
-				data: { title: next },
-				headers: { [CLIENT_ID_HEADER]: clientId() },
-			}),
-		onSuccess: () => queryClient.invalidateQueries({ queryKey: itemKeys.all }),
-	});
-
-	function submit(event: FormEvent) {
-		event.preventDefault();
-		const next = title.trim();
-		if (!next) return;
-		add.mutate(next, { onSuccess: () => setTitle("") });
-	}
 
 	return (
 		<main className="mx-auto flex min-h-dvh max-w-md flex-col gap-5 p-6">
@@ -89,40 +80,51 @@ function Items({ status }: { status: PageAccess }) {
 					) : null}
 				</span>
 			</header>
-			<form className="flex gap-2" onSubmit={submit}>
-				<Input
-					aria-label="New item"
-					placeholder="New item"
-					value={title}
-					maxLength={200}
-					onChange={(event) => setTitle(event.target.value)}
-				/>
-				<Button type="submit" disabled={add.isPending}>
-					Add
-				</Button>
-			</form>
-			{add.isError ? (
-				<p role="alert" className="text-sm text-destructive">
-					Could not add that item.
-				</p>
-			) : null}
-			{items.isPending ? (
-				<p className="text-muted-foreground">Loading...</p>
-			) : items.isError ? (
-				<p role="alert">Could not load items.</p>
-			) : items.data.length === 0 ? (
-				<p className="text-muted-foreground" data-testid="no-items">
-					Nothing here yet.
-				</p>
-			) : (
-				<ul className="flex flex-col gap-2" data-testid="items">
-					{items.data.map((item) => (
-						<li key={item.id} className="rounded-md border p-3">
-							{item.title}
-						</li>
-					))}
-				</ul>
-			)}
+			<fieldset className="flex gap-2">
+				<legend className="sr-only">Country</legend>
+				{COUNTRIES.map((c) => (
+					<Button
+						key={c.code}
+						type="button"
+						variant={country === c.code ? "default" : "outline"}
+						aria-pressed={country === c.code}
+						onClick={() => setCountry(c.code)}
+					>
+						{c.label}
+					</Button>
+				))}
+			</fieldset>
+			<Input
+				aria-label="Search Product types"
+				placeholder="Search Product types"
+				value={q}
+				maxLength={100}
+				onChange={(event) => setQ(event.target.value)}
+			/>
+			<section data-testid="type-search" aria-busy={types.isPending}>
+				{types.isPending ? (
+					<p className="text-muted-foreground">Loading...</p>
+				) : types.isError ? (
+					<p role="alert">Could not load Product types.</p>
+				) : types.data.length === 0 ? (
+					<p className="text-muted-foreground" data-testid="no-types">
+						No Product types match.
+					</p>
+				) : (
+					<ul className="flex flex-col gap-2">
+						{types.data.map((type) => (
+							<li key={type.id} data-testid="type-result">
+								<a
+									className="block rounded-md border p-3 hover:bg-muted"
+									href={`/types/${type.id}`}
+								>
+									{type.name}
+								</a>
+							</li>
+						))}
+					</ul>
+				)}
+			</section>
 			{status.admin ? (
 				<a className="text-sm underline" href="/admin">
 					Admin

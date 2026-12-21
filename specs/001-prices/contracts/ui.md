@@ -1,6 +1,6 @@
 # Contract: pages and server functions
 
-Server functions are the app's private RPC (`src/server/prices.functions.ts`); no `/api` route is added in this area. Each calls `requireMember(getRequest())`. Query keys come from `src/lib/query-keys.ts`: `typeKeys`, `priceKeys`, `sourceKeys`. Price data is shared, so writes publish to `null`.
+Server functions are the app's private RPC (`src/server/prices.functions.ts`). One `/api` route serves agents and scripts: `GET /api/v1/sources?country=GB|BG` gives `{sources: {slug, chain, country, kind, status, lastGoodRunAt, lastOutcome, lastRunAt, stopReason}[]}` (fresh.source-status-visible); bearer tokens work there. Each calls `requireMember(getRequest())`. Query keys come from `src/lib/query-keys.ts`: `typeKeys`, `priceKeys`, `sourceKeys`. Price data is shared, so writes publish to `null`.
 
 ## Pages
 

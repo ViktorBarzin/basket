@@ -36,9 +36,15 @@ POSTGRES_PASSWORD=dev -p 127.0.0.1:5433:5432 postgres:18` works):
 ```sh
 bun install
 export DATABASE_URL=postgres://postgres:dev@127.0.0.1:5433/postgres
-bun run build && bun run migrate          # applies drizzle/ to that database
+bun run build && bun run migrate          # applies drizzle/ and the seed to that database
+bun run seed:fixtures                     # every Source against its saved responses, no live request
 DEV_USER=me PORT=3100 bun run dev         # http://127.0.0.1:3100, signed in as "me"
 ```
+
+`bun run collect --source <slug> --fixtures` runs one Source against its
+fixtures and prints the Run; without `--fixtures` it sends live requests, so
+run one Source at a time and read its Run before the next. `bun run worker`
+starts the pg-boss schedules. Both need `bun run build` first.
 
 `DEV_USER` stands in for sign-in only while `NODE_ENV` is `development` or
 `test` and no OIDC client is configured; `bun run dev` sets

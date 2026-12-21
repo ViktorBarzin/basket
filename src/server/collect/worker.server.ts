@@ -1,0 +1,156 @@
+/**
+ * The worker's jobs on pg-boss (research R1, R2): one queue `collect.<slug>`
+ * per enabled Source with an adapter and a route, scheduled from
+ * `source.schedule` in its Country's time zone and run one at a time per
+ * Source; and `types.assign`, two at a time across Chains, retried once
+ * after 10 minutes, plus a sweep every 30 minutes for Products that no run
+ * queued (runs by hand with `bun run collect`).
+ */
+import { getLogger } from "@viktorbarzin/log";
+import { type PgSettings, readPasswordFile } from "@viktorbarzin/pg";
+import { eq } from "drizzle-orm";
+import type { ConstructorOptions, PgBoss } from "pg-boss";
+import { z } from "zod";
+
+import { todayIn } from "#/lib/dates";
+import { createClaudeClient } from "../claude/client.server";
+import { country, source } from "../db/schema.server";
+import type { Db } from "../db.server";
+import type { CollectRoutes } from "../env.server";
+import { adapterFor } from "../sources/registry.server";
+import { assignTypes, chainsWaiting } from "../types/assign.server";
+import { runSource } from "./run.server";
+import { isActive } from "./status.server";
+
+const log = getLogger("basket.worker");
+
+export const TYPES_ASSIGN = "types.assign";
+export const collectQueue = (slug: string) => `collect.${slug}`;
+
+const collectData = z.object({ forDate: z.string().optional() }).default({});
+const assignData = z
+	.object({ chainId: z.string().uuid().optional() })
+	.default({});
+
+/**
+ * pg-boss's own connection settings: one `pg` connection, beside the
+ * worker's Drizzle pool of JOB_POOL_MAX - 1, so the worker holds
+ * JOB_POOL_MAX in all (research R2). The password file is re-read on every
+ * connect, as the app pool does.
+ */
+export function bossOptions(settings: PgSettings): ConstructorOptions {
+	return {
+		connectionString: settings.url,
+		...(settings.passwordFile
+			? {
+					password: () => readPasswordFile(settings.passwordFile ?? ""),
+				}
+			: {}),
+		max: 1,
+		schema: "pgboss",
+		application_name: "basket-worker",
+	};
+}
+
+/** The worker's Drizzle pool: what JOB_POOL_MAX leaves after pg-boss's one connection. */
+export function drizzlePoolMax(jobPoolMax: number): number {
+	return Math.max(1, jobPoolMax - 1);
+}
+
+export interface WorkerDeps {
+	boss: PgBoss;
+	db: Db;
+	routes: CollectRoutes;
+}
+
+export interface Scheduled {
+	queue: string;
+	cron: string;
+	tz: string;
+}
+
+/** The collect schedules the worker keeps: enabled Sources with an adapter, a route and a schedule. */
+export async function desiredSchedules(
+	db: Db,
+	now = new Date(),
+): Promise<Scheduled[]> {
+	const rows = await db
+		.select({ source, timeZone: country.timeZone })
+		.from(source)
+		.innerJoin(country, eq(country.code, source.countryCode));
+	return rows
+		.filter(
+			(r) =>
+				r.source.schedule !== null &&
+				adapterFor(r.source.slug) !== null &&
+				isActive(r.source, todayIn(r.timeZone, now)),
+		)
+		.map((r) => ({
+			queue: collectQueue(r.source.slug),
+			cron: r.source.schedule ?? "",
+			tz: r.timeZone,
+		}));
+}
+
+export async function queueTypesAssign(
+	boss: PgBoss,
+	chainIds: string[],
+): Promise<void> {
+	for (const chainId of chainIds)
+		await boss.send(TYPES_ASSIGN, { chainId }, { singletonKey: chainId });
+}
+
+/** Creates the queues, sets the schedules and starts the workers. */
+export async function startJobs({
+	boss,
+	db,
+	routes,
+}: WorkerDeps): Promise<Scheduled[]> {
+	await boss.createQueue(TYPES_ASSIGN, {
+		policy: "stately",
+		retryLimit: 1,
+		retryDelay: 600,
+	});
+	await boss.schedule(TYPES_ASSIGN, "*/30 * * * *", {}, { tz: "UTC" });
+	const claude = createClaudeClient();
+	await boss.work(TYPES_ASSIGN, { localConcurrency: 2 }, async ([job]) => {
+		const data = assignData.parse(job?.data);
+		const chainIds = data.chainId ? [data.chainId] : await chainsWaiting(db);
+		for (const chainId of chainIds) await assignTypes(db, claude, { chainId });
+	});
+
+	const desired = await desiredSchedules(db);
+	const wanted = new Set(desired.map((d) => d.queue));
+	for (const old of await boss.getSchedules())
+		if (old.name.startsWith("collect.") && !wanted.has(old.name)) {
+			await boss.unschedule(old.name);
+			log.info("schedule removed", { queue: old.name });
+		}
+	for (const d of desired) {
+		const slug = d.queue.slice("collect.".length);
+		const adapter = adapterFor(slug);
+		if (!adapter) continue;
+		await boss.createQueue(d.queue, { policy: "stately", retryLimit: 0 });
+		await boss.schedule(d.queue, d.cron, {}, { tz: d.tz });
+		await boss.work(d.queue, { localConcurrency: 1 }, async ([job]) => {
+			const data = collectData.parse(job?.data);
+			const finished = await runSource({
+				db,
+				adapter,
+				...(data.forDate ? { forDate: data.forDate } : {}),
+				mode: { kind: "live" },
+				routes,
+				onNewProducts: (chainIds) => queueTypesAssign(boss, chainIds),
+			});
+			log.info("source run finished", {
+				source: slug,
+				outcome: finished.outcome,
+				prices_seen: finished.pricesSeen,
+				stop_reason: finished.stopReason ?? "",
+			});
+			return { runId: finished.id, outcome: finished.outcome };
+		});
+	}
+	log.info("worker started", { schedules: desired.length });
+	return desired;
+}
