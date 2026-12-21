@@ -56,6 +56,14 @@ All UK prices are national Online prices (spec Assumptions), stored per Chain wi
 
 Co-op is the 11th Chain without a route; outcome.uk-chains-covered (9 of 11) leaves room for one more failing source on a given day.
 
+**What the build's probes found** (2026-12-21, one request per endpoint, docs/research/2026-12-21-live-probes.md):
+
+- Asda, Iceland, Aldi, Morrisons, Tesco, Waitrose, M&S and Lidl UK answered 200 on the routes above.
+- Sainsbury's answered Akamai's 403 to curl_cffi through the sidecar. `sainsburys-api` rests on a synthetic fixture; a live run ends `blocked` until a browser route (chrome-service) is tried.
+- Ocado: the AWS WAF page answered 202, set `aws-waf-token`, then reloaded as 200. The new site has no `window.__INITIAL_STATE__`; the CSRF token is in the page HTML as `"csrf":{"token":...}`, and the adapter sends it as `x-csrf-token`.
+- Co-op: Chrome over chrome-service passed Imperva, but the deals page lists only deal names and calls no product API. Prices sit behind a store choice on shop.coop.co.uk, which was not probed. Co-op keeps `transport = 'none'`.
+- Bulgaria: eBag (`/categories/<id>/products/json`), Glovo (store page, then `api.glovoapp.com` per category) and lidl.bg (the campaign pages linked from the home page, items in `data-grid-data`; no search API) have direct routes. tmarketonline.bg answered a Cloudflare 403, so `tmarket-online` has `transport = 'none'`. lidl.bg's IANs, padded to 7 digits, are Lidl's codes in the gov file, so an offer attaches to the gov-file Product.
+
 ## R5. London egress (collect.london-fallback)
 
 **Decision**: Each Source has an `egress` setting, `direct` (default) or `london`. With `london`, the sidecar sends that source's requests through `LONDON_PROXY_URL`, and Bun `fetch` uses the same proxy for direct sources. When the setting is `london` and `LONDON_PROXY_URL` is unset, the run ends at once with outcome `failed`, reason `egress_unavailable`, and no request is sent. The proxy itself is a later infra change on the London Flint 2 router over the existing WireGuard tunnel, which needs Viktor's go; nothing in this plan depends on it.

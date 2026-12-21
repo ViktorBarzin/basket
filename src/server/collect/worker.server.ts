@@ -4,7 +4,8 @@
  * `source.schedule` in its Country's time zone and run one at a time per
  * Source; and `types.assign`, two at a time across Chains, retried once
  * after 10 minutes, plus a sweep every 30 minutes for Products that no run
- * queued (runs by hand with `bun run collect`).
+ * queued (runs by hand with `bun run collect`); and `kzp.backfill`, one
+ * settlement at a time.
  */
 import { getLogger } from "@viktorbarzin/log";
 import { type PgSettings, readPasswordFile } from "@viktorbarzin/pg";
@@ -17,6 +18,7 @@ import { createClaudeClient } from "../claude/client.server";
 import { country, source } from "../db/schema.server";
 import type { Db } from "../db.server";
 import type { CollectRoutes } from "../env.server";
+import { startKzpBackfill } from "../sources/kzp-file/backfill.server";
 import { adapterFor } from "../sources/registry.server";
 import { assignTypes, chainsWaiting } from "../types/assign.server";
 import { runSource } from "./run.server";
@@ -118,6 +120,9 @@ export async function startJobs({
 		const chainIds = data.chainId ? [data.chainId] : await chainsWaiting(db);
 		for (const chainId of chainIds) await assignTypes(db, claude, { chainId });
 	});
+
+	// kzp.backfill: a newly watched settlement's Prices from the archived gov files.
+	await startKzpBackfill({ boss, db });
 
 	const desired = await desiredSchedules(db);
 	const wanted = new Set(desired.map((d) => d.queue));

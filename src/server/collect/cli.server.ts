@@ -7,9 +7,11 @@
  *   --source <slug>          the Source to run
  *   --all                    every registered adapter (needs --fixtures)
  *   --fixtures               answer from the adapter's fixtures/, no live request
+ *                            and no Claude call (fixtures/claude-<model>.json)
  *   --fixture-status <code>  with --fixtures: answer every request with this status
  *   --zip <path>             with --fixtures: answer .zip requests with this file
- *   --date <YYYY-MM-DD>      the day collected (default: today in the Country)
+ *   --date <YYYY-MM-DD>      the day collected (default: today in the Country,
+ *                            or with --fixtures the adapter's fixtureDate)
  *
  * A live run sends real requests: run one Source at a time and read its Run
  * before the next (AGENTS.md). Exit code 0 when every Run ended ok or empty,
@@ -25,6 +27,7 @@ import type { CollectRoutes } from "../env.server";
 import { adapters as registered } from "../sources/registry.server";
 import type { SourceAdapter } from "../sources/types.server";
 import { memoryArchive } from "./archive.server";
+import { fixtureClaude } from "./fixture-claude.server";
 import { fixturesDir } from "./fixture-transport.server";
 import { runSource } from "./run.server";
 
@@ -122,7 +125,11 @@ export async function runCli(
 		const finished = await runSource({
 			db: deps.db,
 			adapter,
-			...(opts.date ? { forDate: opts.date } : {}),
+			...(opts.date
+				? { forDate: opts.date }
+				: opts.fixtures && adapter.fixtureDate
+					? { forDate: adapter.fixtureDate }
+					: {}),
 			mode: opts.fixtures
 				? {
 						kind: "fixtures",
@@ -134,7 +141,12 @@ export async function runCli(
 					}
 				: { kind: "live" },
 			routes: deps.routes,
-			...(opts.fixtures ? { archive: memoryArchive() } : {}),
+			...(opts.fixtures
+				? {
+						archive: memoryArchive(),
+						claude: fixtureClaude(fixturesDir(adapter.slug, deps.fixturesRoot)),
+					}
+				: {}),
 		});
 		runs.push(finished);
 		print(JSON.stringify({ source: adapter.slug, ...finished }));

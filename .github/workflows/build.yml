@@ -1,10 +1,11 @@
 name: Build and Push
 
 # Off-infra build (infra ADR-0002; default stack in ADR-0001). One
-# GitHub-hosted job lints, type-checks, builds and pushes the image to GHCR.
+# GitHub-hosted job lints, type-checks, builds and pushes the images to GHCR:
+# the app (also run as the basket-worker) and the basket-fetch sidecar.
 # On master the image also gets `latest`, the repo gets its next vX.Y.Z tag
 # (svu), and the build signals the Woodpecker deploy pipeline, which rolls
-# Deployment `basket`.
+# Deployments `basket` and `basket-worker`.
 #
 # The unit, HTTP and e2e tests do not run here: a private repo spends the
 # account's 2,000 monthly Actions minutes, and they ran out in October 2026.
@@ -207,12 +208,34 @@ jobs:
             ghcr.io/viktorbarzin/basket:latest
           cache-from: type=gha,scope=basket
           cache-to: type=gha,mode=max,scope=basket
+      # The fetch sidecar (fetcher/, research R3): curl_cffi in the
+      # basket-worker pod. Same tag as the app image, so one IMAGE_TAG
+      # deploys both.
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: fetcher
+          file: fetcher/Dockerfile
+          push: true
+          platforms: linux/amd64
+          provenance: false
+          tags: |
+            ghcr.io/viktorbarzin/basket-fetch:${{ steps.meta.outputs.sha }}
+            ghcr.io/viktorbarzin/basket-fetch:latest
+          cache-from: type=gha,scope=basket-fetch
+          cache-to: type=gha,mode=max,scope=basket-fetch
       # Keep the newest ~10 versions on ghcr (latest rides the newest one).
       - name: ghcr retention (keep 10)
         uses: actions/delete-package-versions@e5bc658cc4c965c472efe991f8beea3981499c55 # v5.0.0
         continue-on-error: true
         with:
           package-name: basket
+          package-type: container
+          min-versions-to-keep: 10
+      - name: ghcr retention for basket-fetch (keep 10)
+        uses: actions/delete-package-versions@e5bc658cc4c965c472efe991f8beea3981499c55 # v5.0.0
+        continue-on-error: true
+        with:
+          package-name: basket-fetch
           package-type: container
           min-versions-to-keep: 10
       # Signal Woodpecker (the GitHub mirror's registration) to run

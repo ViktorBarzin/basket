@@ -1,0 +1,2959 @@
+{
+	"productGroups": [
+		{
+			"type": "featured",
+			"decoratedProducts": [
+				{
+					"productId": "590cb3fd-45f7-4827-8711-1af0c2ace8fb",
+					"retailerProductId": "30567011",
+					"type": "REGULAR",
+					"name": "Yeo Valley Organic Fresh Whole Milk",
+					"brand": "Yeo Valley",
+					"packSizeDescription": "2L",
+					"price": {
+						"amount": "3.15",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.58",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "ef85ef1f-1d80-4a33-afaa-eef2c8b89676",
+							"retailerPromotionId": "300632078",
+							"description": "Buy any 2 for £4.50",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"requiredProductQuantity": 2,
+							"limitReached": false,
+							"equivalentPrice": {
+								"unitPrice": {
+									"amount": "1.13",
+									"currency": "GBP"
+								},
+								"unit": "fop.price.per.litre"
+							}
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 6,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.0",
+						"count": 219
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "c05873ac-d00c-45db-9703-36d96fe2823e",
+					"retailerProductId": "30568011",
+					"type": "REGULAR",
+					"name": "Yeo Valley Organic Fresh Semi Skimmed Milk",
+					"brand": "Yeo Valley",
+					"packSizeDescription": "2L",
+					"price": {
+						"amount": "3.15",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.58",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "ef85ef1f-1d80-4a33-afaa-eef2c8b89676",
+							"retailerPromotionId": "300632078",
+							"description": "Buy any 2 for £4.50",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"requiredProductQuantity": 2,
+							"limitReached": false,
+							"equivalentPrice": {
+								"unitPrice": {
+									"amount": "1.13",
+									"currency": "GBP"
+								},
+								"unit": "fop.price.per.litre"
+							}
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 6,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "3.8",
+						"count": 223
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Semi Skimmed"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "246a8fe0-20fa-4a75-bbe0-709fb857cc75",
+					"retailerProductId": "696773011",
+					"type": "REGULAR",
+					"name": "Arla BOB Skimmed Milk that Tastes like Semi-Skimmed",
+					"brand": "Arla",
+					"packSizeDescription": "1L",
+					"price": {
+						"amount": "1.75",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.75",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "0707cc19-2fba-4b56-a30b-cb949c596f95",
+							"retailerPromotionId": "300704180",
+							"description": "Buy any 2 for £3",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"requiredProductQuantity": 2,
+							"limitReached": false
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 1,
+						"unit": "WEEK"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.5",
+						"count": 33
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Skimmed"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "3541af74-5aa5-4baa-93e2-46ec698354f3",
+					"retailerProductId": "392998011",
+					"type": "REGULAR",
+					"name": "Cravendale Filtered Fresh Whole Milk Fresher for Longer",
+					"brand": "Cravendale",
+					"packSizeDescription": "3L",
+					"price": {
+						"amount": "3.90",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.30",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "7f6ac323-ea2f-46c7-8266-5583fbea5cf9",
+							"retailerPromotionId": "300628311",
+							"description": "Now £3, was £3.90",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"limitReached": false,
+							"equivalentPrice": {
+								"totalPrice": {
+									"amount": "3.00",
+									"currency": "GBP"
+								},
+								"unitPrice": {
+									"amount": "1.00",
+									"currency": "GBP"
+								},
+								"unit": "fop.price.per.litre"
+							}
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"promoPrice": {
+						"amount": "3.00",
+						"currency": "GBP"
+					},
+					"promoUnitPrice": {
+						"price": {
+							"amount": "1.00",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 1,
+						"unit": "WEEK"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.7",
+						"count": 89
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				}
+			],
+			"otherProductIds": [],
+			"name": "fop.headertitle.other",
+			"clusterCategories": [],
+			"promotedProductsCampaignName": "CitrusAdCampaign",
+			"promotedProductsCampaignId": "0",
+			"promotedProductsViewportConfig": {
+				"S": 4,
+				"XL": 4,
+				"M": 4,
+				"L": 4
+			},
+			"featuredProductsViewportConfig": {
+				"S": 4,
+				"XL": 4,
+				"M": 4,
+				"L": 4
+			}
+		},
+		{
+			"type": "cluster",
+			"decoratedProducts": [
+				{
+					"productId": "8599df20-ff28-4771-82d6-c0fc41714bb8",
+					"retailerProductId": "78914011",
+					"type": "REGULAR",
+					"name": "Ocado British Semi Skimmed Milk 4 Pints",
+					"brand": "Ocado",
+					"packSizeDescription": "2.272L",
+					"price": {
+						"amount": "1.75",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "77.0",
+							"currency": "GBX"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "5ac7c25a-c65c-45f8-aff4-92519456a4b9",
+							"retailerPromotionId": "300659944",
+							"description": "Buy Ocado Semi Milk 4 Pints add Hello Panda Biscuits for £1.10",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"limitReached": false
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 1,
+						"unit": "WEEK"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "3.4",
+						"count": 387
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Semi Skimmed"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "c05873ac-d00c-45db-9703-36d96fe2823e",
+					"retailerProductId": "30568011",
+					"type": "REGULAR",
+					"name": "Yeo Valley Organic Fresh Semi Skimmed Milk",
+					"brand": "Yeo Valley",
+					"packSizeDescription": "2L",
+					"price": {
+						"amount": "3.15",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.58",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "ef85ef1f-1d80-4a33-afaa-eef2c8b89676",
+							"retailerPromotionId": "300632078",
+							"description": "Buy any 2 for £4.50",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"requiredProductQuantity": 2,
+							"limitReached": false,
+							"equivalentPrice": {
+								"unitPrice": {
+									"amount": "1.13",
+									"currency": "GBP"
+								},
+								"unit": "fop.price.per.litre"
+							}
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 6,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "3.8",
+						"count": 223
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Semi Skimmed"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "73f814b7-df6d-488d-aa4c-239f00700c74",
+					"retailerProductId": "78922011",
+					"type": "REGULAR",
+					"name": "Ocado British Semi Skimmed Milk 2 Pints",
+					"brand": "Ocado",
+					"packSizeDescription": "1.136L",
+					"price": {
+						"amount": "1.30",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.14",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "e435317d-43a1-4b33-b34e-9647034b2ede",
+							"retailerPromotionId": "300720133",
+							"description": "Everyday Savers",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"limitReached": false
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 1,
+						"unit": "WEEK"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "3.7",
+						"count": 172
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Semi Skimmed"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "4b1cb801-6e93-4d96-9f04-7cf9f577bdb2",
+					"retailerProductId": "24581011",
+					"type": "REGULAR",
+					"name": "Cravendale Filtered Fresh Semi Skimmed Milk Fresher for Longer",
+					"brand": "Cravendale",
+					"packSizeDescription": "2L",
+					"price": {
+						"amount": "2.65",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.33",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "a8808079-82c5-4490-8b14-865dccf5a9ab",
+							"retailerPromotionId": "300628310",
+							"description": "Buy any 2 for £4",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"requiredProductQuantity": 2,
+							"limitReached": false
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 2,
+						"unit": "WEEK"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.5",
+						"count": 336
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Semi Skimmed"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "d1bb0b7b-7548-4dc8-b41b-a9b57374e1b7",
+					"retailerProductId": "42435011",
+					"type": "REGULAR",
+					"name": "Cravendale Filtered Fresh Semi Skimmed Milk 1L Fresher for Longer",
+					"brand": "Cravendale",
+					"packSizeDescription": "1L",
+					"price": {
+						"amount": "1.75",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.75",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "0707cc19-2fba-4b56-a30b-cb949c596f95",
+							"retailerPromotionId": "300704180",
+							"description": "Buy any 2 for £3",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"requiredProductQuantity": 2,
+							"limitReached": false
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 1,
+						"unit": "WEEK"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.4",
+						"count": 181
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Semi Skimmed"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "b40c2861-87d4-44a8-aa78-bcaf7f7328f5",
+					"retailerProductId": "306136011",
+					"type": "REGULAR",
+					"name": "Cravendale Filtered Fresh Semi Skimmed Milk Fresher for Longer",
+					"brand": "Cravendale",
+					"packSizeDescription": "3L",
+					"price": {
+						"amount": "3.90",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.30",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "7f6ac323-ea2f-46c7-8266-5583fbea5cf9",
+							"retailerPromotionId": "300628311",
+							"description": "Now £3, was £3.90",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"limitReached": false,
+							"equivalentPrice": {
+								"totalPrice": {
+									"amount": "3.00",
+									"currency": "GBP"
+								},
+								"unitPrice": {
+									"amount": "1.00",
+									"currency": "GBP"
+								},
+								"unit": "fop.price.per.litre"
+							}
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"promoPrice": {
+						"amount": "3.00",
+						"currency": "GBP"
+					},
+					"promoUnitPrice": {
+						"price": {
+							"amount": "1.00",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 1,
+						"unit": "WEEK"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.5",
+						"count": 47
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Semi Skimmed"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "9a558849-d5f2-4932-8dd8-0cfb51afe597",
+					"retailerProductId": "26587011",
+					"type": "REGULAR",
+					"name": "Yeo Valley Organic Fresh Semi Skimmed Milk",
+					"brand": "Yeo Valley",
+					"packSizeDescription": "1L",
+					"price": {
+						"amount": "2.15",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "2.15",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "0707cc19-2fba-4b56-a30b-cb949c596f95",
+							"retailerPromotionId": "300704180",
+							"description": "Buy any 2 for £3",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"requiredProductQuantity": 2,
+							"limitReached": false
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 6,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.1",
+						"count": 204
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Semi Skimmed"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "d29ba19d-6548-4e7f-b0c4-d0e8b56ec2b0",
+					"retailerProductId": "606356011",
+					"type": "REGULAR",
+					"name": "Arla BOB Semi-Skimmed Milk that Tastes like Whole",
+					"brand": "Arla",
+					"packSizeDescription": "2L",
+					"price": {
+						"amount": "2.85",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.43",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "a8808079-82c5-4490-8b14-865dccf5a9ab",
+							"retailerPromotionId": "300628310",
+							"description": "Buy any 2 for £4",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"requiredProductQuantity": 2,
+							"limitReached": false
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 2,
+						"unit": "WEEK"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.6",
+						"count": 118
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Semi Skimmed"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "e070acfe-b594-40ee-8482-dc43b69c8b9b",
+					"retailerProductId": "505243011",
+					"type": "REGULAR",
+					"name": "M&S Organic Semi Skimmed Milk 2 Pints",
+					"brand": "M&S",
+					"packSizeDescription": "1.136L",
+					"price": {
+						"amount": "2.00",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.76",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 1,
+						"unit": "WEEK"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.0",
+						"count": 27
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Semi Skimmed"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "20ec20cb-8554-40fa-8a58-b6bbda170be6",
+					"retailerProductId": "505327011",
+					"type": "REGULAR",
+					"name": "M&S Organic Semi-Skimmed Milk 4 Pints",
+					"brand": "M&S",
+					"packSizeDescription": "2.272L",
+					"price": {
+						"amount": "2.65",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.17",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 1,
+						"unit": "WEEK"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "3.8",
+						"count": 111
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Semi Skimmed"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "e88bcfcf-bec6-4cf9-b260-69c080ca2429",
+					"retailerProductId": "505369011",
+					"type": "REGULAR",
+					"name": "M&S Semi Skimmed Milk 4 Pints",
+					"brand": "M&S",
+					"packSizeDescription": "2.272L",
+					"price": {
+						"amount": "1.75",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "77.0",
+							"currency": "GBX"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 6,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "3.8",
+						"count": 134
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Semi Skimmed"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "38034356-8d86-46c7-90ec-427aee5588d4",
+					"retailerProductId": "505371011",
+					"type": "REGULAR",
+					"name": "M&S Semi Skimmed Milk 2 Pints",
+					"brand": "M&S",
+					"packSizeDescription": "1.136L",
+					"price": {
+						"amount": "1.30",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.14",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 6,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.4",
+						"count": 27
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Semi Skimmed"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "7d1f4d59-cc7e-4357-96a4-d2b2e650a106",
+					"retailerProductId": "505144011",
+					"type": "REGULAR",
+					"name": "M&S Semi-Skimmed Milk 1 Pint",
+					"brand": "M&S",
+					"packSizeDescription": "568ml",
+					"price": {
+						"amount": "0.85",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.50",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 1,
+						"unit": "WEEK"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "3.6",
+						"count": 44
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Semi Skimmed"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "3a10d919-c28a-4fa3-9b00-5d308ce33300",
+					"retailerProductId": "630499011",
+					"type": "REGULAR",
+					"name": "M&S Filtered Semi Skimmed British Milk 2 Litres",
+					"brand": "M&S",
+					"packSizeDescription": "2L",
+					"price": {
+						"amount": "2.20",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.10",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 1,
+						"unit": "WEEK"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.2",
+						"count": 101
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Semi Skimmed"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "31b2742b-8b72-4ae2-87b9-3e308ad04b15",
+					"retailerProductId": "647963011",
+					"type": "REGULAR",
+					"name": "Berkeley Farm Dairy Organic Unhomogenised Semi Skimmed Milk",
+					"brand": "Berkeley Farm Dairy",
+					"packSizeDescription": "2L",
+					"price": {
+						"amount": "3.20",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.60",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 6,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.5",
+						"count": 93
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Semi Skimmed"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "6d5e832f-a44e-4b61-abac-d0bf77280ac1",
+					"retailerProductId": "505800011",
+					"type": "REGULAR",
+					"name": "M&S Organic Semi Skimmed Milk",
+					"brand": "M&S",
+					"packSizeDescription": "568ml",
+					"price": {
+						"amount": "1.20",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "2.11",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 1,
+						"unit": "WEEK"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "3.6",
+						"count": 21
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Semi Skimmed"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "3ccca196-2e0c-403e-9296-a1405105c1f6",
+					"retailerProductId": "584186011",
+					"type": "REGULAR",
+					"name": "Ocado Organic British Semi Skimmed Milk 2 Pints",
+					"brand": "Ocado",
+					"packSizeDescription": "1.136L",
+					"price": {
+						"amount": "2.00",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.76",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 1,
+						"unit": "WEEK"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.4",
+						"count": 33
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Semi Skimmed"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "b8d9cdce-c13b-4211-996e-0b7c863423bc",
+					"retailerProductId": "652625011",
+					"type": "REGULAR",
+					"name": "SuperNutrio High Protein Fresh Semi Skimmed Milk",
+					"brand": "St Helens Farm",
+					"packSizeDescription": "1L",
+					"price": {
+						"amount": "2.50",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "2.50",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 6,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.4",
+						"count": 50
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Semi Skimmed"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "cf71fc28-a058-4dc6-bdcd-cb65e35915a5",
+					"retailerProductId": "694089011",
+					"type": "REGULAR",
+					"name": "M&S UKs Most Responsibly Sourced Semi Skimmed Milk 6 Pints",
+					"brand": "M&S",
+					"packSizeDescription": "3.408L",
+					"price": {
+						"amount": "2.55",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "74.8",
+							"currency": "GBX"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 6,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "5.0",
+						"count": 2
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Semi Skimmed"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "e023217d-8943-4ec3-a33c-508a7b107fc0",
+					"retailerProductId": "52056011",
+					"type": "REGULAR",
+					"name": "Daylesford Organic Semi Skimmed Milk Unhomogenised",
+					"brand": "DAYLESFORD ORGANIC",
+					"packSizeDescription": "1L",
+					"price": {
+						"amount": "2.10",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "2.10",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 5,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.0",
+						"count": 244
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Semi Skimmed"
+					],
+					"isNew": false
+				}
+			],
+			"otherProductIds": [],
+			"name": "fop.headertitle.other",
+			"clusterCategories": [
+				"01f3d930-813f-4038-983b-51bfcc7cb44e",
+				"9571f5bf-9a4c-48ff-be4b-9bdcfd080616",
+				"979b9d1b-1015-417b-89d3-91fdaff00f72",
+				"e2a050fd-e6db-4e93-81e1-5c42dca96587",
+				"2b41b569-7fe6-4374-86bd-95115d7a6a1f"
+			]
+		},
+		{
+			"type": "cluster",
+			"decoratedProducts": [
+				{
+					"productId": "590cb3fd-45f7-4827-8711-1af0c2ace8fb",
+					"retailerProductId": "30567011",
+					"type": "REGULAR",
+					"name": "Yeo Valley Organic Fresh Whole Milk",
+					"brand": "Yeo Valley",
+					"packSizeDescription": "2L",
+					"price": {
+						"amount": "3.15",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.58",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "ef85ef1f-1d80-4a33-afaa-eef2c8b89676",
+							"retailerPromotionId": "300632078",
+							"description": "Buy any 2 for £4.50",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"requiredProductQuantity": 2,
+							"limitReached": false,
+							"equivalentPrice": {
+								"unitPrice": {
+									"amount": "1.13",
+									"currency": "GBP"
+								},
+								"unit": "fop.price.per.litre"
+							}
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 6,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.0",
+						"count": 219
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "7af52d5a-b86e-47a5-9047-aa1d222b365f",
+					"retailerProductId": "78920011",
+					"type": "REGULAR",
+					"name": "Ocado British Whole Milk 4 Pints",
+					"brand": "Ocado",
+					"packSizeDescription": "2.272L",
+					"price": {
+						"amount": "1.75",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "77.0",
+							"currency": "GBX"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "e435317d-43a1-4b33-b34e-9647034b2ede",
+							"retailerPromotionId": "300720133",
+							"description": "Everyday Savers",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"limitReached": false
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 1,
+						"unit": "WEEK"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.0",
+						"count": 187
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "0ccb6e69-bfcd-4587-9ed7-c182e84c9a3e",
+					"retailerProductId": "545771011",
+					"type": "REGULAR",
+					"name": "Graham's Gold Smooth Jersey Milk",
+					"brand": "Graham's",
+					"packSizeDescription": "1L",
+					"price": {
+						"amount": "1.95",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.95",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "d099a011-83e1-4510-aaf2-4196e185a930",
+							"retailerPromotionId": "300670870",
+							"description": "Now £1.65, was £1.95",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"limitReached": false,
+							"equivalentPrice": {
+								"totalPrice": {
+									"amount": "1.65",
+									"currency": "GBP"
+								},
+								"unitPrice": {
+									"amount": "1.65",
+									"currency": "GBP"
+								},
+								"unit": "fop.price.per.litre"
+							}
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"promoPrice": {
+						"amount": "1.65",
+						"currency": "GBP"
+					},
+					"promoUnitPrice": {
+						"price": {
+							"amount": "1.65",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 4,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.7",
+						"count": 161
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "8161bfc9-792f-45a1-a50a-6dec88888d6f",
+					"retailerProductId": "24577011",
+					"type": "REGULAR",
+					"name": "Cravendale Filtered Fresh Whole Milk Fresher for Longer",
+					"brand": "Cravendale",
+					"packSizeDescription": "2L",
+					"price": {
+						"amount": "2.65",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.33",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "a8808079-82c5-4490-8b14-865dccf5a9ab",
+							"retailerPromotionId": "300628310",
+							"description": "Buy any 2 for £4",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"requiredProductQuantity": 2,
+							"limitReached": false
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 2,
+						"unit": "WEEK"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.8",
+						"count": 150
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "fcb89c0b-ef8f-4ba8-9824-9aa215674dfa",
+					"retailerProductId": "278141011",
+					"type": "REGULAR",
+					"name": "Ocado British Whole Milk 2 Pints",
+					"brand": "Ocado",
+					"packSizeDescription": "1.136L",
+					"price": {
+						"amount": "1.30",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.14",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "e435317d-43a1-4b33-b34e-9647034b2ede",
+							"retailerPromotionId": "300720133",
+							"description": "Everyday Savers",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"limitReached": false
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 1,
+						"unit": "WEEK"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "3.6",
+						"count": 49
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "2858fba4-7044-4b3e-891a-861130533b07",
+					"retailerProductId": "26588011",
+					"type": "REGULAR",
+					"name": "Yeo Valley Organic Fresh Whole Milk",
+					"brand": "Yeo Valley",
+					"packSizeDescription": "1L",
+					"price": {
+						"amount": "2.15",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "2.15",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "0707cc19-2fba-4b56-a30b-cb949c596f95",
+							"retailerPromotionId": "300704180",
+							"description": "Buy any 2 for £3",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"requiredProductQuantity": 2,
+							"limitReached": false
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 6,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.1",
+						"count": 154
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "3541af74-5aa5-4baa-93e2-46ec698354f3",
+					"retailerProductId": "392998011",
+					"type": "REGULAR",
+					"name": "Cravendale Filtered Fresh Whole Milk Fresher for Longer",
+					"brand": "Cravendale",
+					"packSizeDescription": "3L",
+					"price": {
+						"amount": "3.90",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.30",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "7f6ac323-ea2f-46c7-8266-5583fbea5cf9",
+							"retailerPromotionId": "300628311",
+							"description": "Now £3, was £3.90",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"limitReached": false,
+							"equivalentPrice": {
+								"totalPrice": {
+									"amount": "3.00",
+									"currency": "GBP"
+								},
+								"unitPrice": {
+									"amount": "1.00",
+									"currency": "GBP"
+								},
+								"unit": "fop.price.per.litre"
+							}
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"promoPrice": {
+						"amount": "3.00",
+						"currency": "GBP"
+					},
+					"promoUnitPrice": {
+						"price": {
+							"amount": "1.00",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 1,
+						"unit": "WEEK"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.7",
+						"count": 89
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "fb0bf7f5-2ecf-4888-b8d2-9f5fe3edbf09",
+					"retailerProductId": "42431011",
+					"type": "REGULAR",
+					"name": "Cravendale Filtered Fresh Whole Milk 1L Fresher for Longer",
+					"brand": "Cravendale",
+					"packSizeDescription": "1L",
+					"price": {
+						"amount": "1.75",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.75",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "0707cc19-2fba-4b56-a30b-cb949c596f95",
+							"retailerPromotionId": "300704180",
+							"description": "Buy any 2 for £3",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"requiredProductQuantity": 2,
+							"limitReached": false
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 1,
+						"unit": "WEEK"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.7",
+						"count": 79
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "285b3eab-9699-4917-9e28-d5d4d536b995",
+					"retailerProductId": "290110011",
+					"type": "REGULAR",
+					"name": "Arla Big Milk Fresh Whole Milk Vitamin Enriched for kids 1+",
+					"brand": "Arla",
+					"packSizeDescription": "2L",
+					"price": {
+						"amount": "2.85",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.43",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "a8808079-82c5-4490-8b14-865dccf5a9ab",
+							"retailerPromotionId": "300628310",
+							"description": "Buy any 2 for £4",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"requiredProductQuantity": 2,
+							"limitReached": false
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 2,
+						"unit": "WEEK"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.8",
+						"count": 117
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "f9c51fdb-c466-4bbe-8534-9090c35d9ba6",
+					"retailerProductId": "600997011",
+					"type": "REGULAR",
+					"name": "Graham's Organic Unhomogenised Whole Milk",
+					"brand": "Graham's",
+					"packSizeDescription": "1L",
+					"price": {
+						"amount": "2.10",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "2.10",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "e8a84317-49d0-4be2-a020-80987eb12c89",
+							"retailerPromotionId": "300658665",
+							"description": "Now £1.65, was £2.10",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"limitReached": false,
+							"equivalentPrice": {
+								"totalPrice": {
+									"amount": "1.65",
+									"currency": "GBP"
+								},
+								"unitPrice": {
+									"amount": "1.65",
+									"currency": "GBP"
+								},
+								"unit": "fop.price.per.litre"
+							}
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"promoPrice": {
+						"amount": "1.65",
+						"currency": "GBP"
+					},
+					"promoUnitPrice": {
+						"price": {
+							"amount": "1.65",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 4,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.5",
+						"count": 19
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "9bbe8dcd-5d3b-41e8-badb-4dbeb1b1e7b5",
+					"retailerProductId": "690083011",
+					"type": "REGULAR",
+					"name": "Cornish Dairy Co Barista Milk 4%",
+					"brand": "Cornish Dairy Co",
+					"packSizeDescription": "1L",
+					"price": {
+						"amount": "1.75",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.75",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "62536e4d-e628-480e-8c94-a243876b905a",
+							"retailerPromotionId": "300570136",
+							"description": "Now £1.45, was £1.75",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"limitReached": false,
+							"equivalentPrice": {
+								"totalPrice": {
+									"amount": "1.45",
+									"currency": "GBP"
+								},
+								"unitPrice": {
+									"amount": "1.45",
+									"currency": "GBP"
+								},
+								"unit": "fop.price.per.litre"
+							}
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"promoPrice": {
+						"amount": "1.45",
+						"currency": "GBP"
+					},
+					"promoUnitPrice": {
+						"price": {
+							"amount": "1.45",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 6,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.4",
+						"count": 11
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "c4e63eba-2079-4d68-91da-197aef257149",
+					"retailerProductId": "699150011",
+					"type": "REGULAR",
+					"name": "Grahams Gold Top Unhomogenised Jersey Milk",
+					"brand": "Graham's",
+					"packSizeDescription": "1L",
+					"price": {
+						"amount": "1.90",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.90",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"promotions": [
+						{
+							"promoId": "0be6b8ee-3a66-49ef-8adb-8141ecabe455",
+							"retailerPromotionId": "300695081",
+							"description": "Now £1.65, was £1.90",
+							"type": "OFFER",
+							"presentationMode": "DEFAULT",
+							"limitReached": false,
+							"equivalentPrice": {
+								"totalPrice": {
+									"amount": "1.65",
+									"currency": "GBP"
+								},
+								"unitPrice": {
+									"amount": "1.65",
+									"currency": "GBP"
+								},
+								"unit": "fop.price.per.litre"
+							}
+						}
+					],
+					"taxCodesDisplayNames": [],
+					"promoPrice": {
+						"amount": "1.65",
+						"currency": "GBP"
+					},
+					"promoUnitPrice": {
+						"price": {
+							"amount": "1.65",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 5,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.7",
+						"count": 38
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "ad0ae799-1e36-4c54-ac11-b1b7771f0385",
+					"retailerProductId": "709901011",
+					"type": "REGULAR",
+					"name": "Berkeley Farm Dairy Barista Unhomogenised Milk",
+					"brand": "Berkeley Farm Dairy",
+					"packSizeDescription": "2L",
+					"price": {
+						"amount": "2.85",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.43",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 6,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.0",
+						"count": 4
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": true
+				},
+				{
+					"productId": "ef0e8869-7c87-46b2-b471-b196a57eb1a8",
+					"retailerProductId": "647961011",
+					"type": "REGULAR",
+					"name": "Berkeley Farm Dairy Organic Unhomogenised Whole Milk",
+					"brand": "Berkeley Farm Dairy",
+					"packSizeDescription": "2L",
+					"price": {
+						"amount": "3.20",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.60",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 6,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.5",
+						"count": 185
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "c4986cf7-85f3-4223-ba1b-190a7866b8d8",
+					"retailerProductId": "505240011",
+					"type": "REGULAR",
+					"name": "M&S Organic Whole Milk 2 Pints",
+					"brand": "M&S",
+					"packSizeDescription": "1.136L",
+					"price": {
+						"amount": "2.00",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.76",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 1,
+						"unit": "WEEK"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.1",
+						"count": 29
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "4a6c1a76-eef8-424d-be01-362a17e01ac4",
+					"retailerProductId": "505321011",
+					"type": "REGULAR",
+					"name": "M&S Organic Whole Milk 4 Pints",
+					"brand": "M&S",
+					"packSizeDescription": "2.272L",
+					"price": {
+						"amount": "2.65",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.17",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 6,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.1",
+						"count": 95
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "b6362b2a-c7fd-41df-a475-975f4bc192d6",
+					"retailerProductId": "660085011",
+					"type": "REGULAR",
+					"name": "The Estate Dairy Organic Unhomogenised Whole Milk",
+					"brand": "The Estate Dairy Ltd",
+					"packSizeDescription": "1L",
+					"price": {
+						"amount": "3.15",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "3.15",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 5,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.7",
+						"count": 111
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "293294d9-4e36-4fa2-bc56-42186f2ec1cd",
+					"retailerProductId": "505373011",
+					"type": "REGULAR",
+					"name": "M&S Select Farms British Whole Milk 4 Pints",
+					"brand": "M&S",
+					"packSizeDescription": "2.272L",
+					"price": {
+						"amount": "1.75",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "77.0",
+							"currency": "GBX"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 6,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "3.7",
+						"count": 99
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "2d09811b-4295-44ce-948e-19fb5d821094",
+					"retailerProductId": "519517011",
+					"type": "REGULAR",
+					"name": "M&S Collection Cornish Creamery Whole Milk",
+					"brand": "M&S",
+					"packSizeDescription": "1L",
+					"price": {
+						"amount": "2.00",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "2.00",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 4,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.3",
+						"count": 105
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "53ad56d0-bf9c-4519-8f6d-c050b9ed1bd3",
+					"retailerProductId": "505145011",
+					"type": "REGULAR",
+					"name": "M&S Whole Milk 1 Pnt",
+					"brand": "M&S",
+					"packSizeDescription": "568ml",
+					"price": {
+						"amount": "0.85",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.50",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 6,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.7",
+						"count": 16
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "c19acd96-a2a0-4791-80bf-7bae10b5a7ae",
+					"retailerProductId": "505370011",
+					"type": "REGULAR",
+					"name": "M&S Whole Milk 2 Pints",
+					"brand": "M&S",
+					"packSizeDescription": "1.136L",
+					"price": {
+						"amount": "1.30",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.14",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 1,
+						"unit": "WEEK"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.0",
+						"count": 15
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "2f31567e-c96c-43f2-a86e-b36685a67928",
+					"retailerProductId": "702587011",
+					"type": "REGULAR",
+					"name": "Calf First Organic Unhomogenised Whole Milk Cow & Calf",
+					"brand": "Calf First",
+					"packSizeDescription": "1L",
+					"price": {
+						"amount": "2.95",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "2.95",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 6,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "5.0",
+						"count": 32
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "236f85a4-134a-42fd-878d-36fe68609944",
+					"retailerProductId": "647964011",
+					"type": "REGULAR",
+					"name": "Berkeley Farm Dairy Organic Guernsey Unhomogenised Whole Milk",
+					"brand": "Berkeley Farm Dairy",
+					"packSizeDescription": "1L",
+					"price": {
+						"amount": "2.25",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "2.25",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 6,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.8",
+						"count": 173
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "f1d55a6f-0e98-43a3-8287-116854e3d863",
+					"retailerProductId": "52068011",
+					"type": "REGULAR",
+					"name": "Daylesford Organic Whole Milk Unhomogenised",
+					"brand": "DAYLESFORD ORGANIC",
+					"packSizeDescription": "1L",
+					"price": {
+						"amount": "2.10",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "2.10",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 5,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.2",
+						"count": 411
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "bb63fad5-3910-4848-a6de-5dbd7c54935b",
+					"retailerProductId": "584182011",
+					"type": "REGULAR",
+					"name": "Ocado Organic British Whole Milk 2 Pints",
+					"brand": "Ocado",
+					"packSizeDescription": "1.136L",
+					"price": {
+						"amount": "2.00",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.76",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 5,
+						"unit": "DAY"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.7",
+						"count": 36
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				},
+				{
+					"productId": "8f5bae10-32ec-4a85-9113-9e387358b149",
+					"retailerProductId": "630498011",
+					"type": "REGULAR",
+					"name": "M&S Filtered Whole British Milk 2 Litres",
+					"brand": "M&S",
+					"packSizeDescription": "2L",
+					"price": {
+						"amount": "2.20",
+						"currency": "GBP"
+					},
+					"unitPrice": {
+						"price": {
+							"amount": "1.10",
+							"currency": "GBP"
+						},
+						"unit": "fop.price.per.litre",
+						"unitName": "PER_LITRE"
+					},
+					"available": true,
+					"isVerifiedPurchase": false,
+					"quantityInBasket": 0,
+					"maxQuantityReached": false,
+					"taxCodesDisplayNames": [],
+					"basketLines": [],
+					"quickAddEligible": true,
+					"timeRestricted": false,
+					"guaranteedProductLife": {
+						"quantity": 1,
+						"unit": "WEEK"
+					},
+					"isInShoppingList": false,
+					"isInCurrentCatalog": true,
+					"ratingSummary": {
+						"overallRating": "4.6",
+						"count": 77
+					},
+					"retailerFinancingPlanIds": [],
+					"alcohol": false,
+					"categoryPath": [
+						"Fresh & Chilled Food",
+						"Dairy & Eggs",
+						"Milk",
+						"Fresh Milk",
+						"Whole"
+					],
+					"isNew": false
+				}
+			],
+			"otherProductIds": [],
+			"name": "fop.headertitle.other",
+			"clusterCategories": [
+				"01f3d930-813f-4038-983b-51bfcc7cb44e",
+				"9571f5bf-9a4c-48ff-be4b-9bdcfd080616",
+				"979b9d1b-1015-417b-89d3-91fdaff00f72",
+				"e2a050fd-e6db-4e93-81e1-5c42dca96587",
+				"56428ac7-7c31-4ec5-b8f8-f2a2fed6246d"
+			]
+		}
+	],
+	"metadata": {
+		"nextPageToken": "02a4d513-1b03-412c-8dd5-81b02ce3fcbe"
+	},
+	"additionalPageInfo": {
+		"currentCategory": {
+			"name": "Root",
+			"categoryId": "723d17c1-3312-45fd-b275-7117fad4d1b5",
+			"productCount": 0,
+			"retailerCategoryId": "root"
+		},
+		"query": {
+			"searchTerm": "milk"
+		}
+	},
+	"missedPromotions": [
+		{
+			"promoId": "a8808079-82c5-4490-8b14-865dccf5a9ab",
+			"retailerPromotionId": "300628310",
+			"countBy": "ALL_PRODUCTS",
+			"counters": [
+				{
+					"productIds": [
+						"d29ba19d-6548-4e7f-b0c4-d0e8b56ec2b0",
+						"4b1cb801-6e93-4d96-9f04-7cf9f577bdb2",
+						"8161bfc9-792f-45a1-a50a-6dec88888d6f",
+						"285b3eab-9699-4917-9e28-d5d4d536b995"
+					],
+					"requiredProductQuantity": 2
+				}
+			]
+		},
+		{
+			"promoId": "0707cc19-2fba-4b56-a30b-cb949c596f95",
+			"retailerPromotionId": "300704180",
+			"countBy": "ALL_PRODUCTS",
+			"counters": [
+				{
+					"productIds": [
+						"9a558849-d5f2-4932-8dd8-0cfb51afe597",
+						"2858fba4-7044-4b3e-891a-861130533b07",
+						"d1bb0b7b-7548-4dc8-b41b-a9b57374e1b7",
+						"246a8fe0-20fa-4a75-bbe0-709fb857cc75",
+						"fb0bf7f5-2ecf-4888-b8d2-9f5fe3edbf09"
+					],
+					"requiredProductQuantity": 2
+				}
+			]
+		},
+		{
+			"promoId": "ef85ef1f-1d80-4a33-afaa-eef2c8b89676",
+			"retailerPromotionId": "300632078",
+			"countBy": "ALL_PRODUCTS",
+			"counters": [
+				{
+					"productIds": [
+						"590cb3fd-45f7-4827-8711-1af0c2ace8fb",
+						"c05873ac-d00c-45db-9703-36d96fe2823e"
+					],
+					"requiredProductQuantity": 2
+				}
+			]
+		}
+	]
+}

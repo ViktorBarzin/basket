@@ -8,10 +8,15 @@
  */
 import type { z } from "zod";
 
+import type { ClaudeClient } from "../claude/client.server";
 import type { PriceKind, SizeUnit } from "../db/schema.server";
+import type { Db } from "../db.server";
 
 /** How a Source's requests leave the worker. `none`: no route. */
 export type Transport = "direct" | "impersonate" | "browser";
+
+/** `source.egress`: where the Source's requests leave the homelab. */
+export type Egress = "direct" | "london";
 
 export type HttpMethod = "GET" | "POST" | "PUT";
 
@@ -115,6 +120,14 @@ export interface CollectContext<Settings> {
 	signal: AbortSignal;
 	/** Counts one item the adapter could not read; the run goes on. */
 	skip(reason: string): void;
+	/** The database, for Sources that keep a ledger of their own (the gov file). */
+	db: Db;
+	/** The Run being written. */
+	runId: string;
+	/** The Source's egress, for requests an adapter sends to the sidecar itself. */
+	egress: Egress;
+	/** claude-agent-service; in fixtures mode, the adapter's saved answers. */
+	claude: ClaudeClient;
 }
 
 /** A browser session over chrome-service, opened once per run and always closed. */
@@ -128,6 +141,18 @@ export interface SourceAdapter<Settings = unknown> {
 	settings: z.ZodType<Settings>;
 	transport: Transport;
 	coverage: "snapshot" | "partial";
+	/**
+	 * Days between a day and its publication: a scheduled run with no
+	 * `forDate` collects today minus this many days. The gov file publishes
+	 * day D on day D+1, so kzp-file has 1. Default 0.
+	 */
+	lagDays?: number;
+	/**
+	 * The day the saved answers in fixtures/ belong to, for a Source whose
+	 * answers name a day (the gov file's sample ZIP). A fixtures run with no
+	 * `--date` collects this day instead of today.
+	 */
+	fixtureDate?: string;
 	/** Yields observations; type-driven Sources search `activeTypes`. */
 	collect(ctx: CollectContext<Settings>): AsyncIterable<Observation>;
 	/**

@@ -37,5 +37,7 @@ Output:
 Input: one leaflet page's text (or JPEG as an `image_url` part), the leaflet's dates. Output:
 
 ```json
-{"offers": [{"name": "Milbona Semi Skimmed Milk 2.272L", "price": 1.45, "was_price": null, "unit_text": "2.272L", "valid_from": "2026-12-24", "valid_to": "2026-12-30"}]}
+{"offers": [{"name": "Milbona Semi Skimmed Milk 2.272L", "price": 1.45, "was_price": null, "unit_text": "2.272L", "valid_from": "2026-12-24", "valid_to": "2026-12-30", "lidl_plus": false}]}
 ```
+
+`lidl_plus` is optional: true when the price needs the Lidl Plus app, so it becomes a Card price and `was_price` the Shelf price (price.card-needs-card). The call lives in `src/server/sources/lidl-gb-leaflet/offers.server.ts` on top of the client's `completeJson`. In fixtures mode (`bun run collect --fixtures`) the answer comes from `fixtures/claude-haiku.json`, and no call is sent.

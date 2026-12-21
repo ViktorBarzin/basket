@@ -4,11 +4,14 @@ import {
 	HeadContent,
 	Outlet,
 	Scripts,
+	useMatch,
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 import { app } from "#/app.config";
 import { Telemetry } from "#/components/telemetry";
+import { LanguageProvider } from "#/lib/i18n";
+import { getLanguage, saveLanguage } from "#/server/language.functions";
 import { getTelemetrySettings } from "#/server/telemetry.functions";
 import appCss from "../styles.css?url";
 
@@ -28,25 +31,40 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 			{ rel: "icon", href: "/favicon.ico" },
 		],
 	}),
-	// Telemetry settings, once per document load (sign-in reloads the page).
-	loader: () => getTelemetrySettings(),
+	// Telemetry settings and the language, once per document load (sign-in
+	// reloads the page; the language switch changes it in place).
+	loader: async () => {
+		const [telemetry, language] = await Promise.all([
+			getTelemetrySettings(),
+			getLanguage(),
+		]);
+		return { telemetry, language };
+	},
 	staleTime: Number.POSITIVE_INFINITY,
 	shellComponent: RootDocument,
 	component: Root,
 });
 
 function Root() {
+	const { telemetry, language } = Route.useLoaderData();
 	return (
-		<>
-			<Telemetry settings={Route.useLoaderData()} />
+		<LanguageProvider
+			initial={language}
+			save={(next) => saveLanguage({ data: { language: next } })}
+		>
+			<Telemetry settings={telemetry} />
 			<Outlet />
-		</>
+		</LanguageProvider>
 	);
 }
 
 function RootDocument({ children }: { children: ReactNode }) {
+	// The error page renders without loader data: English then.
+	const language =
+		useMatch({ from: "__root__", shouldThrow: false })?.loaderData?.language ??
+		"en";
 	return (
-		<html lang="en">
+		<html lang={language}>
 			<head>
 				<HeadContent />
 			</head>

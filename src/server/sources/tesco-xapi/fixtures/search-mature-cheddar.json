@@ -1,0 +1,513 @@
+[
+	{
+		"data": {
+			"search": {
+				"info": {
+					"total": 54,
+					"page": 1,
+					"count": 24,
+					"pageSize": 24,
+					"offset": 0
+				},
+				"results": [
+					{
+						"node": {
+							"id": "305977270",
+							"tpnb": "87889445",
+							"tpnc": "305977270",
+							"gtin": "05057753909536",
+							"title": "Tesco Mature Cheddar 400G",
+							"brandName": "TESCO",
+							"isForSale": true,
+							"price": { "actual": 3.2, "unitPrice": 8, "unitOfMeasure": "kg" },
+							"promotions": []
+						}
+					},
+					{
+						"node": {
+							"id": "309173667",
+							"tpnb": "89427713",
+							"tpnc": "309173667",
+							"gtin": "05059697263149",
+							"title": "Tesco Mature Cheddar 700G",
+							"brandName": "TESCO",
+							"isForSale": true,
+							"price": {
+								"actual": 4.65,
+								"unitPrice": 6.64,
+								"unitOfMeasure": "kg"
+							},
+							"promotions": []
+						}
+					},
+					{
+						"node": {
+							"id": "302676607",
+							"tpnb": "86173504",
+							"tpnc": "302676607",
+							"gtin": "05057967013869",
+							"title": "Creamfields Mature White Cheddar 400G",
+							"brandName": "CREAMFIELDS",
+							"isForSale": true,
+							"price": {
+								"actual": 2.45,
+								"unitPrice": 6.12,
+								"unitOfMeasure": "kg"
+							},
+							"promotions": []
+						}
+					},
+					{
+						"node": {
+							"id": "277925449",
+							"tpnb": "56367085",
+							"tpnc": "277925449",
+							"gtin": "05000295145054",
+							"title": "Cathedral City Mature Cheddar Cheese 550 G",
+							"brandName": "CATHEDRAL CITY",
+							"isForSale": true,
+							"price": {
+								"actual": 5.45,
+								"unitPrice": 9.91,
+								"unitOfMeasure": "kg"
+							},
+							"promotions": [
+								{
+									"id": "104181893",
+									"promotionType": null,
+									"startDate": "2026-12-09T00:00:00Z",
+									"endDate": "2027-01-01T00:00:00Z",
+									"description": "£3.75 Clubcard Price",
+									"unitSellingInfo": "£6.82/kg",
+									"price": { "beforeDiscount": null, "afterDiscount": 5.45 },
+									"attributes": ["CLUBCARD_PRICING"]
+								}
+							]
+						}
+					},
+					{
+						"node": {
+							"id": "268768873",
+							"tpnb": "51738328",
+							"tpnc": "268768873",
+							"gtin": "05000295142893",
+							"title": "Cathedral City Mature Cheddar Cheese 350 G",
+							"brandName": "CATHEDRAL CITY",
+							"isForSale": true,
+							"price": {
+								"actual": 3.75,
+								"unitPrice": 10.71,
+								"unitOfMeasure": "kg"
+							},
+							"promotions": []
+						}
+					},
+					{
+						"node": {
+							"id": "306665741",
+							"tpnb": "87894790",
+							"tpnc": "306665741",
+							"gtin": "05057753902384",
+							"title": "Tesco Extra Mature Cheddar Cheese 400G",
+							"brandName": "TESCO",
+							"isForSale": true,
+							"price": { "actual": 3.2, "unitPrice": 8, "unitOfMeasure": "kg" },
+							"promotions": []
+						}
+					},
+					{
+						"node": {
+							"id": "309197656",
+							"tpnb": "89433849",
+							"tpnc": "309197656",
+							"gtin": "05059697261824",
+							"title": "Tesco Extra Mature Cheddar 700G",
+							"brandName": "TESCO",
+							"isForSale": true,
+							"price": {
+								"actual": 4.65,
+								"unitPrice": 6.64,
+								"unitOfMeasure": "kg"
+							},
+							"promotions": []
+						}
+					},
+					{
+						"node": {
+							"id": "268903247",
+							"tpnb": "54471943",
+							"tpnc": "268903247",
+							"gtin": "05000165035614",
+							"title": "Pilgrims Choice Extra Mature Cheddar Cheese 350 G",
+							"brandName": "PILGRIMS CHOICE",
+							"isForSale": true,
+							"price": {
+								"actual": 4.25,
+								"unitPrice": 12.14,
+								"unitOfMeasure": "kg"
+							},
+							"promotions": [
+								{
+									"id": "106135479",
+									"promotionType": null,
+									"startDate": "2026-12-10T00:00:00Z",
+									"endDate": "2027-01-01T00:00:00Z",
+									"description": "£2.75 Clubcard Price",
+									"unitSellingInfo": "£7.86/kg",
+									"price": { "beforeDiscount": null, "afterDiscount": 4.25 },
+									"attributes": ["CLUBCARD_PRICING"]
+								}
+							]
+						}
+					},
+					{
+						"node": {
+							"id": "288986209",
+							"tpnb": "79338298",
+							"tpnc": "288986209",
+							"gtin": "05000295148154",
+							"title": "Cathedral City Extra Mature Cheddar Cheese 550 G",
+							"brandName": "CATHEDRAL CITY",
+							"isForSale": true,
+							"price": {
+								"actual": 5.45,
+								"unitPrice": 9.91,
+								"unitOfMeasure": "kg"
+							},
+							"promotions": [
+								{
+									"id": "104181892",
+									"promotionType": null,
+									"startDate": "2026-12-09T00:00:00Z",
+									"endDate": "2027-01-01T00:00:00Z",
+									"description": "£3.75 Clubcard Price",
+									"unitSellingInfo": "£6.82/kg",
+									"price": { "beforeDiscount": null, "afterDiscount": 5.45 },
+									"attributes": ["CLUBCARD_PRICING"]
+								}
+							]
+						}
+					},
+					{
+						"node": {
+							"id": "253704206",
+							"tpnb": "54430261",
+							"tpnc": "253704206",
+							"gtin": "05000436510826",
+							"title": "Tesco British Mature Grated Cheddar Cheese 250 G",
+							"brandName": "TESCO",
+							"isForSale": true,
+							"price": {
+								"actual": 2.7,
+								"unitPrice": 10.8,
+								"unitOfMeasure": "kg"
+							},
+							"promotions": [
+								{
+									"id": "104832492",
+									"promotionType": null,
+									"startDate": "2026-11-06T00:00:00Z",
+									"endDate": "2027-03-01T00:00:00Z",
+									"description": "Any 2 for £4.50 Clubcard Price - Selected Sliced And Grated Cheese",
+									"unitSellingInfo": null,
+									"price": null,
+									"attributes": ["CLUBCARD_PRICING"]
+								}
+							]
+						}
+					},
+					{
+						"node": {
+							"id": "293257410",
+							"tpnb": "81491659",
+							"tpnc": "293257410",
+							"gtin": "05000165035645",
+							"title": "Pilgrims Choice Mature Cheddar Cheese 550 G",
+							"brandName": "PILGRIMS CHOICE",
+							"isForSale": true,
+							"price": {
+								"actual": 5.2,
+								"unitPrice": 9.46,
+								"unitOfMeasure": "kg"
+							},
+							"promotions": []
+						}
+					},
+					{
+						"node": {
+							"id": "300935339",
+							"tpnb": "85276056",
+							"tpnc": "300935339",
+							"gtin": "05000165035652",
+							"title": "Pilgrims Choice Extra Mature Cheddar 550G",
+							"brandName": "PILGRIMS CHOICE",
+							"isForSale": true,
+							"price": {
+								"actual": 5.2,
+								"unitPrice": 9.46,
+								"unitOfMeasure": "kg"
+							},
+							"promotions": []
+						}
+					},
+					{
+						"node": {
+							"id": "268900953",
+							"tpnb": "57608911",
+							"tpnc": "268900953",
+							"gtin": "05000165035607",
+							"title": "Pilgrims Choice Mature Cheddar Cheese 350 G",
+							"brandName": "PILGRIMS CHOICE",
+							"isForSale": true,
+							"price": {
+								"actual": 4.25,
+								"unitPrice": 12.14,
+								"unitOfMeasure": "kg"
+							},
+							"promotions": [
+								{
+									"id": "106135491",
+									"promotionType": null,
+									"startDate": "2026-12-10T00:00:00Z",
+									"endDate": "2027-01-01T00:00:00Z",
+									"description": "£2.75 Clubcard Price",
+									"unitSellingInfo": "£7.86/kg",
+									"price": { "beforeDiscount": null, "afterDiscount": 4.25 },
+									"attributes": ["CLUBCARD_PRICING"]
+								}
+							]
+						}
+					},
+					{
+						"node": {
+							"id": "294174009",
+							"tpnb": "81953626",
+							"tpnc": "294174009",
+							"gtin": "05057008616813",
+							"title": "Tesco Finest Vintage English Cheddar 300g",
+							"brandName": "TESCO finest",
+							"isForSale": true,
+							"price": {
+								"actual": 4,
+								"unitPrice": 13.33,
+								"unitOfMeasure": "kg"
+							},
+							"promotions": []
+						}
+					},
+					{
+						"node": {
+							"id": "267273555",
+							"tpnb": "57684531",
+							"tpnc": "267273555",
+							"gtin": "05000295141599",
+							"title": "Cathedral City Extra Mature Cheddar Cheese 350 G",
+							"brandName": "CATHEDRAL CITY",
+							"isForSale": true,
+							"price": {
+								"actual": 3.75,
+								"unitPrice": 10.71,
+								"unitOfMeasure": "kg"
+							},
+							"promotions": []
+						}
+					},
+					{
+						"node": {
+							"id": "303806049",
+							"tpnb": "86729580",
+							"tpnc": "303806049",
+							"gtin": "05057967576128",
+							"title": "Creamfields Mature Grated Cheddar 250g",
+							"brandName": "CREAMFIELDS",
+							"isForSale": true,
+							"price": {
+								"actual": 1.89,
+								"unitPrice": 7.56,
+								"unitOfMeasure": "kg"
+							},
+							"promotions": []
+						}
+					},
+					{
+						"node": {
+							"id": "264156169",
+							"tpnb": "53765540",
+							"tpnc": "264156169",
+							"gtin": "05051790297861",
+							"title": "Tesco British Mature Cheddar Cheese 10 Slices, 250 G",
+							"brandName": "TESCO",
+							"isForSale": true,
+							"price": {
+								"actual": 2.7,
+								"unitPrice": 10.8,
+								"unitOfMeasure": "kg"
+							},
+							"promotions": [
+								{
+									"id": "104832492",
+									"promotionType": null,
+									"startDate": "2026-11-06T00:00:00Z",
+									"endDate": "2027-03-01T00:00:00Z",
+									"description": "Any 2 for £4.50 Clubcard Price - Selected Sliced And Grated Cheese",
+									"unitSellingInfo": null,
+									"price": null,
+									"attributes": ["CLUBCARD_PRICING"]
+								}
+							]
+						}
+					},
+					{
+						"node": {
+							"id": "256344327",
+							"tpnb": "58063026",
+							"tpnc": "256344327",
+							"gtin": "05010204155746",
+							"title": "Tesco British Extra Mature Grated Cheddar Cheese 250 G",
+							"brandName": "TESCO",
+							"isForSale": true,
+							"price": {
+								"actual": 2.7,
+								"unitPrice": 10.8,
+								"unitOfMeasure": "kg"
+							},
+							"promotions": [
+								{
+									"id": "104832492",
+									"promotionType": null,
+									"startDate": "2026-11-06T00:00:00Z",
+									"endDate": "2027-03-01T00:00:00Z",
+									"description": "Any 2 for £4.50 Clubcard Price - Selected Sliced And Grated Cheese",
+									"unitSellingInfo": null,
+									"price": null,
+									"attributes": ["CLUBCARD_PRICING"]
+								}
+							]
+						}
+					},
+					{
+						"node": {
+							"id": "288456745",
+							"tpnb": "79078484",
+							"tpnc": "288456745",
+							"gtin": "05000295109094",
+							"title": "Cathedral City Minis Mature Cheddar Cheese 6x20g",
+							"brandName": "CATHEDRAL CITY",
+							"isForSale": true,
+							"price": {
+								"actual": 2.1,
+								"unitPrice": 17.5,
+								"unitOfMeasure": "kg"
+							},
+							"promotions": [
+								{
+									"id": "105750614",
+									"promotionType": null,
+									"startDate": "2026-12-09T00:00:00Z",
+									"endDate": "2027-01-01T00:00:00Z",
+									"description": "£1.65 Clubcard Price",
+									"unitSellingInfo": "£13.75/kg",
+									"price": { "beforeDiscount": null, "afterDiscount": 2.1 },
+									"attributes": ["CLUBCARD_PRICING"]
+								}
+							]
+						}
+					},
+					{
+						"node": {
+							"id": "277759611",
+							"tpnb": "67322029",
+							"tpnc": "277759611",
+							"gtin": "05000295144972",
+							"title": "Davidstow Classic Cornish Mature Cheddar Cheese 350g",
+							"brandName": "DAVIDSTOW",
+							"isForSale": true,
+							"price": {
+								"actual": 5,
+								"unitPrice": 14.29,
+								"unitOfMeasure": "kg"
+							},
+							"promotions": []
+						}
+					},
+					{
+						"node": {
+							"id": "302676629",
+							"tpnb": "86173510",
+							"tpnc": "302676629",
+							"gtin": "05057967013883",
+							"title": "Creamfields Lighter Mature Cheese 400G",
+							"brandName": "CREAMFIELDS",
+							"isForSale": true,
+							"price": {
+								"actual": 2.45,
+								"unitPrice": 6.12,
+								"unitOfMeasure": "kg"
+							},
+							"promotions": []
+						}
+					},
+					{
+						"node": {
+							"id": "313626714",
+							"tpnb": "91267191",
+							"tpnc": "313626714",
+							"gtin": "05000246728657",
+							"title": "Castello Tickler Extra Mature Cheddar Cheese 300g",
+							"brandName": "CASTELLO",
+							"isForSale": true,
+							"price": {
+								"actual": 4.5,
+								"unitPrice": 15,
+								"unitOfMeasure": "kg"
+							},
+							"promotions": []
+						}
+					},
+					{
+						"node": {
+							"id": "330763064",
+							"tpnb": "98529775",
+							"tpnc": "330763064",
+							"gtin": "05000165048874",
+							"title": "Pilgrims Choice Mature Cheddar 730g",
+							"brandName": "PILGRIMS CHOICE",
+							"isForSale": true,
+							"price": {
+								"actual": 6,
+								"unitPrice": 8.22,
+								"unitOfMeasure": "kg"
+							},
+							"promotions": []
+						}
+					},
+					{
+						"node": {
+							"id": "312340419",
+							"tpnb": "90516935",
+							"tpnc": "312340419",
+							"gtin": "05059697680816",
+							"title": "Tesco Finest Coastal Bite Cheddar 500G",
+							"brandName": "TESCO finest",
+							"isForSale": true,
+							"price": { "actual": 6, "unitPrice": 12, "unitOfMeasure": "kg" },
+							"promotions": [
+								{
+									"id": "104867785",
+									"promotionType": null,
+									"startDate": "2026-11-09T00:00:00Z",
+									"endDate": "2027-01-01T00:00:00Z",
+									"description": "£5.25 Clubcard Price",
+									"unitSellingInfo": "£10.50/kg",
+									"price": { "beforeDiscount": null, "afterDiscount": 6 },
+									"attributes": ["CLUBCARD_PRICING"]
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"status": 200
+	}
+]

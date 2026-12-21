@@ -1,0 +1,1503 @@
+{
+	"hits": [
+		{
+			"CIN": "165468",
+			"NAME": "British Milk Semi Skimmed 4 Pints",
+			"BRAND": "ASDA",
+			"PACK_SIZE": "4 PINT",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "Dropped",
+					"PRICE": 1.75,
+					"WASPRICE": 1.75,
+					"PRICEPERUOM": 0.76991,
+					"PRICEPERUOMFORMATTED": "77.0p/LT"
+				},
+				"NI": {
+					"OFFER": "Dropped",
+					"PRICE": 1.75,
+					"WASPRICE": 1.75,
+					"PRICEPERUOM": 0.76991,
+					"PRICEPERUOMFORMATTED": "77.0p/LT"
+				},
+				"SC": {
+					"OFFER": "Dropped",
+					"PRICE": 1.75,
+					"WASPRICE": 1.75,
+					"PRICEPERUOM": 0.76991,
+					"PRICEPERUOMFORMATTED": "77.0p/LT"
+				},
+				"WA": {
+					"OFFER": "Dropped",
+					"PRICE": 1.75,
+					"WASPRICE": 1.75,
+					"PRICEPERUOM": 0.76991,
+					"PRICEPERUOMFORMATTED": "77.0p/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "165468"
+		},
+		{
+			"CIN": "489747",
+			"NAME": "Arla  Filtered Fresh Semi Skimmed Milk 2L Fresher for Longer",
+			"BRAND": "Cravendale",
+			"PACK_SIZE": "2L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 2.5,
+					"PRICEPERUOM": 1.25,
+					"PRICEPERUOMFORMATTED": "£1.25/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 2.5,
+					"PRICEPERUOM": 1.25,
+					"PRICEPERUOMFORMATTED": "£1.25/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 2.5,
+					"PRICEPERUOM": 1.25,
+					"PRICEPERUOMFORMATTED": "£1.25/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 2.5,
+					"PRICEPERUOM": 1.25,
+					"PRICEPERUOMFORMATTED": "£1.25/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "489747"
+		},
+		{
+			"CIN": "166556",
+			"NAME": "British Milk Semi Skimmed 6 Pints",
+			"BRAND": "ASDA",
+			"PACK_SIZE": "6 PINT",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 2.55,
+					"PRICEPERUOM": 0.7478,
+					"PRICEPERUOMFORMATTED": "74.8p/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 2.4,
+					"PRICEPERUOM": 0.70381,
+					"PRICEPERUOMFORMATTED": "70.4p/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 2.55,
+					"PRICEPERUOM": 0.7478,
+					"PRICEPERUOMFORMATTED": "74.8p/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 2.55,
+					"PRICEPERUOM": 0.7478,
+					"PRICEPERUOMFORMATTED": "74.8p/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "166556"
+		},
+		{
+			"CIN": "3516819",
+			"NAME": "Long Life Semi Skimmed Milk 6 x 1 Litre",
+			"BRAND": "ASDA",
+			"PACK_SIZE": "6X1L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "Dropped",
+					"PRICE": 6,
+					"WASPRICE": 6.14,
+					"PRICEPERUOM": 1,
+					"PRICEPERUOMFORMATTED": "£1.00/LT"
+				},
+				"NI": {
+					"OFFER": "Dropped",
+					"PRICE": 6,
+					"WASPRICE": 6.14,
+					"PRICEPERUOM": 1,
+					"PRICEPERUOMFORMATTED": "£1.00/LT"
+				},
+				"SC": {
+					"OFFER": "Dropped",
+					"PRICE": 6,
+					"WASPRICE": 6.14,
+					"PRICEPERUOM": 1,
+					"PRICEPERUOMFORMATTED": "£1.00/LT"
+				},
+				"WA": {
+					"OFFER": "Dropped",
+					"PRICE": 6,
+					"WASPRICE": 6.14,
+					"PRICEPERUOM": 1,
+					"PRICEPERUOMFORMATTED": "£1.00/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "3516819"
+		},
+		{
+			"CIN": "538241",
+			"NAME": "British Milk Semi Skimmed 2 Pints",
+			"BRAND": "ASDA",
+			"PACK_SIZE": "2 PINT",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 1.3,
+					"PRICEPERUOM": 1.15044,
+					"PRICEPERUOMFORMATTED": "£1.15/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 1.3,
+					"PRICEPERUOM": 1.15044,
+					"PRICEPERUOMFORMATTED": "£1.15/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 1.3,
+					"PRICEPERUOM": 1.15044,
+					"PRICEPERUOMFORMATTED": "£1.15/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 1.3,
+					"PRICEPERUOM": 1.15044,
+					"PRICEPERUOMFORMATTED": "£1.15/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "538241"
+		},
+		{
+			"CIN": "2041527",
+			"NAME": "Arla  Filtered Fresh Semi Skimmed Milk 1L Fresher for Longer",
+			"BRAND": "Cravendale",
+			"PACK_SIZE": "1L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 1.64,
+					"PRICEPERUOM": 1.64,
+					"PRICEPERUOMFORMATTED": "£1.64/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 1.64,
+					"PRICEPERUOM": 1.64,
+					"PRICEPERUOMFORMATTED": "£1.64/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 1.64,
+					"PRICEPERUOM": 1.64,
+					"PRICEPERUOMFORMATTED": "£1.64/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 1.64,
+					"PRICEPERUOM": 1.64,
+					"PRICEPERUOMFORMATTED": "£1.64/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "2041527"
+		},
+		{
+			"CIN": "169736",
+			"NAME": "Long Life Semi Skimmed Milk 1 Litre",
+			"BRAND": "ASDA",
+			"PACK_SIZE": "1L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 1.34,
+					"PRICEPERUOM": 1.34,
+					"PRICEPERUOMFORMATTED": "£1.34/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 1.34,
+					"PRICEPERUOM": 1.34,
+					"PRICEPERUOMFORMATTED": "£1.34/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 1.34,
+					"PRICEPERUOM": 1.34,
+					"PRICEPERUOMFORMATTED": "£1.34/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 1.34,
+					"PRICEPERUOM": 1.34,
+					"PRICEPERUOMFORMATTED": "£1.34/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "169736"
+		},
+		{
+			"CIN": "7544203",
+			"NAME": "Organic Semi-Skimmed Fresh Milk 1L",
+			"BRAND": "Yeo Valley",
+			"PACK_SIZE": "1L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 1.84,
+					"PRICEPERUOM": 1.84,
+					"PRICEPERUOMFORMATTED": "£1.84/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 1.84,
+					"PRICEPERUOM": 1.84,
+					"PRICEPERUOMFORMATTED": "£1.84/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 1.84,
+					"PRICEPERUOM": 1.84,
+					"PRICEPERUOMFORMATTED": "£1.84/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 1.84,
+					"PRICEPERUOM": 1.84,
+					"PRICEPERUOMFORMATTED": "£1.84/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "7544203"
+		},
+		{
+			"CIN": "165999",
+			"NAME": "British Milk Semi Skimmed 1 Pint 568ml",
+			"BRAND": "ASDA",
+			"PACK_SIZE": "1 PINT",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "Dropped",
+					"PRICE": 0.85,
+					"WASPRICE": 0.85,
+					"PRICEPERUOM": 1.49648,
+					"PRICEPERUOMFORMATTED": "£1.50/LT"
+				},
+				"NI": {
+					"OFFER": "Dropped",
+					"PRICE": 0.85,
+					"WASPRICE": 0.85,
+					"PRICEPERUOM": 1.49648,
+					"PRICEPERUOMFORMATTED": "£1.50/LT"
+				},
+				"SC": {
+					"OFFER": "Dropped",
+					"PRICE": 0.85,
+					"WASPRICE": 0.85,
+					"PRICEPERUOM": 1.49648,
+					"PRICEPERUOMFORMATTED": "£1.50/LT"
+				},
+				"WA": {
+					"OFFER": "Dropped",
+					"PRICE": 0.85,
+					"WASPRICE": 0.85,
+					"PRICEPERUOM": 1.49648,
+					"PRICEPERUOMFORMATTED": "£1.50/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "165999"
+		},
+		{
+			"CIN": "1628007",
+			"NAME": "Scottish Milk Semi Skimmed 2 Pints",
+			"BRAND": "ASDA",
+			"PACK_SIZE": "2 PINT",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 1.3,
+					"PRICEPERUOM": 1.15044,
+					"PRICEPERUOMFORMATTED": "£1.15/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 1.3,
+					"PRICEPERUOM": 1.15044,
+					"PRICEPERUOMFORMATTED": "£1.15/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 1.3,
+					"PRICEPERUOM": 1.15044,
+					"PRICEPERUOMFORMATTED": "£1.15/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 1.3,
+					"PRICEPERUOM": 1.15044,
+					"PRICEPERUOMFORMATTED": "£1.15/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "1628007"
+		},
+		{
+			"CIN": "7504719",
+			"NAME": "British Milk Filtered Semi Skimmed 2 Litres",
+			"BRAND": "ASDA",
+			"PACK_SIZE": "2L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 2.08,
+					"PRICEPERUOM": 1.04,
+					"PRICEPERUOMFORMATTED": "£1.04/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 2.08,
+					"PRICEPERUOM": 1.04,
+					"PRICEPERUOMFORMATTED": "£1.04/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 2.08,
+					"PRICEPERUOM": 1.04,
+					"PRICEPERUOMFORMATTED": "£1.04/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 2.08,
+					"PRICEPERUOM": 1.04,
+					"PRICEPERUOMFORMATTED": "£1.04/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "7504719"
+		},
+		{
+			"CIN": "6670881",
+			"NAME": "Organic Semi-Skimmed Fresh Milk 2L",
+			"BRAND": "Yeo Valley",
+			"PACK_SIZE": "2L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 3.14,
+					"PRICEPERUOM": 1.57,
+					"PRICEPERUOMFORMATTED": "£1.57/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 2.73,
+					"PRICEPERUOM": 1.365,
+					"PRICEPERUOMFORMATTED": "£1.37/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 3.14,
+					"PRICEPERUOM": 1.57,
+					"PRICEPERUOMFORMATTED": "£1.57/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 3.14,
+					"PRICEPERUOM": 1.57,
+					"PRICEPERUOMFORMATTED": "£1.57/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "6670881"
+		},
+		{
+			"CIN": "1628013",
+			"NAME": "Scottish Milk Semi Skimmed 4 Pints",
+			"BRAND": "ASDA",
+			"PACK_SIZE": "4 PINT",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "Dropped",
+					"PRICE": 1.75,
+					"WASPRICE": 1.75,
+					"PRICEPERUOM": 0.77093,
+					"PRICEPERUOMFORMATTED": "77.1p/LT"
+				},
+				"NI": {
+					"OFFER": "Dropped",
+					"PRICE": 1.75,
+					"WASPRICE": 1.75,
+					"PRICEPERUOM": 0.77093,
+					"PRICEPERUOMFORMATTED": "77.1p/LT"
+				},
+				"SC": {
+					"OFFER": "Dropped",
+					"PRICE": 1.75,
+					"WASPRICE": 1.75,
+					"PRICEPERUOM": 0.77093,
+					"PRICEPERUOMFORMATTED": "77.1p/LT"
+				},
+				"WA": {
+					"OFFER": "Dropped",
+					"PRICE": 1.75,
+					"WASPRICE": 1.75,
+					"PRICEPERUOM": 0.77093,
+					"PRICEPERUOMFORMATTED": "77.1p/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "1628013"
+		},
+		{
+			"CIN": "7601619",
+			"NAME": "Semi Skimmed Long Life Milk 1 Litre",
+			"BRAND": "JUST ESSENTIALS by ASDA",
+			"PACK_SIZE": "1L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 0.65,
+					"PRICEPERUOM": 0.65,
+					"PRICEPERUOMFORMATTED": "65.0p/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 0.65,
+					"PRICEPERUOM": 0.65,
+					"PRICEPERUOMFORMATTED": "65.0p/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 0.65,
+					"PRICEPERUOM": 0.65,
+					"PRICEPERUOMFORMATTED": "65.0p/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 0.65,
+					"PRICEPERUOM": 0.65,
+					"PRICEPERUOMFORMATTED": "65.0p/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "7601619"
+		},
+		{
+			"CIN": "1628019",
+			"NAME": "Scottish Milk Semi Skimmed 6 Pints",
+			"BRAND": "ASDA",
+			"PACK_SIZE": "6 PINT",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 2.55,
+					"PRICEPERUOM": 0.75,
+					"PRICEPERUOMFORMATTED": "75.0p/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 2.4,
+					"PRICEPERUOM": 0.70588,
+					"PRICEPERUOMFORMATTED": "70.6p/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 2.55,
+					"PRICEPERUOM": 0.75,
+					"PRICEPERUOMFORMATTED": "75.0p/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 2.55,
+					"PRICEPERUOM": 0.75,
+					"PRICEPERUOMFORMATTED": "75.0p/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "1628019"
+		},
+		{
+			"CIN": "1799716",
+			"NAME": "Northern Irish Semi Skimmed Milk 2 Litres",
+			"BRAND": "ASDA",
+			"PACK_SIZE": "2L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 1.68,
+					"PRICEPERUOM": 0.84,
+					"PRICEPERUOMFORMATTED": "84.0p/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 1.68,
+					"PRICEPERUOM": 0.84,
+					"PRICEPERUOMFORMATTED": "84.0p/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 1.68,
+					"PRICEPERUOM": 0.84,
+					"PRICEPERUOMFORMATTED": "84.0p/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 1.68,
+					"PRICEPERUOM": 0.84,
+					"PRICEPERUOMFORMATTED": "84.0p/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "1799716"
+		},
+		{
+			"CIN": "7613274",
+			"NAME": "BOB Semi-Skimmed Milk 2L That Tastes Like Whole",
+			"BRAND": "Arla",
+			"PACK_SIZE": "2L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 2.49,
+					"PRICEPERUOM": 1.245,
+					"PRICEPERUOMFORMATTED": "£1.25/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 2.74,
+					"PRICEPERUOM": 1.37,
+					"PRICEPERUOMFORMATTED": "£1.37/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 2.49,
+					"PRICEPERUOM": 1.245,
+					"PRICEPERUOMFORMATTED": "£1.25/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 2.49,
+					"PRICEPERUOM": 1.245,
+					"PRICEPERUOMFORMATTED": "£1.25/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "7613274"
+		},
+		{
+			"CIN": "5389916",
+			"NAME": "Skimmed Milk 2L Tastes like Semi Skimmed",
+			"BRAND": "Arla BOB",
+			"PACK_SIZE": "2L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 2.49,
+					"PRICEPERUOM": 1.245,
+					"PRICEPERUOMFORMATTED": "£1.25/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 2.49,
+					"PRICEPERUOM": 1.245,
+					"PRICEPERUOMFORMATTED": "£1.25/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 2.49,
+					"PRICEPERUOM": 1.245,
+					"PRICEPERUOMFORMATTED": "£1.25/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 2.49,
+					"PRICEPERUOM": 1.245,
+					"PRICEPERUOMFORMATTED": "£1.25/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "5389916"
+		},
+		{
+			"CIN": "1799712",
+			"NAME": "Northern Irish Semi Skimmed Milk 3 litres",
+			"BRAND": "ASDA",
+			"PACK_SIZE": "3L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 2.44,
+					"PRICEPERUOM": 0.81333,
+					"PRICEPERUOMFORMATTED": "81.3p/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 2.44,
+					"PRICEPERUOM": 0.81333,
+					"PRICEPERUOMFORMATTED": "81.3p/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 2.44,
+					"PRICEPERUOM": 0.81333,
+					"PRICEPERUOMFORMATTED": "81.3p/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 2.44,
+					"PRICEPERUOM": 0.81333,
+					"PRICEPERUOMFORMATTED": "81.3p/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "1799712"
+		},
+		{
+			"CIN": "1790472",
+			"NAME": "Organic Semi-Skimmed British Milk 4 Pints",
+			"BRAND": "ASDA",
+			"PACK_SIZE": "4 PINT",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "Dropped",
+					"PRICE": 2.4,
+					"WASPRICE": 2.4,
+					"PRICEPERUOM": 1.05727,
+					"PRICEPERUOMFORMATTED": "£1.06/LT"
+				},
+				"NI": {
+					"OFFER": "Dropped",
+					"PRICE": 2.4,
+					"WASPRICE": 2.4,
+					"PRICEPERUOM": 1.05727,
+					"PRICEPERUOMFORMATTED": "£1.06/LT"
+				},
+				"SC": {
+					"OFFER": "Dropped",
+					"PRICE": 2.4,
+					"WASPRICE": 2.4,
+					"PRICEPERUOM": 1.05727,
+					"PRICEPERUOMFORMATTED": "£1.06/LT"
+				},
+				"WA": {
+					"OFFER": "Dropped",
+					"PRICE": 2.4,
+					"WASPRICE": 2.4,
+					"PRICEPERUOM": 1.05727,
+					"PRICEPERUOMFORMATTED": "£1.06/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "1790472"
+		},
+		{
+			"CIN": "6927668",
+			"NAME": "568ml",
+			"BRAND": "Graham's",
+			"PACK_SIZE": "1 PINT",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "Dropped",
+					"PRICE": 0.98,
+					"WASPRICE": 0.98,
+					"PRICEPERUOM": 1.72535,
+					"PRICEPERUOMFORMATTED": "£1.73/LT"
+				},
+				"NI": {
+					"OFFER": "Dropped",
+					"PRICE": 0.98,
+					"WASPRICE": 0.98,
+					"PRICEPERUOM": 1.72535,
+					"PRICEPERUOMFORMATTED": "£1.73/LT"
+				},
+				"SC": {
+					"OFFER": "Dropped",
+					"PRICE": 0.98,
+					"WASPRICE": 0.98,
+					"PRICEPERUOM": 1.72535,
+					"PRICEPERUOMFORMATTED": "£1.73/LT"
+				},
+				"WA": {
+					"OFFER": "Dropped",
+					"PRICE": 0.98,
+					"WASPRICE": 0.98,
+					"PRICEPERUOM": 1.72535,
+					"PRICEPERUOMFORMATTED": "£1.73/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "6927668"
+		},
+		{
+			"CIN": "5492682",
+			"NAME": "Farmers Semi Skimmed Milk",
+			"BRAND": "Asda Arla",
+			"PACK_SIZE": "4 PINT",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "Dropped",
+					"PRICE": 1.9,
+					"WASPRICE": 1.9,
+					"PRICEPERUOM": 0.837,
+					"PRICEPERUOMFORMATTED": "83.7p/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 1.9,
+					"PRICEPERUOM": 0.837,
+					"PRICEPERUOMFORMATTED": "83.7p/LT"
+				},
+				"SC": {
+					"OFFER": "Dropped",
+					"PRICE": 1.9,
+					"WASPRICE": 1.9,
+					"PRICEPERUOM": 0.837,
+					"PRICEPERUOMFORMATTED": "83.7p/LT"
+				},
+				"WA": {
+					"OFFER": "Dropped",
+					"PRICE": 1.9,
+					"WASPRICE": 1.9,
+					"PRICEPERUOM": 0.837,
+					"PRICEPERUOMFORMATTED": "83.7p/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "5492682"
+		},
+		{
+			"CIN": "169739",
+			"NAME": "LactoFREE Long Life Semi Skimmed Milk Drink 1L",
+			"BRAND": "Arla LactoFREE",
+			"PACK_SIZE": "1L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 1.98,
+					"PRICEPERUOM": 1.98,
+					"PRICEPERUOMFORMATTED": "£1.98/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 1.98,
+					"PRICEPERUOM": 1.98,
+					"PRICEPERUOMFORMATTED": "£1.98/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 1.98,
+					"PRICEPERUOM": 1.98,
+					"PRICEPERUOMFORMATTED": "£1.98/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 1.98,
+					"PRICEPERUOM": 1.98,
+					"PRICEPERUOMFORMATTED": "£1.98/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "169739"
+		},
+		{
+			"CIN": "1316687",
+			"NAME": "1 Litre",
+			"BRAND": "Graham's",
+			"PACK_SIZE": "1L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "Dropped",
+					"PRICE": 1.18,
+					"WASPRICE": 1.18,
+					"PRICEPERUOM": 1.18,
+					"PRICEPERUOMFORMATTED": "£1.18/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 1.18,
+					"PRICEPERUOM": 1.18,
+					"PRICEPERUOMFORMATTED": "£1.18/LT"
+				},
+				"SC": {
+					"OFFER": "Dropped",
+					"PRICE": 1.18,
+					"WASPRICE": 1.18,
+					"PRICEPERUOM": 1.18,
+					"PRICEPERUOMFORMATTED": "£1.18/LT"
+				},
+				"WA": {
+					"OFFER": "Dropped",
+					"PRICE": 1.18,
+					"WASPRICE": 1.18,
+					"PRICEPERUOM": 1.18,
+					"PRICEPERUOMFORMATTED": "£1.18/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "1316687"
+		},
+		{
+			"CIN": "1799714",
+			"NAME": "Northern Irish Semi Skimmed Milk 1 Litre",
+			"BRAND": "ASDA",
+			"PACK_SIZE": "1L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 1.1,
+					"PRICEPERUOM": 1.1,
+					"PRICEPERUOMFORMATTED": "£1.10/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 1.1,
+					"PRICEPERUOM": 1.1,
+					"PRICEPERUOMFORMATTED": "£1.10/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 1.1,
+					"PRICEPERUOM": 1.1,
+					"PRICEPERUOMFORMATTED": "£1.10/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 1.1,
+					"PRICEPERUOM": 1.1,
+					"PRICEPERUOMFORMATTED": "£1.10/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "1799714"
+		},
+		{
+			"CIN": "1316695",
+			"NAME": "2 Litres",
+			"BRAND": "Graham's",
+			"PACK_SIZE": "2L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 1.86,
+					"PRICEPERUOM": 0.93,
+					"PRICEPERUOMFORMATTED": "93.0p/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 1.86,
+					"PRICEPERUOM": 0.93,
+					"PRICEPERUOMFORMATTED": "93.0p/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 1.86,
+					"PRICEPERUOM": 0.93,
+					"PRICEPERUOMFORMATTED": "93.0p/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 1.86,
+					"PRICEPERUOM": 0.93,
+					"PRICEPERUOMFORMATTED": "93.0p/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "1316695"
+		},
+		{
+			"CIN": "9222708",
+			"NAME": "Organic Fresh Semi Skimmed British Milk 1 Litre",
+			"BRAND": "ASDA",
+			"PACK_SIZE": "1L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 1.54,
+					"PRICEPERUOM": 1.54,
+					"PRICEPERUOMFORMATTED": "£1.54/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 1.54,
+					"PRICEPERUOM": 1.54,
+					"PRICEPERUOMFORMATTED": "£1.54/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 1.54,
+					"PRICEPERUOM": 1.54,
+					"PRICEPERUOMFORMATTED": "£1.54/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 1.54,
+					"PRICEPERUOM": 1.54,
+					"PRICEPERUOMFORMATTED": "£1.54/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "9222708"
+		},
+		{
+			"CIN": "9123330",
+			"NAME": "BOB Skimmed Milk 1L Tastes like Semi Skimmed",
+			"BRAND": "Arla",
+			"PACK_SIZE": "1L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 1.74,
+					"PRICEPERUOM": 1.74,
+					"PRICEPERUOMFORMATTED": "£1.74/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 1.74,
+					"PRICEPERUOM": 1.74,
+					"PRICEPERUOMFORMATTED": "£1.74/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 1.74,
+					"PRICEPERUOM": 1.74,
+					"PRICEPERUOMFORMATTED": "£1.74/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 1.74,
+					"PRICEPERUOM": 1.74,
+					"PRICEPERUOMFORMATTED": "£1.74/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "9123330"
+		},
+		{
+			"CIN": "6664700",
+			"NAME": "LactoFREE Organic Semi Skimmed Milk Drink 1L",
+			"BRAND": "Arla LactoFREE",
+			"PACK_SIZE": "1L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "Dropped",
+					"PRICE": 2,
+					"WASPRICE": 2,
+					"PRICEPERUOM": 2,
+					"PRICEPERUOMFORMATTED": "£2.00/LT"
+				},
+				"NI": {
+					"OFFER": "Dropped",
+					"PRICE": 2,
+					"WASPRICE": 2,
+					"PRICEPERUOM": 2,
+					"PRICEPERUOMFORMATTED": "£2.00/LT"
+				},
+				"SC": {
+					"OFFER": "Dropped",
+					"PRICE": 2,
+					"WASPRICE": 2,
+					"PRICEPERUOM": 2,
+					"PRICEPERUOMFORMATTED": "£2.00/LT"
+				},
+				"WA": {
+					"OFFER": "Dropped",
+					"PRICE": 2,
+					"WASPRICE": 2,
+					"PRICEPERUOM": 2,
+					"PRICEPERUOMFORMATTED": "£2.00/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "6664700"
+		},
+		{
+			"CIN": "1767593",
+			"NAME": "Organic Fresh Semi-Skimmed Milk 10 x 1L",
+			"BRAND": "Dale Farm",
+			"PACK_SIZE": "1L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 1.38,
+					"PRICEPERUOM": 1.38,
+					"PRICEPERUOMFORMATTED": "£1.38/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 1.38,
+					"PRICEPERUOM": 1.38,
+					"PRICEPERUOMFORMATTED": "£1.38/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 1.38,
+					"PRICEPERUOM": 1.38,
+					"PRICEPERUOMFORMATTED": "£1.38/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 1.38,
+					"PRICEPERUOM": 1.38,
+					"PRICEPERUOMFORMATTED": "£1.38/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "1767593"
+		},
+		{
+			"CIN": "1767595",
+			"NAME": "Organic Fresh Semi-Skimmed Milk 3.52 Pints/2L",
+			"BRAND": "Dale Farm",
+			"PACK_SIZE": "2L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 2.34,
+					"PRICEPERUOM": 1.17,
+					"PRICEPERUOMFORMATTED": "£1.17/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 2.34,
+					"PRICEPERUOM": 1.17,
+					"PRICEPERUOMFORMATTED": "£1.17/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 2.34,
+					"PRICEPERUOM": 1.17,
+					"PRICEPERUOMFORMATTED": "£1.17/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 2.34,
+					"PRICEPERUOM": 1.17,
+					"PRICEPERUOMFORMATTED": "£1.17/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "1767595"
+		},
+		{
+			"CIN": "1775439",
+			"NAME": "Fresh Milk Semi Skimmed 1 Litre",
+			"BRAND": "Lanchester Dairies",
+			"PACK_SIZE": "1L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 1.18,
+					"PRICEPERUOM": 1.18,
+					"PRICEPERUOMFORMATTED": "£1.18/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 1.18,
+					"PRICEPERUOM": 1.18,
+					"PRICEPERUOMFORMATTED": "£1.18/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 1.18,
+					"PRICEPERUOM": 1.18,
+					"PRICEPERUOMFORMATTED": "£1.18/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 1.18,
+					"PRICEPERUOM": 1.18,
+					"PRICEPERUOMFORMATTED": "£1.18/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "1775439"
+		},
+		{
+			"CIN": "1775441",
+			"NAME": "Fresh Milk Semi Skimmed 2 Litres",
+			"BRAND": "Lanchester Dairies",
+			"PACK_SIZE": "2L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 1.98,
+					"PRICEPERUOM": 0.99,
+					"PRICEPERUOMFORMATTED": "99.0p/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 1.98,
+					"PRICEPERUOM": 0.99,
+					"PRICEPERUOMFORMATTED": "99.0p/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 1.98,
+					"PRICEPERUOM": 0.99,
+					"PRICEPERUOMFORMATTED": "99.0p/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 1.98,
+					"PRICEPERUOM": 0.99,
+					"PRICEPERUOMFORMATTED": "99.0p/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "1775441"
+		},
+		{
+			"CIN": "5142599",
+			"NAME": "Semi Skimmed Organic Milk 4 Pints 2 Litres",
+			"BRAND": "Calon Wen",
+			"PACK_SIZE": "2L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 2.43,
+					"PRICEPERUOM": 1.215,
+					"PRICEPERUOMFORMATTED": "£1.22/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 2.25,
+					"PRICEPERUOM": 1.125,
+					"PRICEPERUOMFORMATTED": "£1.13/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 2.25,
+					"PRICEPERUOM": 1.125,
+					"PRICEPERUOMFORMATTED": "£1.13/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 2.43,
+					"PRICEPERUOM": 1.215,
+					"PRICEPERUOMFORMATTED": "£1.22/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "5142599"
+		},
+		{
+			"CIN": "9380547",
+			"NAME": "Skimmed Milk 1 Litre",
+			"BRAND": "Biocol",
+			"PACK_SIZE": "1L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 1.8,
+					"PRICEPERUOM": 1.8,
+					"PRICEPERUOMFORMATTED": "£1.80/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 1.8,
+					"PRICEPERUOM": 1.8,
+					"PRICEPERUOMFORMATTED": "£1.80/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 1.8,
+					"PRICEPERUOM": 1.8,
+					"PRICEPERUOMFORMATTED": "£1.80/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "9380547"
+		},
+		{
+			"CIN": "9259044",
+			"NAME": "High Protein Semi-Skimmed Cow's Milk 1 Litre",
+			"BRAND": "SuperNutrio",
+			"PACK_SIZE": "1L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 2.24,
+					"PRICEPERUOM": 2.24,
+					"PRICEPERUOMFORMATTED": "£2.24/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 2.24,
+					"PRICEPERUOM": 2.24,
+					"PRICEPERUOMFORMATTED": "£2.24/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 2.24,
+					"PRICEPERUOM": 2.24,
+					"PRICEPERUOMFORMATTED": "£2.24/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 2.24,
+					"PRICEPERUOM": 2.24,
+					"PRICEPERUOMFORMATTED": "£2.24/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "9259044"
+		},
+		{
+			"CIN": "7306256",
+			"NAME": "Organic Semi-Skimmed 1 Litre",
+			"BRAND": "Graham's",
+			"PACK_SIZE": "1L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 1.62,
+					"PRICEPERUOM": 1.62,
+					"PRICEPERUOMFORMATTED": "£1.62/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 1.48,
+					"PRICEPERUOM": 1.48,
+					"PRICEPERUOMFORMATTED": "£1.48/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 1.62,
+					"PRICEPERUOM": 1.62,
+					"PRICEPERUOMFORMATTED": "£1.62/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 1.48,
+					"PRICEPERUOM": 1.48,
+					"PRICEPERUOMFORMATTED": "£1.48/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "7306256"
+		},
+		{
+			"CIN": "9376104",
+			"NAME": "Semi-Skimmed Milk 2 Litre",
+			"BRAND": "Cornish Dairy Co.",
+			"PACK_SIZE": "2L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 2.28,
+					"PRICEPERUOM": 1.14,
+					"PRICEPERUOMFORMATTED": "£1.14/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "9376104"
+		},
+		{
+			"CIN": "9380055",
+			"NAME": "Extra Protein British Milk 1L",
+			"BRAND": "Hunt and Brew",
+			"PACK_SIZE": "1L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "List",
+					"PRICE": 2.95,
+					"PRICEPERUOM": 2.95,
+					"PRICEPERUOMFORMATTED": "£2.95/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 2.95,
+					"PRICEPERUOM": 2.95,
+					"PRICEPERUOMFORMATTED": "£2.95/LT"
+				},
+				"SC": {
+					"OFFER": "List",
+					"PRICE": 2.95,
+					"PRICEPERUOM": 2.95,
+					"PRICEPERUOMFORMATTED": "£2.95/LT"
+				},
+				"WA": {
+					"OFFER": "List",
+					"PRICE": 2.95,
+					"PRICEPERUOM": 2.95,
+					"PRICEPERUOMFORMATTED": "£2.95/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "9380055"
+		},
+		{
+			"CIN": "1398940",
+			"NAME": "Semi-Skimmed Fresh Pasteurised Goats Milk 1 Litre",
+			"BRAND": "Delamere",
+			"PACK_SIZE": "1L",
+			"SALES_TYPE": "Each",
+			"PRICES": {
+				"EN": {
+					"OFFER": "Dropped",
+					"PRICE": 2.3,
+					"WASPRICE": 2.3,
+					"PRICEPERUOM": 2.3,
+					"PRICEPERUOMFORMATTED": "£2.30/LT"
+				},
+				"NI": {
+					"OFFER": "List",
+					"PRICE": 1.8,
+					"PRICEPERUOM": 1.8,
+					"PRICEPERUOMFORMATTED": "£1.80/LT"
+				},
+				"SC": {
+					"OFFER": "Dropped",
+					"PRICE": 2.3,
+					"WASPRICE": 2.3,
+					"PRICEPERUOM": 2.3,
+					"PRICEPERUOMFORMATTED": "£2.30/LT"
+				},
+				"WA": {
+					"OFFER": "Dropped",
+					"PRICE": 2.3,
+					"WASPRICE": 2.3,
+					"PRICEPERUOM": 2.3,
+					"PRICEPERUOMFORMATTED": "£2.30/LT"
+				}
+			},
+			"STATUS": "A",
+			"DISPLAY_ONLINE": true,
+			"objectID": "1398940"
+		}
+	],
+	"nbHits": 49,
+	"page": 0,
+	"nbPages": 2,
+	"hitsPerPage": 40,
+	"exhaustiveNbHits": true,
+	"exhaustiveTypo": true,
+	"exhaustive": {
+		"nbHits": true,
+		"typo": true
+	},
+	"query": "semi skimmed milk",
+	"params": "query=semi%20skimmed%20milk&hitsPerPage=40&analyticsTags=%5B%22ext-alg%23query-category%3Aquery-matched%22%2C%22ext-alg%23auto-filter%3Ahas-boosts%22%2C%22ext-alg%23auto-filter%3Aenabled%22%5D&optionalFilters=%5B%22PRIMARY_TAXONOMY.CAT_NAME%3AChilled+Food%22%2C%22PRIMARY_TAXONOMY.DEPT_NAME%3AMilk%2C+Butter%2C+Cream+%26+Eggs%22%2C%22PRIMARY_TAXONOMY.AISLE_NAME%3AFresh+Milk%22%2C%22PRIMARY_TAXONOMY.SHELF_NAME%3ASemi+Skimmed+Milk%22%5D",
+	"renderingContent": {},
+	"extensions": {
+		"queryCategorization": {
+			"autofiltering": {
+				"enabled": true,
+				"maxDepth": 5,
+				"facetFilters": [],
+				"optionalFilters": [
+					"PRIMARY_TAXONOMY.CAT_NAME:Chilled Food",
+					"PRIMARY_TAXONOMY.DEPT_NAME:Milk, Butter, Cream & Eggs",
+					"PRIMARY_TAXONOMY.AISLE_NAME:Fresh Milk",
+					"PRIMARY_TAXONOMY.SHELF_NAME:Semi Skimmed Milk"
+				]
+			},
+			"count": 143566,
+			"normalizedQuery": "semi skimmed milk"
+		}
+	},
+	"processingTimeMS": 2,
+	"processingTimingsMS": {
+		"_request": {
+			"roundTrip": 4
+		},
+		"afterFetch": {
+			"format": {
+				"total": 2
+			}
+		},
+		"rulesProcessing": {
+			"total": 1
+		},
+		"total": 2
+	},
+	"serverTimeMS": 5
+}

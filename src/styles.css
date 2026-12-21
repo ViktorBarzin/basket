@@ -3,41 +3,57 @@
 
 @custom-variant dark (@media (prefers-color-scheme: dark));
 
-/* shadcn/ui tokens (zinc). */
+/*
+ * shadcn/ui tokens, warmed to shelf-label paper. Basket's own: --tag (the
+ * yellow shelf-edge label for the cheapest row), --promo, --card and
+ * --stale for price kinds and labels.
+ */
 :root {
-	--background: #ffffff;
-	--foreground: #09090b;
+	--background: #f7f4ec;
+	--foreground: #17150f;
+	--paper: #fffdf7;
+	--tag: #ffd60a;
+	--tag-foreground: #17150f;
+	--promo: #d7261e;
+	--card-price: #1d4ed8;
+	--stale: #8a8170;
 	--primary: #18181b;
 	--primary-foreground: #fafafa;
 	--secondary: #f4f4f5;
 	--secondary-foreground: #18181b;
-	--muted: #f4f4f5;
-	--muted-foreground: #71717a;
-	--accent: #f4f4f5;
+	--muted: #ece7da;
+	--muted-foreground: #6b6455;
+	--accent: #ece7da;
 	--accent-foreground: #18181b;
 	--destructive: #dc2626;
 	--destructive-foreground: #fafafa;
-	--border: #e4e4e7;
-	--input: #e4e4e7;
+	--border: #ddd5c3;
+	--input: #d3cab5;
 	--ring: #a1a1aa;
 	--radius: 0.5rem;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--background: #09090b;
-		--foreground: #fafafa;
+		--background: #12110e;
+		--foreground: #f5f1e6;
+		--paper: #1c1a15;
+		--tag: #f5c400;
+		--tag-foreground: #12110e;
+		--promo: #ff5a4f;
+		--card-price: #7aa2ff;
+		--stale: #8f8878;
 		--primary: #fafafa;
 		--primary-foreground: #18181b;
 		--secondary: #27272a;
 		--secondary-foreground: #fafafa;
-		--muted: #27272a;
-		--muted-foreground: #a1a1aa;
-		--accent: #27272a;
+		--muted: #26231c;
+		--muted-foreground: #a59d8a;
+		--accent: #26231c;
 		--accent-foreground: #fafafa;
 		--destructive: #ef4444;
-		--border: #27272a;
-		--input: #27272a;
+		--border: #332f26;
+		--input: #3a3529;
 		--ring: #52525b;
 	}
 }
@@ -58,6 +74,15 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-paper: var(--paper);
+  --color-tag: var(--tag);
+  --color-tag-foreground: var(--tag-foreground);
+  --color-promo: var(--promo);
+  --color-card-price: var(--card-price);
+  --color-stale: var(--stale);
+  /* Condensed faces for shelf-label headings; tabular figures for prices. */
+  --font-display: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --font-figures: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Mono", Menlo, monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -69,5 +94,45 @@
 	}
 	body {
 		@apply bg-background text-foreground antialiased;
+	}
+}
+
+@layer components {
+	/* The torn edge of a till receipt, under the app bar. */
+	.receipt-edge {
+		position: relative;
+	}
+	.receipt-edge::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -6px;
+		height: 6px;
+		background: linear-gradient(-45deg, transparent 4px, var(--paper) 0) 0 0 /
+				8px 8px repeat-x,
+			linear-gradient(45deg, transparent 4px, var(--paper) 0) 0 0 / 8px 8px
+				repeat-x;
+	}
+	.figures {
+		font-family: var(--font-figures);
+		font-variant-numeric: tabular-nums;
+		letter-spacing: -0.02em;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.rise {
+			animation: rise 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+			animation-delay: calc(var(--i, 0) * 40ms);
+		}
+	}
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(6px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
 	}
 }

@@ -39,7 +39,7 @@ const UNIT = `(${UNIT_WORDS.map((u) => u.pattern).join("|")})`;
 // The unit must not run into a following letter: "2 pints" yes, "2 grapes" no.
 const END = "(?![\\p{L}])";
 const MULTI = new RegExp(
-	`(\\d+)\\s*[x×*]\\s*${NUMBER}\\s*${UNIT}\\.?${END}`,
+	`(\\d+)\\s*[x×*х]\\s*${NUMBER}\\s*${UNIT}\\.?${END}`,
 	"iu",
 );
 const SINGLE = new RegExp(`${NUMBER}\\s*${UNIT}\\.?${END}`, "iu");

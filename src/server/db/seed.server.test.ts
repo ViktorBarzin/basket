@@ -148,12 +148,31 @@ describe.skipIf(!testAdminUrl)("seed", () => {
 			kind: "in_store",
 			chainId: null,
 		});
-		expect(bySlug["tmarket-online"]?.requestDelayMs).toBe(3000);
+		expect(bySlug["tmarket-online"]).toMatchObject({
+			requestDelayMs: 3000,
+			transport: "none",
+			schedule: null,
+		});
 		expect(bySlug["receipts-gb"]).toMatchObject({
 			kind: "receipt",
 			freshnessDays: 14,
 		});
 		expect(bySlug["lidl-gb-leaflet"]?.kind).toBe("leaflet");
+	});
+
+	test("collect.bg-government-file: each Bulgarian Chain carries the ЕИК the government file names it by", async () => {
+		const rows = await database.db
+			.select()
+			.from(chain)
+			.where(eq(chain.countryCode, "BG"));
+		expect(Object.fromEntries(rows.map((c) => [c.slug, c.kzpEik]))).toEqual({
+			kaufland: "131129282",
+			lidl: "131071587",
+			billa: "130007884",
+			fantastico: "206255903",
+			"t-market": "131324923",
+			ebag: "204786976",
+		});
 	});
 
 	test("Sofia is a watched settlement", async () => {

@@ -119,35 +119,35 @@ export const seedChains: readonly SeedChain[] = [
 		slug: "lidl",
 		name: "Lidl",
 		loyaltyCardName: "Lidl Plus",
-		kzpEik: null,
+		kzpEik: "131071587",
 	},
 	{
 		country: "BG",
 		slug: "billa",
 		name: "Billa",
 		loyaltyCardName: null,
-		kzpEik: null,
+		kzpEik: "130007884",
 	},
 	{
 		country: "BG",
 		slug: "fantastico",
 		name: "Fantastico",
 		loyaltyCardName: null,
-		kzpEik: null,
+		kzpEik: "206255903",
 	},
 	{
 		country: "BG",
 		slug: "t-market",
 		name: "T Market",
 		loyaltyCardName: null,
-		kzpEik: null,
+		kzpEik: "131324923",
 	},
 	{
 		country: "BG",
 		slug: "ebag",
 		name: "eBag",
 		loyaltyCardName: null,
-		kzpEik: null,
+		kzpEik: "204786976",
 	},
 ];
 
@@ -181,7 +181,12 @@ export const seedSources: readonly SeedSource[] = [
 		coverage: "partial",
 		transport: "direct",
 		schedule: "0 5 * * *",
-		settings: { appId: "8I6WSKCCNV", index: "ASDA_PRODUCTS", zone: "EN" },
+		settings: {
+			appId: "8I6WSKCCNV",
+			index: "ASDA_PRODUCTS",
+			zone: "EN",
+			apiKey: "03e4272048dd17f771da37b57ff8a75e",
+		},
 	},
 	{
 		slug: "iceland-algolia",
@@ -194,6 +199,7 @@ export const seedSources: readonly SeedSource[] = [
 		settings: {
 			appId: "FAWURXX413",
 			index: "r1_iceuk_production__products__default",
+			apiKey: "dd51afec328646fc6b538411032deeb0",
 		},
 	},
 	{
@@ -324,9 +330,11 @@ export const seedSources: readonly SeedSource[] = [
 		chain: "t-market",
 		kind: "online",
 		coverage: "partial",
-		transport: "direct",
+		// No route: the one probe of tmarketonline.bg on 2026-12-21 got a
+		// Cloudflare 403 (docs/research/2026-12-21-live-probes.md).
+		transport: "none",
 		requestDelayMs: 3000,
-		schedule: "0 10 * * *",
+		schedule: null,
 	},
 	{
 		slug: "ebag",

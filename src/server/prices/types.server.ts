@@ -13,7 +13,10 @@ import type { Db, Tx } from "../db.server";
 export interface TypeSummary {
 	id: string;
 	slug: string;
+	/** The name in the Country's language. */
 	name: string;
+	nameEn: string;
+	nameBg: string;
 	unit: SizeUnit;
 	band: [number, number];
 }
@@ -45,6 +48,8 @@ export async function searchTypes(
 			id: productType.id,
 			slug: productType.slug,
 			name,
+			nameEn: productType.nameEn,
+			nameBg: productType.nameBg,
 			unit: productType.unit,
 			bandMin: productType.bandMin,
 			bandMax: productType.bandMax,
@@ -67,6 +72,8 @@ export async function searchTypes(
 		id: r.id,
 		slug: r.slug,
 		name: r.name,
+		nameEn: r.nameEn,
+		nameBg: r.nameBg,
 		unit: r.unit,
 		band: [Number(r.bandMin), Number(r.bandMax)],
 	}));

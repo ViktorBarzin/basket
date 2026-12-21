@@ -1,0 +1,926 @@
+{
+	"type": "GRID_VIEW_LAYOUT",
+	"data": {
+		"title": "Пресни и UHT млека",
+		"activeElementSlug": "presni-i-uht-mleka-c.22264301",
+		"styles": {
+			"contentMode": "AUTO"
+		},
+		"body": [
+			{
+				"id": "pryasno-mlyako-s.22264263",
+				"type": "GRID",
+				"data": {
+					"title": "Прясно мляко",
+					"slug": "pryasno-mlyako-s.22264263",
+					"elements": [
+						{
+							"type": "PRODUCT_TILE",
+							"data": {
+								"id": 4611686018430380475,
+								"externalId": "00030864",
+								"storeProductId": "00030864",
+								"urn": "",
+								"name": "Верея Прясно мляко 3% бутилка 2л \\ 00030864",
+								"imageSize": "MEDIUM_FILL_WIDTH",
+								"description": "Състав: КРАВЕ МЛЯКО\nЕнергийна стойност за 100 g, kJ231,6\nЕнергийна стойност за 100 g, kcal55,4\nМазнини, g3\n- от които наситени мастни киселини, g 1,95\nВъглехидрати, g 4,1\n- от които захари, g 4,1\nБелтъчини, g 3\nСол, g 0\nСтрана на произход: България",
+								"price": 3.4,
+								"priceInfo": {
+									"amount": 3.4,
+									"currencyCode": "EUR",
+									"displayText": "3,40 €"
+								},
+								"imageUrl": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/xe/5fb4cbb9-4ea0-4a57-902f-e09eec50f139.jpg",
+								"imageId": "dh:global-catalog-glovo/nv-global-catalog/xe/5fb4cbb9-4ea0-4a57-902f-e09eec50f139.jpg",
+								"images": [],
+								"tags": [],
+								"attributeGroups": [],
+								"promotions": [],
+								"labels": [],
+								"indicators": [],
+								"sponsored": false,
+								"restricted": false,
+								"tracking": {
+									"increment": 1.0,
+									"productSaleType": "piece_piece",
+									"isWeightedProduct": false,
+									"subCategory": "Прясно мляко",
+									"subCategoryId": "a4c247d3-786c-4ec3-a3c5-ca42c0dd12c1",
+									"categoryId": "428be175-d7a5-4495-a451-551a0b9b56df",
+									"qcQueryId": "2128731910",
+									"dietaryLabels": [],
+									"dietaryLabelsAvailable": false
+								},
+								"showQuantifiers": true,
+								"outOfStock": false
+							},
+							"actions": [
+								{
+									"trigger": "onImpression",
+									"data": {
+										"events": [
+											{
+												"name": "product_impressions.loaded",
+												"data": {
+													"_eventVersion": "117",
+													"screenType": "category_details",
+													"screenName": "category_details_screen",
+													"productSKU": "4611686018430380475",
+													"productIndex": "0",
+													"categoryId": "428be175-d7a5-4495-a451-551a0b9b56df",
+													"eventOrigin": "category_details",
+													"shopId": "338048",
+													"subCategoryId": "a4c247d3-786c-4ec3-a3c5-ca42c0dd12c1",
+													"subCategoryName": "Пресни и UHT млека",
+													"swimlaneRequestId": "22264263",
+													"swimlaneTitle": "Прясно мляко",
+													"collectionGroupId": "22264046",
+													"collectionId": "22264301",
+													"collectionSectionId": "22264263",
+													"collectionType": "Catalogue",
+													"isSponsored": "false",
+													"productExternalId": "00030864",
+													"productSaleType": "PiecePiece",
+													"storeProductId": "00030864",
+													"qcQueryId": "2128731910",
+													"eans": "03800748051053",
+													"dietaryLabels": "",
+													"dietaryLabelsAvailable": "false",
+													"isOrderedBefore": "false",
+													"isOutOfStock": "false",
+													"isOrderedBeforeInCurrentStore": "false",
+													"isOrderedBeforeInAnyStore": "false"
+												},
+												"placeholders": []
+											}
+										],
+										"actionType": "EVENT"
+									},
+									"type": "PERSEUS_EVENT"
+								}
+							]
+						},
+						{
+							"type": "PRODUCT_TILE",
+							"data": {
+								"id": 4611686018430380767,
+								"externalId": "00400228",
+								"storeProductId": "00400228",
+								"urn": "",
+								"name": "Верея Прясно мляко 3% кутия 1L \\ 00400228",
+								"imageSize": "MEDIUM_FILL_WIDTH",
+								"description": "Състав: КРАВЕ МЛЯКО\nХранителна стойност за 100g продукт:\nЕнергийност : 55,4kcal/ 231,6 kJ\nМазнини: 3g\nот които наситени мастни киселини: 1,95 g\nБелтъчини: 3g\nВъглехидрати: 4,1g\nот които захари: 4,1g Сол: 0,1g\nСтрана на произход: България",
+								"quantityLimit": 6,
+								"quantityLimitActions": [
+									{
+										"trigger": "onInteraction",
+										"type": "SNACKBAR",
+										"data": {
+											"title": "Можете да поръчате само 6",
+											"isAutoDismissible": true
+										}
+									},
+									{
+										"trigger": "onInteraction",
+										"type": "EVENT",
+										"data": {
+											"events": [
+												{
+													"name": "Snackbar Shown",
+													"data": {
+														"snackbarType": "LimitQuantityReached",
+														"snackbarScreen": "Catalogue",
+														"storeId": "195433",
+														"storeAddressId": "338048",
+														"productId": "4611686018430380767",
+														"storeProductId": "00400228",
+														"quantityLimit": "6",
+														"quantityLimitLogic": "MAX_SALES"
+													}
+												}
+											]
+										}
+									}
+								],
+								"price": 1.73,
+								"priceInfo": {
+									"amount": 1.73,
+									"currencyCode": "EUR",
+									"displayText": "1,73 €"
+								},
+								"imageUrl": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/xe/0a84a593-8976-40d2-b188-2e2324684391.jpg",
+								"imageId": "dh:global-catalog-glovo/nv-global-catalog/xe/0a84a593-8976-40d2-b188-2e2324684391.jpg",
+								"images": [],
+								"tags": [],
+								"attributeGroups": [],
+								"promotions": [],
+								"labels": [],
+								"indicators": [],
+								"sponsored": false,
+								"restricted": false,
+								"tracking": {
+									"increment": 1.0,
+									"productSaleType": "piece_piece",
+									"isWeightedProduct": false,
+									"subCategory": "Прясно мляко",
+									"subCategoryId": "a4c247d3-786c-4ec3-a3c5-ca42c0dd12c1",
+									"categoryId": "428be175-d7a5-4495-a451-551a0b9b56df",
+									"qcQueryId": "2128731910",
+									"dietaryLabels": [],
+									"dietaryLabelsAvailable": false
+								},
+								"showQuantifiers": true,
+								"outOfStock": false
+							},
+							"actions": [
+								{
+									"trigger": "onImpression",
+									"data": {
+										"events": [
+											{
+												"name": "product_impressions.loaded",
+												"data": {
+													"_eventVersion": "117",
+													"screenType": "category_details",
+													"screenName": "category_details_screen",
+													"productSKU": "4611686018430380767",
+													"productIndex": "1",
+													"categoryId": "428be175-d7a5-4495-a451-551a0b9b56df",
+													"eventOrigin": "category_details",
+													"shopId": "338048",
+													"subCategoryId": "a4c247d3-786c-4ec3-a3c5-ca42c0dd12c1",
+													"subCategoryName": "Пресни и UHT млека",
+													"swimlaneRequestId": "22264263",
+													"swimlaneTitle": "Прясно мляко",
+													"collectionGroupId": "22264046",
+													"collectionId": "22264301",
+													"collectionSectionId": "22264263",
+													"collectionType": "Catalogue",
+													"isSponsored": "false",
+													"productExternalId": "00400228",
+													"productSaleType": "PiecePiece",
+													"storeProductId": "00400228",
+													"qcQueryId": "2128731910",
+													"eans": "03800748001317",
+													"dietaryLabels": "",
+													"dietaryLabelsAvailable": "false",
+													"isOrderedBefore": "false",
+													"isOutOfStock": "false",
+													"isOrderedBeforeInCurrentStore": "false",
+													"isOrderedBeforeInAnyStore": "false"
+												},
+												"placeholders": []
+											}
+										],
+										"actionType": "EVENT"
+									},
+									"type": "PERSEUS_EVENT"
+								}
+							]
+						},
+						{
+							"type": "PRODUCT_TILE",
+							"data": {
+								"id": 4611686018430388975,
+								"externalId": "00402843",
+								"storeProductId": "00402843",
+								"urn": "",
+								"name": "Olympus Прясно мляко 1,5% масленост 1 л 1L \\ 00402843",
+								"imageSize": "MEDIUM_FILL_WIDTH",
+								"description": "Състав: пастьоризирано краве мляко\nЕнергийна стойност за 100 g, kJ: 196kJ\nЕнергийна стойност за 100 g, kcal: 47kcal\nМазнини: 1.7g\n- от които наситени мастни киселини: 1.0g\nВъглехидрати: 4.7g\n- от които захари: 4.7g\nБелтъчини: 3.1g\nСол: 0.1g",
+								"quantityLimit": 6,
+								"quantityLimitActions": [
+									{
+										"trigger": "onInteraction",
+										"type": "SNACKBAR",
+										"data": {
+											"title": "Можете да поръчате само 6",
+											"isAutoDismissible": true
+										}
+									},
+									{
+										"trigger": "onInteraction",
+										"type": "EVENT",
+										"data": {
+											"events": [
+												{
+													"name": "Snackbar Shown",
+													"data": {
+														"snackbarType": "LimitQuantityReached",
+														"snackbarScreen": "Catalogue",
+														"storeId": "195433",
+														"storeAddressId": "338048",
+														"productId": "4611686018430388975",
+														"storeProductId": "00402843",
+														"quantityLimit": "6",
+														"quantityLimitLogic": "MAX_SALES"
+													}
+												}
+											]
+										}
+									}
+								],
+								"price": 1.71,
+								"priceInfo": {
+									"amount": 1.71,
+									"currencyCode": "EUR",
+									"displayText": "1,71 €"
+								},
+								"imageUrl": "https://glovo.dhmedia.io/image/pim-glovo/67e45adbc7cc7173cb9e7b2b.jpg",
+								"imageId": "dh:pim-glovo/67e45adbc7cc7173cb9e7b2b.jpg",
+								"images": [],
+								"tags": [],
+								"attributeGroups": [],
+								"promotions": [],
+								"labels": [],
+								"indicators": [],
+								"sponsored": false,
+								"restricted": false,
+								"tracking": {
+									"increment": 1.0,
+									"productSaleType": "piece_piece",
+									"isWeightedProduct": false,
+									"subCategory": "Прясно мляко",
+									"subCategoryId": "a4c247d3-786c-4ec3-a3c5-ca42c0dd12c1",
+									"categoryId": "428be175-d7a5-4495-a451-551a0b9b56df",
+									"qcQueryId": "2128731910",
+									"dietaryLabels": [],
+									"dietaryLabelsAvailable": false
+								},
+								"showQuantifiers": true,
+								"outOfStock": false
+							},
+							"actions": [
+								{
+									"trigger": "onImpression",
+									"data": {
+										"events": [
+											{
+												"name": "product_impressions.loaded",
+												"data": {
+													"_eventVersion": "117",
+													"screenType": "category_details",
+													"screenName": "category_details_screen",
+													"productSKU": "4611686018430388975",
+													"productIndex": "2",
+													"categoryId": "428be175-d7a5-4495-a451-551a0b9b56df",
+													"eventOrigin": "category_details",
+													"shopId": "338048",
+													"subCategoryId": "a4c247d3-786c-4ec3-a3c5-ca42c0dd12c1",
+													"subCategoryName": "Пресни и UHT млека",
+													"swimlaneRequestId": "22264263",
+													"swimlaneTitle": "Прясно мляко",
+													"collectionGroupId": "22264046",
+													"collectionId": "22264301",
+													"collectionSectionId": "22264263",
+													"collectionType": "Catalogue",
+													"isSponsored": "false",
+													"productExternalId": "00402843",
+													"productSaleType": "PiecePiece",
+													"storeProductId": "00402843",
+													"qcQueryId": "2128731910",
+													"eans": "05202178009327",
+													"dietaryLabels": "",
+													"dietaryLabelsAvailable": "false",
+													"isOrderedBefore": "false",
+													"isOutOfStock": "false",
+													"isOrderedBeforeInCurrentStore": "false",
+													"isOrderedBeforeInAnyStore": "false"
+												},
+												"placeholders": []
+											}
+										],
+										"actionType": "EVENT"
+									},
+									"type": "PERSEUS_EVENT"
+								}
+							]
+						},
+						{
+							"type": "PRODUCT_TILE",
+							"data": {
+								"id": 4611686018496632325,
+								"externalId": "20730933",
+								"storeProductId": "20730933",
+								"urn": "",
+								"name": "K-Classic Прясно мляко 1,5% 1л бутилка / 20730933",
+								"imageSize": "MEDIUM_FILL_WIDTH",
+								"description": "Проведено от: МИЛКИ ГРУП БИО ЕАД гр. Хосково 6300, бул. Съединение 94\n\nПастьоризирано краве МЛЯКО 1.5%\nЗа директна консумация.\nСъставки: краве МЛЯКО.\nИзползвай до: виж маркировката на капачката До се съхранява при температура от 0°С до 4°С.\nПроизход на МЛЯКОТО: ЕС\n\n\nХранителна стойност 100 ml\nЕнергийна стойност - 180kJ/ 43kcal\nМазнини – 1,5 g\nот които наситени мастни киселини – 1,1 g\nВъглехидрати – 4,2 g\nот които захари – 4,2 g\nВлакнини - 0 g\nБелтъци – 32, g\nСол – 0 g",
+								"quantityLimit": 6,
+								"quantityLimitActions": [
+									{
+										"trigger": "onInteraction",
+										"type": "SNACKBAR",
+										"data": {
+											"title": "Можете да поръчате само 6",
+											"isAutoDismissible": true
+										}
+									},
+									{
+										"trigger": "onInteraction",
+										"type": "EVENT",
+										"data": {
+											"events": [
+												{
+													"name": "Snackbar Shown",
+													"data": {
+														"snackbarType": "LimitQuantityReached",
+														"snackbarScreen": "Catalogue",
+														"storeId": "195433",
+														"storeAddressId": "338048",
+														"productId": "4611686018496632325",
+														"storeProductId": "20730933",
+														"quantityLimit": "6",
+														"quantityLimitLogic": "MAX_SALES"
+													}
+												}
+											]
+										}
+									}
+								],
+								"price": 1.37,
+								"priceInfo": {
+									"amount": 1.37,
+									"currencyCode": "EUR",
+									"displayText": "1,37 €"
+								},
+								"imageUrl": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/xe/35c2278c-5ae7-4e1b-97ec-36c7b02e7f6b.jpg",
+								"imageId": "dh:global-catalog-glovo/nv-global-catalog/xe/35c2278c-5ae7-4e1b-97ec-36c7b02e7f6b.jpg",
+								"images": [],
+								"tags": [],
+								"attributeGroups": [],
+								"promotions": [],
+								"labels": [],
+								"indicators": [],
+								"sponsored": false,
+								"restricted": false,
+								"tracking": {
+									"increment": 1.0,
+									"productSaleType": "piece_piece",
+									"isWeightedProduct": false,
+									"subCategory": "Прясно мляко",
+									"subCategoryId": "a4c247d3-786c-4ec3-a3c5-ca42c0dd12c1",
+									"categoryId": "428be175-d7a5-4495-a451-551a0b9b56df",
+									"qcQueryId": "2128731910",
+									"dietaryLabels": [],
+									"dietaryLabelsAvailable": false
+								},
+								"showQuantifiers": true,
+								"outOfStock": false
+							},
+							"actions": [
+								{
+									"trigger": "onImpression",
+									"data": {
+										"events": [
+											{
+												"name": "product_impressions.loaded",
+												"data": {
+													"_eventVersion": "117",
+													"screenType": "category_details",
+													"screenName": "category_details_screen",
+													"productSKU": "4611686018496632325",
+													"productIndex": "5",
+													"categoryId": "428be175-d7a5-4495-a451-551a0b9b56df",
+													"eventOrigin": "category_details",
+													"shopId": "338048",
+													"subCategoryId": "a4c247d3-786c-4ec3-a3c5-ca42c0dd12c1",
+													"subCategoryName": "Пресни и UHT млека",
+													"swimlaneRequestId": "22264263",
+													"swimlaneTitle": "Прясно мляко",
+													"collectionGroupId": "22264046",
+													"collectionId": "22264301",
+													"collectionSectionId": "22264263",
+													"collectionType": "Catalogue",
+													"isSponsored": "false",
+													"productExternalId": "20730933",
+													"productSaleType": "PiecePiece",
+													"storeProductId": "20730933",
+													"qcQueryId": "2128731910",
+													"eans": "04049726050452",
+													"dietaryLabels": "",
+													"dietaryLabelsAvailable": "false",
+													"isOrderedBefore": "false",
+													"isOutOfStock": "false",
+													"isOrderedBeforeInCurrentStore": "false",
+													"isOrderedBeforeInAnyStore": "false"
+												},
+												"placeholders": []
+											}
+										],
+										"actionType": "EVENT"
+									},
+									"type": "PERSEUS_EVENT"
+								}
+							]
+						},
+						{
+							"type": "PRODUCT_TILE",
+							"data": {
+								"id": 4611686018492554694,
+								"externalId": "00085321",
+								"storeProductId": "00085321",
+								"urn": "",
+								"name": "Саяна прясно мляко 3% 0,5л / 00085321",
+								"imageSize": "MEDIUM_FILL_WIDTH",
+								"description": "Съставки: краве МЛЯКО\nУсловия на съхранение: от 0 до +4 °С\nЗа директна консумация\nХранителни стойности за 100g продукт\nEнергийна стойност 56,6 kcal/235 kJ\nМазнини 3g\nот които наситени мастни киселини 2,2 g\nВъглехидрати 4,2 g\nот които захари 4,2 g\nВлакнини 0 g\nБелтъци 3,2 g\nСол 0 g\nНетно количество: 500 ml  е\nПроизводител: Милки Груп Био\"ЕАД , гр.Хасково, бул.\"Съединение\" 94",
+								"price": 1.02,
+								"priceInfo": {
+									"amount": 1.02,
+									"currencyCode": "EUR",
+									"displayText": "1,02 €"
+								},
+								"imageUrl": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/xe/35268eb0-6db6-443b-9d2d-fbd82a775776.jpg",
+								"imageId": "dh:global-catalog-glovo/nv-global-catalog/xe/35268eb0-6db6-443b-9d2d-fbd82a775776.jpg",
+								"images": [],
+								"tags": [],
+								"attributeGroups": [],
+								"promotions": [],
+								"labels": [],
+								"indicators": [],
+								"sponsored": false,
+								"restricted": false,
+								"tracking": {
+									"increment": 1.0,
+									"productSaleType": "piece_piece",
+									"isWeightedProduct": false,
+									"subCategory": "Прясно мляко",
+									"subCategoryId": "a4c247d3-786c-4ec3-a3c5-ca42c0dd12c1",
+									"categoryId": "428be175-d7a5-4495-a451-551a0b9b56df",
+									"qcQueryId": "2128731910",
+									"dietaryLabels": [],
+									"dietaryLabelsAvailable": false
+								},
+								"showQuantifiers": true,
+								"outOfStock": false
+							},
+							"actions": [
+								{
+									"trigger": "onImpression",
+									"data": {
+										"events": [
+											{
+												"name": "product_impressions.loaded",
+												"data": {
+													"_eventVersion": "117",
+													"screenType": "category_details",
+													"screenName": "category_details_screen",
+													"productSKU": "4611686018492554694",
+													"productIndex": "13",
+													"categoryId": "428be175-d7a5-4495-a451-551a0b9b56df",
+													"eventOrigin": "category_details",
+													"shopId": "338048",
+													"subCategoryId": "a4c247d3-786c-4ec3-a3c5-ca42c0dd12c1",
+													"subCategoryName": "Пресни и UHT млека",
+													"swimlaneRequestId": "22264263",
+													"swimlaneTitle": "Прясно мляко",
+													"collectionGroupId": "22264046",
+													"collectionId": "22264301",
+													"collectionSectionId": "22264263",
+													"collectionType": "Catalogue",
+													"isSponsored": "false",
+													"productExternalId": "00085321",
+													"productSaleType": "PiecePiece",
+													"storeProductId": "00085321",
+													"qcQueryId": "2128731910",
+													"eans": "03800226522853",
+													"dietaryLabels": "",
+													"dietaryLabelsAvailable": "false",
+													"isOrderedBefore": "false",
+													"isOutOfStock": "false",
+													"isOrderedBeforeInCurrentStore": "false",
+													"isOrderedBeforeInAnyStore": "false"
+												},
+												"placeholders": []
+											}
+										],
+										"actionType": "EVENT"
+									},
+									"type": "PERSEUS_EVENT"
+								}
+							]
+						},
+						{
+							"type": "PRODUCT_TILE",
+							"data": {
+								"id": 4611686018430406384,
+								"externalId": "20614275",
+								"storeProductId": "20614275",
+								"urn": "",
+								"name": "Балкан Прясно мляко 3,0% 0,5л / 20614275",
+								"imageSize": "MEDIUM_FILL_WIDTH",
+								"description": "Съставки: стандартизирано краве МЛЯКО\nДа се съхранява при температура от 2°C до 6°C. \nХранителна стойност за 100г\nЕнергийна стойност245,2 kJ / 58,6 kcal \nМазнини 3,0 g                                               \nот които наситени мастни киселини 1,8 g                                                  \nВъглехидрати 4,7 g                                                  \nот които захари 4,7 g                                                    \nВлакнини 0 g                                       \nБелтъци 3,2 g                                           \nсол 0,1 g\nНетно количество: 500 ml ℮\nПроизведено в гр. Велико Търново за „Лактима” ЕАД, гр. София, ул. Ралевица №",
+								"price": 1.19,
+								"priceInfo": {
+									"amount": 1.19,
+									"currencyCode": "EUR",
+									"displayText": "1,19 €"
+								},
+								"imageUrl": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/xe/d4ce33b7-9b85-4a02-bc3a-20819fe0bd05.jpg",
+								"imageId": "dh:global-catalog-glovo/nv-global-catalog/xe/d4ce33b7-9b85-4a02-bc3a-20819fe0bd05.jpg",
+								"images": [],
+								"tags": [],
+								"attributeGroups": [],
+								"promotions": [],
+								"labels": [],
+								"indicators": [],
+								"sponsored": false,
+								"restricted": false,
+								"tracking": {
+									"increment": 1.0,
+									"productSaleType": "piece_piece",
+									"isWeightedProduct": false,
+									"subCategory": "Прясно мляко",
+									"subCategoryId": "a4c247d3-786c-4ec3-a3c5-ca42c0dd12c1",
+									"categoryId": "428be175-d7a5-4495-a451-551a0b9b56df",
+									"qcQueryId": "2128731910",
+									"dietaryLabels": [],
+									"dietaryLabelsAvailable": false
+								},
+								"showQuantifiers": true,
+								"outOfStock": false
+							},
+							"actions": [
+								{
+									"trigger": "onImpression",
+									"data": {
+										"events": [
+											{
+												"name": "product_impressions.loaded",
+												"data": {
+													"_eventVersion": "117",
+													"screenType": "category_details",
+													"screenName": "category_details_screen",
+													"productSKU": "4611686018430406384",
+													"productIndex": "16",
+													"categoryId": "428be175-d7a5-4495-a451-551a0b9b56df",
+													"eventOrigin": "category_details",
+													"shopId": "338048",
+													"subCategoryId": "a4c247d3-786c-4ec3-a3c5-ca42c0dd12c1",
+													"subCategoryName": "Пресни и UHT млека",
+													"swimlaneRequestId": "22264263",
+													"swimlaneTitle": "Прясно мляко",
+													"collectionGroupId": "22264046",
+													"collectionId": "22264301",
+													"collectionSectionId": "22264263",
+													"collectionType": "Catalogue",
+													"isSponsored": "false",
+													"productExternalId": "20614275",
+													"productSaleType": "PiecePiece",
+													"storeProductId": "20614275",
+													"qcQueryId": "2128731910",
+													"eans": "03800200793088,03800200794078",
+													"dietaryLabels": "",
+													"dietaryLabelsAvailable": "false",
+													"isOrderedBefore": "false",
+													"isOutOfStock": "false",
+													"isOrderedBeforeInCurrentStore": "false",
+													"isOrderedBeforeInAnyStore": "false"
+												},
+												"placeholders": []
+											}
+										],
+										"actionType": "EVENT"
+									},
+									"type": "PERSEUS_EVENT"
+								}
+							]
+						},
+						{
+							"type": "PRODUCT_TILE",
+							"data": {
+								"id": 4611686018430402733,
+								"externalId": "00101215",
+								"storeProductId": "00101215",
+								"urn": "",
+								"name": "Маджаров Прясно мляко 4,5% 1 л",
+								"imageSize": "MEDIUM_FILL_WIDTH",
+								"description": "Съставки: Пастьоризирано българско краве МЛЯКО с масленост 4,5%\nХранителни стойности: за100 g:\nЕнергийна стойност –\n293 Kj/ 70 kcal\nМазнини- 4,5 g\nОт които наситени мастни киселини – 2,9 g \nВъглехидрати – 4,3 g\nОт които захари – 4,3 g\nБелтъци – 3,1 g\nСол –0,2 g\n(съдържанието на сол се дължи изключително на наличието на естествено съдържащ се в млякото натрий).\nДа се съхранява на температури от 2 до 6 градуса.\nНетно количество: 1 л\nПроизводител: Димитър Маджаров 2 ЕООД\nСтрана на произход: България",
+								"price": 2.12,
+								"priceInfo": {
+									"amount": 2.12,
+									"currencyCode": "EUR",
+									"displayText": "2,12 €"
+								},
+								"imageUrl": "https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/xe/0a3d7821-7faa-4889-a734-f0cd2c86b96a.jpg",
+								"imageId": "dh:global-catalog-glovo/nv-global-catalog/xe/0a3d7821-7faa-4889-a734-f0cd2c86b96a.jpg",
+								"images": [],
+								"tags": [],
+								"attributeGroups": [],
+								"promotions": [],
+								"labels": [],
+								"indicators": [],
+								"sponsored": false,
+								"restricted": false,
+								"tracking": {
+									"increment": 1.0,
+									"productSaleType": "piece_piece",
+									"isWeightedProduct": false,
+									"subCategory": "Прясно мляко",
+									"subCategoryId": "a4c247d3-786c-4ec3-a3c5-ca42c0dd12c1",
+									"categoryId": "428be175-d7a5-4495-a451-551a0b9b56df",
+									"qcQueryId": "2128731910",
+									"dietaryLabels": [],
+									"dietaryLabelsAvailable": false
+								},
+								"showQuantifiers": true,
+								"outOfStock": false
+							},
+							"actions": [
+								{
+									"trigger": "onImpression",
+									"data": {
+										"events": [
+											{
+												"name": "product_impressions.loaded",
+												"data": {
+													"_eventVersion": "117",
+													"screenType": "category_details",
+													"screenName": "category_details_screen",
+													"productSKU": "4611686018430402733",
+													"productIndex": "17",
+													"categoryId": "428be175-d7a5-4495-a451-551a0b9b56df",
+													"eventOrigin": "category_details",
+													"shopId": "338048",
+													"subCategoryId": "a4c247d3-786c-4ec3-a3c5-ca42c0dd12c1",
+													"subCategoryName": "Пресни и UHT млека",
+													"swimlaneRequestId": "22264263",
+													"swimlaneTitle": "Прясно мляко",
+													"collectionGroupId": "22264046",
+													"collectionId": "22264301",
+													"collectionSectionId": "22264263",
+													"collectionType": "Catalogue",
+													"isSponsored": "false",
+													"productExternalId": "00101215",
+													"productSaleType": "PiecePiece",
+													"storeProductId": "00101215",
+													"qcQueryId": "2128731910",
+													"eans": "03800106209973",
+													"dietaryLabels": "",
+													"dietaryLabelsAvailable": "false",
+													"isOrderedBefore": "false",
+													"isOutOfStock": "false",
+													"isOrderedBeforeInCurrentStore": "false",
+													"isOrderedBeforeInAnyStore": "false"
+												},
+												"placeholders": []
+											}
+										],
+										"actionType": "EVENT"
+									},
+									"type": "PERSEUS_EVENT"
+								}
+							]
+						},
+						{
+							"type": "PRODUCT_TILE",
+							"data": {
+								"id": 4611686018430403405,
+								"externalId": "00036180",
+								"storeProductId": "00036180",
+								"urn": "",
+								"name": "Саяна Прясно мляко 3% 1л. 1L \\ 00036180",
+								"imageSize": "MEDIUM_FILL_WIDTH",
+								"description": "Състав: краве МЛЯКО\nEнергийна стойност, kcal/kJ: 56.6 kcal/235 kJ\nмазнини: 3 g\n- от които наситени мастни киселини: 2.2 g\nвъглехидрати 4.2 g\n- от които захари: 4.2 g\nбелтъци: 3.2 g\nсол: 0 g\nПроизход: България",
+								"quantityLimit": 6,
+								"quantityLimitActions": [
+									{
+										"trigger": "onInteraction",
+										"type": "SNACKBAR",
+										"data": {
+											"title": "Можете да поръчате само 6",
+											"isAutoDismissible": true
+										}
+									},
+									{
+										"trigger": "onInteraction",
+										"type": "EVENT",
+										"data": {
+											"events": [
+												{
+													"name": "Snackbar Shown",
+													"data": {
+														"snackbarType": "LimitQuantityReached",
+														"snackbarScreen": "Catalogue",
+														"storeId": "195433",
+														"storeAddressId": "338048",
+														"productId": "4611686018430403405",
+														"storeProductId": "00036180",
+														"quantityLimit": "6",
+														"quantityLimitLogic": "MAX_SALES"
+													}
+												}
+											]
+										}
+									}
+								],
+								"price": 1.84,
+								"priceInfo": {
+									"amount": 1.84,
+									"currencyCode": "EUR",
+									"displayText": "1,84 €"
+								},
+								"imageUrl": "https://glovo.dhmedia.io/image/pim-glovo/67e45ad6c7cc7173cb9e7b1f.jpg",
+								"imageId": "dh:pim-glovo/67e45ad6c7cc7173cb9e7b1f.jpg",
+								"images": [],
+								"tags": [],
+								"attributeGroups": [],
+								"promotion": {
+									"productId": 4611686018430403405,
+									"promotionId": -1,
+									"title": "-0,55 €",
+									"type": "FLAT_PRODUCT",
+									"price": 1.29,
+									"priceInfo": {
+										"amount": 1.29,
+										"currencyCode": "EUR",
+										"displayText": "1,29 €"
+									},
+									"isPrime": false,
+									"promoId": "ffd946dc-0cc9-4f20-af81-ec07ddfc6885"
+								},
+								"promotions": [
+									{
+										"productId": 4611686018430403405,
+										"promotionId": -1,
+										"title": "-0,55 €",
+										"type": "FLAT_PRODUCT",
+										"price": 1.29,
+										"priceInfo": {
+											"amount": 1.29,
+											"currencyCode": "EUR",
+											"displayText": "1,29 €"
+										},
+										"isPrime": false,
+										"promoId": "ffd946dc-0cc9-4f20-af81-ec07ddfc6885"
+									}
+								],
+								"labels": [],
+								"indicators": [],
+								"sponsored": false,
+								"restricted": false,
+								"tracking": {
+									"increment": 1.0,
+									"productSaleType": "piece_piece",
+									"isWeightedProduct": false,
+									"subCategory": "Прясно мляко",
+									"subCategoryId": "a4c247d3-786c-4ec3-a3c5-ca42c0dd12c1",
+									"categoryId": "428be175-d7a5-4495-a451-551a0b9b56df",
+									"qcQueryId": "2128731910",
+									"dietaryLabels": [],
+									"dietaryLabelsAvailable": false
+								},
+								"showQuantifiers": true,
+								"outOfStock": false
+							},
+							"actions": [
+								{
+									"trigger": "onImpression",
+									"data": {
+										"events": [
+											{
+												"name": "product_impressions.loaded",
+												"data": {
+													"_eventVersion": "117",
+													"screenType": "category_details",
+													"screenName": "category_details_screen",
+													"productSKU": "4611686018430403405",
+													"productIndex": "24",
+													"categoryId": "428be175-d7a5-4495-a451-551a0b9b56df",
+													"eventOrigin": "category_details",
+													"shopId": "338048",
+													"subCategoryId": "a4c247d3-786c-4ec3-a3c5-ca42c0dd12c1",
+													"subCategoryName": "Пресни и UHT млека",
+													"swimlaneRequestId": "22264263",
+													"swimlaneTitle": "Прясно мляко",
+													"collectionGroupId": "22264046",
+													"collectionId": "22264301",
+													"collectionSectionId": "22264263",
+													"collectionType": "Catalogue",
+													"isSponsored": "false",
+													"productExternalId": "00036180",
+													"productSaleType": "PiecePiece",
+													"storeProductId": "00036180",
+													"qcQueryId": "2128731910",
+													"eans": "03800226520453",
+													"dietaryLabels": "",
+													"dietaryLabelsAvailable": "false",
+													"isOrderedBefore": "false",
+													"isOutOfStock": "false",
+													"isOrderedBeforeInCurrentStore": "false",
+													"isOrderedBeforeInAnyStore": "false"
+												},
+												"placeholders": []
+											}
+										],
+										"actionType": "EVENT"
+									},
+									"type": "PERSEUS_EVENT"
+								}
+							]
+						}
+					],
+					"tracking": {
+						"collectionSectionId": 22264263
+					},
+					"columns": 2
+				}
+			},
+			{
+				"id": "cp-s-22264237",
+				"type": "CONTENT_PLACEHOLDER",
+				"data": {
+					"contentUri": "/v4/stores/195433/addresses/338048/content/partial?component=section&id=22264237",
+					"title": "Кондензирано мляко",
+					"slug": "kondenzirano-mlyako-s.22264237",
+					"variation": "GRID"
+				},
+				"actions": []
+			},
+			{
+				"id": "cp-s-22264214",
+				"type": "CONTENT_PLACEHOLDER",
+				"data": {
+					"contentUri": "/v4/stores/195433/addresses/338048/content/partial?component=section&id=22264214",
+					"title": "UHT мляко",
+					"slug": "uht-mlyako-s.22264214",
+					"variation": "GRID"
+				},
+				"actions": []
+			},
+			{
+				"type": "LABEL",
+				"data": {
+					"icon": {
+						"lightImageId": "dh:customer-assets-glovo/StoreWall/InfoLight.png",
+						"darkImageId": "dh:customer-assets-glovo/StoreWall/InfoDark.png"
+					},
+					"label": "Възползвай се от преференциите на Kaufland Card и в Glovo! Наслади се на всички предимства, които Kaufland Card ти дава!",
+					"action": {
+						"type": "EXTERNAL_LINK",
+						"data": {
+							"link": "https://glovo-allergy-info-prod.s3.eu-west-1.amazonaws.com/public/products_information_195433.pdf"
+						}
+					}
+				}
+			}
+		],
+		"tracking": {
+			"storeAddressId": 338048,
+			"storeId": 195433,
+			"collectionId": 22264301,
+			"collectionSectionsIds": [22264263, 22264214, 22264237],
+			"collectionGroupId": 22264046,
+			"perseusCollectionType": "Catalogue",
+			"layoutDisplayed": "Products",
+			"rootContent": "Products",
+			"layoutDesign": "GRID_VIEW",
+			"hasReturnPolicy": false,
+			"hasReturnPolicyLink": false,
+			"productCount": 29,
+			"storeVertical": "Q_COMMERCE",
+			"categoryId": "428be175-d7a5-4495-a451-551a0b9b56df"
+		},
+		"otcLabelsNavigationLinks": {}
+	}
+}

@@ -11,14 +11,16 @@ Server functions are the app's private RPC (`src/server/prices.functions.ts`). O
 | `/products/$productId` | name, code, Chain, size, type, price history (intervals), "Move to another type" | price.history-kept, type.shopper-corrects |
 | `/sources` | each Source: Chain, Country, status, last good run, last run's outcome and stop reason | fresh.source-status-visible |
 
-Test ids: `type-rows`, `type-row`, `price-kind`, `label-online`, `label-stale`, `move-type`, `source-row`.
+Test ids: `type-rows`, `type-row`, `type-row-other` (the same Chain's other Products), `unit-price`, `price-kind`, `card-price`, `label-card`, `label-online`, `label-stale`, `price-source`, `price-seen`, `outside-band` with `outside-row`, `stale-rows` with `stale-row`, `store-picker`, `product-name`, `price-interval`, `move-type`, `source-row`, `source-status`, `source-stop-reason`.
 
 ## Server functions
 
 | Function | Input (zod) | Output |
 |---|---|---|
-| `searchTypes` | `{country: "GB"\|"BG", q: string}` | `{id, name, unit, band}[]` |
-| `getTypeComparison` | `{typeId, country, storeId?: uuid, date?: ISO date}` | `{type, rows: {chain, store?, product, kind, amountMinor, unitPriceMinor, unitLabel, source: {slug, kind}, seenOn, online, stale, mayIncludeCard}[], outsideBand: …[]}` |
+| `searchTypes` | `{country: "GB"\|"BG", q: string}` | `{id, name, nameEn, nameBg, unit, band}[]`; the page shows the name in the Shopper's language |
+| `getTypeComparison` | `{typeId, country, storeId?: uuid, date?: ISO date}` | `{type, rows: {chain, store?, product, kind, amountMinor, unitPriceMinor, unitLabel, source: {slug, kind}, seenOn, online, stale, mayIncludeCard}[], outsideBand: …[], stale: …[], stores: {id, name, …}[]}`; stale rows are a list of their own, apart from `rows`; `stores` feeds the BG Store picker (Stores in a watched settlement) and is empty for GB |
 | `getProduct` | `{productId}` | product, type, history intervals |
 | `moveProductType` | `{productId, toTypeId} \| {productId, newType: {nameEn, nameBg, unit, bandMin, bandMax}}` | `{productId, typeId}`; sets `type_source = 'shopper'`, writes `type_correction`, publishes `typeKeys.all`, `priceKeys.all` |
-| `listSources` | `{country?}` | `{slug, chain, country, status, lastGoodRunAt, lastOutcome, stopReason}[]` |
+| `listSources` | `{country?}` | `{slug, chain, country, kind, status, freshnessDays, lastGoodRunAt, lastOutcome, lastRunAt, stopReason, stopStatus}[]` |
+
+A signed-out caller gets HTTP 401 from each function: `member()` in `prices.functions.ts` sets the response status before it throws, since Start otherwise sends a thrown error inside a 200 answer.

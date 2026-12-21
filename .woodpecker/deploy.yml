@@ -5,7 +5,10 @@
 # woodpecker-agent SA is cluster-admin; no kubeconfig needed.
 #
 # The init container `migrate` runs the Drizzle migrations from the same
-# image, so it moves with the app container.
+# image, so it moves with the app container. The worker rolls after the app,
+# so it starts on a migrated database: its `worker` container runs the app
+# image (entrypoints/worker.js) and its `fetch` container the basket-fetch
+# sidecar, both at the same tag.
 when:
   - event: manual
 
@@ -25,3 +28,5 @@ steps:
       - |
         kubectl -n basket set image deployment/basket migrate=ghcr.io/viktorbarzin/basket:${IMAGE_TAG} basket=ghcr.io/viktorbarzin/basket:${IMAGE_TAG}
         kubectl -n basket rollout status deployment/basket --timeout=300s
+        kubectl -n basket set image deployment/basket-worker worker=ghcr.io/viktorbarzin/basket:${IMAGE_TAG} fetch=ghcr.io/viktorbarzin/basket-fetch:${IMAGE_TAG}
+        kubectl -n basket rollout status deployment/basket-worker --timeout=300s

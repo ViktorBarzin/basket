@@ -9,6 +9,7 @@ import { startMockAuthentik } from "@viktorbarzin/auth/testing";
 import { migratedTestDatabase } from "@viktorbarzin/pg/testing";
 
 import { app } from "../src/app.config";
+import { ageSource, seedPrices } from "./prices-control";
 import { seed, writeType } from "./types-control";
 
 const APP_DIR = resolve(import.meta.dir, "..");
@@ -97,6 +98,12 @@ const control = Bun.serve({
 		if (pathname === "/published-type") {
 			// A Product type written with the event a collection run sends.
 			await writeType(database.client, String(body.title), true);
+			return Response.json({ ok: true });
+		}
+		if (pathname === "/seed-prices")
+			return Response.json(await seedPrices(database.client));
+		if (pathname === "/age-source") {
+			await ageSource(database.client, String(body.slug), Number(body.days));
 			return Response.json({ ok: true });
 		}
 		if (pathname === "/kill-listen") {

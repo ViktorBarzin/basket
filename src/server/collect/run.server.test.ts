@@ -12,6 +12,7 @@ import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { app } from "#/app.config";
+import { todayIn } from "#/lib/dates";
 import { priceKeys, sourceKeys } from "#/lib/query-keys";
 import {
 	type SeededDatabase,
@@ -24,7 +25,7 @@ import {
 	noRoutes,
 	yieldAll,
 } from "#/test/fake-adapter.server";
-import { price, product, run, source } from "../db/schema.server";
+import { price, product, productType, run, source } from "../db/schema.server";
 import { chainIdBySlug, sourceIdBySlug } from "../db/seed.server";
 import { ParseError } from "./errors.server";
 import { BATCH_SIZE, runSource } from "./run.server";
@@ -386,5 +387,135 @@ describe.skipIf(!testAdminUrl)("run engine", () => {
 			.from(price)
 			.where(eq(price.runId, finished.id));
 		expect(prices).toHaveLength(7);
+	});
+
+	test("collect.bg-government-file: a scheduled run of a Source with lagDays collects the day before", async () => {
+		const finished = await runSource({
+			db: database.db,
+			adapter: {
+				...fakeAdapter("glovo-billa", () =>
+					yieldAll([chainPrice("lag-1", 100)]),
+				),
+				lagDays: 1,
+			},
+			mode: fixtureMode(),
+			routes: noRoutes,
+			activeTypes: [],
+		});
+		const yesterday = new Date(`${todayIn("Europe/Sofia")}T00:00:00Z`);
+		yesterday.setUTCDate(yesterday.getUTCDate() - 1);
+		expect(finished.forDate).toBe(yesterday.toISOString().slice(0, 10));
+	});
+
+	test("collect.bg-government-file: another Source with the same code keeps the first Source's name and size", async () => {
+		const govRow = (amountMinor: number) =>
+			chainPrice("shared-1", amountMinor, {
+				name: "Прясно мляко 3% 1 л",
+				chainKey: "204786976",
+				storeKey: null,
+			});
+		await runSource({
+			db: database.db,
+			adapter: fakeAdapter("kzp-file", () => yieldAll([govRow(250)]), {
+				coverage: "snapshot",
+			}),
+			forDate: "2026-11-01",
+			mode: fixtureMode(),
+			routes: noRoutes,
+			activeTypes: [],
+		});
+		const online = await runSource({
+			db: database.db,
+			adapter: fakeAdapter("ebag", () =>
+				yieldAll([
+					{
+						...chainPrice("shared-1", 260),
+						product: {
+							code: "shared-1",
+							name: "Мляко прясно 3% Верея 2 л",
+							ean: "3800000000001",
+							raw: { code: "shared-1" },
+						},
+					},
+				]),
+			),
+			forDate: "2026-11-02",
+			mode: fixtureMode(),
+			routes: noRoutes,
+			activeTypes: [],
+		});
+		expect(online).toMatchObject({ outcome: "ok", productsNew: 0 });
+		const chainId = await chainIdBySlug(database.db, "BG", "ebag");
+		const rows = await database.db
+			.select()
+			.from(product)
+			.where(and(eq(product.chainId, chainId), eq(product.code, "shared-1")));
+		expect(rows).toHaveLength(1);
+		expect(rows[0]).toMatchObject({
+			name: "Прясно мляко 3% 1 л",
+			sizeUnit: "ml",
+			ean: "3800000000001",
+			supersededBy: null,
+		});
+	});
+
+	test("type.seeded-from-government-list: a fixed hint types a Product first seen without one, never a Shopper's", async () => {
+		const [milk] = await database.db
+			.select({ id: productType.id })
+			.from(productType)
+			.where(eq(productType.slug, "fresh-milk-3-1l"));
+		const hint = { productTypeId: milk?.id ?? "", fixed: true };
+		const chainId = await chainIdBySlug(database.db, "BG", "ebag");
+		const seenOnline = (code: string) =>
+			runSource({
+				db: database.db,
+				adapter: fakeAdapter("ebag", () =>
+					yieldAll([chainPrice(code, 199, { name: "Мляко 3% 1 л" })]),
+				),
+				forDate: "2026-11-05",
+				mode: fixtureMode(),
+				routes: noRoutes,
+				activeTypes: [],
+			});
+		await seenOnline("hint-1");
+		await seenOnline("hint-2");
+		await database.db
+			.update(product)
+			.set({ productTypeId: null, typeSource: "shopper" })
+			.where(and(eq(product.chainId, chainId), eq(product.code, "hint-2")));
+		await runSource({
+			db: database.db,
+			adapter: fakeAdapter(
+				"kzp-file",
+				() =>
+					yieldAll(
+						["hint-1", "hint-2"].map((code) =>
+							chainPrice(code, 199, {
+								name: "Мляко 3% 1 л",
+								chainKey: "204786976",
+								typeHint: hint,
+							}),
+						),
+					),
+				{ coverage: "snapshot" },
+			),
+			forDate: "2026-11-06",
+			mode: fixtureMode(),
+			routes: noRoutes,
+			activeTypes: [],
+		});
+		const rows = await database.db
+			.select()
+			.from(product)
+			.where(eq(product.chainId, chainId));
+		const byCode = Object.fromEntries(rows.map((r) => [r.code, r]));
+		expect(byCode["hint-1"]).toMatchObject({
+			productTypeId: milk?.id,
+			typeSource: "rule",
+		});
+		expect(byCode["hint-2"]).toMatchObject({
+			productTypeId: null,
+			typeSource: "shopper",
+		});
 	});
 });

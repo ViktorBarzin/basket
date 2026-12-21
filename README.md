@@ -44,7 +44,13 @@ DEV_USER=me PORT=3100 bun run dev         # http://127.0.0.1:3100, signed in as 
 `bun run collect --source <slug> --fixtures` runs one Source against its
 fixtures and prints the Run; without `--fixtures` it sends live requests, so
 run one Source at a time and read its Run before the next. `bun run worker`
-starts the pg-boss schedules. Both need `bun run build` first.
+starts the pg-boss schedules. Both need `bun run build` first. A fixtures
+run makes no Claude call: an adapter that asks Claude gets its saved answer
+in `fixtures/claude-<model>.json`.
+
+The fetch sidecar in `fetcher/` (Python, curl_cffi) sends the requests that
+need Chrome's TLS fingerprint. Its tests:
+`(cd fetcher && UV_PROJECT_ENVIRONMENT=/dev/shm/basket-fetcher/venv uv run pytest)`.
 
 `DEV_USER` stands in for sign-in only while `NODE_ENV` is `development` or
 `test` and no OIDC client is configured; `bun run dev` sets

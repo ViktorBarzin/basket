@@ -147,6 +147,11 @@ describe.skipIf(!testAdminUrl)("listSourceStatuses", () => {
 			status: "no_route",
 			active: false,
 		});
+		// tmarketonline.bg answered a Cloudflare 403 to its one probe.
+		expect(bySlug["tmarket-online"]).toMatchObject({
+			status: "no_route",
+			active: false,
+		});
 		expect(bySlug["receipts-gb"]).toMatchObject({
 			status: "ok",
 			active: false,

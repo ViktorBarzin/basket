@@ -12,6 +12,7 @@ import {
 } from "#/test/database.server";
 import { noRoutes } from "#/test/fake-adapter.server";
 import { source } from "../db/schema.server";
+import { KZP_BACKFILL } from "../sources/kzp-file/backfill.server";
 import { adapters } from "../sources/registry.server";
 import {
 	bossOptions,
@@ -45,7 +46,7 @@ describe.skipIf(!testAdminUrl)("worker", () => {
 		expect(drizzlePoolMax(1)).toBe(1);
 	});
 
-	test("pg-boss starts and schedules types.assign", async () => {
+	test("pg-boss starts, schedules types.assign and serves kzp.backfill", async () => {
 		const scheduled = await startJobs({
 			boss,
 			db: database.db,
@@ -60,6 +61,7 @@ describe.skipIf(!testAdminUrl)("worker", () => {
 			{ singletonKey: "x" },
 		);
 		expect(typeof id).toBe("string");
+		expect((await boss.getQueue(KZP_BACKFILL))?.name).toBe(KZP_BACKFILL);
 	});
 
 	test("only enabled Sources with an adapter, a route and a schedule are scheduled", async () => {

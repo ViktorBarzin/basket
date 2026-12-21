@@ -211,6 +211,9 @@ are, except where this section says otherwise.
   `/dev/shm` by itself (`playwright.config.ts`); do not point `TMPDIR` at
   `$HOME`, which puts browser profiles and traces on the devvm's shared disk.
   If the browser install fails with `ENOSPC`, run it with `TMPDIR=/dev/shm`.
+  When `fetcher/` changed, also run the sidecar's tests:
+  `(cd fetcher && UV_PROJECT_ENVIRONMENT=/dev/shm/basket-fetcher/venv uv run pytest)`.
+  The variable keeps the venv off the shared disk.
 
 <!-- cloud:begin -->
 <!-- Cloud replaces this block with this App's facts. -->

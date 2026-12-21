@@ -1,0 +1,22 @@
+[project]
+name = "basket-fetch"
+version = "0.1.0"
+description = "Basket's fetch sidecar: one upstream request per call with a Chrome TLS fingerprint, and PDF page text"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "curl_cffi>=0.17.1",
+    "pypdfium2>=5.16.0",
+    "pillow>=12.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

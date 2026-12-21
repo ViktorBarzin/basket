@@ -64,3 +64,18 @@ export class ArchiveUnavailable extends Error {
 		this.name = "ArchiveUnavailable";
 	}
 }
+
+/**
+ * An adapter's own reason to fail the run, such as `file_missing` for a gov
+ * file that is not published. The Run's `stop_reason` is the message,
+ * `<reason>` or `<reason>: <detail>`.
+ */
+export class SourceFailed extends Error {
+	constructor(
+		readonly reason: string,
+		readonly detail?: string,
+	) {
+		super(detail === undefined ? reason : `${reason}: ${detail}`);
+		this.name = "SourceFailed";
+	}
+}

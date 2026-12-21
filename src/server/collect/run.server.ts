@@ -11,9 +11,10 @@ import { getLogger } from "@viktorbarzin/log";
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import { ZodError } from "zod";
 
-import { todayIn } from "#/lib/dates";
+import { addDays, todayIn } from "#/lib/dates";
 import { priceKeys, sourceKeys } from "#/lib/query-keys";
 import { parseSize, type Size } from "#/lib/units";
+import { type ClaudeClient, createClaudeClient } from "../claude/client.server";
 import {
 	chain,
 	country,
@@ -42,6 +43,7 @@ import {
 	ParseError,
 	RequestFailed,
 	SourceBlocked,
+	SourceFailed,
 	TransportUnavailable,
 } from "./errors.server";
 import {
@@ -73,6 +75,8 @@ export interface RunSourceOptions {
 	archive?: RunArchive;
 	/** Defaults to the Country's active types. */
 	activeTypes?: ActiveType[];
+	/** Defaults to claude-agent-service from env. */
+	claude?: ClaudeClient;
 	/** Called once with the Chains that got new Products (queues `types.assign`). */
 	onNewProducts?: (chainIds: string[]) => Promise<void>;
 	signal?: AbortSignal;
@@ -131,6 +135,7 @@ function endingFor(err: unknown, pricesSeen: number): Ending {
 	if (err instanceof TransportUnavailable)
 		return failed("transport_unavailable");
 	if (err instanceof ArchiveUnavailable) return failed("archive_unavailable");
+	if (err instanceof SourceFailed) return failed(err.message);
 	return failed(`error: ${message(err)}`);
 }
 
@@ -284,10 +289,16 @@ class Writer {
 		for (const [chainId, list] of byChain) {
 			const codes = [...new Set(list.map((o) => o.product.code))];
 			const existing = new Map<string, typeof product.$inferSelect>();
+			// The Source that first saw each Product: only it renames the
+			// Product or supersedes it on a new size. Another Source with the
+			// same code (eBag, Glovo or lidl.bg beside the gov file) only fills
+			// what is missing, so names do not flip between Sources.
+			const origin = new Map<string, string | null>();
 			for (let i = 0; i < codes.length; i += 1000) {
 				const rows = await tx
-					.select()
+					.select({ p: product, originSourceId: run.sourceId })
 					.from(product)
+					.leftJoin(run, eq(run.id, product.firstSeenRunId))
 					.where(
 						and(
 							eq(product.chainId, chainId),
@@ -295,7 +306,10 @@ class Writer {
 							isNull(product.supersededBy),
 						),
 					);
-				for (const row of rows) existing.set(row.code, row);
+				for (const row of rows) {
+					existing.set(row.p.code, row.p);
+					origin.set(row.p.code, row.originSourceId);
+				}
 			}
 			const latest = new Map<string, Observation>();
 			for (const o of list) latest.set(o.product.code, o);
@@ -329,7 +343,9 @@ class Writer {
 					this.newProductChains.add(chainId);
 					continue;
 				}
+				const ownSource = (origin.get(code) ?? this.src.id) === this.src.id;
 				if (
+					ownSource &&
 					size &&
 					row.sizeQuantity !== null &&
 					row.sizeUnit !== null &&
@@ -345,17 +361,20 @@ class Writer {
 					continue;
 				}
 				productIds.set(`${chainId}|${code}`, row.id);
+				const hinted = typeFromHint(o, row);
 				const changed =
-					row.name !== fields.name ||
-					JSON.stringify(row.raw) !== JSON.stringify(fields.raw) ||
+					(ownSource &&
+						(row.name !== fields.name ||
+							JSON.stringify(row.raw) !== JSON.stringify(fields.raw))) ||
 					(row.ean === null && fields.ean !== null) ||
-					(row.sizeQuantity === null && size !== null);
+					(row.sizeQuantity === null && size !== null) ||
+					hinted !== null;
 				if (changed)
 					await tx
 						.update(product)
 						.set({
-							name: fields.name,
-							raw: fields.raw,
+							...(ownSource ? { name: fields.name, raw: fields.raw } : {}),
+							...(hinted ?? {}),
 							...(row.ean === null && fields.ean !== null
 								? { ean: fields.ean }
 								: {}),
@@ -394,6 +413,27 @@ class Writer {
 			this.seen,
 		);
 	}
+}
+
+/**
+ * The type a hint gives a Product already stored, or null for no change. A
+ * fixed hint (the gov category) types it unless a Shopper chose its type
+ * (type.correction-sticks), so a Product first seen online gets the gov
+ * file's type too; any other hint only types a Product that has none.
+ */
+function typeFromHint(
+	o: Observation,
+	row: typeof product.$inferSelect,
+): Pick<typeof product.$inferInsert, "productTypeId" | "typeSource"> | null {
+	const hint = o.typeHint;
+	if (!hint || row.typeSource === "shopper") return null;
+	if (hint.fixed) {
+		if (row.productTypeId === hint.productTypeId && row.typeSource === "rule")
+			return null;
+		return { productTypeId: hint.productTypeId, typeSource: "rule" };
+	}
+	if (row.productTypeId !== null) return null;
+	return { productTypeId: hint.productTypeId, typeSource: null };
 }
 
 function sizeOfObservation(o: Observation): Size | null {
@@ -444,7 +484,9 @@ export async function runSource(opts: RunSourceOptions): Promise<Run> {
 		.select()
 		.from(country)
 		.where(eq(country.code, src.countryCode));
-	const forDate = opts.forDate ?? todayIn(home?.timeZone ?? "UTC");
+	const forDate =
+		opts.forDate ??
+		addDays(todayIn(home?.timeZone ?? "UTC"), -(adapter.lagDays ?? 0));
 	const runId = await startRun(db, src, forDate);
 	const interval: IntervalRun = {
 		sourceId: src.id,
@@ -498,6 +540,10 @@ export async function runSource(opts: RunSourceOptions): Promise<Run> {
 			skip: () => {
 				writer.skipped += 1;
 			},
+			db,
+			runId,
+			egress: src.egress,
+			claude: opts.claude ?? createClaudeClient(),
 		})) {
 			if (invalid(o) !== null) {
 				writer.skipped += 1;

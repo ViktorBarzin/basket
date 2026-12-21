@@ -35,6 +35,11 @@ test("a member signs in through the provider and searches the Product types", as
 	]);
 	await page.getByRole("button", { name: "Bulgaria" }).click();
 	await page.getByLabel("Search Product types").fill("прясно мляко");
+	await expect(page.getByTestId("type-result")).toHaveText([
+		"fresh milk 3%, 1 L",
+	]);
+	// Names follow the Shopper's language, not the Country.
+	await page.getByRole("button", { name: "Български" }).click();
 	await expect(page.getByTestId("type-result").first()).toContainText(
 		"Прясно мляко",
 	);

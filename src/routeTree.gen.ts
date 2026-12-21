@@ -12,9 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as HealthzRouteImport } from './routes/healthz'
 import { Route as PendingRouteImport } from './routes/pending'
+import { Route as SourcesRouteImport } from './routes/sources'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
 import { Route as ApiEventsRouteImport } from './routes/api/events'
+import { Route as ProductsProductIdRouteImport } from './routes/products/$productId'
+import { Route as TypesIndexRouteImport } from './routes/types/index'
+import { Route as TypesTypeIdRouteImport } from './routes/types/$typeId'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiAuthFinishRouteImport } from './routes/api/auth/finish'
 import { Route as ApiAuthStartRouteImport } from './routes/api/auth/start'
@@ -35,6 +39,11 @@ const PendingRoute = PendingRouteImport.update({
   path: '/pending',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SourcesRoute = SourcesRouteImport.update({
+  id: '/sources',
+  path: '/sources',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/admin/',
   path: '/admin/',
@@ -48,6 +57,21 @@ const AdminRequestsRoute = AdminRequestsRouteImport.update({
 const ApiEventsRoute = ApiEventsRouteImport.update({
   id: '/api/events',
   path: '/api/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsProductIdRoute = ProductsProductIdRouteImport.update({
+  id: '/products/$productId',
+  path: '/products/$productId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TypesIndexRoute = TypesIndexRouteImport.update({
+  id: '/types/',
+  path: '/types/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TypesTypeIdRoute = TypesTypeIdRouteImport.update({
+  id: '/types/$typeId',
+  path: '/types/$typeId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
@@ -75,9 +99,13 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/healthz': typeof HealthzRoute
   '/pending': typeof PendingRoute
+  '/sources': typeof SourcesRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/api/events': typeof ApiEventsRoute
+  '/products/$productId': typeof ProductsProductIdRoute
+  '/types/$typeId': typeof TypesTypeIdRoute
   '/admin/': typeof AdminIndexRoute
+  '/types/': typeof TypesIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/auth/finish': typeof ApiAuthFinishRoute
   '/api/auth/start': typeof ApiAuthStartRoute
@@ -87,9 +115,13 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/healthz': typeof HealthzRoute
   '/pending': typeof PendingRoute
+  '/sources': typeof SourcesRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/api/events': typeof ApiEventsRoute
+  '/products/$productId': typeof ProductsProductIdRoute
+  '/types/$typeId': typeof TypesTypeIdRoute
   '/admin': typeof AdminIndexRoute
+  '/types': typeof TypesIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/auth/finish': typeof ApiAuthFinishRoute
   '/api/auth/start': typeof ApiAuthStartRoute
@@ -100,9 +132,13 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/healthz': typeof HealthzRoute
   '/pending': typeof PendingRoute
+  '/sources': typeof SourcesRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/api/events': typeof ApiEventsRoute
+  '/products/$productId': typeof ProductsProductIdRoute
+  '/types/$typeId': typeof TypesTypeIdRoute
   '/admin/': typeof AdminIndexRoute
+  '/types/': typeof TypesIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/auth/finish': typeof ApiAuthFinishRoute
   '/api/auth/start': typeof ApiAuthStartRoute
@@ -114,9 +150,13 @@ export interface FileRouteTypes {
     | '/'
     | '/healthz'
     | '/pending'
+    | '/sources'
     | '/admin/requests'
     | '/api/events'
+    | '/products/$productId'
+    | '/types/$typeId'
     | '/admin/'
+    | '/types/'
     | '/api/auth/$'
     | '/api/auth/finish'
     | '/api/auth/start'
@@ -126,9 +166,13 @@ export interface FileRouteTypes {
     | '/'
     | '/healthz'
     | '/pending'
+    | '/sources'
     | '/admin/requests'
     | '/api/events'
+    | '/products/$productId'
+    | '/types/$typeId'
     | '/admin'
+    | '/types'
     | '/api/auth/$'
     | '/api/auth/finish'
     | '/api/auth/start'
@@ -138,9 +182,13 @@ export interface FileRouteTypes {
     | '/'
     | '/healthz'
     | '/pending'
+    | '/sources'
     | '/admin/requests'
     | '/api/events'
+    | '/products/$productId'
+    | '/types/$typeId'
     | '/admin/'
+    | '/types/'
     | '/api/auth/$'
     | '/api/auth/finish'
     | '/api/auth/start'
@@ -151,9 +199,13 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   HealthzRoute: typeof HealthzRoute
   PendingRoute: typeof PendingRoute
+  SourcesRoute: typeof SourcesRoute
   AdminRequestsRoute: typeof AdminRequestsRoute
   ApiEventsRoute: typeof ApiEventsRoute
+  ProductsProductIdRoute: typeof ProductsProductIdRoute
+  TypesTypeIdRoute: typeof TypesTypeIdRoute
   AdminIndexRoute: typeof AdminIndexRoute
+  TypesIndexRoute: typeof TypesIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiAuthFinishRoute: typeof ApiAuthFinishRoute
   ApiAuthStartRoute: typeof ApiAuthStartRoute
@@ -183,6 +235,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PendingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sources': {
+      id: '/sources'
+      path: '/sources'
+      fullPath: '/sources'
+      preLoaderRoute: typeof SourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/': {
       id: '/admin/'
       path: '/admin'
@@ -202,6 +261,27 @@ declare module '@tanstack/react-router' {
       path: '/api/events'
       fullPath: '/api/events'
       preLoaderRoute: typeof ApiEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products/$productId': {
+      id: '/products/$productId'
+      path: '/products/$productId'
+      fullPath: '/products/$productId'
+      preLoaderRoute: typeof ProductsProductIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/types/': {
+      id: '/types/'
+      path: '/types'
+      fullPath: '/types/'
+      preLoaderRoute: typeof TypesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/types/$typeId': {
+      id: '/types/$typeId'
+      path: '/types/$typeId'
+      fullPath: '/types/$typeId'
+      preLoaderRoute: typeof TypesTypeIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/auth/$': {
@@ -239,9 +319,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HealthzRoute: HealthzRoute,
   PendingRoute: PendingRoute,
+  SourcesRoute: SourcesRoute,
   AdminRequestsRoute: AdminRequestsRoute,
   ApiEventsRoute: ApiEventsRoute,
+  ProductsProductIdRoute: ProductsProductIdRoute,
+  TypesTypeIdRoute: TypesTypeIdRoute,
   AdminIndexRoute: AdminIndexRoute,
+  TypesIndexRoute: TypesIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiAuthFinishRoute: ApiAuthFinishRoute,
   ApiAuthStartRoute: ApiAuthStartRoute,

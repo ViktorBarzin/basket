@@ -72,6 +72,12 @@ describe("parseSize", () => {
 			unit: "ml",
 			packCount: 4,
 		});
+		// lidl.bg writes the Cyrillic "х" between count and size.
+		expect(parseSize("Минерална вода 6 х 0.5 l")).toEqual({
+			quantity: 500,
+			unit: "ml",
+			packCount: 6,
+		});
 		expect(parseSize("Free Range Eggs 12 pack")).toEqual({
 			quantity: 12,
 			unit: "piece",

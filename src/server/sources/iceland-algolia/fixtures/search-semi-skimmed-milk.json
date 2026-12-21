@@ -1,0 +1,1210 @@
+{
+	"hits": [
+		{
+			"id": "19492",
+			"name": "Iceland British Semi-Skimmed Milk 2 Litres",
+			"brand": "Iceland",
+			"price": {
+				"GBP": 1.75
+			},
+			"priceInfo": {
+				"perUnit": "1l",
+				"1.75": "£0.88"
+			},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [1.75, 1.75, null, 1.75, null, 1.75],
+				"1": [1.75, 1.75, null, 1.75, null, 1.75],
+				"2": [1.75, 1.75, null, 1.75, null, 1.75],
+				"3": [1.75, 1.75, null, 1.75, null, 1.75],
+				"4": [1.75, 1.75, null, 1.75, null, 1.75],
+				"5": [1.75, 1.75, null, 1.75, null, 1.75],
+				"6": [1.75, 1.75, null, 1.75, null, 1.75]
+			},
+			"in_stock": true,
+			"bundle": false,
+			"url": "/p/iceland-british-semi-skimmed-milk-2-litres-2l/19492.html",
+			"objectID": "19492"
+		},
+		{
+			"id": "19491",
+			"name": "Iceland British Semi-Skimmed Milk 1 Litre",
+			"brand": "Iceland",
+			"price": {
+				"GBP": 1.2
+			},
+			"priceInfo": {
+				"perUnit": "1l",
+				"1.2": "£1.20"
+			},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [1.2, 1.2, null, 1.2, null, 1.2],
+				"1": [1.2, 1.2, null, 1.2, null, 1.2],
+				"2": [1.2, 1.2, null, 1.2, null, 1.2],
+				"3": [1.2, 1.2, null, 1.2, null, 1.2],
+				"4": [1.2, 1.2, null, 1.2, null, 1.2],
+				"5": [1.2, 1.2, null, 1.2, null, 1.2],
+				"6": [1.2, 1.2, null, 1.2, null, 1.2]
+			},
+			"in_stock": true,
+			"bundle": false,
+			"url": "/p/iceland-british-semi-skimmed-milk-1-litre-1l/19491.html",
+			"objectID": "19491"
+		},
+		{
+			"id": "19502",
+			"name": "Iceland Scottish Semi-Skimmed Milk 2 Litres",
+			"brand": "Iceland",
+			"price": {
+				"GBP": 1.75
+			},
+			"priceInfo": {
+				"perUnit": "1l",
+				"1.75": "£0.88"
+			},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [1.75, 1.75, 1.75, null, null, null],
+				"1": [1.75, 1.75, 1.75, null, null, null],
+				"2": [1.75, 1.75, 1.75, null, null, null],
+				"3": [1.75, 1.75, 1.75, null, null, null],
+				"4": [1.75, 1.75, 1.75, null, null, null],
+				"5": [1.75, 1.75, 1.75, null, null, null],
+				"6": [1.75, 1.75, 1.75, null, null, null]
+			},
+			"in_stock": true,
+			"bundle": false,
+			"url": "/p/iceland-scottish-semi-skimmed-milk-2-litres-2l/19502.html",
+			"objectID": "19502"
+		},
+		{
+			"id": "54122",
+			"name": "Viva Semi-Skimmed Long-Life Milk 1L",
+			"brand": "Viva",
+			"price": {
+				"GBP": 1.3
+			},
+			"priceInfo": {
+				"perUnit": "1l",
+				"1.3": "£1.30"
+			},
+			"productPromotions": {
+				"nearPromos": [
+					{
+						"t": "BuyXForTotal",
+						"msg": "10 for £10.00",
+						"req": ["10"],
+						"multibuyUnitPrice": "1.00",
+						"unitPriceMsg": "£1.00/1l",
+						"ID": "10558",
+						"basedOnCustomerGroups": ["NotRapidDelivery"],
+						"rank": 10,
+						"creationDate": "2025-09-01T12:55:26.000Z"
+					},
+					{
+						"t": "BuyXForTotal",
+						"msg": "3 for £3.50",
+						"req": ["3"],
+						"multibuyUnitPrice": "1.17",
+						"unitPriceMsg": "£1.17/1l",
+						"ID": "12708",
+						"basedOnCustomerGroups": ["Rapid_Delivery"],
+						"creationDate": "2026-09-29T10:31:16.000Z"
+					}
+				]
+			},
+			"matrixPrices": {
+				"0": [1.3, 1.3, 1.3, 1.3, 1.3, 1.3],
+				"1": [1.3, 1.3, 1.3, 1.3, 1.3, 1.3],
+				"2": [1.3, 1.3, 1.3, 1.3, 1.3, 1.3],
+				"3": [1.3, 1.3, 1.3, 1.3, 1.3, 1.3],
+				"4": [1.3, 1.3, 1.3, 1.3, 1.3, 1.3],
+				"5": [1.3, 1.3, 1.3, 1.3, 1.3, 1.3],
+				"6": [1.3, 1.3, 1.3, 1.3, 1.3, 1.3]
+			},
+			"in_stock": true,
+			"bundle": false,
+			"url": "/p/viva-semi-skimmed-long-life-milk-1l/54122.html",
+			"objectID": "54122"
+		},
+		{
+			"id": "29015",
+			"name": "Arla Cravendale Filtered Fresh Semi Skimmed Milk 2L Fresher for Longer",
+			"brand": "Arla",
+			"price": {
+				"GBP": 2.5
+			},
+			"priceInfo": {
+				"perUnit": "1l",
+				"2.5": "£1.25"
+			},
+			"productPromotions": {
+				"nearPromos": [
+					{
+						"t": "BuyXForTotal",
+						"msg": "3 for £6.00",
+						"req": ["3"],
+						"multibuyUnitPrice": "2.00",
+						"unitPriceMsg": "£1.00/1l",
+						"ID": "13034",
+						"basedOnCustomerGroups": ["NotRapidDelivery"],
+						"startDate": "2026-11-11T00:00:00.000Z",
+						"endDate": "2030-01-01T00:00:00.000Z",
+						"rank": 10,
+						"creationDate": "2026-11-11T10:07:50.000Z"
+					},
+					{
+						"t": "BuyXForTotal",
+						"msg": "2 for £5.00",
+						"req": ["2"],
+						"multibuyUnitPrice": "2.50",
+						"unitPriceMsg": "£1.25/1l",
+						"ID": "12705",
+						"basedOnCustomerGroups": ["Rapid_Delivery"],
+						"creationDate": "2026-11-25T15:26:18.000Z"
+					}
+				]
+			},
+			"matrixPrices": {
+				"0": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+				"1": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+				"2": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+				"3": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+				"4": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+				"5": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+				"6": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5]
+			},
+			"in_stock": true,
+			"bundle": false,
+			"url": "/p/arla-cravendale-filtered-fresh-semi-skimmed-milk-2l-fresher-for-longer/29015.html",
+			"objectID": "29015"
+		},
+		{
+			"id": "19507",
+			"name": "Iceland British Semi-Skimmed Milk 3 Litres",
+			"brand": "Iceland",
+			"price": {
+				"GBP": 2.55
+			},
+			"priceInfo": {
+				"perUnit": "1l",
+				"2.55": "£0.85"
+			},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [2.55, 2.55, null, null, null, 2.55],
+				"1": [2.55, 2.55, null, null, null, 2.55],
+				"2": [2.55, 2.55, null, null, null, 2.55],
+				"3": [2.55, 2.55, null, null, null, 2.55],
+				"4": [2.55, 2.55, null, null, null, 2.55],
+				"5": [2.55, 2.55, null, null, null, 2.55],
+				"6": [2.55, 2.55, null, null, null, 2.55]
+			},
+			"in_stock": true,
+			"bundle": false,
+			"url": "/p/iceland-british-semi-skimmed-milk-3-litres/19507.html",
+			"objectID": "19507"
+		},
+		{
+			"id": "23448",
+			"name": "Iceland British Semi-Skimmed Milk 1 Pint 568ml",
+			"brand": "Iceland",
+			"price": {
+				"GBP": 0.85
+			},
+			"priceInfo": {
+				"perUnit": "1l",
+				"0.85": "£1.50"
+			},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [0.85, 0.85, null, 0.85, null, 0.85],
+				"1": [0.85, 0.85, null, 0.85, null, 0.85],
+				"2": [0.85, 0.85, null, 0.85, null, 0.85],
+				"3": [0.85, 0.85, null, 0.85, null, 0.85],
+				"4": [0.85, 0.85, null, 0.85, null, 0.85],
+				"5": [0.85, 0.85, null, 0.85, null, 0.85],
+				"6": [0.85, 0.85, null, 0.85, null, 0.85]
+			},
+			"in_stock": true,
+			"bundle": false,
+			"url": "/p/iceland-british-semi-skimmed-milk-1-pint-568ml/23448.html",
+			"objectID": "23448"
+		},
+		{
+			"id": "70774",
+			"name": "Arla Cravendale Filtered Fresh Semi Skimmed Milk 3L Fresher for Longer",
+			"brand": "Cravendale",
+			"price": {
+				"GBP": 3
+			},
+			"priceInfo": {
+				"3": "£1.00",
+				"perUnit": "1l"
+			},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [3, 3, 3, 3, null, 3],
+				"1": [3, 3, 3, 3, null, 3],
+				"2": [3, 3, 3, 3, null, 3],
+				"3": [3, 3, 3, 3, null, 3],
+				"4": [3, 3, 3, 3, null, 3],
+				"5": [3, 3, 3, 3, null, 3],
+				"6": [3, 3, 3, 3, null, 3]
+			},
+			"in_stock": true,
+			"bundle": false,
+			"url": "/p/arla-cravendale-filtered-fresh-semi-skimmed-milk-3l-fresher-for-longer-/70774.html",
+			"objectID": "70774"
+		},
+		{
+			"id": "19501",
+			"name": "Iceland Scottish Semi-Skimmed Milk 1 Litre",
+			"brand": "Iceland",
+			"price": {
+				"GBP": 1.2
+			},
+			"priceInfo": {
+				"perUnit": "1l",
+				"1.2": "£1.20"
+			},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [1.2, 1.2, 1.2, null, null, null],
+				"1": [1.2, 1.2, 1.2, null, null, null],
+				"2": [1.2, 1.2, 1.2, null, null, null],
+				"3": [1.2, 1.2, 1.2, null, null, null],
+				"4": [1.2, 1.2, 1.2, null, null, null],
+				"5": [1.2, 1.2, 1.2, null, null, null],
+				"6": [1.2, 1.2, 1.2, null, null, null]
+			},
+			"in_stock": true,
+			"bundle": false,
+			"url": "/p/iceland-scottish-semi-skimmed-milk-1-litre-1l/19501.html",
+			"objectID": "19501"
+		},
+		{
+			"id": "101913",
+			"name": "Arla Cravendale Filtered Fresh Semi Skimmed Milk 1L Fresher for Longer",
+			"brand": "Arla",
+			"price": {
+				"GBP": 1.75
+			},
+			"priceInfo": {
+				"perUnit": "1l",
+				"1.75": "£1.75"
+			},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [1.75, 1.75, 1.75, 1.75, null, 1.75],
+				"1": [1.75, 1.75, 1.75, 1.75, null, 1.75],
+				"2": [1.75, 1.75, 1.75, 1.75, null, 1.75],
+				"3": [1.75, 1.75, 1.75, 1.75, null, 1.75],
+				"4": [1.75, 1.75, 1.75, 1.75, null, 1.75],
+				"5": [1.75, 1.75, 1.75, 1.75, null, 1.75],
+				"6": [1.75, 1.75, 1.75, 1.75, null, 1.75]
+			},
+			"in_stock": true,
+			"bundle": false,
+			"url": "/p/arla-cravendale-filtered-fresh-semi-skimmed-milk-1l-fresher-for-longer/101913.html",
+			"objectID": "101913"
+		},
+		{
+			"id": "61629",
+			"name": "Iceland Scottish Semi-Skimmed Milk 1 Pint 568ml",
+			"brand": "Iceland",
+			"price": {
+				"GBP": 0.85
+			},
+			"priceInfo": {
+				"perUnit": "1l",
+				"0.85": "£1.50"
+			},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [0.85, 0.85, 0.85, null, null, null],
+				"1": [0.85, 0.85, 0.85, null, null, null],
+				"2": [0.85, 0.85, 0.85, null, null, null],
+				"3": [0.85, 0.85, 0.85, null, null, null],
+				"4": [0.85, 0.85, 0.85, null, null, null],
+				"5": [0.85, 0.85, 0.85, null, null, null],
+				"6": [0.85, 0.85, 0.85, null, null, null]
+			},
+			"in_stock": true,
+			"bundle": false,
+			"url": "/p/iceland-scottish-semi-skimmed-milk-1-pint-568ml/61629.html",
+			"objectID": "61629"
+		},
+		{
+			"id": "69967",
+			"name": "Arla LactoFREE Semi Skimmed Milk Drink 1L",
+			"brand": "Arla",
+			"price": {
+				"GBP": 1.95
+			},
+			"priceInfo": {
+				"perUnit": "1l",
+				"1.95": "£1.95"
+			},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [1.95, 1.95, 1.95, 1.95, 1.95, 1.95],
+				"1": [1.95, 1.95, 1.95, 1.95, 1.95, 1.95],
+				"2": [1.95, 1.95, 1.95, 1.95, 1.95, 1.95],
+				"3": [1.95, 1.95, 1.95, 1.95, 1.95, 1.95],
+				"4": [1.95, 1.95, 1.95, 1.95, 1.95, 1.95],
+				"5": [1.95, 1.95, 1.95, 1.95, 1.95, 1.95],
+				"6": [1.95, 1.95, 1.95, 1.95, 1.95, 1.95]
+			},
+			"in_stock": true,
+			"bundle": false,
+			"url": "/p/arla-lactofree-semi-skimmed-milk-drink-1l/69967.html",
+			"objectID": "69967"
+		},
+		{
+			"id": "73227",
+			"name": "Arla BOB Skimmed Milk 2L Tastes like Semi Skimmed",
+			"brand": "Arla",
+			"price": {
+				"GBP": 2.5
+			},
+			"priceInfo": {
+				"perUnit": "1l",
+				"2.5": "£1.25"
+			},
+			"productPromotions": {
+				"nearPromos": [
+					{
+						"t": "BuyXForTotal",
+						"msg": "3 for £6.00",
+						"req": ["3"],
+						"multibuyUnitPrice": "2.00",
+						"unitPriceMsg": "£1.00/1l",
+						"ID": "13034",
+						"basedOnCustomerGroups": ["NotRapidDelivery"],
+						"startDate": "2026-11-11T00:00:00.000Z",
+						"endDate": "2030-01-01T00:00:00.000Z",
+						"rank": 10,
+						"creationDate": "2026-11-11T10:07:50.000Z"
+					},
+					{
+						"t": "BuyXForTotal",
+						"msg": "2 for £5.00",
+						"req": ["2"],
+						"multibuyUnitPrice": "2.50",
+						"unitPriceMsg": "£1.25/1l",
+						"ID": "12705",
+						"basedOnCustomerGroups": ["Rapid_Delivery"],
+						"creationDate": "2026-11-25T15:26:18.000Z"
+					}
+				]
+			},
+			"matrixPrices": {
+				"0": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+				"1": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+				"2": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+				"3": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+				"4": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+				"5": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5],
+				"6": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5]
+			},
+			"in_stock": true,
+			"bundle": false,
+			"url": "/p/arla-bob-skimmed-milk-2l-tastes-like-semi-skimmed/73227.html",
+			"objectID": "73227"
+		},
+		{
+			"id": "88032",
+			"name": "Arla LactoFREE Semi Skimmed Milk Drink 2L",
+			"brand": "Arla",
+			"price": {
+				"GBP": 2.5
+			},
+			"priceInfo": {
+				"perUnit": "1l",
+				"2.5": "£1.25"
+			},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [2.5, 2.5, 2.5, 2.5, null, 2.5],
+				"1": [2.5, 2.5, 2.5, 2.5, null, 2.5],
+				"2": [2.5, 2.5, 2.5, 2.5, null, 2.5],
+				"3": [2.5, 2.5, 2.5, 2.5, null, 2.5],
+				"4": [2.5, 2.5, 2.5, 2.5, null, 2.5],
+				"5": [2.5, 2.5, 2.5, 2.5, null, 2.5],
+				"6": [2.5, 2.5, 2.5, 2.5, null, 2.5]
+			},
+			"in_stock": true,
+			"bundle": false,
+			"url": "/p/arla-lactofree-semi-skimmed-milk-drink-2l/88032.html",
+			"objectID": "88032"
+		},
+		{
+			"id": "B60115",
+			"name": "Nescafe 300g Coffee & 2L Semi Skimmed Milk Combo Bundle",
+			"brand": null,
+			"price": {
+				"GBP": 7.75
+			},
+			"priceInfo": {},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [7.75, 7.75, null, 7.75, null, 7.75],
+				"1": [7.75, 7.75, null, 7.75, null, 7.75],
+				"2": [7.75, 7.75, null, 7.75, null, 7.75],
+				"3": [7.75, 7.75, null, 7.75, null, 7.75],
+				"4": [7.75, 7.75, null, 7.75, null, 7.75],
+				"5": [7.75, 7.75, null, 7.75, null, 7.75],
+				"6": [7.75, 7.75, null, 7.75, null, 7.75]
+			},
+			"in_stock": true,
+			"bundle": true,
+			"url": "/p/nescafe-300g-coffee-and-2l-semi-skimmed-milk-combo-bundle/B60115.html",
+			"objectID": "B60115"
+		},
+		{
+			"id": "B60116",
+			"name": "Yorkshire Tea 210pk Tea Bags and 2L Semi Skimmed Milk Combo Bundle",
+			"brand": null,
+			"price": {
+				"GBP": 7.7
+			},
+			"priceInfo": {},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [7.7, 7.7, null, 7.7, null, 7.7],
+				"1": [7.7, 7.7, null, 7.7, null, 7.7],
+				"2": [7.7, 7.7, null, 7.7, null, 7.7],
+				"3": [7.7, 7.7, null, 7.7, null, 7.7],
+				"4": [7.7, 7.7, null, 7.7, null, 7.7],
+				"5": [7.7, 7.7, null, 7.7, null, 7.7],
+				"6": [7.7, 7.7, null, 7.7, null, 7.7]
+			},
+			"in_stock": true,
+			"bundle": true,
+			"url": "/p/yorkshire-tea-210pk-tea-bags-and-2l-semi-skimmed-milk-combo-bundle/B60116.html",
+			"objectID": "B60116"
+		},
+		{
+			"id": "32024",
+			"name": "Dale Farm Fresh Semi-Skimmed Milk 3.52 Pints 2L",
+			"brand": "Dale Farm",
+			"price": {
+				"GBP": 1.7
+			},
+			"priceInfo": {
+				"perUnit": "1l",
+				"1.7": "£0.85"
+			},
+			"productPromotions": {
+				"nearPromos": [
+					{
+						"t": "BuyXForTotal",
+						"msg": "2 for £3.29",
+						"req": ["2"],
+						"multibuyUnitPrice": "1.65",
+						"unitPriceMsg": "£0.83/1l",
+						"ID": "35082",
+						"basedOnCustomerGroups": [
+							"WAL_customer_20261228_group_01",
+							"SCT_customer_20261223_group_01",
+							"SCT_customer_20261227_group_01",
+							"SCT_customer_20261226_group_01",
+							"SCT_customer_20261224_group_01",
+							"SCT_customer_20261229_group_01",
+							"ENG_customer_20261227_group_01",
+							"ENG_customer_20261222_group_01",
+							"SCT_customer_20261221_group_01",
+							"WALNoDate",
+							"ENG_customer_20261229_group_01",
+							"Store0",
+							"ENG_customer_20261221_group_01",
+							"WAL_customer_20261222_group_01",
+							"WAL_customer_20261229_group_01",
+							"ENG_customer_20261224_group_01",
+							"SCTNoDate",
+							"ENG_customer_20261223_group_01",
+							"ENGNoDate",
+							"WAL_customer_20261223_group_01",
+							"ENG_customer_20261226_group_01",
+							"WAL_customer_20261226_group_01",
+							"SCT_customer_20261228_group_01",
+							"WAL_customer_20261227_group_01",
+							"WAL_customer_20261224_group_01",
+							"SCT_customer_20261225_group_01",
+							"ENG_customer_20261225_group_01",
+							"WAL_customer_20261225_group_01",
+							"SCT_customer_20261222_group_01",
+							"WAL_customer_20261221_group_01",
+							"ENG_customer_20261228_group_01"
+						],
+						"endDate": "2027-03-15T00:00:00.000Z",
+						"creationDate": "2026-12-20T14:46:08.000Z"
+					}
+				]
+			},
+			"matrixPrices": {
+				"0": [1.7, null, null, null, 1.7, null],
+				"1": [1.7, null, null, null, 1.7, null],
+				"2": [1.7, null, null, null, 1.7, null],
+				"3": [1.7, null, null, null, 1.7, null],
+				"4": [1.7, null, null, null, 1.7, null],
+				"5": [1.7, null, null, null, 1.7, null],
+				"6": [1.7, null, null, null, 1.7, null]
+			},
+			"in_stock": true,
+			"bundle": false,
+			"url": "/p/dale-farm-fresh-semi-skimmed-milk-3.52-pints%2F2l/32024.html",
+			"objectID": "32024"
+		},
+		{
+			"id": "3538",
+			"name": "Dale Farm Fresh Semi-Skimmed Milk 5.28 Pints/3 Litre",
+			"brand": "Dale Farm",
+			"price": {
+				"GBP": 2.49
+			},
+			"priceInfo": {
+				"perUnit": "1l",
+				"2.49": "£0.83"
+			},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [2.49, null, null, null, 2.49, null],
+				"1": [2.49, null, null, null, 2.49, null],
+				"2": [2.49, null, null, null, 2.49, null],
+				"3": [2.49, null, null, null, 2.49, null],
+				"4": [2.49, null, null, null, 2.49, null],
+				"5": [2.49, null, null, null, 2.49, null],
+				"6": [2.49, null, null, null, 2.49, null]
+			},
+			"in_stock": true,
+			"bundle": false,
+			"url": "/p/dale-farm-fresh-semi-skimmed-milk-5.28-pints%2F3-litre/3538.html",
+			"objectID": "3538"
+		},
+		{
+			"id": "8172",
+			"name": "Dale Farm Fresh Semi-Skimmed Milk 1 Litre/ 1.76 Pints",
+			"brand": "Dale Farm",
+			"price": {
+				"GBP": 1.09
+			},
+			"priceInfo": {
+				"perUnit": "1l",
+				"1.09": "£1.09"
+			},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [1.09, null, null, null, 1.09, null],
+				"1": [1.09, null, null, null, 1.09, null],
+				"2": [1.09, null, null, null, 1.09, null],
+				"3": [1.09, null, null, null, 1.09, null],
+				"4": [1.09, null, null, null, 1.09, null],
+				"5": [1.09, null, null, null, 1.09, null],
+				"6": [1.09, null, null, null, 1.09, null]
+			},
+			"in_stock": true,
+			"bundle": false,
+			"url": "/p/dale-farm-fresh-semi-skimmed-milk-1-litre%2F-1.76-pints/8172.html",
+			"objectID": "8172"
+		},
+		{
+			"id": "30690",
+			"name": "Dale Farm Fresh Semi-Skimmed Milk 1 Pint/568ml",
+			"brand": "Dale Farm",
+			"price": {
+				"GBP": 0.9
+			},
+			"priceInfo": {
+				"perUnit": "1l",
+				"0.9": "£1.58"
+			},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [0.9, null, null, null, 0.9, null],
+				"1": [0.9, null, null, null, 0.9, null],
+				"2": [0.9, null, null, null, 0.9, null],
+				"3": [0.9, null, null, null, 0.9, null],
+				"4": [0.9, null, null, null, 0.9, null],
+				"5": [0.9, null, null, null, 0.9, null],
+				"6": [0.9, null, null, null, 0.9, null]
+			},
+			"in_stock": true,
+			"bundle": false,
+			"url": "/p/dale-farm-fresh-semi-skimmed-milk-1-pint%2F568ml/30690.html",
+			"objectID": "30690"
+		},
+		{
+			"id": "61630",
+			"name": "Iceland Scottish Semi-Skimmed Milk 6 Pints 3.408l",
+			"brand": "Iceland",
+			"price": null,
+			"priceInfo": {},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [null, null, null, null, null, null],
+				"1": [null, null, null, null, null, null],
+				"2": [null, null, null, null, null, null],
+				"3": [null, null, null, null, null, null],
+				"4": [null, null, null, null, null, null],
+				"5": [null, null, null, null, null, null],
+				"6": [null, null, null, null, null, null]
+			},
+			"in_stock": false,
+			"bundle": false,
+			"url": "/p/iceland-scottish-semi-skimmed-milk-6-pints-3.408l/61630.html",
+			"objectID": "61630"
+		},
+		{
+			"id": "22919",
+			"name": "Iceland British Semi Skimmed Milk 4 Pints 2.272L",
+			"brand": "Iceland",
+			"price": null,
+			"priceInfo": {},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [null, null, null, null, null, null],
+				"1": [null, null, null, null, null, null],
+				"2": [null, null, null, null, null, null],
+				"3": [null, null, null, null, null, null],
+				"4": [null, null, null, null, null, null],
+				"5": [null, null, null, null, null, null],
+				"6": [null, null, null, null, null, null]
+			},
+			"in_stock": false,
+			"bundle": false,
+			"url": "/p/iceland-british-semi-skimmed-milk-4-pints-2.272l/22919.html",
+			"objectID": "22919"
+		},
+		{
+			"id": "92808",
+			"name": "Freshways Semi-Skimmed Milk 1 Pint / 568ml",
+			"brand": "Freshways",
+			"price": null,
+			"priceInfo": {},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [null, null, null, null, null, null],
+				"1": [null, null, null, null, null, null],
+				"2": [null, null, null, null, null, null],
+				"3": [null, null, null, null, null, null],
+				"4": [null, null, null, null, null, null],
+				"5": [null, null, null, null, null, null],
+				"6": [null, null, null, null, null, null]
+			},
+			"in_stock": false,
+			"bundle": false,
+			"url": "/p/freshways-semi-skimmed-milk-1-pint-%2F-568ml/92808.html",
+			"objectID": "92808"
+		},
+		{
+			"id": "92802",
+			"name": "Freshways Semi-Skimmed Milk 3 Litres",
+			"brand": "Freshways",
+			"price": null,
+			"priceInfo": {},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [null, null, null, null, null, null],
+				"1": [null, null, null, null, null, null],
+				"2": [null, null, null, null, null, null],
+				"3": [null, null, null, null, null, null],
+				"4": [null, null, null, null, null, null],
+				"5": [null, null, null, null, null, null],
+				"6": [null, null, null, null, null, null]
+			},
+			"in_stock": false,
+			"bundle": false,
+			"url": "/p/freshways-semi-skimmed-milk-3-litres/92802.html",
+			"objectID": "92802"
+		},
+		{
+			"id": "92795",
+			"name": "Freshways Semi-Skimmed Milk 2 Litres",
+			"brand": "Freshways",
+			"price": null,
+			"priceInfo": {},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [null, null, null, null, null, null],
+				"1": [null, null, null, null, null, null],
+				"2": [null, null, null, null, null, null],
+				"3": [null, null, null, null, null, null],
+				"4": [null, null, null, null, null, null],
+				"5": [null, null, null, null, null, null],
+				"6": [null, null, null, null, null, null]
+			},
+			"in_stock": false,
+			"bundle": false,
+			"url": "/p/freshways-semi-skimmed-milk-2-litres/92795.html",
+			"objectID": "92795"
+		},
+		{
+			"id": "92792",
+			"name": "Freshways Semi-Skimmed Milk 1 Litre",
+			"brand": "Freshways",
+			"price": null,
+			"priceInfo": {},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [null, null, null, null, null, null],
+				"1": [null, null, null, null, null, null],
+				"2": [null, null, null, null, null, null],
+				"3": [null, null, null, null, null, null],
+				"4": [null, null, null, null, null, null],
+				"5": [null, null, null, null, null, null],
+				"6": [null, null, null, null, null, null]
+			},
+			"in_stock": false,
+			"bundle": false,
+			"url": "/p/freshways-semi-skimmed-milk-1-litre/92792.html",
+			"objectID": "92792"
+		},
+		{
+			"id": "61634",
+			"name": "Iceland Scottish Semi Skimmed Milk 2 Pints 1.136L",
+			"brand": "Iceland",
+			"price": null,
+			"priceInfo": {},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [null, null, null, null, null, null],
+				"1": [null, null, null, null, null, null],
+				"2": [null, null, null, null, null, null],
+				"3": [null, null, null, null, null, null],
+				"4": [null, null, null, null, null, null],
+				"5": [null, null, null, null, null, null],
+				"6": [null, null, null, null, null, null]
+			},
+			"in_stock": false,
+			"bundle": false,
+			"url": "/p/iceland-scottish-semi-skimmed-milk-2-pints-1.136l/61634.html",
+			"objectID": "61634"
+		},
+		{
+			"id": "61628",
+			"name": "Iceland Scottish Semi Skimmed Milk 4 Pints 2.272L",
+			"brand": "Iceland",
+			"price": null,
+			"priceInfo": {},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [null, null, null, null, null, null],
+				"1": [null, null, null, null, null, null],
+				"2": [null, null, null, null, null, null],
+				"3": [null, null, null, null, null, null],
+				"4": [null, null, null, null, null, null],
+				"5": [null, null, null, null, null, null],
+				"6": [null, null, null, null, null, null]
+			},
+			"in_stock": false,
+			"bundle": false,
+			"url": "/p/iceland-scottish-semi-skimmed-milk-4-pints-2.272l/61628.html",
+			"objectID": "61628"
+		},
+		{
+			"id": "23452",
+			"name": "Iceland British Semi Skimmed Milk 2 Pints 1.136L",
+			"brand": "Iceland",
+			"price": null,
+			"priceInfo": {},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [null, null, null, null, null, null],
+				"1": [null, null, null, null, null, null],
+				"2": [null, null, null, null, null, null],
+				"3": [null, null, null, null, null, null],
+				"4": [null, null, null, null, null, null],
+				"5": [null, null, null, null, null, null],
+				"6": [null, null, null, null, null, null]
+			},
+			"in_stock": false,
+			"bundle": false,
+			"url": "/p/iceland-british-semi-skimmed-milk-2-pints-1.136l/23452.html",
+			"objectID": "23452"
+		},
+		{
+			"id": "88806",
+			"name": "Lakeland Dairies Semi-Skimmed Milk 1LT",
+			"brand": null,
+			"price": null,
+			"priceInfo": {},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [null, null, null, null, null, null],
+				"1": [null, null, null, null, null, null],
+				"2": [null, null, null, null, null, null],
+				"3": [null, null, null, null, null, null],
+				"4": [null, null, null, null, null, null],
+				"5": [null, null, null, null, null, null],
+				"6": [null, null, null, null, null, null]
+			},
+			"in_stock": false,
+			"bundle": false,
+			"url": "/p/lakeland-dairies-semi-skimmed-milk-1lt/88806.html",
+			"objectID": "88806"
+		},
+		{
+			"id": "81739",
+			"name": "müller Semi Skimmed Milk 568ml",
+			"brand": null,
+			"price": null,
+			"priceInfo": {},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [null, null, null, null, null, null],
+				"1": [null, null, null, null, null, null],
+				"2": [null, null, null, null, null, null],
+				"3": [null, null, null, null, null, null],
+				"4": [null, null, null, null, null, null],
+				"5": [null, null, null, null, null, null],
+				"6": [null, null, null, null, null, null]
+			},
+			"in_stock": false,
+			"bundle": false,
+			"url": "/p/muller-semi-skimmed-milk-568ml/81739.html",
+			"objectID": "81739"
+		},
+		{
+			"id": "104235",
+			"name": "Cravendale Filtered Fresh Semi Skimmed Milk 2L Fresher for Longer",
+			"brand": null,
+			"price": null,
+			"priceInfo": {},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [null, null, null, null, null, null],
+				"1": [null, null, null, null, null, null],
+				"2": [null, null, null, null, null, null],
+				"3": [null, null, null, null, null, null],
+				"4": [null, null, null, null, null, null],
+				"5": [null, null, null, null, null, null],
+				"6": [null, null, null, null, null, null]
+			},
+			"in_stock": false,
+			"bundle": false,
+			"url": "/p/cravendale-filtered-fresh-semi-skimmed-milk-2l-fresher-for-longer/104235.html",
+			"objectID": "104235"
+		},
+		{
+			"id": "87093",
+			"name": "Yeo Valley Organic Semi-Skimmed Fresh Milk 2L",
+			"brand": "Yeo Valley",
+			"price": null,
+			"priceInfo": {},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [null, null, null, null, null, null],
+				"1": [null, null, null, null, null, null],
+				"2": [null, null, null, null, null, null],
+				"3": [null, null, null, null, null, null],
+				"4": [null, null, null, null, null, null],
+				"5": [null, null, null, null, null, null],
+				"6": [null, null, null, null, null, null]
+			},
+			"in_stock": false,
+			"bundle": false,
+			"url": "/p/yeo-valley-organic-semi-skimmed-fresh-milk-2l/87093.html",
+			"objectID": "87093"
+		},
+		{
+			"id": "87187",
+			"name": "Müller Milk Semi-Skimmed 2 Pints 1.136 Litres",
+			"brand": null,
+			"price": null,
+			"priceInfo": {},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [null, null, null, null, null, null],
+				"1": [null, null, null, null, null, null],
+				"2": [null, null, null, null, null, null],
+				"3": [null, null, null, null, null, null],
+				"4": [null, null, null, null, null, null],
+				"5": [null, null, null, null, null, null],
+				"6": [null, null, null, null, null, null]
+			},
+			"in_stock": false,
+			"bundle": false,
+			"url": "/p/muller-milk-semi-skimmed-2-pints-1.136-litres/87187.html",
+			"objectID": "87187"
+		},
+		{
+			"id": "87186",
+			"name": "Müller Milk Semi-Skimmed 4 Pints/2.272 Litres",
+			"brand": null,
+			"price": null,
+			"priceInfo": {},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [null, null, null, null, null, null],
+				"1": [null, null, null, null, null, null],
+				"2": [null, null, null, null, null, null],
+				"3": [null, null, null, null, null, null],
+				"4": [null, null, null, null, null, null],
+				"5": [null, null, null, null, null, null],
+				"6": [null, null, null, null, null, null]
+			},
+			"in_stock": false,
+			"bundle": false,
+			"url": "/p/muller-milk-semi-skimmed-4-pints%2F2.272-litres/87186.html",
+			"objectID": "87186"
+		},
+		{
+			"id": "87185",
+			"name": "Müller Milk Semi-Skimmed 6 Pints/3.408 Litres",
+			"brand": null,
+			"price": null,
+			"priceInfo": {},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [null, null, null, null, null, null],
+				"1": [null, null, null, null, null, null],
+				"2": [null, null, null, null, null, null],
+				"3": [null, null, null, null, null, null],
+				"4": [null, null, null, null, null, null],
+				"5": [null, null, null, null, null, null],
+				"6": [null, null, null, null, null, null]
+			},
+			"in_stock": false,
+			"bundle": false,
+			"url": "/p/muller-milk-semi-skimmed-6-pints%2F3.408-litres/87185.html",
+			"objectID": "87185"
+		},
+		{
+			"id": "83757",
+			"name": "Candia Semi Skimmed Long Life Milk",
+			"brand": null,
+			"price": null,
+			"priceInfo": {},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [null, null, null, null, null, null],
+				"1": [null, null, null, null, null, null],
+				"2": [null, null, null, null, null, null],
+				"3": [null, null, null, null, null, null],
+				"4": [null, null, null, null, null, null],
+				"5": [null, null, null, null, null, null],
+				"6": [null, null, null, null, null, null]
+			},
+			"in_stock": false,
+			"bundle": false,
+			"url": "/p/candia-semi-skimmed-long-life-milk/83757.html",
+			"objectID": "83757"
+		},
+		{
+			"id": "71155",
+			"name": "Delamere Dairy Semi-Skimmed Fresh Pasteurised Goats Milk 1Litre",
+			"brand": null,
+			"price": null,
+			"priceInfo": {},
+			"productPromotions": {
+				"nearPromos": []
+			},
+			"matrixPrices": {
+				"0": [null, null, null, null, null, null],
+				"1": [null, null, null, null, null, null],
+				"2": [null, null, null, null, null, null],
+				"3": [null, null, null, null, null, null],
+				"4": [null, null, null, null, null, null],
+				"5": [null, null, null, null, null, null],
+				"6": [null, null, null, null, null, null]
+			},
+			"in_stock": false,
+			"bundle": false,
+			"url": "/p/delamere-dairy-semi-skimmed-fresh-pasteurised-goats-milk-1litre/71155.html",
+			"objectID": "71155"
+		}
+	],
+	"nbHits": 38,
+	"page": 0,
+	"nbPages": 1,
+	"hitsPerPage": 40,
+	"exhaustiveNbHits": true,
+	"exhaustiveTypo": true,
+	"exhaustive": {
+		"nbHits": true,
+		"typo": true
+	},
+	"query": "semi skimmed milk",
+	"queryAfterRemoval": "semi skimmed milk",
+	"params": "query=semi%20skimmed%20milk&hitsPerPage=40&analyticsTags=%5B%22ext-alg%23query-category%3Aquery-matched%22%2C%22ext-alg%23auto-filter%3Ahas-boosts%22%2C%22ext-alg%23auto-filter%3Aenabled%22%5D&optionalFilters=%5B%22buyingGroup%3AMilk%22%2C%22buyingSubGroup1%3ASemi+Skimmed%22%5D&optionalFilters=%5B%22isAddToCartDisabled%3A-true%22%5D&optionalFilters=%5B%22isAddToCartDisabled%3A-true%22%5D",
+	"queryID": "aab0f990dd1a3ad4d64b048d0db455b1",
+	"_automaticInsights": true,
+	"renderingContent": {
+		"facetOrdering": {
+			"facets": {
+				"order": [
+					"brand",
+					"buyingSubGroup2",
+					"priceRange",
+					"primary_category_id",
+					"categoryPageId",
+					"__primary_category.1",
+					"buyingGroup",
+					"filterBrand",
+					"filterLitre",
+					"filterPackSize",
+					"filterServing",
+					"filterType",
+					"filterWeight",
+					"filterSize",
+					"manufacturerName",
+					"country",
+					"manufacturerSKU",
+					"buyingSubGroup1"
+				]
+			},
+			"values": {
+				"__primary_category.1": {
+					"sortRemainingBy": "count"
+				},
+				"brand": {
+					"sortRemainingBy": "alpha"
+				},
+				"buyingGroup": {
+					"sortRemainingBy": "count"
+				},
+				"buyingSubGroup1": {
+					"sortRemainingBy": "count"
+				},
+				"buyingSubGroup2": {
+					"sortRemainingBy": "count"
+				},
+				"categoryPageId": {
+					"sortRemainingBy": "count"
+				},
+				"country": {
+					"sortRemainingBy": "alpha"
+				},
+				"filterBrand": {
+					"sortRemainingBy": "alpha"
+				},
+				"filterLitre": {
+					"sortRemainingBy": "alpha"
+				},
+				"filterPackSize": {
+					"sortRemainingBy": "alpha"
+				},
+				"filterServing": {
+					"sortRemainingBy": "alpha"
+				},
+				"filterSize": {
+					"sortRemainingBy": "alpha"
+				},
+				"filterType": {
+					"sortRemainingBy": "alpha"
+				},
+				"filterWeight": {
+					"sortRemainingBy": "alpha"
+				},
+				"manufacturerName": {
+					"sortRemainingBy": "alpha"
+				},
+				"manufacturerSKU": {
+					"sortRemainingBy": "alpha"
+				},
+				"priceRange": {
+					"sortRemainingBy": "count"
+				},
+				"primary_category_id": {
+					"sortRemainingBy": "count"
+				}
+			}
+		}
+	},
+	"extensions": {
+		"queryCategorization": {
+			"autofiltering": {
+				"enabled": true,
+				"maxDepth": 5,
+				"facetFilters": [],
+				"optionalFilters": ["buyingGroup:Milk", "buyingSubGroup1:Semi Skimmed"]
+			},
+			"count": 9744,
+			"normalizedQuery": "semi skimmed milk"
+		}
+	},
+	"processingTimeMS": 4,
+	"processingTimingsMS": {
+		"_request": {
+			"queue": 2,
+			"roundTrip": 45
+		},
+		"afterFetch": {
+			"format": {
+				"total": 5
+			}
+		},
+		"extensions": 1,
+		"total": 4
+	},
+	"serverTimeMS": 12
+}

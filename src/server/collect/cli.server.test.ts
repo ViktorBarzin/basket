@@ -59,6 +59,11 @@ beforeAll(async () => {
 		join(root, "asda-algolia", "fixtures", "search.json"),
 		'{"pence":125}',
 	);
+	await mkdir(join(root, "iceland-algolia", "fixtures"), { recursive: true });
+	await writeFile(
+		join(root, "iceland-algolia", "fixtures", "claude-haiku.json"),
+		'{"pence":175}',
+	);
 	if (!testAdminUrl) return;
 	database = await seededTestDatabase("cli_test");
 });
@@ -125,6 +130,49 @@ describe.skipIf(!testAdminUrl)("runCli", () => {
 			requestsByStatus: { "403": 1 },
 		});
 		expect(lines[0]).toContain('"stopReason":"http_403"');
+	});
+
+	test("--fixtures answers Claude calls from the adapter's saved answer, with no call to claude-agent-service", async () => {
+		const asksClaude = fakeAdapter("iceland-algolia", async function* (ctx) {
+			const { pence } = await ctx.claude.completeJson({
+				model: "haiku",
+				system: "",
+				user: "",
+				schema: z.object({ pence: z.number() }),
+			});
+			yield chainPrice("cli-claude-1", pence);
+		});
+		const { runs } = await runCli(
+			{ sources: ["iceland-algolia"], fixtures: true, date: "2026-12-20" },
+			{
+				db: database.db,
+				routes: noRoutes,
+				adapters: [asksClaude],
+				fixturesRoot: root,
+				print: () => {},
+			},
+		);
+		expect(runs[0]).toMatchObject({ outcome: "ok", pricesSeen: 1 });
+	});
+
+	test("--fixtures with no --date collects the adapter's fixtureDate", async () => {
+		const dated = {
+			...fakeAdapter("glovo-billa", async function* () {
+				yield chainPrice("cli-dated-1", 300);
+			}),
+			fixtureDate: "2026-12-20",
+		};
+		const { runs } = await runCli(
+			{ sources: ["glovo-billa"], fixtures: true },
+			{
+				db: database.db,
+				routes: noRoutes,
+				adapters: [dated],
+				fixturesRoot: root,
+				print: () => {},
+			},
+		);
+		expect(runs[0]).toMatchObject({ outcome: "ok", forDate: "2026-12-20" });
 	});
 
 	test("an unknown slug is a usage error", async () => {

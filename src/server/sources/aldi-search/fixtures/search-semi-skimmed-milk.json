@@ -1,0 +1,4851 @@
+{
+	"meta": {
+		"spellingSuggestion": null,
+		"pinned": [],
+		"keywordRedirect": null,
+		"pagination": { "offset": 0, "limit": 60, "totalCount": 90 },
+		"debug": null,
+		"facets": [
+			{
+				"name": "category-tree",
+				"localizedName": "Category",
+				"docCount": 97,
+				"activeValue": [],
+				"config": {
+					"parameterName": "categoryTree",
+					"type": "value",
+					"isMultiValue": true,
+					"componentName": "category-tree",
+					"component": {
+						"name": "categoryTree",
+						"valueActive": null,
+						"valueInactive": null
+					}
+				},
+				"stats": null,
+				"values": [
+					{
+						"key": "1588161416584096",
+						"docCount": 2,
+						"label": "SpecialBuys",
+						"isSelected": false,
+						"thumbnail": null,
+						"children": [
+							{
+								"key": "1588161416584104",
+								"docCount": 1,
+								"label": "Home",
+								"isSelected": false,
+								"thumbnail": null,
+								"children": []
+							},
+							{
+								"key": "1588161416584105",
+								"docCount": 1,
+								"label": "Kitchen",
+								"isSelected": false,
+								"thumbnail": null,
+								"children": []
+							},
+							{
+								"key": "1588161417846415002",
+								"docCount": 1,
+								"label": "Gifts for Kids",
+								"isSelected": false,
+								"thumbnail": null,
+								"children": []
+							}
+						]
+					},
+					{
+						"key": "1588161416978053",
+						"docCount": 46,
+						"label": "Food Cupboard",
+						"isSelected": false,
+						"thumbnail": null,
+						"children": [
+							{
+								"key": "1588161416978053001",
+								"docCount": 13,
+								"label": "Biscuits & Crackers",
+								"isSelected": false,
+								"thumbnail": null,
+								"children": []
+							},
+							{
+								"key": "1588161416978053002",
+								"docCount": 2,
+								"label": "Cereals & Snack Bars",
+								"isSelected": false,
+								"thumbnail": null,
+								"children": []
+							},
+							{
+								"key": "1588161416978053003",
+								"docCount": 26,
+								"label": "Chocolate & Sweets",
+								"isSelected": false,
+								"thumbnail": null,
+								"children": []
+							},
+							{
+								"key": "1588161416978053005",
+								"docCount": 2,
+								"label": "Desserts",
+								"isSelected": false,
+								"thumbnail": null,
+								"children": []
+							},
+							{
+								"key": "1588161416978053011",
+								"docCount": 2,
+								"label": "Sugar & Home Baking",
+								"isSelected": false,
+								"thumbnail": null,
+								"children": []
+							},
+							{
+								"key": "1588161416978053012",
+								"docCount": 2,
+								"label": "Tins, Cans & Packets",
+								"isSelected": false,
+								"thumbnail": null,
+								"children": []
+							}
+						]
+					},
+					{
+						"key": "1588161416978051",
+						"docCount": 34,
+						"label": "Chilled Food",
+						"isSelected": false,
+						"thumbnail": null,
+						"children": [
+							{
+								"key": "1588161416978051001",
+								"docCount": 31,
+								"label": "Milk",
+								"isSelected": false,
+								"thumbnail": null,
+								"children": []
+							},
+							{
+								"key": "1588161416978051002",
+								"docCount": 2,
+								"label": "Dairy",
+								"isSelected": false,
+								"thumbnail": null,
+								"children": []
+							},
+							{
+								"key": "1588161416978051006",
+								"docCount": 1,
+								"label": "Chilled Desserts",
+								"isSelected": false,
+								"thumbnail": null,
+								"children": []
+							},
+							{
+								"key": "1588161416978051008",
+								"docCount": 2,
+								"label": "Pizza, Pasta & Garlic Bread",
+								"isSelected": false,
+								"thumbnail": null,
+								"children": []
+							}
+						]
+					},
+					{
+						"key": "1588161416978049",
+						"docCount": 1,
+						"label": "Bakery",
+						"isSelected": false,
+						"thumbnail": null,
+						"children": [
+							{
+								"key": "1588161416978049005",
+								"docCount": 1,
+								"label": "Breakfast Pastries",
+								"isSelected": false,
+								"thumbnail": null,
+								"children": []
+							}
+						]
+					},
+					{
+						"key": "1588161416978058",
+						"docCount": 2,
+						"label": "Health & Beauty",
+						"isSelected": false,
+						"thumbnail": null,
+						"children": [
+							{
+								"key": "1588161416978058001",
+								"docCount": 2,
+								"label": "Bath, Shower & Soap",
+								"isSelected": false,
+								"thumbnail": null,
+								"children": []
+							}
+						]
+					},
+					{
+						"key": "1588161416978057",
+						"docCount": 1,
+						"label": "Baby & Toddler",
+						"isSelected": false,
+						"thumbnail": null,
+						"children": [
+							{
+								"key": "1588161416978057003",
+								"docCount": 1,
+								"label": "Baby Formula",
+								"isSelected": false,
+								"thumbnail": null,
+								"children": []
+							}
+						]
+					},
+					{
+						"key": "1588161421881163",
+						"docCount": 4,
+						"label": "Vegetarian & Plant Based",
+						"isSelected": false,
+						"thumbnail": null,
+						"children": [
+							{
+								"key": "1588161421881163001",
+								"docCount": 4,
+								"label": "Plant Based Drinks",
+								"isSelected": false,
+								"thumbnail": null,
+								"children": []
+							}
+						]
+					},
+					{
+						"key": "1588161424510127",
+						"docCount": 3,
+						"label": "Higher Protein Food & Drink",
+						"isSelected": false,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "1588161430418388",
+						"docCount": 2,
+						"label": "Price Drops",
+						"isSelected": false,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "1588161431580089",
+						"docCount": 2,
+						"label": "Specially Selected",
+						"isSelected": false,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "1588161427774126",
+						"docCount": 5,
+						"label": "Christmas & New Year",
+						"isSelected": false,
+						"thumbnail": null,
+						"children": [
+							{
+								"key": "1588161427774133",
+								"docCount": 5,
+								"label": "Desserts & Sweet Treats",
+								"isSelected": false,
+								"thumbnail": null,
+								"children": []
+							},
+							{
+								"key": "1588161427774139",
+								"docCount": 1,
+								"label": "Vegetarian",
+								"isSelected": false,
+								"thumbnail": null,
+								"children": []
+							}
+						]
+					}
+				]
+			},
+			{
+				"name": "theme",
+				"localizedName": "Theme",
+				"docCount": 97,
+				"activeValue": [],
+				"config": {
+					"parameterName": "theme",
+					"type": "value",
+					"isMultiValue": true,
+					"componentName": "multi-select",
+					"component": {
+						"name": "multiSelect",
+						"valueActive": null,
+						"valueInactive": null
+					}
+				},
+				"stats": null,
+				"values": [
+					{
+						"key": "Gifts for Them",
+						"docCount": 1,
+						"label": "Gifts for Them",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "Kitchen",
+						"docCount": 1,
+						"label": "Kitchen",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					}
+				]
+			},
+			{
+				"name": "brand-name",
+				"localizedName": "Brand",
+				"docCount": 97,
+				"activeValue": [],
+				"config": {
+					"parameterName": "brandName",
+					"type": "value",
+					"isMultiValue": true,
+					"componentName": "multi-select",
+					"component": {
+						"name": "multiSelect",
+						"valueActive": null,
+						"valueInactive": null
+					}
+				},
+				"stats": null,
+				"values": [
+					{
+						"key": "COWBELLE",
+						"docCount": 25,
+						"label": "COWBELLE",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "BELMONT",
+						"docCount": 11,
+						"label": "BELMONT",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "DAIRYFINE",
+						"docCount": 10,
+						"label": "DAIRYFINE",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "ACTILEAF",
+						"docCount": 4,
+						"label": "ACTILEAF",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "CHOCEUR",
+						"docCount": 4,
+						"label": "CHOCEUR",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "EVERYDAY ESSENTIALS",
+						"docCount": 3,
+						"label": "EVERYDAY ESSENTIALS",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "MOSER ROTH",
+						"docCount": 3,
+						"label": "MOSER ROTH",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "PERFECT CHRISTMAS",
+						"docCount": 3,
+						"label": "PERFECT CHRISTMAS",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "SPECIALLY SELECTED",
+						"docCount": 3,
+						"label": "SPECIALLY SELECTED",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "ASIA GREEN GARDEN",
+						"docCount": 2,
+						"label": "ASIA GREEN GARDEN",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "CADBURY",
+						"docCount": 2,
+						"label": "CADBURY",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "DESSERT MENU",
+						"docCount": 2,
+						"label": "DESSERT MENU",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "HARVEST MORN",
+						"docCount": 2,
+						"label": "HARVEST MORN",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "LACURA",
+						"docCount": 2,
+						"label": "LACURA",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "MCVITIE'S",
+						"docCount": 2,
+						"label": "MCVITIE'S",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "THE PANTRY",
+						"docCount": 2,
+						"label": "THE PANTRY",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "AMBIANO",
+						"docCount": 1,
+						"label": "AMBIANO",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "BON APPETIT",
+						"docCount": 1,
+						"label": "BON APPETIT",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "DOMINION",
+						"docCount": 1,
+						"label": "DOMINION",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "KIT KAT",
+						"docCount": 1,
+						"label": "KIT KAT",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "LICENSED",
+						"docCount": 1,
+						"label": "LICENSED",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "MAMIA",
+						"docCount": 1,
+						"label": "MAMIA",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "NESTL\u00c9",
+						"docCount": 1,
+						"label": "NESTL\u00c9",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "SAVOUR BAKES",
+						"docCount": 1,
+						"label": "SAVOUR BAKES",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "SWIZZELS",
+						"docCount": 1,
+						"label": "SWIZZELS",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					},
+					{
+						"key": "WINTERTRAUM",
+						"docCount": 1,
+						"label": "WINTERTRAUM",
+						"isSelected": null,
+						"thumbnail": null,
+						"children": []
+					}
+				]
+			}
+		],
+		"sort": [
+			{
+				"parameterName": "sort",
+				"parameterValue": "relevance",
+				"localizedName": "Relevance",
+				"isActive": true
+			},
+			{
+				"parameterName": "sort",
+				"parameterValue": "name_asc",
+				"localizedName": "Name (A to Z)",
+				"isActive": false
+			},
+			{
+				"parameterName": "sort",
+				"parameterValue": "name_desc",
+				"localizedName": "Name (Z to A)",
+				"isActive": false
+			},
+			{
+				"parameterName": "sort",
+				"parameterValue": "price_asc",
+				"localizedName": "Price (Low to High)",
+				"isActive": false
+			},
+			{
+				"parameterName": "sort",
+				"parameterValue": "price_desc",
+				"localizedName": "Price (High to Low)",
+				"isActive": false
+			}
+		]
+	},
+	"data": [
+		{
+			"sku": "000000000000416563",
+			"name": "UHT Semi Skimmed Milk",
+			"brandName": "COWBELLE",
+			"urlSlugText": "cowbelle-uht-semi-skimmed-milk",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "1 l",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000416563A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 95,
+				"amountRelevant": 95,
+				"amountRelevantDisplay": "\u00a30.95",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 95,
+				"comparisonDisplay": "\u00a30.95\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/ac801d8b-1277-411d-9f97-f13a805607a6\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000534181",
+			"name": "Semi Skimmed UHT Milk",
+			"brandName": "EVERYDAY ESSENTIALS",
+			"urlSlugText": "everyday-essentials-semi-skimmed-uht-milk",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "1 l",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000534181A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 65,
+				"amountRelevant": 65,
+				"amountRelevantDisplay": "\u00a30.65",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 65,
+				"comparisonDisplay": "\u00a30.65\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/e33e4d8f-4e38-4223-b7ee-a8a6f539d740\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000416713",
+			"name": "Semi Skimmed Milk 1.7% Fat",
+			"brandName": "COWBELLE",
+			"urlSlugText": "cowbelle-semi-skimmed-milk-1-7-fat",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "3.408 l",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000416713A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 240,
+				"amountRelevant": 240,
+				"amountRelevantDisplay": "\u00a32.40",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 70,
+				"comparisonDisplay": "\u00a30.70\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/fa1bf699-a7a0-40fe-9362-1ce0e46f7434\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000416770",
+			"name": "Semi Skimmed Milk 1.7% Fat",
+			"brandName": "COWBELLE",
+			"urlSlugText": "cowbelle-semi-skimmed-milk-1-7-fat",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "2.272 l",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000416770A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 175,
+				"amountRelevant": 175,
+				"amountRelevantDisplay": "\u00a31.75",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 77,
+				"comparisonDisplay": "\u00a30.77\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/c8b92940-471c-4eff-934e-2776c1b922fb\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000417584",
+			"name": "Filtered British Semi Skimmed Milk",
+			"brandName": "COWBELLE",
+			"urlSlugText": "cowbelle-filtered-british-semi-skimmed-milk",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "2 l",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000417584A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 179,
+				"amountRelevant": 179,
+				"amountRelevantDisplay": "\u00a31.79",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 90,
+				"comparisonDisplay": "\u00a30.90\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/fb259109-9f17-403f-83f8-15a183c4cba5\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000423466",
+			"name": "Organic Semi Skimmed Milk 1.7% Fat",
+			"brandName": "COWBELLE",
+			"urlSlugText": "cowbelle-organic-semi-skimmed-milk-1-7-fat",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "2.272 l",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000423466A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 209,
+				"amountRelevant": 209,
+				"amountRelevantDisplay": "\u00a32.09",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 92,
+				"comparisonDisplay": "\u00a30.92\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/126b843a-42b1-4eff-bb02-704aa64bf8f7\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000416712001",
+			"name": "British Semi Skimmed Milk 1.8% Fat",
+			"brandName": "COWBELLE",
+			"urlSlugText": "cowbelle-british-semi-skimmed-milk-1-8-fat",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "1.136 l",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000416712",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 125,
+				"amountRelevant": 125,
+				"amountRelevantDisplay": "\u00a31.25",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 110,
+				"comparisonDisplay": "\u00a31.10\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/9a57a9f5-2556-40f5-9582-9a78ab3cf989\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000423455",
+			"name": "Lactose Free Semi-skimmed Milk Drink 1 Litre",
+			"brandName": "COWBELLE",
+			"urlSlugText": "cowbelle-lactose-free-semi-skimmed-milk-drink-1-litre",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "1 l",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000423455A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 99,
+				"amountRelevant": 99,
+				"amountRelevantDisplay": "\u00a30.99",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 99,
+				"comparisonDisplay": "\u00a30.99\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/db4653ce-470f-4f53-a8f0-b0ff30ed1dd6\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000534177",
+			"name": "Skimmed UHT Milk",
+			"brandName": "EVERYDAY ESSENTIALS",
+			"urlSlugText": "everyday-essentials-skimmed-uht-milk",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "1 l",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000534177A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 65,
+				"amountRelevant": 65,
+				"amountRelevantDisplay": "\u00a30.65",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 65,
+				"comparisonDisplay": "\u00a30.65\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/6f4fc30b-72c1-4160-b1b1-5d812006cb5d\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000416564",
+			"name": "UHT Red Skimmed Milk",
+			"brandName": "COWBELLE",
+			"urlSlugText": "cowbelle-uht-red-skimmed-milk",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "1 l",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000416564A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 95,
+				"amountRelevant": 95,
+				"amountRelevantDisplay": "\u00a30.95",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 95,
+				"comparisonDisplay": "\u00a30.95\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/d5a9ef42-80e2-4dce-a6f2-759326efd0b7\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000416864",
+			"name": "Skimmed Milk <0.5% Fat",
+			"brandName": "COWBELLE",
+			"urlSlugText": "cowbelle-skimmed-milk-0-5-fat",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "2.272 l",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000416864A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 175,
+				"amountRelevant": 175,
+				"amountRelevantDisplay": "\u00a31.75",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 77,
+				"comparisonDisplay": "\u00a30.77\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/0fdfa0f4-3845-46af-94f6-9dc8bf11d285\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000416711001",
+			"name": "British Skimmed Milk <0.5% Fat",
+			"brandName": "COWBELLE",
+			"urlSlugText": "cowbelle-british-skimmed-milk-0-5-fat",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "1.136 l",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000416711",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 125,
+				"amountRelevant": 125,
+				"amountRelevantDisplay": "\u00a31.25",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 110,
+				"comparisonDisplay": "\u00a31.10\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/59e79f74-c86d-465f-b1ea-58b5554bba64\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000467832",
+			"name": "Milk Chocolate Malted Milk Biscuits",
+			"brandName": "BELMONT",
+			"urlSlugText": "belmont-milk-chocolate-malted-milk-biscuits",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "250 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000467832A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "g",
+			"price": {
+				"amount": 129,
+				"amountRelevant": 129,
+				"amountRelevantDisplay": "\u00a31.29",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 52,
+				"comparisonDisplay": "\u00a30.52\/100 G",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053001",
+					"name": "Biscuits & Crackers",
+					"urlSlugText": "food-cupboard\/biscuits-crackers"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/5bbdd2b1-f87e-4c8b-aa8b-d27407c5224d\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000335591",
+			"name": "Evaporated Milk",
+			"brandName": "DESSERT MENU",
+			"urlSlugText": "dessert-menu-evaporated-milk",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "410 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000335591A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 49,
+				"amountRelevant": 49,
+				"amountRelevantDisplay": "\u00a30.49",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 120,
+				"comparisonDisplay": "\u00a31.20\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053005",
+					"name": "Desserts",
+					"urlSlugText": "food-cupboard\/desserts"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/b37d6374-3e77-47e7-b1ee-373dab35162f\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000754027001",
+			"name": "Kettle\/Milk Frother",
+			"brandName": "AMBIANO",
+			"urlSlugText": "ambiano-kettle-milk-frother",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "1 Each",
+			"energyClass": null,
+			"onSaleDateDisplay": "While Stock Lasts",
+			"onSaleDate": "2026-12-03",
+			"isAbstract": false,
+			"abstractSku": "000000000000754027",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "ea",
+			"price": {
+				"amount": 1299,
+				"amountRelevant": 1299,
+				"amountRelevantDisplay": "\u00a312.99",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 1299,
+				"comparisonDisplay": "\u00a312.99\/1 Each",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416584096",
+					"name": "SpecialBuys",
+					"urlSlugText": "specialbuys"
+				},
+				{
+					"id": "1588161416584105",
+					"name": "Kitchen",
+					"urlSlugText": "specialbuys\/kitchen"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/aa9be37f-dc44-4205-81d4-915cf88c28bb\/{slug}",
+					"maxWidth": 2400,
+					"maxHeight": 3000,
+					"mimeType": "image\/*",
+					"assetType": "GR01",
+					"alt": null,
+					"displayName": null
+				},
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/da6c734c-4dad-4b57-8bb7-76dcb1a83eb9\/{slug}",
+					"maxWidth": 2400,
+					"maxHeight": 3000,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000307869",
+			"name": "Craze Milk Chocolate",
+			"brandName": "HARVEST MORN",
+			"urlSlugText": "harvest-morn-craze-milk-chocolate",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "",
+			"weightType": "0",
+			"sellingSize": "375 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000307869A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "g",
+			"price": {
+				"amount": 95,
+				"amountRelevant": 95,
+				"amountRelevantDisplay": "\u00a30.95",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 25,
+				"comparisonDisplay": "\u00a30.25\/100 G",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053002",
+					"name": "Cereals & Snack Bars",
+					"urlSlugText": "food-cupboard\/cereals-snack-bars"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/521be233-acfa-4008-9bce-4f826e472dcd\/{slug}",
+					"maxWidth": 1000,
+					"maxHeight": 1000,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000381903",
+			"name": "Milk Chocolate Digestives",
+			"brandName": "BELMONT",
+			"urlSlugText": "belmont-milk-chocolate-digestives",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "300 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000381903A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 99,
+				"amountRelevant": 99,
+				"amountRelevantDisplay": "\u00a30.99",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 330,
+				"comparisonDisplay": "\u00a33.30\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053001",
+					"name": "Biscuits & Crackers",
+					"urlSlugText": "food-cupboard\/biscuits-crackers"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/89550a58-5aa8-4686-96f0-3b0c6ffff8ec\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000383319",
+			"name": "Malted Milk Biscuits",
+			"brandName": "BELMONT",
+			"urlSlugText": "belmont-malted-milk-biscuits",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "200 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000383319A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 49,
+				"amountRelevant": 49,
+				"amountRelevantDisplay": "\u00a30.49",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 245,
+				"comparisonDisplay": "\u00a32.45\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053001",
+					"name": "Biscuits & Crackers",
+					"urlSlugText": "food-cupboard\/biscuits-crackers"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/50980bfc-dd79-40ed-b355-d8d1ddbb0ea2\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000386061",
+			"name": "Milk Chocolate Takeaway",
+			"brandName": "BELMONT",
+			"urlSlugText": "belmont-milk-chocolate-takeaway",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "135 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000386061A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 99,
+				"amountRelevant": 99,
+				"amountRelevantDisplay": "\u00a30.99",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 733,
+				"comparisonDisplay": "\u00a37.33\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053001",
+					"name": "Biscuits & Crackers",
+					"urlSlugText": "food-cupboard\/biscuits-crackers"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/a1294cad-3eb8-45df-bafc-f9e3bc1e290e\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000422329",
+			"name": "Lactose Free Milk",
+			"brandName": "COWBELLE",
+			"urlSlugText": "cowbelle-lactose-free-milk",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "1 l",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000422329A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 99,
+				"amountRelevant": 99,
+				"amountRelevantDisplay": "\u00a30.99",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 99,
+				"comparisonDisplay": "\u00a30.99\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/5dc3c25a-94e0-4447-8696-6a7c174f3757\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000605077",
+			"name": "Sweetened Condensed Milk",
+			"brandName": "DESSERT MENU",
+			"urlSlugText": "dessert-menu-sweetened-condensed-milk",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "397 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000605077A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 89,
+				"amountRelevant": 89,
+				"amountRelevantDisplay": "\u00a30.89",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 224,
+				"comparisonDisplay": "\u00a32.24\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053005",
+					"name": "Desserts",
+					"urlSlugText": "food-cupboard\/desserts"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/60b3b3da-29dc-448d-8d47-121ce3912b79\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000297424003",
+			"name": "Milk Almond Chocolate",
+			"brandName": "CHOCEUR",
+			"urlSlugText": "choceur-milk-almond-chocolate",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "200 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000297424",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 225,
+				"amountRelevant": 225,
+				"amountRelevantDisplay": "\u00a32.25",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 1125,
+				"comparisonDisplay": "\u00a311.25\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053003",
+					"name": "Chocolate & Sweets",
+					"urlSlugText": "food-cupboard\/chocolate-sweets"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/660be3d3-56fc-4c0d-b03b-97d40d77e06a\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000307934001",
+			"name": "Dairyfine Milk Chocolate",
+			"brandName": "DAIRYFINE",
+			"urlSlugText": "dairyfine-dairyfine-milk-chocolate",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "200 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000307934",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 175,
+				"amountRelevant": 175,
+				"amountRelevantDisplay": "\u00a31.75",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 875,
+				"comparisonDisplay": "\u00a38.75\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053003",
+					"name": "Chocolate & Sweets",
+					"urlSlugText": "food-cupboard\/chocolate-sweets"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/63820525-b157-4bee-8272-8e2391e0c0ca\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000383282001",
+			"name": "Milk Chocolate Chips",
+			"brandName": "THE PANTRY",
+			"urlSlugText": "the-pantry-milk-chocolate-chips",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "100 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000383282",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 119,
+				"amountRelevant": 119,
+				"amountRelevantDisplay": "\u00a31.19",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 1190,
+				"comparisonDisplay": "\u00a311.90\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053011",
+					"name": "Sugar & Home Baking",
+					"urlSlugText": "food-cupboard\/sugar-home-baking"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/79e9f4b9-0199-4517-b5f5-bf5a1366df08\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000399529003",
+			"name": "Milk Chocolate 100g",
+			"brandName": "EVERYDAY ESSENTIALS",
+			"urlSlugText": "everyday-essentials-milk-chocolate-100g",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "100 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000399529",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 59,
+				"amountRelevant": 59,
+				"amountRelevantDisplay": "\u00a30.59",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 590,
+				"comparisonDisplay": "\u00a35.90\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053003",
+					"name": "Chocolate & Sweets",
+					"urlSlugText": "food-cupboard\/chocolate-sweets"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/3959badb-c35a-47fa-8ec1-8cd7b4bdfa9c\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000405459001",
+			"name": "Milk Chocolate Buttons",
+			"brandName": "DAIRYFINE",
+			"urlSlugText": "dairyfine-milk-chocolate-buttons",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "70 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000405459",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 69,
+				"amountRelevant": 69,
+				"amountRelevantDisplay": "\u00a30.69",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 986,
+				"comparisonDisplay": "\u00a39.86\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053003",
+					"name": "Chocolate & Sweets",
+					"urlSlugText": "food-cupboard\/chocolate-sweets"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/d905c175-a3f8-458d-a75e-e37514f8551f\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000405572002",
+			"name": "Milk Bottles Sweets",
+			"brandName": "DOMINION",
+			"urlSlugText": "dominion-milk-bottles-sweets",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "75 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000405572",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 49,
+				"amountRelevant": 49,
+				"amountRelevantDisplay": "\u00a30.49",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 653,
+				"comparisonDisplay": "\u00a36.53\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053003",
+					"name": "Chocolate & Sweets",
+					"urlSlugText": "food-cupboard\/chocolate-sweets"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/721a40b8-aa62-44a6-955c-05c35dffd438\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000466400002",
+			"name": "Milk Hazelnut Chocolate",
+			"brandName": "CHOCEUR",
+			"urlSlugText": "choceur-milk-hazelnut-chocolate",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "100 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000466400",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 119,
+				"amountRelevant": 119,
+				"amountRelevantDisplay": "\u00a31.19",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 1190,
+				"comparisonDisplay": "\u00a311.90\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053003",
+					"name": "Chocolate & Sweets",
+					"urlSlugText": "food-cupboard\/chocolate-sweets"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/a4de434d-090a-4e42-9d76-5556aa2bc2a7\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000721336001",
+			"name": "Milk Cooking Chocolate",
+			"brandName": "THE PANTRY",
+			"urlSlugText": "the-pantry-milk-cooking-chocolate",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "150 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000721336",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 159,
+				"amountRelevant": 159,
+				"amountRelevantDisplay": "\u00a31.59",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 1060,
+				"comparisonDisplay": "\u00a310.60\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053011",
+					"name": "Sugar & Home Baking",
+					"urlSlugText": "food-cupboard\/sugar-home-baking"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/1aff69a5-861f-4491-90b7-12dbc2e5922e\/{slug}",
+					"maxWidth": 1000,
+					"maxHeight": 1000,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000755310001",
+			"name": "Strawberry Flavoured Milk",
+			"brandName": "COWBELLE",
+			"urlSlugText": "cowbelle-strawberry-flavoured-milk",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "1 l",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000755310",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 95,
+				"amountRelevant": 95,
+				"amountRelevantDisplay": "\u00a30.95",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 95,
+				"comparisonDisplay": "\u00a30.95\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/b8bde2b0-32a8-4ba0-aa31-9a281625cc28\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000755310002",
+			"name": "Banana Flavoured Milk",
+			"brandName": "COWBELLE",
+			"urlSlugText": "cowbelle-banana-flavoured-milk",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "1 l",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000755310",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 95,
+				"amountRelevant": 95,
+				"amountRelevantDisplay": "\u00a30.95",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 95,
+				"comparisonDisplay": "\u00a30.95\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/123d8f77-275e-4c97-8115-3c7f60812578\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000795430001",
+			"name": "Chocolate Flavoured Milk",
+			"brandName": "COWBELLE",
+			"urlSlugText": "cowbelle-chocolate-flavoured-milk",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "1 l",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000795430",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 95,
+				"amountRelevant": 95,
+				"amountRelevantDisplay": "\u00a30.95",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 95,
+				"comparisonDisplay": "\u00a30.95\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/4edafd41-81c7-4841-9dc7-4a601ce89abd\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000405092",
+			"name": "Mozzarella & Semi-Dried Cherry Tomato Wood Fired Pizza",
+			"brandName": "SPECIALLY SELECTED",
+			"urlSlugText": "specially-selected-mozzarella-semi-dried-cherry-tomato-wood-fired-pizza",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "490 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000405092A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 399,
+				"amountRelevant": 399,
+				"amountRelevantDisplay": "\u00a33.99",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 814,
+				"comparisonDisplay": "\u00a38.14\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051008",
+					"name": "Pizza, Pasta & Garlic Bread",
+					"urlSlugText": "chilled-food\/pizza-pasta-garlic-bread"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/fc1ca0cd-0675-476e-b3c4-a590d76c6502\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000384460",
+			"name": "Milk Chocolate Crumbly Oaties",
+			"brandName": "BELMONT",
+			"urlSlugText": "belmont-milk-chocolate-crumbly-oaties",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "300 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000384460A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 109,
+				"amountRelevant": 109,
+				"amountRelevantDisplay": "\u00a31.09",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 363,
+				"comparisonDisplay": "\u00a33.63\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053001",
+					"name": "Biscuits & Crackers",
+					"urlSlugText": "food-cupboard\/biscuits-crackers"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/262e1db1-5855-4a9a-b1bc-b8b1f97ff871\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000416772",
+			"name": "Whole Milk 3.6% Fat",
+			"brandName": "COWBELLE",
+			"urlSlugText": "cowbelle-whole-milk-3-6-fat",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "2.272 l",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000416772A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 175,
+				"amountRelevant": 175,
+				"amountRelevantDisplay": "\u00a31.75",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 77,
+				"comparisonDisplay": "\u00a30.77\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/cf896a43-3b9a-4396-97d3-86ffba627c76\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000423400",
+			"name": "Filtered British Whole Milk",
+			"brandName": "COWBELLE",
+			"urlSlugText": "cowbelle-filtered-british-whole-milk",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "2 l",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000423400A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 179,
+				"amountRelevant": 179,
+				"amountRelevantDisplay": "\u00a31.79",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 90,
+				"comparisonDisplay": "\u00a30.90\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/2b00d045-24dd-4612-b27e-4ff72888ac4a\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000297180002",
+			"name": "Giant Milk Chocolate Buttons",
+			"brandName": "DAIRYFINE",
+			"urlSlugText": "dairyfine-giant-milk-chocolate-buttons",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "120 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000297180",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 115,
+				"amountRelevant": 115,
+				"amountRelevantDisplay": "\u00a31.15",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 958,
+				"comparisonDisplay": "\u00a39.58\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053003",
+					"name": "Chocolate & Sweets",
+					"urlSlugText": "food-cupboard\/chocolate-sweets"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/33b8d54f-4052-4602-b3af-661bfe4e748e\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000308170002",
+			"name": "Value Handwash Almond Milk",
+			"brandName": "LACURA",
+			"urlSlugText": "lacura-value-handwash-almond-milk",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "500 ml",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000308170",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 44,
+				"amountRelevant": 44,
+				"amountRelevantDisplay": "\u00a30.44",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 88,
+				"comparisonDisplay": "\u00a30.88\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978058",
+					"name": "Health & Beauty",
+					"urlSlugText": "health-beauty"
+				},
+				{
+					"id": "1588161416978058001",
+					"name": "Bath, Shower & Soap",
+					"urlSlugText": "health-beauty\/bath-shower-soap"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/8f18de47-a24c-41f5-a38c-6bf392f6178f\/{slug}",
+					"maxWidth": 1000,
+					"maxHeight": 1000,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000382671002",
+			"name": "Milk Chocolate Butter Biscuits",
+			"brandName": "BELMONT",
+			"urlSlugText": "belmont-milk-chocolate-butter-biscuits",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "125 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000382671",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 139,
+				"amountRelevant": 139,
+				"amountRelevantDisplay": "\u00a31.39",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 1112,
+				"comparisonDisplay": "\u00a311.12\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053001",
+					"name": "Biscuits & Crackers",
+					"urlSlugText": "food-cupboard\/biscuits-crackers"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/9f46ef93-9441-4d1e-89a1-68e6fa000baf\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000386050001",
+			"name": "Milk Chocolate Viennese Fingers",
+			"brandName": "BELMONT",
+			"urlSlugText": "belmont-milk-chocolate-viennese-fingers",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "120 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000386050",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 99,
+				"amountRelevant": 99,
+				"amountRelevantDisplay": "\u00a30.99",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 825,
+				"comparisonDisplay": "\u00a38.25\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053001",
+					"name": "Biscuits & Crackers",
+					"urlSlugText": "food-cupboard\/biscuits-crackers"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/bbb6d90e-e860-4144-be65-a0bc145884ef\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000405385001",
+			"name": "Milk Chocolate Bubbly Bar",
+			"brandName": "DAIRYFINE",
+			"urlSlugText": "dairyfine-milk-chocolate-bubbly-bar",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "100 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000405385",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 99,
+				"amountRelevant": 99,
+				"amountRelevantDisplay": "\u00a30.99",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 990,
+				"comparisonDisplay": "\u00a39.90\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053003",
+					"name": "Chocolate & Sweets",
+					"urlSlugText": "food-cupboard\/chocolate-sweets"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/94d03ae9-7220-460b-b40a-6573bbca5fa4\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000664141001",
+			"name": "Coconut & Milk Shower Cream",
+			"brandName": "LACURA",
+			"urlSlugText": "lacura-coconut-milk-shower-cream",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "500 ml",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000664141",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 139,
+				"amountRelevant": 139,
+				"amountRelevantDisplay": "\u00a31.39",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 278,
+				"comparisonDisplay": "\u00a32.78\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978058",
+					"name": "Health & Beauty",
+					"urlSlugText": "health-beauty"
+				},
+				{
+					"id": "1588161416978058001",
+					"name": "Bath, Shower & Soap",
+					"urlSlugText": "health-beauty\/bath-shower-soap"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/98fa560a-cb3b-4b73-b2c4-11447d612e72\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "GR01",
+					"alt": null,
+					"displayName": null
+				},
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/3eda7a26-9885-48b1-8c27-9518d02149a7\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000745937001",
+			"name": "Milk Chocolate Flaked Tuffles",
+			"brandName": "MOSER ROTH",
+			"urlSlugText": "moser-roth-milk-chocolate-flaked-tuffles",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "200 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000745937",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 349,
+				"amountRelevant": 349,
+				"amountRelevantDisplay": "\u00a33.49",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 1745,
+				"comparisonDisplay": "\u00a317.45\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053003",
+					"name": "Chocolate & Sweets",
+					"urlSlugText": "food-cupboard\/chocolate-sweets"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/ba0c1478-1d13-42ef-894c-2e483392339f\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000795430002",
+			"name": "Chocolate Fudge Flavoured Milk",
+			"brandName": "COWBELLE",
+			"urlSlugText": "cowbelle-chocolate-fudge-flavoured-milk",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "1 l",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000795430",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 95,
+				"amountRelevant": 95,
+				"amountRelevantDisplay": "\u00a30.95",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 95,
+				"comparisonDisplay": "\u00a30.95\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/01e5f3a8-706e-4c1e-80a8-b93980145977\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000262586",
+			"name": "Milk Brioche Rolls",
+			"brandName": "BON APPETIT",
+			"urlSlugText": "bon-appetit-milk-brioche-rolls",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "10 Each",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000262586A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "ea",
+			"price": {
+				"amount": 165,
+				"amountRelevant": 165,
+				"amountRelevantDisplay": "\u00a31.65",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 17,
+				"comparisonDisplay": "\u00a30.17\/1 Each",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{ "id": "1588161416978049", "name": "Bakery", "urlSlugText": "bakery" },
+				{
+					"id": "1588161416978049005",
+					"name": "Breakfast Pastries",
+					"urlSlugText": "bakery\/breakfast-pastries"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/fa096764-6139-4552-8098-2840e9446fad\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000774728",
+			"name": "Dairy Milk Bar",
+			"brandName": "CADBURY",
+			"urlSlugText": "cadbury-dairy-milk-bar",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "345 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000774728A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 399,
+				"amountRelevant": 399,
+				"amountRelevantDisplay": "\u00a33.99",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 1157,
+				"comparisonDisplay": "\u00a311.57\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053003",
+					"name": "Chocolate & Sweets",
+					"urlSlugText": "food-cupboard\/chocolate-sweets"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/ef381389-2a96-41aa-be3f-f315dc9e0822\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000402395001",
+			"name": "Cadbury Dairy Milk",
+			"brandName": "CADBURY",
+			"urlSlugText": "cadbury-cadbury-dairy-milk",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "95 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000402395",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 139,
+				"amountRelevant": 139,
+				"amountRelevantDisplay": "\u00a31.39",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 1463,
+				"comparisonDisplay": "\u00a314.63\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053003",
+					"name": "Chocolate & Sweets",
+					"urlSlugText": "food-cupboard\/chocolate-sweets"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/6cafdd5b-19f3-4d6d-b29a-5595f62f889e\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000730428002",
+			"name": "Lion Milk Chocolate",
+			"brandName": "NESTL\u00c9",
+			"urlSlugText": "nestle-lion-milk-chocolate",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "120 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000730428",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 119,
+				"amountRelevant": 119,
+				"amountRelevantDisplay": "\u00a31.19",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 992,
+				"comparisonDisplay": "\u00a39.92\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053003",
+					"name": "Chocolate & Sweets",
+					"urlSlugText": "food-cupboard\/chocolate-sweets"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/5192db35-b38c-4479-ad55-d52fa7397819\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000743040001",
+			"name": "Santa Milk Cream",
+			"brandName": "PERFECT CHRISTMAS",
+			"urlSlugText": "perfect-christmas-santa-milk-cream",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "125 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000743040",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 299,
+				"amountRelevant": 299,
+				"amountRelevantDisplay": "\u00a32.99",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 2392,
+				"comparisonDisplay": "\u00a323.92\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161427774126",
+					"name": "Christmas & New Year",
+					"urlSlugText": "christmas-new-year"
+				},
+				{
+					"id": "1588161427774133",
+					"name": "Desserts & Sweet Treats",
+					"urlSlugText": "christmas-new-year\/desserts-sweet-treats"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/9f811845-233a-454d-95b6-73cc41dd0015\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000743040002",
+			"name": "Snowman Milk Cream",
+			"brandName": "PERFECT CHRISTMAS",
+			"urlSlugText": "perfect-christmas-snowman-milk-cream",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "125 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000743040",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 299,
+				"amountRelevant": 299,
+				"amountRelevantDisplay": "\u00a32.99",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 2392,
+				"comparisonDisplay": "\u00a323.92\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161427774126",
+					"name": "Christmas & New Year",
+					"urlSlugText": "christmas-new-year"
+				},
+				{
+					"id": "1588161427774133",
+					"name": "Desserts & Sweet Treats",
+					"urlSlugText": "christmas-new-year\/desserts-sweet-treats"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/1818fa2f-b801-405c-932b-263c115a75f0\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000743040003",
+			"name": "Bear Milk Cream",
+			"brandName": "PERFECT CHRISTMAS",
+			"urlSlugText": "perfect-christmas-bear-milk-cream",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "125 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000743040",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 299,
+				"amountRelevant": 299,
+				"amountRelevantDisplay": "\u00a32.99",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 2392,
+				"comparisonDisplay": "\u00a323.92\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161427774126",
+					"name": "Christmas & New Year",
+					"urlSlugText": "christmas-new-year"
+				},
+				{
+					"id": "1588161427774133",
+					"name": "Desserts & Sweet Treats",
+					"urlSlugText": "christmas-new-year\/desserts-sweet-treats"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/b73c9b87-e1be-4807-8f29-60d6f4787818\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000417019001",
+			"name": "British Whole Milk 3.7% Fat",
+			"brandName": "COWBELLE",
+			"urlSlugText": "cowbelle-british-whole-milk-3-7-fat",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "1.136 l",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000417019",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 125,
+				"amountRelevant": 125,
+				"amountRelevantDisplay": "\u00a31.25",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 110,
+				"comparisonDisplay": "\u00a31.10\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/6b81977c-9bc2-4837-987e-be9f5f7f8a09\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000418246001",
+			"name": "Strawberry Extra Thick Milkshake",
+			"brandName": "COWBELLE",
+			"urlSlugText": "cowbelle-strawberry-extra-thick-milkshake",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "330 ml",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000418246",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 55,
+				"amountRelevant": 55,
+				"amountRelevantDisplay": "\u00a30.55",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 167,
+				"comparisonDisplay": "\u00a31.67\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/4d2130c5-c629-4051-8e2f-46cfdbfb52a4\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000418246002",
+			"name": "Banana Extra Thick Milkshake",
+			"brandName": "COWBELLE",
+			"urlSlugText": "cowbelle-banana-extra-thick-milkshake",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "330 ml",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000418246",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 55,
+				"amountRelevant": 55,
+				"amountRelevantDisplay": "\u00a30.55",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 167,
+				"comparisonDisplay": "\u00a31.67\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/8f06ee83-92e7-4a74-a0f3-c2b0fd349512\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000418246003",
+			"name": "Chocolate Extra Thick Milkshake",
+			"brandName": "COWBELLE",
+			"urlSlugText": "cowbelle-chocolate-extra-thick-milkshake",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "330 ml",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000418246",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 55,
+				"amountRelevant": 55,
+				"amountRelevantDisplay": "\u00a30.55",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 167,
+				"comparisonDisplay": "\u00a31.67\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/d90190a6-4a34-4870-9a67-1f540317a7ef\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000418246004",
+			"name": "Chocolate Fudge Extra Thick Milkshake",
+			"brandName": "COWBELLE",
+			"urlSlugText": "cowbelle-chocolate-fudge-extra-thick-milkshake",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "330 ml",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000418246",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "l",
+			"price": {
+				"amount": 55,
+				"amountRelevant": 55,
+				"amountRelevantDisplay": "\u00a30.55",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 167,
+				"comparisonDisplay": "\u00a31.67\/1 L",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051001",
+					"name": "Milk",
+					"urlSlugText": "chilled-food\/milk"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/72f23d45-986d-4715-bc03-484f2e38f754\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000000480382",
+			"name": "Stage 1 First Infant Milk",
+			"brandName": "MAMIA",
+			"urlSlugText": "mamia-stage-1-first-infant-milk",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "800 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000480382A",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 699,
+				"amountRelevant": 699,
+				"amountRelevantDisplay": "\u00a36.99",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 874,
+				"comparisonDisplay": "\u00a38.74\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978057",
+					"name": "Baby & Toddler",
+					"urlSlugText": "baby-toddler"
+				},
+				{
+					"id": "1588161416978057003",
+					"name": "Baby Formula",
+					"urlSlugText": "baby-toddler\/baby-formula"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/96764349-98b0-4a75-a5f5-0730fd56018e\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000294928004",
+			"name": "Milk Chocolate Sticks 11 Pack",
+			"brandName": "DAIRYFINE",
+			"urlSlugText": "dairyfine-milk-chocolate-sticks-11-pack",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "200 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000294928",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 189,
+				"amountRelevant": 189,
+				"amountRelevantDisplay": "\u00a31.89",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 945,
+				"comparisonDisplay": "\u00a39.45\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053003",
+					"name": "Chocolate & Sweets",
+					"urlSlugText": "food-cupboard\/chocolate-sweets"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/1b6da566-94f8-44da-b6d6-d2b4494fe092\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000405220002",
+			"name": "Buffalo Milk Ricotta & Spinach Ravioli",
+			"brandName": "SPECIALLY SELECTED",
+			"urlSlugText": "specially-selected-buffalo-milk-ricotta-spinach-ravioli",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "250 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000405220",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 249,
+				"amountRelevant": 249,
+				"amountRelevantDisplay": "\u00a32.49",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 996,
+				"comparisonDisplay": "\u00a39.96\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978051",
+					"name": "Chilled Food",
+					"urlSlugText": "chilled-food"
+				},
+				{
+					"id": "1588161416978051008",
+					"name": "Pizza, Pasta & Garlic Bread",
+					"urlSlugText": "chilled-food\/pizza-pasta-garlic-bread"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/0f563138-d754-47c7-ab28-eb0003d68b02\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		},
+		{
+			"sku": "000000000588491002",
+			"name": "Milk Chocolate Coated Rice Cakes",
+			"brandName": "SAVOUR BAKES",
+			"urlSlugText": "savour-bakes-milk-chocolate-coated-rice-cakes",
+			"urlSlugTextAlternatives": [],
+			"ageRestriction": null,
+			"alcohol": null,
+			"discontinued": false,
+			"discontinuedNote": null,
+			"notForSale": true,
+			"notForSaleReason": null,
+			"quantityMin": 1,
+			"quantityMax": 99,
+			"quantityInterval": 1,
+			"quantityDefault": 1,
+			"quantityUnit": "ea",
+			"weightType": "0",
+			"sellingSize": "150 g",
+			"energyClass": null,
+			"onSaleDateDisplay": null,
+			"onSaleDate": null,
+			"isAbstract": false,
+			"abstractSku": "000000000000588491",
+			"isDropship": false,
+			"sellingUnitDisplay": null,
+			"contentUnit": "kg",
+			"price": {
+				"amount": 199,
+				"amountRelevant": 199,
+				"amountRelevantDisplay": "\u00a31.99",
+				"bottleDeposit": 0,
+				"bottleDepositDisplay": "\u00a30.00",
+				"comparison": 1327,
+				"comparisonDisplay": "\u00a313.27\/1 KG",
+				"currencyCode": "GBP",
+				"currencySymbol": "\u00a3",
+				"perUnit": null,
+				"perUnitDisplay": null,
+				"wasPriceDisplay": null,
+				"additionalInfo": null,
+				"savingsDisplay": null,
+				"bottleDepositType": null,
+				"feeText": null
+			},
+			"countryExtensions": null,
+			"categories": [
+				{
+					"id": "1588161416978053",
+					"name": "Food Cupboard",
+					"urlSlugText": "food-cupboard"
+				},
+				{
+					"id": "1588161416978053001",
+					"name": "Biscuits & Crackers",
+					"urlSlugText": "food-cupboard\/biscuits-crackers"
+				}
+			],
+			"assets": [
+				{
+					"url": "https:\/\/dm.emea.cms.aldi.cx\/is\/image\/aldiprodeu\/product\/jpg\/scaleWidth\/{width}\/e729bd7e-c136-4467-b665-f5b6fe6d0b78\/{slug}",
+					"maxWidth": 1500,
+					"maxHeight": 1500,
+					"mimeType": "image\/*",
+					"assetType": "FR01",
+					"alt": null,
+					"displayName": null
+				}
+			],
+			"badges": []
+		}
+	]
+}
