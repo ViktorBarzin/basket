@@ -1,0 +1,40 @@
+# Contract: pages, server functions and /api routes
+
+Query keys: `receiptKeys`, `dueKeys`, `settingsKeys` in `src/lib/query-keys.ts`. All writes here publish to the owner's `sub` inside their transaction. Every handler calls `requireMember(getRequest())` and filters on the caller's `sub`.
+
+## Pages
+
+| Route | Shows | Requirements |
+|---|---|---|
+| `/receipts` | the Shopper's Receipts: date, Store, total, status, a "check total" flag | receipt.total-check |
+| `/receipts/new` | take or choose photos, tiles upload with progress, then "Read" | receipt.photo-upload |
+| `/receipts/$receiptId` | stacked photo tiles beside the lines; Store picker or "add Store"; each line's name, quantity, amount, kind, matched Product or type; edit, add, delete lines; unreadable parts; total difference; Confirm | receipt.reads-lines, receipt.shopper-confirms, receipt.unreadable-said, receipt.discount-lines, match.shopper-corrects |
+| `/due` | the open Trip's Country switch and date; due types with usual size; manual add and remove; "not compared" items with last price and Store | due.* |
+| `/settings` | language | shopper.language |
+
+Test ids: `receipt-lines`, `receipt-line`, `total-difference`, `unreadable-part`, `confirm-receipt`, `due-items`, `due-item`, `not-compared`, `country-switch`.
+
+## /api routes (raw bodies cannot go through server functions)
+
+| Route | Method | Body | Answer |
+|---|---|---|---|
+| `/api/receipts` | POST | none | `201 {receiptId}`, status `uploading` |
+| `/api/receipts/$receiptId/tiles` | POST | one JPEG, `content-type: image/jpeg`, at most 5 MiB, header `x-tile-position` | `201 {position, sha256}`; 409 if the Receipt is not `uploading` or `unreadable` |
+| `/api/receipts/$receiptId/submit` | POST | none | `202`; queues `receipt.read`; 409 `same_photo` with `{receiptId}` when the tile hashes equal an earlier Receipt's |
+| `/api/receipts/$receiptId/tiles/$position` | GET | | the JPEG, streamed; 404 unless the caller owns it |
+
+All use `appAuth.handleApi`, so the CSRF check covers browser calls. Zod schemas in `src/server/receipts/api.server.ts`.
+
+## Server functions (`src/server/receipts.functions.ts`, `due.functions.ts`)
+
+| Function | Input | Output |
+|---|---|---|
+| `listReceipts` | `{cursor?}` | Receipts with status and total difference |
+| `getReceipt` | `{receiptId}` | Receipt, tiles, lines, Store candidates, total difference |
+| `updateLine` / `addLine` / `deleteLine` | line fields | the Receipt; sets `edited` and, for match changes, `match_source = 'shopper'` |
+| `setReceiptStore` | `{receiptId, storeId} \| {receiptId, newStore: {chainId, name, address}}` | the Receipt |
+| `confirmReceipt` | `{receiptId}` | `{status: "confirmed" \| "duplicate", duplicateOf?}`; writes receipt Prices for matched lines |
+| `getDueList` | `{country?: "GB"\|"BG"}` | `{trip, country, items: {type, usualSize, nextDue, lastPaid?, compared}[]}` |
+| `setTripDate` | `{tripId, date}` | the Due list |
+| `editDue` | `{tripId, productTypeId, action: "add"\|"remove", quantity?}` | the Due list |
+| `setLanguage` | `{language: "en"\|"bg"}` | settings |
