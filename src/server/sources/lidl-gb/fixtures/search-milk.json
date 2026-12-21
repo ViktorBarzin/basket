@@ -1,0 +1,5603 @@
+{
+	"type": "search",
+	"version": "v2.0.0",
+	"engine": "ldt-searcher",
+	"xPayload": { "keywordResults": { "num_items_found": 16 } },
+	"id": "dbc155b0-153a-492d-b0f5-3e96143da8cf",
+	"q": "milk",
+	"locale": "en_GB",
+	"assortment": "GB",
+	"resultType": "search",
+	"masterQuery": "milk",
+	"numFound": 16,
+	"offset": 0,
+	"fetchsize": 36,
+	"maxfetchsize": 1000,
+	"sort": {
+		"code": "relevancy",
+		"label": "Relevancy",
+		"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&sort=relevancy",
+		"link": { "type": "search", "filter": {}, "sort": "relevancy", "q": "milk" }
+	},
+	"sorts": [
+		{
+			"code": "relevancy",
+			"label": "Relevancy",
+			"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&sort=relevancy",
+			"link": {
+				"type": "search",
+				"filter": {},
+				"sort": "relevancy",
+				"q": "milk"
+			}
+		},
+		{
+			"code": "price",
+			"label": "Price ascending",
+			"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&sort=price",
+			"link": { "type": "search", "filter": {}, "sort": "price", "q": "milk" }
+		},
+		{
+			"code": "price-desc",
+			"label": "Price descending",
+			"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&sort=price-desc",
+			"link": {
+				"type": "search",
+				"filter": {},
+				"sort": "price-desc",
+				"q": "milk"
+			}
+		},
+		{
+			"code": "firstOnlineDate-desc",
+			"label": "Latest articles first",
+			"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&sort=firstOnlineDate-desc",
+			"link": {
+				"type": "search",
+				"filter": {},
+				"sort": "firstOnlineDate-desc",
+				"q": "milk"
+			}
+		},
+		{
+			"code": "percentageDiscount-desc",
+			"label": "Highest discount first",
+			"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&sort=percentageDiscount-desc",
+			"link": {
+				"type": "search",
+				"filter": {},
+				"sort": "percentageDiscount-desc",
+				"q": "milk"
+			}
+		}
+	],
+	"facets": [
+		{
+			"type": "TEXT",
+			"code": "category",
+			"label": "Category",
+			"selector": "REFINE",
+			"rendering": {
+				"style": "TEXT",
+				"searchable": false,
+				"selectedPosition": "BELOW",
+				"renderLabel": true,
+				"collapsible": true
+			},
+			"topvalues": [
+				{
+					"type": "TEXT",
+					"label": "Food & Drink",
+					"selected": false,
+					"count": 15,
+					"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&category=Food+%26+Drink",
+					"link": {
+						"type": "search",
+						"filter": { "category": ["Food & Drink"] },
+						"q": "milk"
+					},
+					"children": [],
+					"value": "10068374"
+				},
+				{
+					"type": "TEXT",
+					"label": "Home",
+					"selected": false,
+					"count": 1,
+					"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&category=Home",
+					"link": {
+						"type": "search",
+						"filter": { "category": ["Home"] },
+						"q": "milk"
+					},
+					"children": [],
+					"value": "10068371"
+				}
+			],
+			"values": [
+				{
+					"type": "TEXT",
+					"label": "Food & Drink",
+					"selected": false,
+					"count": 15,
+					"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&category=Food+%26+Drink",
+					"link": {
+						"type": "search",
+						"filter": { "category": ["Food & Drink"] },
+						"q": "milk"
+					},
+					"children": [],
+					"value": "10068374"
+				},
+				{
+					"type": "TEXT",
+					"label": "Home",
+					"selected": false,
+					"count": 1,
+					"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&category=Home",
+					"link": {
+						"type": "search",
+						"filter": { "category": ["Home"] },
+						"q": "milk"
+					},
+					"children": [],
+					"value": "10068371"
+				}
+			]
+		},
+		{
+			"type": "RANGE",
+			"code": "price",
+			"label": "Price",
+			"selector": "REFINE",
+			"rendering": {
+				"style": "TEXT",
+				"searchable": false,
+				"selectedPosition": "BELOW",
+				"renderLabel": true,
+				"collapsible": true
+			},
+			"unit": "£",
+			"baseURL": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk",
+			"baseLink": { "type": "search", "filter": {}, "q": "milk" },
+			"globalMin": { "type": "NumericValue", "unit": "£", "value": 0.0 },
+			"globalMax": { "type": "NumericValue", "unit": "£", "value": 8.0 },
+			"min": { "type": "NumericValue", "unit": "£", "value": 0.0 },
+			"max": { "type": "NumericValue", "unit": "£", "value": 8.0 },
+			"selectedMin": { "type": "SelectedNumericValue", "value": 0.0 },
+			"selectedMax": { "type": "SelectedNumericValue", "value": 8.0 },
+			"values": []
+		},
+		{
+			"type": "TEXT",
+			"code": "brand",
+			"label": "Brand",
+			"selector": "OR",
+			"rendering": {
+				"style": "TEXT",
+				"searchable": true,
+				"selectedPosition": "ABOVE",
+				"renderLabel": true,
+				"collapsible": true
+			},
+			"topvalues": [
+				{
+					"type": "TEXT",
+					"label": "FAVORINA",
+					"selected": false,
+					"count": 6,
+					"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&brand=FAVORINA",
+					"link": {
+						"type": "search",
+						"filter": { "brand": ["FAVORINA"] },
+						"q": "milk"
+					},
+					"value": "FAVORINA"
+				},
+				{
+					"type": "TEXT",
+					"label": "DELUXE",
+					"selected": false,
+					"count": 2,
+					"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&brand=DELUXE",
+					"link": {
+						"type": "search",
+						"filter": { "brand": ["DELUXE"] },
+						"q": "milk"
+					},
+					"value": "DELUXE"
+				},
+				{
+					"type": "TEXT",
+					"label": "BELBAKE",
+					"selected": false,
+					"count": 1,
+					"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&brand=BELBAKE",
+					"link": {
+						"type": "search",
+						"filter": { "brand": ["BELBAKE"] },
+						"q": "milk"
+					},
+					"value": "BELBAKE"
+				},
+				{
+					"type": "TEXT",
+					"label": "MALTESERS",
+					"selected": false,
+					"count": 1,
+					"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&brand=MALTESERS",
+					"link": {
+						"type": "search",
+						"filter": { "brand": ["MALTESERS"] },
+						"q": "milk"
+					},
+					"value": "MALTESERS"
+				},
+				{
+					"type": "TEXT",
+					"label": "MILBONA",
+					"selected": false,
+					"count": 1,
+					"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&brand=MILBONA",
+					"link": {
+						"type": "search",
+						"filter": { "brand": ["MILBONA"] },
+						"q": "milk"
+					},
+					"value": "MILBONA"
+				},
+				{
+					"type": "TEXT",
+					"label": "NESCAFÉ",
+					"selected": false,
+					"count": 1,
+					"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&brand=NESCAF%C3%89",
+					"link": {
+						"type": "search",
+						"filter": { "brand": ["NESCAFÉ"] },
+						"q": "milk"
+					},
+					"value": "NESCAFÉ"
+				},
+				{
+					"type": "TEXT",
+					"label": "ROWAN HILL BAKERY",
+					"selected": false,
+					"count": 1,
+					"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&brand=ROWAN+HILL+BAKERY",
+					"link": {
+						"type": "search",
+						"filter": { "brand": ["ROWAN HILL BAKERY"] },
+						"q": "milk"
+					},
+					"value": "ROWAN HILL BAKERY"
+				},
+				{
+					"type": "TEXT",
+					"label": "TERRY'S",
+					"selected": false,
+					"count": 1,
+					"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&brand=TERRY%27S",
+					"link": {
+						"type": "search",
+						"filter": { "brand": ["TERRY'S"] },
+						"q": "milk"
+					},
+					"value": "TERRY'S"
+				}
+			],
+			"values": [
+				{
+					"type": "TEXT",
+					"label": "FAVORINA",
+					"selected": false,
+					"count": 6,
+					"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&brand=FAVORINA",
+					"link": {
+						"type": "search",
+						"filter": { "brand": ["FAVORINA"] },
+						"q": "milk"
+					},
+					"value": "FAVORINA"
+				},
+				{
+					"type": "TEXT",
+					"label": "DELUXE",
+					"selected": false,
+					"count": 2,
+					"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&brand=DELUXE",
+					"link": {
+						"type": "search",
+						"filter": { "brand": ["DELUXE"] },
+						"q": "milk"
+					},
+					"value": "DELUXE"
+				},
+				{
+					"type": "TEXT",
+					"label": "BELBAKE",
+					"selected": false,
+					"count": 1,
+					"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&brand=BELBAKE",
+					"link": {
+						"type": "search",
+						"filter": { "brand": ["BELBAKE"] },
+						"q": "milk"
+					},
+					"value": "BELBAKE"
+				},
+				{
+					"type": "TEXT",
+					"label": "MALTESERS",
+					"selected": false,
+					"count": 1,
+					"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&brand=MALTESERS",
+					"link": {
+						"type": "search",
+						"filter": { "brand": ["MALTESERS"] },
+						"q": "milk"
+					},
+					"value": "MALTESERS"
+				},
+				{
+					"type": "TEXT",
+					"label": "MILBONA",
+					"selected": false,
+					"count": 1,
+					"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&brand=MILBONA",
+					"link": {
+						"type": "search",
+						"filter": { "brand": ["MILBONA"] },
+						"q": "milk"
+					},
+					"value": "MILBONA"
+				},
+				{
+					"type": "TEXT",
+					"label": "NESCAFÉ",
+					"selected": false,
+					"count": 1,
+					"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&brand=NESCAF%C3%89",
+					"link": {
+						"type": "search",
+						"filter": { "brand": ["NESCAFÉ"] },
+						"q": "milk"
+					},
+					"value": "NESCAFÉ"
+				},
+				{
+					"type": "TEXT",
+					"label": "ROWAN HILL BAKERY",
+					"selected": false,
+					"count": 1,
+					"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&brand=ROWAN+HILL+BAKERY",
+					"link": {
+						"type": "search",
+						"filter": { "brand": ["ROWAN HILL BAKERY"] },
+						"q": "milk"
+					},
+					"value": "ROWAN HILL BAKERY"
+				},
+				{
+					"type": "TEXT",
+					"label": "TERRY'S",
+					"selected": false,
+					"count": 1,
+					"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&brand=TERRY%27S",
+					"link": {
+						"type": "search",
+						"filter": { "brand": ["TERRY'S"] },
+						"q": "milk"
+					},
+					"value": "TERRY'S"
+				}
+			]
+		},
+		{
+			"type": "SWITCH",
+			"code": "newArticleFlag",
+			"label": "New arrivals",
+			"selector": "REFINE",
+			"rendering": {
+				"style": "TOGGLE",
+				"searchable": false,
+				"selectedPosition": "ABOVE",
+				"renderLabel": true,
+				"collapsible": true
+			},
+			"value": {
+				"label": "New arrivals",
+				"selected": false,
+				"count": 16,
+				"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk&newArticleFlag=1",
+				"link": {
+					"type": "search",
+					"filter": { "newArticleFlag": ["1"] },
+					"q": "milk"
+				}
+			}
+		}
+	],
+	"items": [
+		{
+			"resultClass": "product",
+			"type": "product",
+			"code": "10054858",
+			"label": "",
+			"url": "",
+			"xPayload": {
+				"metaData": {
+					"relevancyScore": "r4xFvjDZajeIjcvCu072beJ62AJ97SsbKTL9mWge3pNaun1XnLHlFFppHYk=",
+					"keywordScore": "WLIGwnlaxpLRjxQ+zrQWHUrtjTbm6mU5pDJzqoWkREz1SFeAhFqy2JfvUfw=",
+					"semanticScore": "X1352MEtIHQz8GX76MhoBaPPsPN1oVqIqu1ruozYrT/DS2ppm5clf2WW7As=",
+					"keywordScoreRaw": "htoEKB9kBtuJKwN4oSbpir1DHv/P8RuITEdijBjYbQ3L6dgZvaLbCRfB9Mk=",
+					"ratingScore": "6Mn2d4pcc/xBmk6UoTxeg2RpzZVExzhf/NqMKVtTC9nHM0pWMs708fhpMUg=",
+					"freshnessScore": "R2FgdGyrmiudIOkyI2euFzKk42DhbTwk23zK5/uoqWdOn5GVUq0EYxVfWaQ=",
+					"searchHubImpressions": "LHU35sM6DukLo4MItnjaATURDDVx5iNWetIbg/1qUpaX0p4GazenCljuHSE=",
+					"searchHubClicks": "9V2zmoQVfoZ+8q+eiZ0ufVUv3a0Iw5Bs9sev4uEVdP2cP1O9MgmaWM/s26Q=",
+					"searchHubCarts": "u2SRH0gKtx3PIqHQKGZELaUD76SjT1GqMHXGB11R4TvN1WBL61g0Isl/e/Y=",
+					"businessRuleFactor": "q4gytyeXzWQ09x3bsl76hcuRrSUq1roaahOGKF9Z4bc8VZridI5oAsfd/Yc="
+				}
+			},
+			"gridbox": {
+				"country": "GB",
+				"sequence": 1793793107108634,
+				"data": {
+					"ageRestriction": false,
+					"hasColors": false,
+					"awards": [],
+					"brand": {
+						"name": "FAVORINA",
+						"url": "/q/search?q=favorina",
+						"showBrand": true
+					},
+					"canonicalPath": "/p/favorina-milk-chocolate-balls-in-net/p10054858",
+					"canonicalUrl": "/p/favorina-milk-chocolate-balls-in-net/p10054858",
+					"category": "Food",
+					"cutoutimageV2": [],
+					"dealOfDay": { "active": false },
+					"designTheme": "default",
+					"disclaimers": [
+						{ "id": "code_10054858_0c2f27c8", "type": "CODE", "value": "Basic" }
+					],
+					"displayFreeDelivery": false,
+					"energyLabels": [],
+					"erpNumber": "10054858",
+					"flashSales": false,
+					"fullTitle": "FAVORINA Milk Chocolate Balls in Net",
+					"gs1Attributes": [],
+					"guaranteeLabels": [],
+					"havingPrice": true,
+					"havingThreesixty": false,
+					"havingVideos": false,
+					"highlightedSeals": 0,
+					"ians": ["213059"],
+					"image": "https://imgproxy-retcat.assets.schwarz/WIziY7NUabc5aBP9J8zQ6Me5UswDnUwVgX57hQHRJi4/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS9CRjA3NzBDODgxRDY1QTE4MDgzM0IxOUE/1MkYxNDlBRjM2RTVDRkEwNUUxOEQ1QTY5OTNBQUY0RjNGQURENzQwLmpwZw.jpg",
+					"image_V1": {
+						"image": "https://imgproxy-retcat.assets.schwarz/WIziY7NUabc5aBP9J8zQ6Me5UswDnUwVgX57hQHRJi4/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS9CRjA3NzBDODgxRDY1QTE4MDgzM0IxOUE/1MkYxNDlBRjM2RTVDRkEwNUUxOEQ1QTY5OTNBQUY0RjNGQURENzQwLmpwZw.jpg",
+						"accessibility": "Red mesh bag of chocolate balls with a label indicating milk chocolate and Fairtrade cocoa."
+					},
+					"isLidlGiftCard": false,
+					"isUsedProduct": false,
+					"itemId": 10054858,
+					"imageList": [
+						"https://imgproxy-retcat.assets.schwarz/WIziY7NUabc5aBP9J8zQ6Me5UswDnUwVgX57hQHRJi4/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS9CRjA3NzBDODgxRDY1QTE4MDgzM0IxOUE/1MkYxNDlBRjM2RTVDRkEwNUUxOEQ1QTY5OTNBQUY0RjNGQURENzQwLmpwZw.jpg"
+					],
+					"imageList_V1": [
+						{
+							"image": "https://imgproxy-retcat.assets.schwarz/WIziY7NUabc5aBP9J8zQ6Me5UswDnUwVgX57hQHRJi4/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS9CRjA3NzBDODgxRDY1QTE4MDgzM0IxOUE/1MkYxNDlBRjM2RTVDRkEwNUUxOEQ1QTY5OTNBQUY0RjNGQURENzQwLmpwZw.jpg",
+							"accessibility": "Red mesh bag of chocolate balls with a label indicating milk chocolate and Fairtrade cocoa."
+						}
+					],
+					"keyfacts": {
+						"analyticsCategory": "Food",
+						"fullTitle": "FAVORINA Milk Chocolate Balls in Net",
+						"moreDetails": "More details",
+						"supplementalDescription": "70g",
+						"title": "Milk Chocolate Balls in Net",
+						"wonCategoryPrimary": "Worlds of need/Food and near food/Candy & Snacks/Chocolate products",
+						"wonCategoryPrimaryPath": "0/17/1744/174410"
+					},
+					"lidlPlus": [],
+					"multipack": false,
+					"online": false,
+					"preventSelling": false,
+					"price": {
+						"currencyCode": "GBP",
+						"currencyCodeSecond": "",
+						"currencySymbol": "£",
+						"currencySymbolSecond": "",
+						"displayedCurrency": "£",
+						"hasStar": false,
+						"hasVat": false,
+						"oldPrice": 0.0,
+						"price": 0.99,
+						"priceTheme": "white_red",
+						"specialTaxes": [],
+						"variantsHaveDifferentPrices": false
+					},
+					"productId": 10054858,
+					"productType": "RETAIL",
+					"productOrigin": "progress_event",
+					"quickAddToCart": false,
+					"regionsPrices": {},
+					"ribbons": [],
+					"renderedTs": 1793793107,
+					"seals": [],
+					"stockAvailability": {
+						"availabilityIndicator": 0,
+						"badgeInfo": {
+							"badges": [
+								{
+									"text": "Available in store now",
+									"type": "IN_STORE_PAST_DATE_RANGE"
+								}
+							]
+						},
+						"badgeInfoV2": [
+							{
+								"badges": [
+									{
+										"text": "Available in store now",
+										"type": "IN_STORE_PAST_DATE_RANGE"
+									}
+								],
+								"validFrom": 1791068400,
+								"validUntil": 1798761599
+							}
+						],
+						"onlineAvailable": false,
+						"minOrderableQuantity": 1,
+						"backInStockNotification": false,
+						"backInStockNotificationSoldOut": false
+					},
+					"store": true,
+					"storeStartDate": 1791068400,
+					"storeEndDate": 1798761599,
+					"title": "Milk Chocolate Balls in Net",
+					"timezoneId": "Europe/London",
+					"zones": {}
+				},
+				"productId": 10054858,
+				"meta": {
+					"categoryPaths": [],
+					"campaignPaths": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10031711",
+								"name": "Christmas Sweet Treats And Chocolates",
+								"url": "/c/store/christmas-sweet-treats-chocolates/a10031711"
+							}
+						]
+					],
+					"fullTitle": "FAVORINA Milk Chocolate Balls in Net",
+					"retailLists": [[{ "id": 6048, "productSortIndex": 13 }]],
+					"lists": [6048],
+					"wonCategoryBreadcrumbs": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10068374",
+								"name": "Food & Drink",
+								"url": "/c/food-drink/s10068374"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096205",
+								"name": "Confectionery & Snacks",
+								"url": "/h/confectionery-snacks/h10096205"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096206",
+								"name": "Chocolate & Chocolate Bars",
+								"url": "/h/chocolate-products/h10096206"
+							}
+						]
+					],
+					"worldOfNeeds": [
+						{
+							"code": "174410",
+							"isMain": true,
+							"name": "Chocolate products",
+							"parent": "1744",
+							"superCategories": [
+								{ "code": "1744", "name": "Candy & Snacks", "parent": "17" },
+								{ "code": "17", "name": "Food and near food", "parent": "0" },
+								{ "code": "0", "name": "Worlds of need", "parent": "" }
+							]
+						}
+					],
+					"preview": false
+				},
+				"action": "UPDATE",
+				"language": "en",
+				"eventType": "GRIDBOX",
+				"id": "10054858"
+			},
+			"tracking": {
+				"position": 1,
+				"xPayload": {
+					"searchTrackingMasterId": "Product.10054858",
+					"searchTrackingTitle": "Milk+Chocolate+Balls+in+Net",
+					"searchTrackingPageSize": 36,
+					"searchTrackingPage": 1,
+					"searchTrackingEvent": "click",
+					"list": "search",
+					"searchTrackingId": "Product.10054858",
+					"searchTrackingQuery": "milk",
+					"searchTrackingOrigPos": 1,
+					"searchTrackingPos": 1,
+					"searchTrackingOrigPageSize": 36,
+					"searchTrackingChannel": "GB",
+					"category": "Food"
+				}
+			}
+		},
+		{
+			"resultClass": "product",
+			"type": "product",
+			"code": "10054865",
+			"label": "",
+			"url": "",
+			"xPayload": {
+				"metaData": {
+					"relevancyScore": "+Fnfalmd2Xealqk26i5zyfvW+4Qh6SBLpJQ3RZUGImGTK7T7twkb+TA/rx0=",
+					"keywordScore": "EnUIHsrA00FAxM8cuBCqjBbuMYq2+wnQiE/a+E1M03Z09D8tbSOAI5URwto=",
+					"semanticScore": "Vge7p5C2lJLNtHJz7697kretAt/kb0rq0fh+IloQwGQifqMNFpLskHk+X9g=",
+					"keywordScoreRaw": "cIsLDspAG6Thn8i7niodgAWvwO472cNtBFe0v/MHbTpjl7d5ANuLEXVNuIc=",
+					"ratingScore": "25/wV2rnCt2g6opHM7k2we9Y4s4DCSLoxe/3zX8Q0s51tGfZFGrVBv1dBHY=",
+					"freshnessScore": "0wHSQkmIpk2g4gisQz93pEqB4M2hw/oa0wViyw8FDK/3Ds9ldZYroWDOyRg=",
+					"searchHubImpressions": "NMiZxU17fQd3UtV7FH/CnzjLSJQvUZ+qYgJsOYHJcFsSU8uY5DyaiYwghHI=",
+					"searchHubClicks": "BzU3Sd9YLH0rXpR5Dl5bCRLjEgToEL8Hvifl60b77ibk6tmHHV5jaoP3gYM=",
+					"searchHubCarts": "pj3caM8erxkzU2ORXbN1GQczVNse0E7qrjqU9UQfarsOwjM4UNkxSdYMrPY=",
+					"businessRuleFactor": "kx75XLuyhtFikL+hGUHcEYKDRa+4FhaQhOXwrVt5RQFt3essXA+CoPLpn9c="
+				}
+			},
+			"gridbox": {
+				"country": "GB",
+				"sequence": 1793793126548125,
+				"data": {
+					"ageRestriction": false,
+					"hasColors": false,
+					"awards": [],
+					"brand": {
+						"name": "TERRY'S",
+						"url": "/q/search?q=terry%27s",
+						"showBrand": true
+					},
+					"canonicalPath": "/p/terry-s-chocolate-milk-ball/p10054865",
+					"canonicalUrl": "/p/terry-s-chocolate-milk-ball/p10054865",
+					"category": "Food",
+					"cutoutimageV2": [],
+					"dealOfDay": { "active": false },
+					"designTheme": "default",
+					"disclaimers": [
+						{ "id": "code_10054865_336c3252", "type": "CODE", "value": "Basic" }
+					],
+					"displayFreeDelivery": false,
+					"energyLabels": [],
+					"erpNumber": "10054865",
+					"flashSales": false,
+					"fullTitle": "TERRY'S Chocolate Milk Ball",
+					"gs1Attributes": [],
+					"guaranteeLabels": [],
+					"havingPrice": true,
+					"havingThreesixty": false,
+					"havingVideos": false,
+					"highlightedSeals": 0,
+					"ians": ["5235372"],
+					"image": "https://imgproxy-retcat.assets.schwarz/vo2rOPhkhEsfsC3hzfpYpMm3qFpx9azsQMkAewPTAy0/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS8zN0MwOTQwODJERDY1NDgzNDE1NjNDNDN/ENDZDQUY5OEUzMzY4NTc1MTEzQzI1NzgzNjJGODRGQzAxOTYxQkI0LmpwZw.jpg",
+					"image_V1": {
+						"image": "https://imgproxy-retcat.assets.schwarz/vo2rOPhkhEsfsC3hzfpYpMm3qFpx9azsQMkAewPTAy0/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS8zN0MwOTQwODJERDY1NDgzNDE1NjNDNDN/ENDZDQUY5OEUzMzY4NTc1MTEzQzI1NzgzNjJGODRGQzAxOTYxQkI0LmpwZw.jpg",
+						"accessibility": "Blue box of chocolate milk with a chocolate orange segment and text 'new' and 'creamy milk chocolate'."
+					},
+					"isLidlGiftCard": false,
+					"isUsedProduct": false,
+					"itemId": 10054865,
+					"imageList": [
+						"https://imgproxy-retcat.assets.schwarz/vo2rOPhkhEsfsC3hzfpYpMm3qFpx9azsQMkAewPTAy0/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS8zN0MwOTQwODJERDY1NDgzNDE1NjNDNDN/ENDZDQUY5OEUzMzY4NTc1MTEzQzI1NzgzNjJGODRGQzAxOTYxQkI0LmpwZw.jpg"
+					],
+					"imageList_V1": [
+						{
+							"image": "https://imgproxy-retcat.assets.schwarz/vo2rOPhkhEsfsC3hzfpYpMm3qFpx9azsQMkAewPTAy0/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS8zN0MwOTQwODJERDY1NDgzNDE1NjNDNDN/ENDZDQUY5OEUzMzY4NTc1MTEzQzI1NzgzNjJGODRGQzAxOTYxQkI0LmpwZw.jpg",
+							"accessibility": "Blue box of chocolate milk with a chocolate orange segment and text 'new' and 'creamy milk chocolate'."
+						}
+					],
+					"keyfacts": {
+						"analyticsCategory": "Food",
+						"fullTitle": "TERRY'S Chocolate Milk Ball",
+						"moreDetails": "More details",
+						"supplementalDescription": "145g",
+						"title": "Chocolate Milk Ball",
+						"wonCategoryPrimary": "Worlds of need/Food and near food/Candy & Snacks/Chocolate products",
+						"wonCategoryPrimaryPath": "0/17/1744/174410"
+					},
+					"lidlPlus": [],
+					"multipack": false,
+					"online": false,
+					"preventSelling": false,
+					"price": {
+						"currencyCode": "GBP",
+						"currencyCodeSecond": "",
+						"currencySymbol": "£",
+						"currencySymbolSecond": "",
+						"displayedCurrency": "£",
+						"hasStar": false,
+						"hasVat": false,
+						"oldPrice": 0.0,
+						"price": 1.79,
+						"priceTheme": "white_red",
+						"specialTaxes": [],
+						"variantsHaveDifferentPrices": false
+					},
+					"productId": 10054865,
+					"productType": "RETAIL",
+					"productOrigin": "progress_event",
+					"quickAddToCart": false,
+					"regionsPrices": {},
+					"ribbons": [],
+					"renderedTs": 1793793126,
+					"seals": [],
+					"stockAvailability": {
+						"availabilityIndicator": 0,
+						"badgeInfo": {
+							"badges": [
+								{
+									"text": "Available in store now",
+									"type": "IN_STORE_PAST_DATE_RANGE"
+								}
+							]
+						},
+						"badgeInfoV2": [
+							{
+								"badges": [
+									{
+										"text": "Available in store now",
+										"type": "IN_STORE_PAST_DATE_RANGE"
+									}
+								],
+								"validFrom": 1791068400,
+								"validUntil": 1798761599
+							}
+						],
+						"onlineAvailable": false,
+						"minOrderableQuantity": 1,
+						"backInStockNotification": false,
+						"backInStockNotificationSoldOut": false
+					},
+					"store": true,
+					"storeStartDate": 1791068400,
+					"storeEndDate": 1798761599,
+					"title": "Chocolate Milk Ball",
+					"timezoneId": "Europe/London",
+					"zones": {}
+				},
+				"productId": 10054865,
+				"meta": {
+					"categoryPaths": [],
+					"campaignPaths": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10031711",
+								"name": "Christmas Sweet Treats And Chocolates",
+								"url": "/c/store/christmas-sweet-treats-chocolates/a10031711"
+							}
+						]
+					],
+					"fullTitle": "TERRY'S Chocolate Milk Ball",
+					"retailLists": [[{ "id": 6048, "productSortIndex": 20 }]],
+					"lists": [6048],
+					"wonCategoryBreadcrumbs": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10068374",
+								"name": "Food & Drink",
+								"url": "/c/food-drink/s10068374"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096205",
+								"name": "Confectionery & Snacks",
+								"url": "/h/confectionery-snacks/h10096205"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096206",
+								"name": "Chocolate & Chocolate Bars",
+								"url": "/h/chocolate-products/h10096206"
+							}
+						]
+					],
+					"worldOfNeeds": [
+						{
+							"code": "174410",
+							"isMain": true,
+							"name": "Chocolate products",
+							"parent": "1744",
+							"superCategories": [
+								{ "code": "1744", "name": "Candy & Snacks", "parent": "17" },
+								{ "code": "17", "name": "Food and near food", "parent": "0" },
+								{ "code": "0", "name": "Worlds of need", "parent": "" }
+							]
+						}
+					],
+					"preview": false
+				},
+				"action": "UPDATE",
+				"language": "en",
+				"eventType": "GRIDBOX",
+				"id": "10054865"
+			},
+			"tracking": {
+				"position": 2,
+				"xPayload": {
+					"searchTrackingMasterId": "Product.10054865",
+					"searchTrackingTitle": "Chocolate+Milk+Ball",
+					"searchTrackingPageSize": 36,
+					"searchTrackingPage": 1,
+					"searchTrackingEvent": "click",
+					"list": "search",
+					"searchTrackingId": "Product.10054865",
+					"searchTrackingQuery": "milk",
+					"searchTrackingOrigPos": 1,
+					"searchTrackingPos": 2,
+					"searchTrackingOrigPageSize": 36,
+					"searchTrackingChannel": "GB",
+					"category": "Food"
+				}
+			}
+		},
+		{
+			"resultClass": "product",
+			"type": "product",
+			"code": "10055452",
+			"label": "",
+			"url": "",
+			"xPayload": {
+				"metaData": {
+					"relevancyScore": "hiBHMtXzFAZKAqGWRULMoz4DkyALB8kc4Xnv4k2bHhLgnSSHppt+rz8+OC8=",
+					"keywordScore": "xnggRsvyqoaxk08MuX09iHx2uPx55vBDYVzGlRwga1ixjyBC1PxQLkJzhes=",
+					"semanticScore": "6iwKyohI2Lr9F1yps5GhpsMLH8fwQmq1iAhyhd3o2OAWpO00dbk288Ibv3c=",
+					"keywordScoreRaw": "O1H0GbwDYepMjVyN3vBMIMSwisphRVvo8Q1yuXoI2VCHjPSpJOG4hn5WeDA=",
+					"ratingScore": "oEuAzGZ8tOwY0Pn8A/jk8Zy4GjP78uNAjo77Z8wGBdEDh69GV5/YoQPiGi0=",
+					"freshnessScore": "XGn8E7VFu4IEuma/zyD45QKRx67sozdKVO0S6Pw4VcjyHDo5Temc9i5UT6o=",
+					"searchHubImpressions": "6CZOd1jqfa5DJ41Rq+dMZ4SP2yfqI4QyXcmly/uxf4vDry304H5fVWTQ9jE=",
+					"searchHubClicks": "tS4h0NsPGtDdSaacVFBAhSdpGimOrZZ51apgJL1AfJDi2peldOZ2AJwR3nM=",
+					"searchHubCarts": "89UvVOjDNYu+g1F66iijwNcLr7uf82BgxSBtWxwiwj5lNzdDS21EhMcoVfQ=",
+					"businessRuleFactor": "MGoc5ImZeRFT+z9QtxgfYYHdKSYB3cUadQLqe2e5Jg6WA/c5wBnsYZjg85w="
+				}
+			},
+			"gridbox": {
+				"country": "GB",
+				"sequence": 1793793127002030,
+				"data": {
+					"ageRestriction": false,
+					"hasColors": false,
+					"awards": [],
+					"brand": {
+						"name": "BELBAKE",
+						"url": "/q/search?q=belbake",
+						"showBrand": true
+					},
+					"canonicalPath": "/p/belbake-milk-chocolate-chips/p10055452",
+					"canonicalUrl": "/p/belbake-milk-chocolate-chips/p10055452",
+					"category": "Food",
+					"cutoutimageV2": [],
+					"dealOfDay": { "active": false },
+					"designTheme": "default",
+					"disclaimers": [
+						{ "id": "code_10055452_e8917109", "type": "CODE", "value": "Basic" }
+					],
+					"displayFreeDelivery": false,
+					"energyLabels": [],
+					"erpNumber": "10055452",
+					"flashSales": false,
+					"fullTitle": "BELBAKE Milk Chocolate Chips",
+					"gs1Attributes": [],
+					"guaranteeLabels": [],
+					"havingPrice": true,
+					"havingThreesixty": false,
+					"havingVideos": false,
+					"highlightedSeals": 0,
+					"ians": ["1220"],
+					"image": "https://imgproxy-retcat.assets.schwarz/fSlva-1A4hjGa41QzFsoiv3KX0TcT_fAlY04JJ1h9n0/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS80ODAwOUNEM0Q1MDNCRDVGOUMzNzg4MDU/0ODJFREUyODU3OTQxNTJCRTk2QzUyM0JGMkMwMEJGMEJEMzZBRUQ3LmpwZw.jpg",
+					"image_V1": {
+						"image": "https://imgproxy-retcat.assets.schwarz/fSlva-1A4hjGa41QzFsoiv3KX0TcT_fAlY04JJ1h9n0/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS80ODAwOUNEM0Q1MDNCRDVGOUMzNzg4MDU/0ODJFREUyODU3OTQxNTJCRTk2QzUyM0JGMkMwMEJGMEJEMzZBRUQ3LmpwZw.jpg",
+						"accessibility": "A 100g pack of milk chocolate chips with cookies on the front."
+					},
+					"isLidlGiftCard": false,
+					"isUsedProduct": false,
+					"itemId": 10055452,
+					"imageList": [
+						"https://imgproxy-retcat.assets.schwarz/fSlva-1A4hjGa41QzFsoiv3KX0TcT_fAlY04JJ1h9n0/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS80ODAwOUNEM0Q1MDNCRDVGOUMzNzg4MDU/0ODJFREUyODU3OTQxNTJCRTk2QzUyM0JGMkMwMEJGMEJEMzZBRUQ3LmpwZw.jpg"
+					],
+					"imageList_V1": [
+						{
+							"image": "https://imgproxy-retcat.assets.schwarz/fSlva-1A4hjGa41QzFsoiv3KX0TcT_fAlY04JJ1h9n0/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS80ODAwOUNEM0Q1MDNCRDVGOUMzNzg4MDU/0ODJFREUyODU3OTQxNTJCRTk2QzUyM0JGMkMwMEJGMEJEMzZBRUQ3LmpwZw.jpg",
+							"accessibility": "A 100g pack of milk chocolate chips with cookies on the front."
+						}
+					],
+					"keyfacts": {
+						"analyticsCategory": "Food",
+						"fullTitle": "BELBAKE Milk Chocolate Chips",
+						"moreDetails": "More details",
+						"supplementalDescription": "100g",
+						"title": "Milk Chocolate Chips",
+						"wonCategoryPrimary": "Worlds of need/Food and near food/Food Cupboard/Baking ingredients",
+						"wonCategoryPrimaryPath": "0/17/1741/174112"
+					},
+					"lidlPlus": [],
+					"multipack": false,
+					"online": false,
+					"preventSelling": false,
+					"price": {
+						"basePrice": { "prefix": false, "text": "£11.90/kg" },
+						"currencyCode": "GBP",
+						"currencyCodeSecond": "",
+						"currencySymbol": "£",
+						"currencySymbolSecond": "",
+						"displayedCurrency": "£",
+						"hasStar": false,
+						"hasVat": false,
+						"oldPrice": 0.0,
+						"price": 1.19,
+						"priceTheme": "white_red",
+						"specialTaxes": [],
+						"variantsHaveDifferentPrices": false
+					},
+					"productId": 10055452,
+					"productType": "RETAIL",
+					"productOrigin": "progress_event",
+					"quickAddToCart": false,
+					"regionsPrices": {},
+					"ribbons": [],
+					"renderedTs": 1793793126,
+					"seals": [],
+					"stockAvailability": {
+						"availabilityIndicator": 0,
+						"badgeInfo": {
+							"badges": [
+								{ "text": "Available in store now", "type": "IN_STORE" }
+							]
+						},
+						"badgeInfoV2": [
+							{
+								"badges": [
+									{ "text": "Available in store now", "type": "IN_STORE" }
+								],
+								"validUntil": 1798761599
+							}
+						],
+						"onlineAvailable": false,
+						"minOrderableQuantity": 1,
+						"backInStockNotification": false,
+						"backInStockNotificationSoldOut": false
+					},
+					"store": true,
+					"storeEndDate": 1798761599,
+					"title": "Milk Chocolate Chips",
+					"timezoneId": "Europe/London",
+					"zones": {}
+				},
+				"productId": 10055452,
+				"meta": {
+					"categoryPaths": [],
+					"campaignPaths": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10054550",
+								"name": "Christmas Baking",
+								"url": "/c/store/christmas-baking/a10054550"
+							}
+						]
+					],
+					"fullTitle": "BELBAKE Milk Chocolate Chips",
+					"retailLists": [[{ "id": 6047, "productSortIndex": 33 }]],
+					"lists": [6047],
+					"wonCategoryBreadcrumbs": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10068374",
+								"name": "Food & Drink",
+								"url": "/c/food-drink/s10068374"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096095",
+								"name": "Food Cupboard",
+								"url": "/h/food-cupboard/h10096095"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096099",
+								"name": "Baking",
+								"url": "/h/baking-ingredients/h10096099"
+							}
+						]
+					],
+					"worldOfNeeds": [
+						{
+							"code": "174112",
+							"isMain": true,
+							"name": "Baking ingredients",
+							"parent": "1741",
+							"superCategories": [
+								{ "code": "1741", "name": "Food Cupboard", "parent": "17" },
+								{ "code": "17", "name": "Food and near food", "parent": "0" },
+								{ "code": "0", "name": "Worlds of need", "parent": "" }
+							]
+						}
+					],
+					"preview": false
+				},
+				"action": "UPDATE",
+				"language": "en",
+				"eventType": "GRIDBOX",
+				"id": "10055452"
+			},
+			"tracking": {
+				"position": 3,
+				"xPayload": {
+					"searchTrackingMasterId": "Product.10055452",
+					"searchTrackingTitle": "Milk+Chocolate+Chips",
+					"searchTrackingPageSize": 36,
+					"searchTrackingPage": 1,
+					"searchTrackingEvent": "click",
+					"list": "search",
+					"searchTrackingId": "Product.10055452",
+					"searchTrackingQuery": "milk",
+					"searchTrackingOrigPos": 1,
+					"searchTrackingPos": 3,
+					"searchTrackingOrigPageSize": 36,
+					"searchTrackingChannel": "GB",
+					"category": "Food"
+				}
+			}
+		},
+		{
+			"resultClass": "product",
+			"type": "product",
+			"code": "10054862",
+			"label": "",
+			"url": "",
+			"xPayload": {
+				"metaData": {
+					"relevancyScore": "gxwdklXnUo5k1sMOVkNn+a83b58XF7pU6n/5BZJ8+jG6evN3OamDjZKV3/o=",
+					"keywordScore": "pwDLAwLtLYt5Oj6kMFbV+ZMHqlMKW1035DoM2mDQsSb2fgklBD0k/jihcrs=",
+					"semanticScore": "s0n9PcNaBgkmvHbi7iWTRS1l/MtY5z/dVuVrRhcvtWG2NQ1SaZI/KWOJxR8=",
+					"keywordScoreRaw": "XM4yx/ypCDOeWb3PnDbLTc7tuHcy/8NqsoVSfHuJOsTllFJqbVu5shPWr98=",
+					"ratingScore": "CPdiYUbjJutAXc0RPYSHZ1XDc206kt2gWt1QPIHO1oRDO4L1zHsjRcPt/p8=",
+					"freshnessScore": "cOYdhQuE7QF9jcr/ZN50BH2087xBL+L/S1tifi3Oha4G4r5GGKrcj9sx/rs=",
+					"searchHubImpressions": "yqAlr6FfmNOMJ7LmsxS2dsUKEDZk6E8Kw5Usdqvqw3tw3wTm4DfLKDUzve4=",
+					"searchHubClicks": "rcWiwKnE0T397KvM6vF7oPxcndkZzr7/l1NNfwBUAaBIox8Kl9U9Ldv6nYU=",
+					"searchHubCarts": "hrbdDraVzo1C7t+TzTg/EHQD/9mwW22K2i9HNXI5adxi6+oqG4toMbqleZY=",
+					"businessRuleFactor": "L8vHLCtvk15bihw/TMEe8Rwl6BYkJyxA3AxjK23XmLXLpZpgaMXH+QsBoSI="
+				}
+			},
+			"gridbox": {
+				"country": "GB",
+				"sequence": 1793793019871246,
+				"data": {
+					"ageRestriction": false,
+					"hasColors": false,
+					"awards": [],
+					"brand": {
+						"name": "MALTESERS",
+						"url": "/q/search?q=maltesers",
+						"showBrand": true
+					},
+					"canonicalPath": "/p/maltesers-milk-reindeers/p10054862",
+					"canonicalUrl": "/p/maltesers-milk-reindeers/p10054862",
+					"category": "Food",
+					"cutoutimageV2": [],
+					"dealOfDay": { "active": false },
+					"designTheme": "default",
+					"disclaimers": [
+						{ "id": "code_10054862_746640a7", "type": "CODE", "value": "Basic" }
+					],
+					"displayFreeDelivery": false,
+					"energyLabels": [],
+					"erpNumber": "10054862",
+					"flashSales": false,
+					"fullTitle": "MALTESERS Milk Reindeers",
+					"gs1Attributes": [],
+					"guaranteeLabels": [],
+					"havingPrice": true,
+					"havingThreesixty": false,
+					"havingVideos": false,
+					"highlightedSeals": 0,
+					"ians": ["5225919"],
+					"image": "https://imgproxy-retcat.assets.schwarz/7hP0RkEDeiiNzV5pb0C07ByfrFmrVGyQX5tKvswEnmM/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS8xMEREOEVFMEJDODY4RDNFOERFM0ExRTQ/2QzMzRkRCMUUzMjFFRkFGODM1RThENEEzRUI4MkJBRUUyRkJCNTZCLmpwZw.jpg",
+					"image_V1": {
+						"image": "https://imgproxy-retcat.assets.schwarz/7hP0RkEDeiiNzV5pb0C07ByfrFmrVGyQX5tKvswEnmM/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS8xMEREOEVFMEJDODY4RDNFOERFM0ExRTQ/2QzMzRkRCMUUzMjFFRkFGODM1RThENEEzRUI4MkJBRUUyRkJCNTZCLmpwZw.jpg",
+						"accessibility": "Red festive chocolate bag with mini reindeer chocolates and snowflakes."
+					},
+					"isLidlGiftCard": false,
+					"isUsedProduct": false,
+					"itemId": 10054862,
+					"imageList": [
+						"https://imgproxy-retcat.assets.schwarz/7hP0RkEDeiiNzV5pb0C07ByfrFmrVGyQX5tKvswEnmM/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS8xMEREOEVFMEJDODY4RDNFOERFM0ExRTQ/2QzMzRkRCMUUzMjFFRkFGODM1RThENEEzRUI4MkJBRUUyRkJCNTZCLmpwZw.jpg"
+					],
+					"imageList_V1": [
+						{
+							"image": "https://imgproxy-retcat.assets.schwarz/7hP0RkEDeiiNzV5pb0C07ByfrFmrVGyQX5tKvswEnmM/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS8xMEREOEVFMEJDODY4RDNFOERFM0ExRTQ/2QzMzRkRCMUUzMjFFRkFGODM1RThENEEzRUI4MkJBRUUyRkJCNTZCLmpwZw.jpg",
+							"accessibility": "Red festive chocolate bag with mini reindeer chocolates and snowflakes."
+						}
+					],
+					"keyfacts": {
+						"analyticsCategory": "Food",
+						"fullTitle": "MALTESERS Milk Reindeers",
+						"moreDetails": "More details",
+						"supplementalDescription": "59g",
+						"title": "Milk Reindeers",
+						"wonCategoryPrimary": "Worlds of need/Food and near food/Candy & Snacks/Chocolate products",
+						"wonCategoryPrimaryPath": "0/17/1744/174410"
+					},
+					"lidlPlus": [],
+					"multipack": false,
+					"online": false,
+					"preventSelling": false,
+					"price": {
+						"currencyCode": "GBP",
+						"currencyCodeSecond": "",
+						"currencySymbol": "£",
+						"currencySymbolSecond": "",
+						"displayedCurrency": "£",
+						"hasStar": false,
+						"hasVat": false,
+						"oldPrice": 0.0,
+						"price": 1.45,
+						"priceTheme": "white_red",
+						"specialTaxes": [],
+						"variantsHaveDifferentPrices": false
+					},
+					"productId": 10054862,
+					"productType": "RETAIL",
+					"productOrigin": "progress_event",
+					"quickAddToCart": false,
+					"regionsPrices": {},
+					"ribbons": [],
+					"renderedTs": 1793793019,
+					"seals": [],
+					"stockAvailability": {
+						"availabilityIndicator": 0,
+						"badgeInfo": {
+							"badges": [
+								{
+									"text": "Available in store now",
+									"type": "IN_STORE_PAST_DATE_RANGE"
+								}
+							]
+						},
+						"badgeInfoV2": [
+							{
+								"badges": [
+									{
+										"text": "Available in store now",
+										"type": "IN_STORE_PAST_DATE_RANGE"
+									}
+								],
+								"validFrom": 1791068400,
+								"validUntil": 1798761599
+							}
+						],
+						"onlineAvailable": false,
+						"minOrderableQuantity": 1,
+						"backInStockNotification": false,
+						"backInStockNotificationSoldOut": false
+					},
+					"store": true,
+					"storeStartDate": 1791068400,
+					"storeEndDate": 1798761599,
+					"title": "Milk Reindeers",
+					"timezoneId": "Europe/London",
+					"zones": {}
+				},
+				"productId": 10054862,
+				"meta": {
+					"categoryPaths": [],
+					"campaignPaths": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10031711",
+								"name": "Christmas Sweet Treats And Chocolates",
+								"url": "/c/store/christmas-sweet-treats-chocolates/a10031711"
+							}
+						]
+					],
+					"fullTitle": "MALTESERS Milk Reindeers",
+					"retailLists": [[{ "id": 6048, "productSortIndex": 17 }]],
+					"lists": [6048],
+					"wonCategoryBreadcrumbs": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10068374",
+								"name": "Food & Drink",
+								"url": "/c/food-drink/s10068374"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096205",
+								"name": "Confectionery & Snacks",
+								"url": "/h/confectionery-snacks/h10096205"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096206",
+								"name": "Chocolate & Chocolate Bars",
+								"url": "/h/chocolate-products/h10096206"
+							}
+						]
+					],
+					"worldOfNeeds": [
+						{
+							"code": "174410",
+							"isMain": true,
+							"name": "Chocolate products",
+							"parent": "1744",
+							"superCategories": [
+								{ "code": "1744", "name": "Candy & Snacks", "parent": "17" },
+								{ "code": "17", "name": "Food and near food", "parent": "0" },
+								{ "code": "0", "name": "Worlds of need", "parent": "" }
+							]
+						}
+					],
+					"preview": false
+				},
+				"action": "UPDATE",
+				"language": "en",
+				"eventType": "GRIDBOX",
+				"id": "10054862"
+			},
+			"tracking": {
+				"position": 4,
+				"xPayload": {
+					"searchTrackingMasterId": "Product.10054862",
+					"searchTrackingTitle": "Milk+Reindeers",
+					"searchTrackingPageSize": 36,
+					"searchTrackingPage": 1,
+					"searchTrackingEvent": "click",
+					"list": "search",
+					"searchTrackingId": "Product.10054862",
+					"searchTrackingQuery": "milk",
+					"searchTrackingOrigPos": 1,
+					"searchTrackingPos": 4,
+					"searchTrackingOrigPageSize": 36,
+					"searchTrackingChannel": "GB",
+					"category": "Food"
+				}
+			}
+		},
+		{
+			"resultClass": "product",
+			"type": "product",
+			"code": "11384528",
+			"label": "",
+			"url": "",
+			"xPayload": {
+				"metaData": {
+					"relevancyScore": "pQ8IJC+rVr6u9A0MR+ylQWOJzF5pbYplII0cnxLV+pbROs25MaG2w79+fjQ=",
+					"keywordScore": "/+RAtXeL14IFLzotdNqCFl0xJCZJxmqQfTS9Z5Y0kHsJq1KBG5mw6l7Q1rU=",
+					"semanticScore": "Xe7ASDN5coHdCxAolQPGUc/DbHZ1UickLf135m8xNOOC0Qtp1rqDp7Yp5dY=",
+					"keywordScoreRaw": "jCsZ0fRx0R1AH6FJiHzGDXf1phuPS1jyWpSrAaJvJ8B2wny04Kru7LWYSR0=",
+					"ratingScore": "9oCWGuEA4Bo/7r0D/huLMRoQCEhX966sczjvZS0C/jrjb2h1JQBf9n2GeXI=",
+					"freshnessScore": "UGplNqqs4npd8WpjJn0jx04/2VNcZ0xtj4oLXHMnRwhHYC5WWcWDgEnhWNU=",
+					"searchHubImpressions": "2EZAUDbeJwDJyTvEU2T7HAkdXQh/UTU6r1ICaqq24euhWE+hoUBNXGm/3FU=",
+					"searchHubClicks": "ck2CpMi9KuY+DIl4Wj6s1MtVD/YXuqbGCd4jWjd7yXb+kdoDXE+kSgHN2rU=",
+					"searchHubCarts": "ablppoodFOWVbjb+lQM14YG1YrX4x6qmStjQbnv+T0DHp3Op9IcMop7/Ggk=",
+					"businessRuleFactor": "pmVqEH3kNMuEanBZgJOI1YXOq6q/AEpvuuHWvds12oVU5VP/0mWoeB9Z7Js="
+				}
+			},
+			"gridbox": {
+				"country": "GB",
+				"sequence": 1797752479259860,
+				"data": {
+					"ageRestriction": false,
+					"hasColors": false,
+					"awards": [],
+					"brand": {
+						"name": "DELUXE",
+						"url": "/q/search?q=deluxe",
+						"id": "DELE",
+						"showBrand": true
+					},
+					"canonicalPath": "/p/deluxe-extra-thick-brandy-cream/p11384528",
+					"canonicalUrl": "/p/deluxe-extra-thick-brandy-cream/p11384528",
+					"category": "Food",
+					"cutoutimageV2": [],
+					"dealOfDay": { "active": false },
+					"designTheme": "default",
+					"disclaimers": [
+						{ "id": "code_11384528_163c9734", "type": "CODE", "value": "Basic" }
+					],
+					"displayFreeDelivery": false,
+					"energyLabels": [],
+					"erpNumber": "11384528",
+					"flashSales": false,
+					"fullTitle": "DELUXE Extra Thick Brandy Cream",
+					"gs1Attributes": [],
+					"guaranteeLabels": [],
+					"havingPrice": true,
+					"havingThreesixty": false,
+					"havingVideos": false,
+					"highlightedSeals": 0,
+					"ians": ["5200836"],
+					"image": "https://www.lidl.co.uk/assets/gcpd209dd9c82ee4d08be80000667518f28.png",
+					"image_V1": {
+						"image": "https://www.lidl.co.uk/assets/gcpd209dd9c82ee4d08be80000667518f28.png",
+						"accessibility": "Deluxe extra thick brandy cream."
+					},
+					"isLidlGiftCard": false,
+					"isUsedProduct": false,
+					"itemId": 11384528,
+					"imageList": [
+						"https://www.lidl.co.uk/assets/gcpd209dd9c82ee4d08be80000667518f28.png"
+					],
+					"imageList_V1": [
+						{
+							"image": "https://www.lidl.co.uk/assets/gcpd209dd9c82ee4d08be80000667518f28.png",
+							"accessibility": "Deluxe extra thick brandy cream."
+						}
+					],
+					"imageList_V2": [
+						{
+							"accessibility": "Deluxe extra thick brandy cream.",
+							"variants": [
+								{
+									"ratio": "3:4",
+									"sizes": {
+										"mediumUrl": "https://www.lidl.co.uk/assets/gcp6484576454c44ce999defb3c1116350c.png",
+										"smallUrl": "https://www.lidl.co.uk/assets/gcp51ee01aad64d4cae89e7c5a6f95e055c.png"
+									}
+								},
+								{
+									"ratio": "4:3",
+									"sizes": {
+										"mediumUrl": "https://www.lidl.co.uk/assets/gcp015199d0139d4d7f92a2cb43b19174b2.png",
+										"smallUrl": "https://www.lidl.co.uk/assets/gcpd209dd9c82ee4d08be80000667518f28.png"
+									}
+								}
+							]
+						}
+					],
+					"keyfacts": {
+						"analyticsCategory": "Food",
+						"description": "<ul><li>Rich and decadent extra thick cream</li><li>Infused with aromatic French brandy</li><li>Perfect accompaniment for festive desserts</li><li>Ready to serve straight from the pot</li></ul>",
+						"fullTitle": "DELUXE Extra Thick Brandy Cream",
+						"moreDetails": "More details",
+						"title": "Extra Thick Brandy Cream",
+						"wonCategoryPrimary": "Worlds of need/Food and near food/Cheese, dairy products & eggs/Milk & Cream",
+						"wonCategoryPrimaryPath": "0/17/1739/173910"
+					},
+					"lidlPlus": [],
+					"multipack": false,
+					"nat": "5200836",
+					"online": false,
+					"preventSelling": false,
+					"price": {
+						"basePrice": { "prefix": false, "text": "£7.16/L" },
+						"currencyCode": "GBP",
+						"currencyCodeSecond": "",
+						"currencySymbol": "£",
+						"currencySymbolSecond": "",
+						"displayedCurrency": "£",
+						"hasStar": false,
+						"hasVat": false,
+						"packaging": { "text": "250 ml" },
+						"price": 1.79,
+						"priceTheme": "white_red",
+						"specialTaxes": [],
+						"variantsHaveDifferentPrices": false
+					},
+					"productId": 11384528,
+					"productType": "RETAIL",
+					"productOrigin": "progress_event",
+					"quickAddToCart": false,
+					"regions": [11, 12, 13, 14, 15, 16, 17, 1, 2, 3, 4, 5, 6, 7, 9, 10],
+					"regionsV2": {
+						"11": {
+							"regionName": "MOT",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"12": {
+							"regionName": "NFL",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"13": {
+							"regionName": "SOU",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"14": {
+							"regionName": "WED",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"15": {
+							"regionName": "EXE",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"16": {
+							"regionName": "DON",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"17": {
+							"regionName": "LTN",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"1": {
+							"regionName": "BEL",
+							"isDefault": true,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"2": {
+							"regionName": "ENF",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"3": {
+							"regionName": "PET",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"4": {
+							"regionName": "BRI-ENG",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"5": {
+							"regionName": "BRI-Wales",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"6": {
+							"regionName": "AVO",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"7": {
+							"regionName": "RUN-ENG",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"9": {
+							"regionName": "RUN-WALES",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"10": {
+							"regionName": "NAY",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						}
+					},
+					"regionsPrices": {
+						"1": {
+							"currentPrice": {
+								"basePrice": { "prefix": false, "text": "£7.16/L" },
+								"currencyCode": "GBP",
+								"currencyCodeSecond": "",
+								"currencySymbol": "£",
+								"currencySymbolSecond": "",
+								"displayedCurrency": "£",
+								"endDate": "2026-12-31T23:59:59Z",
+								"endDateExclusive": "2027-01-01T00:00Z",
+								"hasStar": false,
+								"hasVat": true,
+								"packaging": { "text": "250 ml" },
+								"price": 1.79,
+								"priceTheme": "white_red",
+								"specialTaxes": [],
+								"startDate": "2026-12-20T07:41:15.291Z",
+								"superscript": "",
+								"variantsHaveDifferentPrices": false
+							},
+							"futureLidlPlusPrices": []
+						}
+					},
+					"ribbons": [],
+					"renderedTs": 1797752479,
+					"seals": [],
+					"stockAvailability": {
+						"availabilityIndicator": 0,
+						"badgeInfo": {
+							"badges": [
+								{
+									"text": "Available in store now",
+									"type": "IN_STORE_PAST_DATE_RANGE"
+								}
+							]
+						},
+						"badgeInfoV2": [
+							{
+								"badges": [
+									{
+										"text": "Available in store now",
+										"type": "IN_STORE_PAST_DATE_RANGE"
+									}
+								],
+								"validFrom": 1796860800,
+								"validUntil": 1798156799
+							}
+						],
+						"onlineAvailable": false,
+						"minOrderableQuantity": 1,
+						"backInStockNotification": false,
+						"backInStockNotificationSoldOut": false
+					},
+					"store": true,
+					"storeStartDate": 1796860800,
+					"storeEndDate": 1798156799,
+					"title": "Extra Thick Brandy Cream",
+					"timezoneId": "Europe/London",
+					"zones": {}
+				},
+				"productId": 11384528,
+				"meta": {
+					"categoryPaths": [],
+					"campaignPaths": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10032090",
+								"name": "Christmas Desserts",
+								"url": "/c/store/christmas-desserts/a10032090"
+							}
+						]
+					],
+					"fullTitle": "DELUXE Extra Thick Brandy Cream",
+					"ean": "20367442",
+					"retailLists": [
+						[
+							{ "id": 0 },
+							{ "id": 37349 },
+							{ "id": 37349 },
+							{ "id": 37349 },
+							{ "id": 37349 }
+						]
+					],
+					"lists": [0, 37349, 37349, 37349, 37349],
+					"wonCategoryBreadcrumbs": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10068374",
+								"name": "Food & Drink",
+								"url": "/c/food-drink/s10068374"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10095761",
+								"name": "Cheese, Dairy & Eggs",
+								"url": "/h/cheese-dairy-eggs/h10095761"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096075",
+								"name": "Milk & Cream",
+								"url": "/h/milk-cream/h10096075"
+							}
+						]
+					],
+					"worldOfNeeds": [
+						{
+							"code": "173910",
+							"isMain": true,
+							"name": "Milk & Cream",
+							"parent": "1739",
+							"superCategories": [
+								{
+									"code": "1739",
+									"name": "Cheese, dairy products & eggs",
+									"parent": "17"
+								},
+								{ "code": "17", "name": "Food and near food", "parent": "0" },
+								{ "code": "0", "name": "Worlds of need", "parent": "" }
+							]
+						}
+					],
+					"preview": false
+				},
+				"action": "UPDATE",
+				"language": "en",
+				"eventType": "GRIDBOX",
+				"id": "11384528"
+			},
+			"tracking": {
+				"position": 5,
+				"xPayload": {
+					"searchTrackingMasterId": "Product.11384528",
+					"searchTrackingTitle": "Extra+Thick+Brandy+Cream",
+					"searchTrackingPageSize": 36,
+					"searchTrackingPage": 1,
+					"searchTrackingEvent": "click",
+					"list": "search",
+					"searchTrackingId": "Product.11384528",
+					"searchTrackingQuery": "milk",
+					"searchTrackingOrigPos": 1,
+					"searchTrackingPos": 5,
+					"searchTrackingOrigPageSize": 36,
+					"searchTrackingChannel": "GB",
+					"category": "Food"
+				}
+			}
+		},
+		{
+			"resultClass": "product",
+			"type": "product",
+			"code": "11386084",
+			"label": "",
+			"url": "",
+			"xPayload": {
+				"metaData": {
+					"relevancyScore": "d3se9UETu1I4wuh2cCWf2eJxrQ/+VrRUaoVy9czSnJxcsXNB6hj/x8Xfbvk=",
+					"keywordScore": "n7Ea5/2gtjriCUQ59y6xvmTRjlf+npCBhyWjfRRZxXcnZF/TUE8bp7yNhhA=",
+					"semanticScore": "sDMtLf/ohWSWfoRd8mQYfjseVL2PYZ1nVVtIizvdiw9/J7r4utpjRCV38CI=",
+					"keywordScoreRaw": "Hafh4vaHQ7qFfeyKk2KB9R47Uq1lw65+Yu0isJPpWbL/6eGHdMtZADLolfs=",
+					"ratingScore": "z/DchxDp4NN34S+llx3SYqEQzm3HnLbELATpZL2cxLZDhWiHRMKrGPt1ZsI=",
+					"freshnessScore": "RRMhkAyb6XMRcYvzPZMYksls+/+u0IVSp1XiHCNadqVevM6eiUpba2pC8l4=",
+					"searchHubImpressions": "45nbuYff7o2Z/zvHniD2XjVa0VfTs89ugTAeP4oMysTdQpYcsGoYtzs5YXA=",
+					"searchHubClicks": "T/wmVrt7weDNCnm6tALyzrwtQUjcDrgWbKynehZUkGDpaoMynQ06tnoZOGI=",
+					"searchHubCarts": "c1W1razwx41j/uEIYRjcmvMvehc6x+ntnB4JltDrhaiA0XhVbkBY0byGWzM=",
+					"businessRuleFactor": "rW7yKA8jSrEbN9HIiYg6iClANiZPcuz9SIQtqY7HDLjpE5rPbrdlMrJMoOI="
+				}
+			},
+			"gridbox": {
+				"country": "GB",
+				"sequence": 1797552475351661,
+				"data": {
+					"ageRestriction": false,
+					"hasColors": false,
+					"awards": [],
+					"canonicalPath": "/p/tunnock-s-milk-chocolate-wafer-creams/p11386084",
+					"canonicalUrl": "/p/tunnock-s-milk-chocolate-wafer-creams/p11386084",
+					"category": "Food",
+					"cutoutimageV2": [],
+					"dealOfDay": { "active": false },
+					"designTheme": "default",
+					"disclaimers": [
+						{ "id": "code_11386084_8995b892", "type": "CODE", "value": "Basic" }
+					],
+					"displayFreeDelivery": false,
+					"energyLabels": [],
+					"erpNumber": "11386084",
+					"flashSales": false,
+					"fullTitle": "Tunnock's Milk Chocolate Wafer Creams",
+					"gs1Attributes": [],
+					"guaranteeLabels": [],
+					"havingPrice": true,
+					"havingThreesixty": false,
+					"havingVideos": false,
+					"highlightedSeals": 0,
+					"ians": ["5203685"],
+					"image": "https://www.lidl.co.uk/assets/gcp48a159d27ef941cc8fd5e4eb875159d7.png",
+					"image_V1": {
+						"image": "https://www.lidl.co.uk/assets/gcp48a159d27ef941cc8fd5e4eb875159d7.png",
+						"accessibility": "Packaging of Tunnock's Milk Chocolate Wafer Cream, wafer biscuits with chocolate flavour cream filling, 8 pack"
+					},
+					"isLidlGiftCard": false,
+					"isUsedProduct": false,
+					"itemId": 11386084,
+					"imageList": [
+						"https://www.lidl.co.uk/assets/gcp48a159d27ef941cc8fd5e4eb875159d7.png"
+					],
+					"imageList_V1": [
+						{
+							"image": "https://www.lidl.co.uk/assets/gcp48a159d27ef941cc8fd5e4eb875159d7.png",
+							"accessibility": "Packaging of Tunnock's Milk Chocolate Wafer Cream, wafer biscuits with chocolate flavour cream filling, 8 pack"
+						}
+					],
+					"imageList_V2": [
+						{
+							"accessibility": "Packaging of Tunnock's Milk Chocolate Wafer Cream, wafer biscuits with chocolate flavour cream filling, 8 pack",
+							"variants": [
+								{
+									"ratio": "4:3",
+									"sizes": {
+										"mediumUrl": "https://www.lidl.co.uk/assets/gcpa091025afca946c4a0f5a45eeefad8af.png",
+										"smallUrl": "https://www.lidl.co.uk/assets/gcp48a159d27ef941cc8fd5e4eb875159d7.png"
+									}
+								},
+								{
+									"ratio": "3:4",
+									"sizes": {
+										"mediumUrl": "https://www.lidl.co.uk/assets/gcpe8cfa2b13a334d19abef82a54f75912f.png",
+										"smallUrl": "https://www.lidl.co.uk/assets/gcp9b5f43271ecb421ab264364f04c3c3ad.png"
+									}
+								}
+							]
+						}
+					],
+					"keyfacts": {
+						"analyticsCategory": "Food",
+						"description": "<ul><li>Traditional Scottish recipe with five layers of wafer</li><li>Smooth chocolate-flavoured cream filling</li><li>Coated in real milk chocolate</li><li>Individually wrapped for freshness</li><li>per 1 x 8 pieces</li></ul>",
+						"fullTitle": "Tunnock's Milk Chocolate Wafer Creams",
+						"moreDetails": "More details",
+						"supplementalDescription": "<p>Available in Scotland only</p>",
+						"title": "Tunnock's Milk Chocolate Wafer Creams",
+						"wonCategoryPrimary": "Worlds of need/Food and near food/Candy & Snacks/Cookies & Pastries",
+						"wonCategoryPrimaryPath": "0/17/1744/174413"
+					},
+					"lidlPlus": [],
+					"multipack": false,
+					"nat": "0007450",
+					"online": false,
+					"preventSelling": false,
+					"price": {
+						"currencyCode": "GBP",
+						"currencyCodeSecond": "",
+						"currencySymbol": "£",
+						"currencySymbolSecond": "",
+						"displayedCurrency": "£",
+						"hasStar": false,
+						"hasVat": false,
+						"packaging": { "text": "8 pack" },
+						"price": 1.99,
+						"priceTheme": "white_red",
+						"specialTaxes": [],
+						"variantsHaveDifferentPrices": false
+					},
+					"productId": 11386084,
+					"productType": "RETAIL",
+					"productOrigin": "progress_event",
+					"quickAddToCart": false,
+					"regions": [11, 12, 13, 14, 15, 16, 17, 1, 2, 3, 4, 5, 6, 7, 9, 10],
+					"regionsV2": {
+						"11": {
+							"regionName": "MOT",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"12": {
+							"regionName": "NFL",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"13": {
+							"regionName": "SOU",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"14": {
+							"regionName": "WED",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"15": {
+							"regionName": "EXE",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"16": {
+							"regionName": "DON",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"17": {
+							"regionName": "LTN",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"1": {
+							"regionName": "BEL",
+							"isDefault": true,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"2": {
+							"regionName": "ENF",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"3": {
+							"regionName": "PET",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"4": {
+							"regionName": "BRI-ENG",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"5": {
+							"regionName": "BRI-Wales",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"6": {
+							"regionName": "AVO",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"7": {
+							"regionName": "RUN-ENG",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"9": {
+							"regionName": "RUN-WALES",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"10": {
+							"regionName": "NAY",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						}
+					},
+					"regionsPrices": {
+						"1": {
+							"currentPrice": {
+								"basePrice": { "prefix": false },
+								"currencyCode": "GBP",
+								"currencyCodeSecond": "",
+								"currencySymbol": "£",
+								"currencySymbolSecond": "",
+								"displayedCurrency": "£",
+								"endDate": "2026-12-31T23:59:59Z",
+								"endDateExclusive": "2027-01-01T00:00Z",
+								"hasStar": false,
+								"hasVat": true,
+								"packaging": { "text": "8 pack" },
+								"price": 1.99,
+								"priceTheme": "white_red",
+								"specialTaxes": [],
+								"startDate": "2026-12-16T16:07:35.410Z",
+								"superscript": "",
+								"variantsHaveDifferentPrices": false
+							},
+							"futureLidlPlusPrices": []
+						}
+					},
+					"ribbons": [],
+					"renderedTs": 1797552475,
+					"seals": [],
+					"stockAvailability": {
+						"availabilityIndicator": 0,
+						"badgeInfo": {
+							"badges": [
+								{
+									"text": "Available in store now",
+									"type": "IN_STORE_PAST_DATE_RANGE"
+								}
+							]
+						},
+						"badgeInfoV2": [
+							{
+								"badges": [
+									{
+										"text": "Available in store now",
+										"type": "IN_STORE_PAST_DATE_RANGE"
+									}
+								],
+								"validFrom": 1797465600,
+								"validUntil": 1798761599
+							}
+						],
+						"onlineAvailable": false,
+						"minOrderableQuantity": 1,
+						"backInStockNotification": false,
+						"backInStockNotificationSoldOut": false
+					},
+					"store": true,
+					"storeStartDate": 1797465600,
+					"storeEndDate": 1798761599,
+					"title": "Tunnock's Milk Chocolate Wafer Creams",
+					"timezoneId": "Europe/London",
+					"zones": {}
+				},
+				"productId": 11386084,
+				"meta": {
+					"categoryPaths": [],
+					"campaignPaths": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10084812",
+								"name": "Hogmanay",
+								"url": "/c/store/hogmanay/a10084812"
+							}
+						]
+					],
+					"fullTitle": "Tunnock's Milk Chocolate Wafer Creams",
+					"ean": "5010975020045",
+					"retailLists": [
+						[
+							{ "id": 0 },
+							{ "id": 41104 },
+							{ "id": 41104 },
+							{ "id": 41104 },
+							{ "id": 41104 },
+							{ "id": 41104 },
+							{ "id": 41104 }
+						]
+					],
+					"lists": [0, 41104, 41104, 41104, 41104, 41104, 41104],
+					"wonCategoryBreadcrumbs": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10068374",
+								"name": "Food & Drink",
+								"url": "/c/food-drink/s10068374"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096205",
+								"name": "Confectionery & Snacks",
+								"url": "/h/confectionery-snacks/h10096205"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096209",
+								"name": "Biscuits & Cookies",
+								"url": "/h/cookies-pastries/h10096209"
+							}
+						]
+					],
+					"worldOfNeeds": [
+						{
+							"code": "174413",
+							"isMain": true,
+							"name": "Cookies & Pastries",
+							"parent": "1744",
+							"superCategories": [
+								{ "code": "1744", "name": "Candy & Snacks", "parent": "17" },
+								{ "code": "17", "name": "Food and near food", "parent": "0" },
+								{ "code": "0", "name": "Worlds of need", "parent": "" }
+							]
+						}
+					],
+					"preview": false
+				},
+				"action": "UPDATE",
+				"language": "en",
+				"eventType": "GRIDBOX",
+				"id": "11386084"
+			},
+			"tracking": {
+				"position": 6,
+				"xPayload": {
+					"searchTrackingMasterId": "Product.11386084",
+					"searchTrackingTitle": "Tunnock%27s+Milk+Chocolate+Wafer+Creams",
+					"searchTrackingPageSize": 36,
+					"searchTrackingPage": 1,
+					"searchTrackingEvent": "click",
+					"list": "search",
+					"searchTrackingId": "Product.11386084",
+					"searchTrackingQuery": "milk",
+					"searchTrackingOrigPos": 1,
+					"searchTrackingPos": 6,
+					"searchTrackingOrigPageSize": 36,
+					"searchTrackingChannel": "GB",
+					"category": "Food"
+				}
+			}
+		},
+		{
+			"resultClass": "product",
+			"type": "product",
+			"code": "10054855",
+			"label": "",
+			"url": "",
+			"xPayload": {
+				"metaData": {
+					"relevancyScore": "0Qh9G5dJBkoXElq6ZxxleW4BvJ+diTRgpeu8X9FjCAoUNqmbWvQtz6BbqOE=",
+					"keywordScore": "dyuQOaPtfBfWpyEbhOOYHh0GsqloEMrGLN/pAOMSMoKCJUG8YiA+gox0ark=",
+					"semanticScore": "dGbJjCaIj8XAdvq0mDGok1pNkec8xJk6fUiCjwOEBdr8ouSbpLghzdb/QT8=",
+					"keywordScoreRaw": "OZ92cymw4RIYA797BXvv1jKX867YCRQBlQCAe6f2FwiPnR9yZ+lYLlJOskI=",
+					"ratingScore": "Gk+gRFUN6h3cm7h5ouv5kMxi+EGua66vZDj7G/Y0fxFMx2sWAtIAwbekk90=",
+					"freshnessScore": "XT63CSPzB0h/rq8vJtSUas2U5Tbs31UqX8hnInhzS5nL8xWn2UGpf8pWXvg=",
+					"searchHubImpressions": "3Z5hiDqGz9b637DZCtXSE5YlbGy24fZ1UVYowBI5gVAVTaX75dPi/OtzOFI=",
+					"searchHubClicks": "UhvMest1BPSg44DzXYS7hfzBJyLoDSXIyaDD+44kFR6kUg2O7TJ1vugaHcc=",
+					"searchHubCarts": "WzdBlyQ5fL3qJJ84peniBjeb7EclIqZVQOl/oXZOAmnyE7GJlAzz/S3y7bU=",
+					"businessRuleFactor": "Uvy36hJX1U3BDeH9XmTtY++fUwo6772ZVGe7ydkvjHKWJgV74TU8bd5aSdE="
+				}
+			},
+			"gridbox": {
+				"country": "GB",
+				"sequence": 1793793119132264,
+				"data": {
+					"ageRestriction": false,
+					"hasColors": false,
+					"awards": [],
+					"brand": {
+						"name": "FAVORINA",
+						"url": "/q/search?q=favorina",
+						"showBrand": true
+					},
+					"canonicalPath": "/p/favorina-milk-chocolate-bears/p10054855",
+					"canonicalUrl": "/p/favorina-milk-chocolate-bears/p10054855",
+					"category": "Food",
+					"cutoutimageV2": [],
+					"dealOfDay": { "active": false },
+					"designTheme": "default",
+					"disclaimers": [
+						{ "id": "code_10054855_19a1c704", "type": "CODE", "value": "Basic" }
+					],
+					"displayFreeDelivery": false,
+					"energyLabels": [],
+					"erpNumber": "10054855",
+					"flashSales": false,
+					"fullTitle": "FAVORINA Milk Chocolate Bears",
+					"gs1Attributes": [],
+					"guaranteeLabels": [],
+					"havingPrice": true,
+					"havingThreesixty": false,
+					"havingVideos": false,
+					"highlightedSeals": 0,
+					"ians": ["117276"],
+					"image": "https://imgproxy-retcat.assets.schwarz/mxsSFMrQpsEwD01DBW9m_tClc2oFTcLfpJz3RjUAmcI/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS8wREY2RDExQ0M5NUFGREExMERFRDE0NDU/yMDc1MEVCRDdBRTNGQTUwMDU3Rjc4RDY4MkM1NjI1OUQ3NjAyMDEzLmpwZw.jpg",
+					"image_V1": {
+						"image": "https://imgproxy-retcat.assets.schwarz/mxsSFMrQpsEwD01DBW9m_tClc2oFTcLfpJz3RjUAmcI/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS8wREY2RDExQ0M5NUFGREExMERFRDE0NDU/yMDc1MEVCRDdBRTNGQTUwMDU3Rjc4RDY4MkM1NjI1OUQ3NjAyMDEzLmpwZw.jpg",
+						"accessibility": "Milk chocolate bears in a clear container with a red label, 18 pieces, 125g."
+					},
+					"isLidlGiftCard": false,
+					"isUsedProduct": false,
+					"itemId": 10054855,
+					"imageList": [
+						"https://imgproxy-retcat.assets.schwarz/mxsSFMrQpsEwD01DBW9m_tClc2oFTcLfpJz3RjUAmcI/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS8wREY2RDExQ0M5NUFGREExMERFRDE0NDU/yMDc1MEVCRDdBRTNGQTUwMDU3Rjc4RDY4MkM1NjI1OUQ3NjAyMDEzLmpwZw.jpg"
+					],
+					"imageList_V1": [
+						{
+							"image": "https://imgproxy-retcat.assets.schwarz/mxsSFMrQpsEwD01DBW9m_tClc2oFTcLfpJz3RjUAmcI/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS8wREY2RDExQ0M5NUFGREExMERFRDE0NDU/yMDc1MEVCRDdBRTNGQTUwMDU3Rjc4RDY4MkM1NjI1OUQ3NjAyMDEzLmpwZw.jpg",
+							"accessibility": "Milk chocolate bears in a clear container with a red label, 18 pieces, 125g."
+						}
+					],
+					"keyfacts": {
+						"analyticsCategory": "Food",
+						"fullTitle": "FAVORINA Milk Chocolate Bears",
+						"moreDetails": "More details",
+						"supplementalDescription": "125g",
+						"title": "Milk Chocolate Bears",
+						"wonCategoryPrimary": "Worlds of need/Food and near food/Candy & Snacks/Chocolate products",
+						"wonCategoryPrimaryPath": "0/17/1744/174410"
+					},
+					"lidlPlus": [],
+					"multipack": false,
+					"online": false,
+					"preventSelling": false,
+					"price": {
+						"currencyCode": "GBP",
+						"currencyCodeSecond": "",
+						"currencySymbol": "£",
+						"currencySymbolSecond": "",
+						"displayedCurrency": "£",
+						"hasStar": false,
+						"hasVat": false,
+						"oldPrice": 0.0,
+						"price": 3.29,
+						"priceTheme": "white_red",
+						"specialTaxes": [],
+						"variantsHaveDifferentPrices": false
+					},
+					"productId": 10054855,
+					"productType": "RETAIL",
+					"productOrigin": "progress_event",
+					"quickAddToCart": false,
+					"regionsPrices": {},
+					"ribbons": [],
+					"renderedTs": 1793793119,
+					"seals": [],
+					"stockAvailability": {
+						"availabilityIndicator": 0,
+						"badgeInfo": {
+							"badges": [
+								{
+									"text": "Available in store now",
+									"type": "IN_STORE_PAST_DATE_RANGE"
+								}
+							]
+						},
+						"badgeInfoV2": [
+							{
+								"badges": [
+									{
+										"text": "Available in store now",
+										"type": "IN_STORE_PAST_DATE_RANGE"
+									}
+								],
+								"validFrom": 1791068400,
+								"validUntil": 1798761599
+							}
+						],
+						"onlineAvailable": false,
+						"minOrderableQuantity": 1,
+						"backInStockNotification": false,
+						"backInStockNotificationSoldOut": false
+					},
+					"store": true,
+					"storeStartDate": 1791068400,
+					"storeEndDate": 1798761599,
+					"title": "Milk Chocolate Bears",
+					"timezoneId": "Europe/London",
+					"zones": {}
+				},
+				"productId": 10054855,
+				"meta": {
+					"categoryPaths": [],
+					"campaignPaths": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10031711",
+								"name": "Christmas Sweet Treats And Chocolates",
+								"url": "/c/store/christmas-sweet-treats-chocolates/a10031711"
+							}
+						]
+					],
+					"fullTitle": "FAVORINA Milk Chocolate Bears",
+					"retailLists": [[{ "id": 6048, "productSortIndex": 10 }]],
+					"lists": [6048],
+					"wonCategoryBreadcrumbs": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10068374",
+								"name": "Food & Drink",
+								"url": "/c/food-drink/s10068374"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096205",
+								"name": "Confectionery & Snacks",
+								"url": "/h/confectionery-snacks/h10096205"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096206",
+								"name": "Chocolate & Chocolate Bars",
+								"url": "/h/chocolate-products/h10096206"
+							}
+						]
+					],
+					"worldOfNeeds": [
+						{
+							"code": "174410",
+							"isMain": true,
+							"name": "Chocolate products",
+							"parent": "1744",
+							"superCategories": [
+								{ "code": "1744", "name": "Candy & Snacks", "parent": "17" },
+								{ "code": "17", "name": "Food and near food", "parent": "0" },
+								{ "code": "0", "name": "Worlds of need", "parent": "" }
+							]
+						}
+					],
+					"preview": false
+				},
+				"action": "UPDATE",
+				"language": "en",
+				"eventType": "GRIDBOX",
+				"id": "10054855"
+			},
+			"tracking": {
+				"position": 7,
+				"xPayload": {
+					"searchTrackingMasterId": "Product.10054855",
+					"searchTrackingTitle": "Milk+Chocolate+Bears",
+					"searchTrackingPageSize": 36,
+					"searchTrackingPage": 1,
+					"searchTrackingEvent": "click",
+					"list": "search",
+					"searchTrackingId": "Product.10054855",
+					"searchTrackingQuery": "milk",
+					"searchTrackingOrigPos": 1,
+					"searchTrackingPos": 7,
+					"searchTrackingOrigPageSize": 36,
+					"searchTrackingChannel": "GB",
+					"category": "Food"
+				}
+			}
+		},
+		{
+			"resultClass": "product",
+			"type": "product",
+			"code": "10054856",
+			"label": "",
+			"url": "",
+			"xPayload": {
+				"metaData": {
+					"relevancyScore": "GFvksvaZcS81IslGurEjnsdXFp2AdMXZ4ox3lzzn0TqLA8uAz19X6W0BHQE=",
+					"keywordScore": "rLN5EHzFRqf2uzU7aNC72EZw5+yqiwo+P0j4LE0L9YS8MhqDPAjPzWFo0TM=",
+					"semanticScore": "hukHepLZbkBbddfr11RZqZ7R05GH/eerBWbyK+Y3/QeoX8soM6sgWOAXBYw=",
+					"keywordScoreRaw": "BkvmnItld++B6jt0lh1QLvVnWzedAiX4f8r6otr45ERCMjVYPBZ3mPvH2lY=",
+					"ratingScore": "HII+Ij/Wy8d1dkqJe6lwRzWrWbYQAz6rq1s3nsq+NuLVctJ/hnz4fVCvuZY=",
+					"freshnessScore": "jtXpehtX4O6BrLuC16R8pUkC/1kR9l9UAQC0hZBESmcITo2ybuRtJVO5i9E=",
+					"searchHubImpressions": "wTE2U6oFfj3CWqAcx8Ji8dPfADiLJmTkkNMqAK6eqZX8tjDwxea28o17X3I=",
+					"searchHubClicks": "2tm5muqow4zLFkHHPnrA9cpsvMU0HYWah43XsaJ9B/qRkYiEupn7JrRrlGQ=",
+					"searchHubCarts": "+MfOCdWAAUgR0e+oOyQgN2DBGXSb0YVGO6sZu/JLV4DQpg8l+kjZrGWPD3I=",
+					"businessRuleFactor": "kTNigupG+AMio7k+ttT7kRyPvf/VwgbR9uqVxuDf6vDsXzZv3jp/lMPBsiU="
+				}
+			},
+			"gridbox": {
+				"country": "GB",
+				"sequence": 1793793019820366,
+				"data": {
+					"ageRestriction": false,
+					"hasColors": false,
+					"awards": [],
+					"brand": {
+						"name": "FAVORINA",
+						"url": "/q/search?q=favorina",
+						"showBrand": true
+					},
+					"canonicalPath": "/p/favorina-milk-chocolate-elf/p10054856",
+					"canonicalUrl": "/p/favorina-milk-chocolate-elf/p10054856",
+					"category": "Food",
+					"cutoutimageV2": [],
+					"dealOfDay": { "active": false },
+					"designTheme": "default",
+					"disclaimers": [
+						{ "id": "code_10054856_4219a3c1", "type": "CODE", "value": "Basic" }
+					],
+					"displayFreeDelivery": false,
+					"energyLabels": [],
+					"erpNumber": "10054856",
+					"flashSales": false,
+					"fullTitle": "FAVORINA Milk Chocolate Elf",
+					"gs1Attributes": [],
+					"guaranteeLabels": [],
+					"havingPrice": true,
+					"havingThreesixty": false,
+					"havingVideos": false,
+					"highlightedSeals": 0,
+					"ians": ["117276"],
+					"image": "https://imgproxy-retcat.assets.schwarz/DuP2FUtsI6pW8RtX50riGFF1em-wY4k41CATJXiHHZA/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS9GRUQzQTZEMjUyN0Y3OTNCMjVDREIxOTN/BRjQ5MDQ0QkJGMkRGQkQyMDJEMzM3QjExOUM5NDFDMEQ1OEI4QjYyLmpwZw.jpg",
+					"image_V1": {
+						"image": "https://imgproxy-retcat.assets.schwarz/DuP2FUtsI6pW8RtX50riGFF1em-wY4k41CATJXiHHZA/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS9GRUQzQTZEMjUyN0Y3OTNCMjVDREIxOTN/BRjQ5MDQ0QkJGMkRGQkQyMDJEMzM3QjExOUM5NDFDMEQ1OEI4QjYyLmpwZw.jpg",
+						"accessibility": "A clear container of elf-shaped milk chocolates, with a red label indicating 18 pieces and 125g."
+					},
+					"isLidlGiftCard": false,
+					"isUsedProduct": false,
+					"itemId": 10054856,
+					"imageList": [
+						"https://imgproxy-retcat.assets.schwarz/DuP2FUtsI6pW8RtX50riGFF1em-wY4k41CATJXiHHZA/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS9GRUQzQTZEMjUyN0Y3OTNCMjVDREIxOTN/BRjQ5MDQ0QkJGMkRGQkQyMDJEMzM3QjExOUM5NDFDMEQ1OEI4QjYyLmpwZw.jpg"
+					],
+					"imageList_V1": [
+						{
+							"image": "https://imgproxy-retcat.assets.schwarz/DuP2FUtsI6pW8RtX50riGFF1em-wY4k41CATJXiHHZA/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS9GRUQzQTZEMjUyN0Y3OTNCMjVDREIxOTN/BRjQ5MDQ0QkJGMkRGQkQyMDJEMzM3QjExOUM5NDFDMEQ1OEI4QjYyLmpwZw.jpg",
+							"accessibility": "A clear container of elf-shaped milk chocolates, with a red label indicating 18 pieces and 125g."
+						}
+					],
+					"keyfacts": {
+						"analyticsCategory": "Food",
+						"fullTitle": "FAVORINA Milk Chocolate Elf",
+						"moreDetails": "More details",
+						"supplementalDescription": "125g",
+						"title": "Milk Chocolate Elf",
+						"wonCategoryPrimary": "Worlds of need/Food and near food/Candy & Snacks/Chocolate products",
+						"wonCategoryPrimaryPath": "0/17/1744/174410"
+					},
+					"lidlPlus": [],
+					"multipack": false,
+					"online": false,
+					"preventSelling": false,
+					"price": {
+						"currencyCode": "GBP",
+						"currencyCodeSecond": "",
+						"currencySymbol": "£",
+						"currencySymbolSecond": "",
+						"displayedCurrency": "£",
+						"hasStar": false,
+						"hasVat": false,
+						"oldPrice": 0.0,
+						"price": 3.29,
+						"priceTheme": "white_red",
+						"specialTaxes": [],
+						"variantsHaveDifferentPrices": false
+					},
+					"productId": 10054856,
+					"productType": "RETAIL",
+					"productOrigin": "progress_event",
+					"quickAddToCart": false,
+					"regionsPrices": {},
+					"ribbons": [],
+					"renderedTs": 1793793019,
+					"seals": [],
+					"stockAvailability": {
+						"availabilityIndicator": 0,
+						"badgeInfo": {
+							"badges": [
+								{
+									"text": "Available in store now",
+									"type": "IN_STORE_PAST_DATE_RANGE"
+								}
+							]
+						},
+						"badgeInfoV2": [
+							{
+								"badges": [
+									{
+										"text": "Available in store now",
+										"type": "IN_STORE_PAST_DATE_RANGE"
+									}
+								],
+								"validFrom": 1791068400,
+								"validUntil": 1798761599
+							}
+						],
+						"onlineAvailable": false,
+						"minOrderableQuantity": 1,
+						"backInStockNotification": false,
+						"backInStockNotificationSoldOut": false
+					},
+					"store": true,
+					"storeStartDate": 1791068400,
+					"storeEndDate": 1798761599,
+					"title": "Milk Chocolate Elf",
+					"timezoneId": "Europe/London",
+					"zones": {}
+				},
+				"productId": 10054856,
+				"meta": {
+					"categoryPaths": [],
+					"campaignPaths": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10031711",
+								"name": "Christmas Sweet Treats And Chocolates",
+								"url": "/c/store/christmas-sweet-treats-chocolates/a10031711"
+							}
+						]
+					],
+					"fullTitle": "FAVORINA Milk Chocolate Elf",
+					"retailLists": [[{ "id": 6048, "productSortIndex": 11 }]],
+					"lists": [6048],
+					"wonCategoryBreadcrumbs": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10068374",
+								"name": "Food & Drink",
+								"url": "/c/food-drink/s10068374"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096205",
+								"name": "Confectionery & Snacks",
+								"url": "/h/confectionery-snacks/h10096205"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096206",
+								"name": "Chocolate & Chocolate Bars",
+								"url": "/h/chocolate-products/h10096206"
+							}
+						]
+					],
+					"worldOfNeeds": [
+						{
+							"code": "174410",
+							"isMain": true,
+							"name": "Chocolate products",
+							"parent": "1744",
+							"superCategories": [
+								{ "code": "1744", "name": "Candy & Snacks", "parent": "17" },
+								{ "code": "17", "name": "Food and near food", "parent": "0" },
+								{ "code": "0", "name": "Worlds of need", "parent": "" }
+							]
+						}
+					],
+					"preview": false
+				},
+				"action": "UPDATE",
+				"language": "en",
+				"eventType": "GRIDBOX",
+				"id": "10054856"
+			},
+			"tracking": {
+				"position": 8,
+				"xPayload": {
+					"searchTrackingMasterId": "Product.10054856",
+					"searchTrackingTitle": "Milk+Chocolate+Elf",
+					"searchTrackingPageSize": 36,
+					"searchTrackingPage": 1,
+					"searchTrackingEvent": "click",
+					"list": "search",
+					"searchTrackingId": "Product.10054856",
+					"searchTrackingQuery": "milk",
+					"searchTrackingOrigPos": 1,
+					"searchTrackingPos": 8,
+					"searchTrackingOrigPageSize": 36,
+					"searchTrackingChannel": "GB",
+					"category": "Food"
+				}
+			}
+		},
+		{
+			"resultClass": "product",
+			"type": "product",
+			"code": "10054857",
+			"label": "",
+			"url": "",
+			"xPayload": {
+				"metaData": {
+					"relevancyScore": "EAcsbbLgcm4Lo8stevp6zOJEPzASW6uP5b2MbPfQOQtN+YPP8qjwKvNzvk0=",
+					"keywordScore": "2YtAO3JuElgxXN1twbPHZKHGjwa4JNfVhhB7UunJPBeFHJ7Ouk+eFTwZcL8=",
+					"semanticScore": "0vKFXnRHgW+y7U3rXTWZtLsKNoRVRWosBqqnEvIpbEhdWJgJ3EjsOxOzkvU=",
+					"keywordScoreRaw": "fTa4wuoQ3o4ufEgyJ28mJMCf+g+rYoyZ0IrKUIrFtzYpEJGYo70UvUGgRlI=",
+					"ratingScore": "7Fnhqw6Sgs0zkxPd1opjVdkagBaDviNOhgMV2kdtNfPNOlYkGqKVkGhOQsc=",
+					"freshnessScore": "M0T/YEDtVeDQpmR4pirWCf1FmM0FtLY5pvAE8bZqFSaIbHpt4B/plJAVoGE=",
+					"searchHubImpressions": "jWaY/douuoX29DdoOk4YnLJPJzrzq1NRzQ9XCqt45wngHpMq6n1fAUOZuGw=",
+					"searchHubClicks": "IsRoKPUt4USK1dzWFxwD1rUK9pTK+Na3bIZbM45WsQmjsaKPjk/ybbmgsbg=",
+					"searchHubCarts": "aqo2D2W06vyMxYn2+FJ0vdzHzdN+XO9td1ta4p2OyajFiCFZVame0EBatpM=",
+					"businessRuleFactor": "pF1iqMFiWN1aI3OWbuheJpClpwU8/Haffzwy+gCkoKDh77HLU2ym5C3HReY="
+				}
+			},
+			"gridbox": {
+				"country": "GB",
+				"sequence": 1793793008986478,
+				"data": {
+					"ageRestriction": false,
+					"hasColors": false,
+					"awards": [],
+					"brand": {
+						"name": "FAVORINA",
+						"url": "/q/search?q=favorina",
+						"showBrand": true
+					},
+					"canonicalPath": "/p/favorina-milk-chocolate-santa/p10054857",
+					"canonicalUrl": "/p/favorina-milk-chocolate-santa/p10054857",
+					"category": "Food",
+					"cutoutimageV2": [],
+					"dealOfDay": { "active": false },
+					"designTheme": "default",
+					"disclaimers": [
+						{ "id": "code_10054857_adf3ec46", "type": "CODE", "value": "Basic" }
+					],
+					"displayFreeDelivery": false,
+					"energyLabels": [],
+					"erpNumber": "10054857",
+					"flashSales": false,
+					"fullTitle": "FAVORINA Milk Chocolate Santa",
+					"gs1Attributes": [],
+					"guaranteeLabels": [],
+					"havingPrice": true,
+					"havingThreesixty": false,
+					"havingVideos": false,
+					"highlightedSeals": 0,
+					"ians": ["117276"],
+					"image": "https://imgproxy-retcat.assets.schwarz/gzFT1V2rlaAO45xNuWj5Hhz06X2-PdrX2ipwsQH0H9k/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS84OTc2Q0UwODE2MzA5QzM1NEZENDA0OEY/4ODQyMDg5MTdFMzBBQTFCOTlGMjE3QUFBOUVDNkRBQTY0OEVGMUE3LmpwZw.jpg",
+					"image_V1": {
+						"image": "https://imgproxy-retcat.assets.schwarz/gzFT1V2rlaAO45xNuWj5Hhz06X2-PdrX2ipwsQH0H9k/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS84OTc2Q0UwODE2MzA5QzM1NEZENDA0OEY/4ODQyMDg5MTdFMzBBQTFCOTlGMjE3QUFBOUVDNkRBQTY0OEVGMUE3LmpwZw.jpg",
+						"accessibility": "Santa milk chocolate figures in a clear tub, 18 pieces, 125g."
+					},
+					"isLidlGiftCard": false,
+					"isUsedProduct": false,
+					"itemId": 10054857,
+					"imageList": [
+						"https://imgproxy-retcat.assets.schwarz/gzFT1V2rlaAO45xNuWj5Hhz06X2-PdrX2ipwsQH0H9k/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS84OTc2Q0UwODE2MzA5QzM1NEZENDA0OEY/4ODQyMDg5MTdFMzBBQTFCOTlGMjE3QUFBOUVDNkRBQTY0OEVGMUE3LmpwZw.jpg"
+					],
+					"imageList_V1": [
+						{
+							"image": "https://imgproxy-retcat.assets.schwarz/gzFT1V2rlaAO45xNuWj5Hhz06X2-PdrX2ipwsQH0H9k/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS84OTc2Q0UwODE2MzA5QzM1NEZENDA0OEY/4ODQyMDg5MTdFMzBBQTFCOTlGMjE3QUFBOUVDNkRBQTY0OEVGMUE3LmpwZw.jpg",
+							"accessibility": "Santa milk chocolate figures in a clear tub, 18 pieces, 125g."
+						}
+					],
+					"keyfacts": {
+						"analyticsCategory": "Food",
+						"fullTitle": "FAVORINA Milk Chocolate Santa",
+						"moreDetails": "More details",
+						"supplementalDescription": "125g",
+						"title": "Milk Chocolate Santa",
+						"wonCategoryPrimary": "Worlds of need/Food and near food/Candy & Snacks/Chocolate products",
+						"wonCategoryPrimaryPath": "0/17/1744/174410"
+					},
+					"lidlPlus": [],
+					"multipack": false,
+					"online": false,
+					"preventSelling": false,
+					"price": {
+						"currencyCode": "GBP",
+						"currencyCodeSecond": "",
+						"currencySymbol": "£",
+						"currencySymbolSecond": "",
+						"displayedCurrency": "£",
+						"hasStar": false,
+						"hasVat": false,
+						"oldPrice": 0.0,
+						"price": 3.29,
+						"priceTheme": "white_red",
+						"specialTaxes": [],
+						"variantsHaveDifferentPrices": false
+					},
+					"productId": 10054857,
+					"productType": "RETAIL",
+					"productOrigin": "progress_event",
+					"quickAddToCart": false,
+					"regionsPrices": {},
+					"ribbons": [],
+					"renderedTs": 1793793008,
+					"seals": [],
+					"stockAvailability": {
+						"availabilityIndicator": 0,
+						"badgeInfo": {
+							"badges": [
+								{
+									"text": "Available in store now",
+									"type": "IN_STORE_PAST_DATE_RANGE"
+								}
+							]
+						},
+						"badgeInfoV2": [
+							{
+								"badges": [
+									{
+										"text": "Available in store now",
+										"type": "IN_STORE_PAST_DATE_RANGE"
+									}
+								],
+								"validFrom": 1791068400,
+								"validUntil": 1798761599
+							}
+						],
+						"onlineAvailable": false,
+						"minOrderableQuantity": 1,
+						"backInStockNotification": false,
+						"backInStockNotificationSoldOut": false
+					},
+					"store": true,
+					"storeStartDate": 1791068400,
+					"storeEndDate": 1798761599,
+					"title": "Milk Chocolate Santa",
+					"timezoneId": "Europe/London",
+					"zones": {}
+				},
+				"productId": 10054857,
+				"meta": {
+					"categoryPaths": [],
+					"campaignPaths": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10031711",
+								"name": "Christmas Sweet Treats And Chocolates",
+								"url": "/c/store/christmas-sweet-treats-chocolates/a10031711"
+							}
+						]
+					],
+					"fullTitle": "FAVORINA Milk Chocolate Santa",
+					"retailLists": [[{ "id": 6048, "productSortIndex": 12 }]],
+					"lists": [6048],
+					"wonCategoryBreadcrumbs": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10068374",
+								"name": "Food & Drink",
+								"url": "/c/food-drink/s10068374"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096205",
+								"name": "Confectionery & Snacks",
+								"url": "/h/confectionery-snacks/h10096205"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096206",
+								"name": "Chocolate & Chocolate Bars",
+								"url": "/h/chocolate-products/h10096206"
+							}
+						]
+					],
+					"worldOfNeeds": [
+						{
+							"code": "174410",
+							"isMain": true,
+							"name": "Chocolate products",
+							"parent": "1744",
+							"superCategories": [
+								{ "code": "1744", "name": "Candy & Snacks", "parent": "17" },
+								{ "code": "17", "name": "Food and near food", "parent": "0" },
+								{ "code": "0", "name": "Worlds of need", "parent": "" }
+							]
+						}
+					],
+					"preview": false
+				},
+				"action": "UPDATE",
+				"language": "en",
+				"eventType": "GRIDBOX",
+				"id": "10054857"
+			},
+			"tracking": {
+				"position": 9,
+				"xPayload": {
+					"searchTrackingMasterId": "Product.10054857",
+					"searchTrackingTitle": "Milk+Chocolate+Santa",
+					"searchTrackingPageSize": 36,
+					"searchTrackingPage": 1,
+					"searchTrackingEvent": "click",
+					"list": "search",
+					"searchTrackingId": "Product.10054857",
+					"searchTrackingQuery": "milk",
+					"searchTrackingOrigPos": 1,
+					"searchTrackingPos": 9,
+					"searchTrackingOrigPageSize": 36,
+					"searchTrackingChannel": "GB",
+					"category": "Food"
+				}
+			}
+		},
+		{
+			"resultClass": "product",
+			"type": "product",
+			"code": "10054847",
+			"label": "",
+			"url": "",
+			"xPayload": {
+				"metaData": {
+					"relevancyScore": "UQ6JKAzPL9LvybLOp7LjHQudRLg4Yd+y//bdX/3BXBZFwP/fcw44uUeJKZU=",
+					"keywordScore": "e3SNFi10Vpxc9aLqO2wpMzkd7Qg1124nI2L2PQDlzsJlJoW9m8TN7hsV2Kw=",
+					"semanticScore": "Xfp4ho1pwCqb8xuwvK50qTJrz55IBw1edID5f+3MSymJerAfiha7pyWhAKg=",
+					"keywordScoreRaw": "DLJgXE5rHyJHBxkknpfrXV3Ov/0bTnuv/TryRMXdSxF214q4ihPQhzX9QuU=",
+					"ratingScore": "7u0GEgToimqQUjuIukXOla/dSFJALCluq4rvjcIQIAVZTJLKuF7Ntj5YRTM=",
+					"freshnessScore": "vb9V0N4lO5nkVrJWNEDGUB83UZ0wybNJszMQJQF0mXSfb3u/bqAi0JVRvr0=",
+					"searchHubImpressions": "qWfiMLbvkX2/STO0rIR1hTyg8G5UoXvpBD8b/Fq5tvTdBE7AidP5TO0rmDk=",
+					"searchHubClicks": "n5f3Qn385msxwKLVSiz/r8Y1SK8BF28/Y1OwhNgtu7YQiZRguVTkY0q4jhA=",
+					"searchHubCarts": "Cp/yQjMQsRyRzBNsIKOaYergarucfx78nk1lvGlAtrJNcGJWTlowAza6NAk=",
+					"businessRuleFactor": "r0dLSOstE7yW2jSEOu6vejrx5mxvWHVP6KDpGV/HlznWSuRCU6Cx7m1ysG0="
+				}
+			},
+			"gridbox": {
+				"country": "GB",
+				"sequence": 1793793019744512,
+				"data": {
+					"ageRestriction": false,
+					"hasColors": false,
+					"awards": [],
+					"brand": {
+						"name": "FAVORINA",
+						"url": "/q/search?q=favorina",
+						"showBrand": true
+					},
+					"canonicalPath": "/p/favorina-chocolate-pralines-with-crunchy-milk-filling/p10054847",
+					"canonicalUrl": "/p/favorina-chocolate-pralines-with-crunchy-milk-filling/p10054847",
+					"category": "Food",
+					"cutoutimageV2": [],
+					"dealOfDay": { "active": false },
+					"designTheme": "default",
+					"disclaimers": [
+						{ "id": "code_10054847_095e5ebd", "type": "CODE", "value": "Basic" }
+					],
+					"displayFreeDelivery": false,
+					"energyLabels": [],
+					"erpNumber": "10054847",
+					"flashSales": false,
+					"fullTitle": "FAVORINA Chocolate Pralines with Crunchy Milk Filling",
+					"gs1Attributes": [],
+					"guaranteeLabels": [],
+					"havingPrice": true,
+					"havingThreesixty": false,
+					"havingVideos": false,
+					"highlightedSeals": 0,
+					"ians": ["19920"],
+					"image": "https://imgproxy-retcat.assets.schwarz/o2_OLt1jwV1tqRcQ9RYB8u9do1HEN9E0gLf7sHHiqKs/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS8xNjk2RjU5OUNCNDc5MUE5ODhBODI2QTU/4NkM2NkU2RUQ3OUZENTdDMEI4NTVGMzVFNjJCNkVERjMzMENGRUZFLmpwZw.jpg",
+					"image_V1": {
+						"image": "https://imgproxy-retcat.assets.schwarz/o2_OLt1jwV1tqRcQ9RYB8u9do1HEN9E0gLf7sHHiqKs/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS8xNjk2RjU5OUNCNDc5MUE5ODhBODI2QTU/4NkM2NkU2RUQ3OUZENTdDMEI4NTVGMzVFNjJCNkVERjMzMENGRUZFLmpwZw.jpg",
+						"accessibility": "Red bag of chocolate pralines with milk filling and crunch, featuring Christmas icons."
+					},
+					"isLidlGiftCard": false,
+					"isUsedProduct": false,
+					"itemId": 10054847,
+					"imageList": [
+						"https://imgproxy-retcat.assets.schwarz/o2_OLt1jwV1tqRcQ9RYB8u9do1HEN9E0gLf7sHHiqKs/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS8xNjk2RjU5OUNCNDc5MUE5ODhBODI2QTU/4NkM2NkU2RUQ3OUZENTdDMEI4NTVGMzVFNjJCNkVERjMzMENGRUZFLmpwZw.jpg"
+					],
+					"imageList_V1": [
+						{
+							"image": "https://imgproxy-retcat.assets.schwarz/o2_OLt1jwV1tqRcQ9RYB8u9do1HEN9E0gLf7sHHiqKs/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS8xNjk2RjU5OUNCNDc5MUE5ODhBODI2QTU/4NkM2NkU2RUQ3OUZENTdDMEI4NTVGMzVFNjJCNkVERjMzMENGRUZFLmpwZw.jpg",
+							"accessibility": "Red bag of chocolate pralines with milk filling and crunch, featuring Christmas icons."
+						}
+					],
+					"keyfacts": {
+						"analyticsCategory": "Food",
+						"fullTitle": "FAVORINA Chocolate Pralines with Crunchy Milk Filling",
+						"moreDetails": "More details",
+						"supplementalDescription": "200g",
+						"title": "Chocolate Pralines with Crunchy Milk Filling",
+						"wonCategoryPrimary": "Worlds of need/Food and near food/Candy & Snacks/Chocolate products",
+						"wonCategoryPrimaryPath": "0/17/1744/174410"
+					},
+					"lidlPlus": [],
+					"multipack": false,
+					"online": false,
+					"preventSelling": false,
+					"price": {
+						"currencyCode": "GBP",
+						"currencyCodeSecond": "",
+						"currencySymbol": "£",
+						"currencySymbolSecond": "",
+						"displayedCurrency": "£",
+						"hasStar": false,
+						"hasVat": false,
+						"oldPrice": 0.0,
+						"price": 2.99,
+						"priceTheme": "white_red",
+						"specialTaxes": [],
+						"variantsHaveDifferentPrices": false
+					},
+					"productId": 10054847,
+					"productType": "RETAIL",
+					"productOrigin": "progress_event",
+					"quickAddToCart": false,
+					"regionsPrices": {},
+					"ribbons": [],
+					"renderedTs": 1793793019,
+					"seals": [],
+					"stockAvailability": {
+						"availabilityIndicator": 0,
+						"badgeInfo": {
+							"badges": [
+								{
+									"text": "Available in store now",
+									"type": "IN_STORE_PAST_DATE_RANGE"
+								}
+							]
+						},
+						"badgeInfoV2": [
+							{
+								"badges": [
+									{
+										"text": "Available in store now",
+										"type": "IN_STORE_PAST_DATE_RANGE"
+									}
+								],
+								"validFrom": 1789858800,
+								"validUntil": 1798761599
+							}
+						],
+						"onlineAvailable": false,
+						"minOrderableQuantity": 1,
+						"backInStockNotification": false,
+						"backInStockNotificationSoldOut": false
+					},
+					"store": true,
+					"storeStartDate": 1789858800,
+					"storeEndDate": 1798761599,
+					"title": " Chocolate Pralines with Crunchy Milk Filling",
+					"timezoneId": "Europe/London",
+					"zones": {}
+				},
+				"productId": 10054847,
+				"meta": {
+					"categoryPaths": [],
+					"campaignPaths": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10031711",
+								"name": "Christmas Sweet Treats And Chocolates",
+								"url": "/c/store/christmas-sweet-treats-chocolates/a10031711"
+							}
+						]
+					],
+					"fullTitle": "FAVORINA Chocolate Pralines with Crunchy Milk Filling",
+					"retailLists": [[{ "id": 6048, "productSortIndex": 2 }]],
+					"lists": [6048],
+					"wonCategoryBreadcrumbs": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10068374",
+								"name": "Food & Drink",
+								"url": "/c/food-drink/s10068374"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096205",
+								"name": "Confectionery & Snacks",
+								"url": "/h/confectionery-snacks/h10096205"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096206",
+								"name": "Chocolate & Chocolate Bars",
+								"url": "/h/chocolate-products/h10096206"
+							}
+						]
+					],
+					"worldOfNeeds": [
+						{
+							"code": "174410",
+							"isMain": true,
+							"name": "Chocolate products",
+							"parent": "1744",
+							"superCategories": [
+								{ "code": "1744", "name": "Candy & Snacks", "parent": "17" },
+								{ "code": "17", "name": "Food and near food", "parent": "0" },
+								{ "code": "0", "name": "Worlds of need", "parent": "" }
+							]
+						}
+					],
+					"preview": false
+				},
+				"action": "UPDATE",
+				"language": "en",
+				"eventType": "GRIDBOX",
+				"id": "10054847"
+			},
+			"tracking": {
+				"position": 10,
+				"xPayload": {
+					"searchTrackingMasterId": "Product.10054847",
+					"searchTrackingTitle": "Chocolate+Pralines+with+Crunchy+Milk+Filling",
+					"searchTrackingPageSize": 36,
+					"searchTrackingPage": 1,
+					"searchTrackingEvent": "click",
+					"list": "search",
+					"searchTrackingId": "Product.10054847",
+					"searchTrackingQuery": "milk",
+					"searchTrackingOrigPos": 1,
+					"searchTrackingPos": 10,
+					"searchTrackingOrigPageSize": 36,
+					"searchTrackingChannel": "GB",
+					"category": "Food"
+				}
+			}
+		},
+		{
+			"resultClass": "product",
+			"type": "product",
+			"code": "10055322",
+			"label": "",
+			"url": "",
+			"xPayload": {
+				"metaData": {
+					"relevancyScore": "xLXuZNOYV6+hm3sBHHiboCqkx4dKYtTgzOME3pWYE5cfb10Vur703F6ozfA=",
+					"keywordScore": "gca9g88LcvihQ4Qi3fe5SdccXsotT4FahkE06Eu1r57PL1rSMiCiBsl0lWo=",
+					"semanticScore": "vSK+NtIH5bxERtlmAxcxg9Upmnlp8IfzByOzXTYE7ZYqUbPjcvIDxlt4LlE=",
+					"keywordScoreRaw": "gEr80p6/dAGYle6F7vZ08FpbXdE0vcz9aBInCijOn6Z6sSq2FM4UuPtqd1I=",
+					"ratingScore": "GLwXPoURXNBmzkGdioaKtXAgURAKhHo+i55NiCdu8oBS9Wi9ZFGu/dAGuOw=",
+					"freshnessScore": "lSVZgBRbES4vbcUeKM2C096BFEwtn9OVdKVSoRRBscou6p0Idr5/IMZkgT0=",
+					"searchHubImpressions": "q8MsTD8WPaZwsDABMmEhBFvMs/iULusyNv40E/TUY9qzrtPWgjZJIUsLPRo=",
+					"searchHubClicks": "jEDt4EfnVUi1uq6YAcz/SIxls3OXIlksKlnHpifyabdqmrwCgKmnnoAcin4=",
+					"searchHubCarts": "dAEutKCbcy61ZEflQeBfTQuNanoWXkHPl1IqTkQJyWSNRNolIgM7qZl3qLc=",
+					"businessRuleFactor": "KEgk40SsFZW6Xd1gN8+yrNJMfEk0Z3c7H01fzXdmEjwgMhkrChHo5zp6cas="
+				}
+			},
+			"gridbox": {
+				"country": "GB",
+				"sequence": 1793793107411025,
+				"data": {
+					"ageRestriction": false,
+					"hasColors": false,
+					"awards": [],
+					"brand": {
+						"name": "FAVORINA",
+						"url": "/q/search?q=favorina",
+						"showBrand": true
+					},
+					"canonicalPath": "/p/favorina-spiced-glazed-biscuits-with-milk-chocolate/p10055322",
+					"canonicalUrl": "/p/favorina-spiced-glazed-biscuits-with-milk-chocolate/p10055322",
+					"category": "Food",
+					"cutoutimageV2": [],
+					"dealOfDay": { "active": false },
+					"designTheme": "default",
+					"disclaimers": [
+						{ "id": "code_10055322_b24e790f", "type": "CODE", "value": "Basic" }
+					],
+					"displayFreeDelivery": false,
+					"energyLabels": [],
+					"erpNumber": "10055322",
+					"flashSales": false,
+					"fullTitle": "FAVORINA Spiced Glazed Biscuits With Milk Chocolate",
+					"gs1Attributes": [],
+					"guaranteeLabels": [],
+					"havingPrice": true,
+					"havingThreesixty": false,
+					"havingVideos": false,
+					"highlightedSeals": 0,
+					"ians": ["167987"],
+					"image": "https://imgproxy-retcat.assets.schwarz/CIRoglOkkpSlLFrZYa1kfxsQVqde7K8jtV1xcZyF6HQ/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS8zRkE3MUU5OTRFRjU0QzQ5QTg0QjJENkI/zNEU0NDNCQzYwNUQ2REFBNzczQzMyQ0UyMzA0QTBEODkzMDM4MzMwLmpwZw.jpg",
+					"image_V1": {
+						"image": "https://imgproxy-retcat.assets.schwarz/CIRoglOkkpSlLFrZYa1kfxsQVqde7K8jtV1xcZyF6HQ/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS8zRkE3MUU5OTRFRjU0QzQ5QTg0QjJENkI/zNEU0NDNCQzYwNUQ2REFBNzczQzMyQ0UyMzA0QTBEODkzMDM4MzMwLmpwZw.jpg",
+						"accessibility": "A package of spiced glazed biscuits with milk chocolate, decorated with festive Christmas icons."
+					},
+					"isLidlGiftCard": false,
+					"isUsedProduct": false,
+					"itemId": 10055322,
+					"imageList": [
+						"https://imgproxy-retcat.assets.schwarz/CIRoglOkkpSlLFrZYa1kfxsQVqde7K8jtV1xcZyF6HQ/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS8zRkE3MUU5OTRFRjU0QzQ5QTg0QjJENkI/zNEU0NDNCQzYwNUQ2REFBNzczQzMyQ0UyMzA0QTBEODkzMDM4MzMwLmpwZw.jpg"
+					],
+					"imageList_V1": [
+						{
+							"image": "https://imgproxy-retcat.assets.schwarz/CIRoglOkkpSlLFrZYa1kfxsQVqde7K8jtV1xcZyF6HQ/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvdWsvMS8zRkE3MUU5OTRFRjU0QzQ5QTg0QjJENkI/zNEU0NDNCQzYwNUQ2REFBNzczQzMyQ0UyMzA0QTBEODkzMDM4MzMwLmpwZw.jpg",
+							"accessibility": "A package of spiced glazed biscuits with milk chocolate, decorated with festive Christmas icons."
+						}
+					],
+					"keyfacts": {
+						"analyticsCategory": "Food",
+						"fullTitle": "FAVORINA Spiced Glazed Biscuits With Milk Chocolate",
+						"moreDetails": "More details",
+						"supplementalDescription": "200g",
+						"title": "Spiced Glazed Biscuits With Milk Chocolate",
+						"wonCategoryPrimary": "Worlds of need/Food and near food/Candy & Snacks/Cookies & Pastries",
+						"wonCategoryPrimaryPath": "0/17/1744/174413"
+					},
+					"lidlPlus": [],
+					"multipack": false,
+					"online": false,
+					"preventSelling": false,
+					"price": {
+						"basePrice": { "prefix": false, "text": "£8.45/kg" },
+						"currencyCode": "GBP",
+						"currencyCodeSecond": "",
+						"currencySymbol": "£",
+						"currencySymbolSecond": "",
+						"displayedCurrency": "£",
+						"hasStar": false,
+						"hasVat": false,
+						"oldPrice": 0.0,
+						"price": 1.69,
+						"priceTheme": "white_red",
+						"specialTaxes": [],
+						"variantsHaveDifferentPrices": false
+					},
+					"productId": 10055322,
+					"productType": "RETAIL",
+					"productOrigin": "progress_event",
+					"quickAddToCart": false,
+					"regionsPrices": {},
+					"ribbons": [],
+					"renderedTs": 1793793107,
+					"seals": [],
+					"stockAvailability": {
+						"availabilityIndicator": 0,
+						"badgeInfo": {
+							"badges": [
+								{
+									"text": "Available in store now",
+									"type": "IN_STORE_PAST_DATE_RANGE"
+								}
+							]
+						},
+						"badgeInfoV2": [
+							{
+								"badges": [
+									{
+										"text": "Available in store now",
+										"type": "IN_STORE_PAST_DATE_RANGE"
+									}
+								],
+								"validFrom": 1789858800,
+								"validUntil": 1798761599
+							}
+						],
+						"onlineAvailable": false,
+						"minOrderableQuantity": 1,
+						"backInStockNotification": false,
+						"backInStockNotificationSoldOut": false
+					},
+					"store": true,
+					"storeStartDate": 1789858800,
+					"storeEndDate": 1798761599,
+					"title": "Spiced Glazed Biscuits With Milk Chocolate ",
+					"timezoneId": "Europe/London",
+					"zones": {}
+				},
+				"productId": 10055322,
+				"meta": {
+					"categoryPaths": [],
+					"campaignPaths": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10056084",
+								"name": "Christmas Puddings And Cakes",
+								"url": "/c/store/christmas-puddings-and-cakes/a10056084"
+							}
+						]
+					],
+					"fullTitle": "FAVORINA Spiced Glazed Biscuits With Milk Chocolate",
+					"retailLists": [[{ "id": 6064, "productSortIndex": 18 }]],
+					"lists": [6064],
+					"wonCategoryBreadcrumbs": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10068374",
+								"name": "Food & Drink",
+								"url": "/c/food-drink/s10068374"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096205",
+								"name": "Confectionery & Snacks",
+								"url": "/h/confectionery-snacks/h10096205"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096209",
+								"name": "Biscuits & Cookies",
+								"url": "/h/cookies-pastries/h10096209"
+							}
+						]
+					],
+					"worldOfNeeds": [
+						{
+							"code": "174413",
+							"isMain": true,
+							"name": "Cookies & Pastries",
+							"parent": "1744",
+							"superCategories": [
+								{ "code": "1744", "name": "Candy & Snacks", "parent": "17" },
+								{ "code": "17", "name": "Food and near food", "parent": "0" },
+								{ "code": "0", "name": "Worlds of need", "parent": "" }
+							]
+						}
+					],
+					"preview": false
+				},
+				"action": "UPDATE",
+				"language": "en",
+				"eventType": "GRIDBOX",
+				"id": "10055322"
+			},
+			"tracking": {
+				"position": 11,
+				"xPayload": {
+					"searchTrackingMasterId": "Product.10055322",
+					"searchTrackingTitle": "Spiced+Glazed+Biscuits+With+Milk+Chocolate",
+					"searchTrackingPageSize": 36,
+					"searchTrackingPage": 1,
+					"searchTrackingEvent": "click",
+					"list": "search",
+					"searchTrackingId": "Product.10055322",
+					"searchTrackingQuery": "milk",
+					"searchTrackingOrigPos": 1,
+					"searchTrackingPos": 11,
+					"searchTrackingOrigPageSize": 36,
+					"searchTrackingChannel": "GB",
+					"category": "Food"
+				}
+			}
+		},
+		{
+			"resultClass": "product",
+			"type": "product",
+			"code": "11000797",
+			"label": "",
+			"url": "",
+			"xPayload": {
+				"metaData": {
+					"relevancyScore": "Y3ULLFoGNg2ymRnYGaF5FJUIuNfnkY/D9iZopheyouGQsxk4vbAAVFaLIM4=",
+					"keywordScore": "Ckv53BO+HGvK26g/i1qq8K+T9GaxeoYZtiMC0NggQCU8FE/VJYNxuXce4Io=",
+					"semanticScore": "4jB1JjayfWbtgO1RcnfJ1Ff9OziFwVd+Svk1E9zTa01w1fXTDyBe3OjZEdo=",
+					"keywordScoreRaw": "JX1obr+uHrDU5AtaOD4i7D7yFWNCzF1NT3KXKWxrZoZf1L2lIwAVF6Rog38=",
+					"ratingScore": "efEwbRjetXVNbAOMmleRvOhpdgX+LgQRIcPdl8pDFs2Di0S7eGA2qub1RyY=",
+					"freshnessScore": "vxzIDohPYUK5oZ04H1dm+PGoqfiK5bivP6t6VEj1+wnaU9/r/W4agY6Z2PI=",
+					"searchHubImpressions": "g5n/ooLMqRpPMfgWm7ElteBrQm0tYhv/nb7VGFze2SACRRx6nhMZon2bF7w=",
+					"searchHubClicks": "oNOaNNvZoX/9ki2Ya7HaXtAgr6FHbZzEb5G5l8ax277b/Ep5ckI2VpXWHV8=",
+					"searchHubCarts": "fY9yzZqWNjR0MT5xg6AXohkoxgC8wIhFNhQZx6Pvwwf4YgWQkWAepVIdrKA=",
+					"businessRuleFactor": "nIZtPWW4tOlx1cBeQOl9g0zIZiSGZP7tu0DJsr+N/UuuVDaoiBXzemqL5lc="
+				}
+			},
+			"gridbox": {
+				"country": "GB",
+				"sequence": 1797562699827907,
+				"data": {
+					"ageRestriction": false,
+					"hasColors": false,
+					"awards": [],
+					"brand": {
+						"name": "ROWAN HILL BAKERY",
+						"url": "/q/search?q=rowan+hill+bakery",
+						"showBrand": true
+					},
+					"canonicalPath": "/p/rowan-hill-bakery-filled-croissants/p11000797",
+					"canonicalUrl": "/p/rowan-hill-bakery-filled-croissants/p11000797",
+					"category": "Food",
+					"cutoutimageV2": [],
+					"dealOfDay": { "active": false },
+					"designTheme": "default",
+					"disclaimers": [
+						{ "id": "code_11000797_95017851", "type": "CODE", "value": "Basic" }
+					],
+					"displayFreeDelivery": false,
+					"energyLabels": [],
+					"erpNumber": "11000797",
+					"flashSales": false,
+					"fullTitle": "ROWAN HILL BAKERY Filled Croissants",
+					"gs1Attributes": [],
+					"guaranteeLabels": [],
+					"havingPrice": true,
+					"havingThreesixty": false,
+					"havingVideos": false,
+					"highlightedSeals": 0,
+					"ians": ["115217"],
+					"image": "https://www.lidl.co.uk/assets/gcpf157c592287440f3a2a33cfcbcf5f3a4.png",
+					"image_V1": {
+						"image": "https://www.lidl.co.uk/assets/gcpf157c592287440f3a2a33cfcbcf5f3a4.png",
+						"accessibility": "Blue package of 5 hazelnut crème croissants, with one cut croissant showing the filling."
+					},
+					"isLidlGiftCard": false,
+					"isUsedProduct": false,
+					"itemId": 11000797,
+					"imageList": [
+						"https://www.lidl.co.uk/assets/gcpf157c592287440f3a2a33cfcbcf5f3a4.png",
+						"https://www.lidl.co.uk/assets/gcpb2bfac0df4f344fba19759e443a38188.png"
+					],
+					"imageList_V1": [
+						{
+							"image": "https://www.lidl.co.uk/assets/gcpf157c592287440f3a2a33cfcbcf5f3a4.png",
+							"accessibility": "Blue package of 5 hazelnut crème croissants, with one cut croissant showing the filling."
+						},
+						{
+							"image": "https://www.lidl.co.uk/assets/gcpb2bfac0df4f344fba19759e443a38188.png",
+							"accessibility": "Blue packaging for 5 hazelnut crème croissants, individually wrapped, with nutritional info."
+						}
+					],
+					"imageList_V2": [
+						{
+							"accessibility": "Blue package of 5 hazelnut crème croissants, with one cut croissant showing the filling.",
+							"variants": [
+								{
+									"ratio": "3:4",
+									"sizes": {
+										"mediumUrl": "https://www.lidl.co.uk/assets/gcpeab7eb724a9f42b79c7a1c77699b90ff.png",
+										"smallUrl": "https://www.lidl.co.uk/assets/gcp4af54684207f4a86babefb335a67400c.png"
+									}
+								},
+								{
+									"ratio": "4:3",
+									"sizes": {
+										"mediumUrl": "https://www.lidl.co.uk/assets/gcp8b274389c91842f4b6c40f37f93bedd3.png",
+										"smallUrl": "https://www.lidl.co.uk/assets/gcpf157c592287440f3a2a33cfcbcf5f3a4.png"
+									}
+								}
+							]
+						},
+						{
+							"accessibility": "Blue packaging for 5 hazelnut crème croissants, individually wrapped, with nutritional info.",
+							"variants": [
+								{
+									"ratio": "4:3",
+									"sizes": {
+										"mediumUrl": "https://www.lidl.co.uk/assets/gcp1973d9f6b46c42a6aee4c4fc51296f6e.png",
+										"smallUrl": "https://www.lidl.co.uk/assets/gcpb2bfac0df4f344fba19759e443a38188.png"
+									}
+								}
+							]
+						}
+					],
+					"keyfacts": {
+						"analyticsCategory": "Food",
+						"description": "<ul><li>Soft brioche-style pastry</li><li>Sweet and creamy filling</li><li>Individually wrapped for freshness</li><li>Perfect for on-the-go snacking</li><li>Ready to eat with no preparation required</li></ul>",
+						"fullTitle": "ROWAN HILL BAKERY Filled Croissants",
+						"moreDetails": "More details",
+						"title": "Filled Croissants",
+						"wonCategoryPrimary": "Worlds of need/Food and near food/Bakery/Pastries",
+						"wonCategoryPrimaryPath": "0/17/1740/174012"
+					},
+					"lidlPlus": [
+						{
+							"price": {
+								"basePrice": {
+									"prefix": false,
+									"text": "Regular price £1.45 (£6.05/kg)"
+								},
+								"discount": {
+									"discountHasStar": false,
+									"fromNormalPriceForLidlPlus": false,
+									"fromRecommendedPrice": false,
+									"showDiscount": false,
+									"showFrom": false,
+									"showPercentage": false,
+									"showUpTo": false
+								},
+								"displayedCurrency": "£",
+								"hasStar": false,
+								"hasVat": false,
+								"packaging": { "text": "5x48 g | £4.80/kg" },
+								"price": 1.15,
+								"priceTheme": "red_yellow",
+								"specialTaxes": [],
+								"superscript": ""
+							},
+							"lidlPlusText": "With Lidl Plus",
+							"highlightText": "Save £0.30"
+						}
+					],
+					"multipack": false,
+					"online": false,
+					"preventSelling": false,
+					"price": {
+						"currencyCode": "GBP",
+						"currencyCodeSecond": "",
+						"currencySymbol": "£",
+						"currencySymbolSecond": "",
+						"displayedCurrency": "£",
+						"hasStar": false,
+						"hasVat": false,
+						"specialTaxes": [],
+						"variantsHaveDifferentPrices": false
+					},
+					"productId": 11000797,
+					"productType": "RETAIL_HEAD",
+					"productOrigin": "progress_event",
+					"quickAddToCart": false,
+					"regions": [11, 12, 13, 14, 15, 16, 17, 1, 2, 3, 4, 5, 6, 7, 9, 10],
+					"regionsV2": {
+						"11": {
+							"regionName": "MOT",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"12": {
+							"regionName": "NFL",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"13": {
+							"regionName": "SOU",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"14": {
+							"regionName": "WED",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"15": {
+							"regionName": "EXE",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"16": {
+							"regionName": "DON",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"17": {
+							"regionName": "LTN",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"1": {
+							"regionName": "BEL",
+							"isDefault": true,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"2": {
+							"regionName": "ENF",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"3": {
+							"regionName": "PET",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"4": {
+							"regionName": "BRI-ENG",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"5": {
+							"regionName": "BRI-Wales",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"6": {
+							"regionName": "AVO",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"7": {
+							"regionName": "RUN-ENG",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"9": {
+							"regionName": "RUN-WALES",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"10": {
+							"regionName": "NAY",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						}
+					},
+					"regionsPrices": {
+						"1": {
+							"currentLidlPlusPrice": {
+								"price": {
+									"basePrice": {
+										"prefix": false,
+										"text": "Regular price £1.45 (£6.05/kg)"
+									},
+									"currencyCode": "GBP",
+									"currencyCodeSecond": "",
+									"currencySymbol": "£",
+									"currencySymbolSecond": "",
+									"discount": {
+										"discountHasStar": false,
+										"discountText": "Save £0.30",
+										"fromNormalPriceForLidlPlus": false,
+										"fromRecommendedPrice": false,
+										"showDiscount": false,
+										"showFrom": false,
+										"showPercentage": false,
+										"showUpTo": false
+									},
+									"displayedCurrency": "£",
+									"endDate": "2026-12-23T23:59:59Z",
+									"endDateExclusive": "2026-12-24T00:00Z",
+									"hasStar": false,
+									"hasVat": true,
+									"oldPrice": 1.15,
+									"packaging": { "text": "5x48 g | £4.80/kg" },
+									"price": 1.15,
+									"priceTheme": "white_red",
+									"specialTaxes": [],
+									"startDate": "2026-11-25T21:23:57.220Z",
+									"superscript": "",
+									"variantsHaveDifferentPrices": false
+								},
+								"lidlPlusText": "With Lidl Plus",
+								"highlightText": "Save £0.30"
+							},
+							"futureLidlPlusPrices": []
+						}
+					},
+					"ribbons": [],
+					"renderedTs": 1797562699,
+					"seals": [],
+					"stockAvailability": {
+						"availabilityIndicator": 0,
+						"badgeInfo": {
+							"badges": [
+								{
+									"text": "Available in store now",
+									"type": "IN_STORE_PAST_DATE_RANGE"
+								}
+							]
+						},
+						"badgeInfoV2": [
+							{
+								"badges": [
+									{
+										"text": "Available in store now",
+										"type": "IN_STORE_PAST_DATE_RANGE"
+									}
+								],
+								"validFrom": 1796860800,
+								"validUntil": 1798070399
+							}
+						],
+						"onlineAvailable": false,
+						"minOrderableQuantity": 0,
+						"backInStockNotification": false,
+						"backInStockNotificationSoldOut": false
+					},
+					"store": true,
+					"storeStartDate": 1796860800,
+					"storeEndDate": 1798070399,
+					"title": "Filled Croissants",
+					"timezoneId": "Europe/London",
+					"zones": {}
+				},
+				"productId": 11000797,
+				"meta": {
+					"categoryPaths": [],
+					"campaignPaths": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10053222",
+								"name": "Lidl Plus Offers - Current Deals",
+								"url": "/c/store/lidl-plus-offers-current/a10053222"
+							}
+						]
+					],
+					"fullTitle": "ROWAN HILL BAKERY Filled Croissants",
+					"ean": "20399412",
+					"retailLists": [[{ "id": 0 }]],
+					"lists": [0],
+					"wonCategoryBreadcrumbs": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10068374",
+								"name": "Food & Drink",
+								"url": "/c/food-drink/s10068374"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096086",
+								"name": "Bakery",
+								"url": "/h/bakery/h10096086"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096092",
+								"name": "Sweet Pastries",
+								"url": "/h/pastries/h10096092"
+							}
+						]
+					],
+					"worldOfNeeds": [
+						{
+							"code": "174012",
+							"isMain": true,
+							"name": "Pastries",
+							"parent": "1740",
+							"superCategories": [
+								{ "code": "1740", "name": "Bakery", "parent": "17" },
+								{ "code": "17", "name": "Food and near food", "parent": "0" },
+								{ "code": "0", "name": "Worlds of need", "parent": "" }
+							]
+						}
+					],
+					"preview": false
+				},
+				"action": "UPDATE",
+				"language": "en",
+				"eventType": "GRIDBOX",
+				"id": "11000797"
+			},
+			"tracking": {
+				"position": 12,
+				"xPayload": {
+					"searchTrackingMasterId": "Product.11000797",
+					"searchTrackingTitle": "Filled+Croissants",
+					"searchTrackingPageSize": 36,
+					"searchTrackingPage": 1,
+					"searchTrackingEvent": "click",
+					"list": "search",
+					"searchTrackingId": "Product.11000797",
+					"searchTrackingQuery": "milk",
+					"searchTrackingOrigPos": 1,
+					"searchTrackingPos": 12,
+					"searchTrackingOrigPageSize": 36,
+					"searchTrackingChannel": "GB",
+					"category": "Food"
+				}
+			}
+		},
+		{
+			"resultClass": "product",
+			"type": "product",
+			"code": "11028469",
+			"label": "",
+			"url": "",
+			"xPayload": {
+				"metaData": {
+					"relevancyScore": "pDN03kgVvFmxOq1mpr0VV0wwzUBdBNHJIoRi1GReyGOsLbuTt0gPHNgBkx0=",
+					"keywordScore": "7Tf+6RDp75W260PJcb7dfypcklI1hfXvILwz3FWl4ig0fueh+hVMjAxBoRs=",
+					"semanticScore": "/FcOi32s3+jFlPngQeaHW29V0qIaOyO+QUR0FVBPDkzbZBXECYRPszVshz4=",
+					"keywordScoreRaw": "dMycbhz/YmzMmYAQsI6zwlRH/Szd6ZsskD5SQ8nPHj6LMDNZ+Ksu8wLfvPo=",
+					"ratingScore": "jAQByY4O82jllkiOGWFVFPpe5mSZkwnUJiwtsa5Xvkr3YrSEW2skOnueFMY=",
+					"freshnessScore": "1DKM4T3dtuNAgrWCidcIIyLidAI1yoc+3ryBLql0B76qjaQf9CYjKH5oaVE=",
+					"searchHubImpressions": "qyUblCIKyEvb25J1PQPMNeT0UWiRS9QBy9ibHFUqaNrtAvbqmg9mAlOx4Dw=",
+					"searchHubClicks": "UAS1N1S6ysPnuZ5xNzJRql8PA+DESzocl3Ci13XjBVEmBAJQxOE8a2OG50k=",
+					"searchHubCarts": "U6Lb4lAiagLQv8y4YkqVAycSh3bxvAtWx3jWADgh3hTMYEm0iM5QpU0YWdw=",
+					"businessRuleFactor": "GeOYtL5jAwyRqKDOmGZfiG2NWiQpNVfNEvFXAuDyJF3LrW4S1NkVM/d2s4E="
+				}
+			},
+			"gridbox": {
+				"country": "GB",
+				"sequence": 1797852145868067,
+				"data": {
+					"ageRestriction": false,
+					"hasColors": false,
+					"awards": [],
+					"brand": {
+						"name": "DELUXE",
+						"url": "/q/search?q=deluxe",
+						"id": "DELE",
+						"showBrand": true
+					},
+					"canonicalPath": "/p/deluxe-deluxe-dessert-assorted/p11028469",
+					"canonicalUrl": "/p/deluxe-deluxe-dessert-assorted/p11028469",
+					"category": "Food",
+					"cutoutimageV2": [],
+					"dealOfDay": { "active": false },
+					"designTheme": "default",
+					"disclaimers": [
+						{ "id": "code_11028469_9a222197", "type": "CODE", "value": "Basic" }
+					],
+					"displayFreeDelivery": false,
+					"energyLabels": [],
+					"erpNumber": "11028469",
+					"flashSales": false,
+					"fullTitle": "DELUXE Deluxe Dessert Assorted",
+					"gs1Attributes": [],
+					"guaranteeLabels": [],
+					"havingPrice": true,
+					"havingThreesixty": false,
+					"havingVideos": false,
+					"highlightedSeals": 0,
+					"ians": ["92516"],
+					"image": "https://www.lidl.co.uk/assets/gcp0a4ac191e65b459186fa915c62d83484.png",
+					"image_V1": {
+						"image": "https://www.lidl.co.uk/assets/gcp0a4ac191e65b459186fa915c62d83484.png",
+						"accessibility": "Tiramisu with mascarpone cream, 500g, with Rainforest Alliance certification."
+					},
+					"isLidlGiftCard": false,
+					"isUsedProduct": false,
+					"itemId": 11028469,
+					"imageList": [
+						"https://www.lidl.co.uk/assets/gcp0a4ac191e65b459186fa915c62d83484.png",
+						"https://www.lidl.co.uk/assets/gcp2204b56184a149609a0647f3f5f02a99.png",
+						"https://www.lidl.co.uk/assets/gcpf94edd95078147cc8aca1a189cafd49c.png"
+					],
+					"imageList_V1": [
+						{
+							"image": "https://www.lidl.co.uk/assets/gcp0a4ac191e65b459186fa915c62d83484.png",
+							"accessibility": "Tiramisu with mascarpone cream, 500g, with Rainforest Alliance certification."
+						},
+						{
+							"image": "https://www.lidl.co.uk/assets/gcp2204b56184a149609a0647f3f5f02a99.png",
+							"accessibility": "Packaging of tiramisu with mascarpone cream, 500g, with nutritional information."
+						},
+						{
+							"image": "https://www.lidl.co.uk/assets/gcpf94edd95078147cc8aca1a189cafd49c.png",
+							"accessibility": "Packaging of Milbona Dessert Spezialitäten profiteroles filled with salted caramel flavour filling and coated in chocolate sauce, 450 g."
+						}
+					],
+					"imageList_V2": [
+						{
+							"accessibility": "Tiramisu with mascarpone cream, 500g, with Rainforest Alliance certification.",
+							"variants": [
+								{
+									"ratio": "3:4",
+									"sizes": {
+										"mediumUrl": "https://www.lidl.co.uk/assets/gcp3f068577622b427a8945c90111093744.png",
+										"smallUrl": "https://www.lidl.co.uk/assets/gcpa19fa71980e44c98a300780b4d9f0f46.png"
+									}
+								},
+								{
+									"ratio": "4:3",
+									"sizes": {
+										"mediumUrl": "https://www.lidl.co.uk/assets/gcp78fafda15066467ab03902fb3d5f5845.png",
+										"smallUrl": "https://www.lidl.co.uk/assets/gcp0a4ac191e65b459186fa915c62d83484.png"
+									}
+								}
+							]
+						},
+						{
+							"accessibility": "Packaging of tiramisu with mascarpone cream, 500g, with nutritional information.",
+							"variants": [
+								{
+									"ratio": "3:4",
+									"sizes": {
+										"mediumUrl": "https://www.lidl.co.uk/assets/gcp36913e0ee5e144ed95f37f8340a4514b.png",
+										"smallUrl": "https://www.lidl.co.uk/assets/gcp09399a34b59a4f8688bdbf4e574166d5.png"
+									}
+								},
+								{
+									"ratio": "4:3",
+									"sizes": {
+										"mediumUrl": "https://www.lidl.co.uk/assets/gcpd820e18d7d624061ba56fd6f4b6cd497.png",
+										"smallUrl": "https://www.lidl.co.uk/assets/gcp2204b56184a149609a0647f3f5f02a99.png"
+									}
+								}
+							]
+						},
+						{
+							"accessibility": "Packaging of Milbona Dessert Spezialitäten profiteroles filled with salted caramel flavour filling and coated in chocolate sauce, 450 g.",
+							"variants": [
+								{
+									"ratio": "3:4",
+									"sizes": {
+										"mediumUrl": "https://www.lidl.co.uk/assets/gcp58a69bf9cc4c44a6b9889641acf866a0.png",
+										"smallUrl": "https://www.lidl.co.uk/assets/gcpcd0c6f912bbc452c8ea7dfdd686ec1ae.png"
+									}
+								},
+								{
+									"ratio": "4:3",
+									"sizes": {
+										"mediumUrl": "https://www.lidl.co.uk/assets/gcpe44d89b6971e4805aecc3f106470dfce.png",
+										"smallUrl": "https://www.lidl.co.uk/assets/gcpf94edd95078147cc8aca1a189cafd49c.png"
+									}
+								}
+							]
+						}
+					],
+					"keyfacts": {
+						"analyticsCategory": "Food",
+						"description": "<ul><li>Deluxe dessert specialities</li><li>Ideal for family sharing</li><li>Quality sweet treat</li></ul>",
+						"fullTitle": "DELUXE Deluxe Dessert Assorted",
+						"moreDetails": "More details",
+						"title": "Deluxe Dessert Assorted",
+						"wonCategoryPrimary": "Worlds of need/Food and near food/Cheese, dairy products & eggs/Desserts",
+						"wonCategoryPrimaryPath": "0/17/1739/173915"
+					},
+					"lidlPlus": [
+						{
+							"price": {
+								"basePrice": { "prefix": false, "text": "Regular price £2.75" },
+								"discount": {
+									"discountHasStar": false,
+									"fromNormalPriceForLidlPlus": false,
+									"fromRecommendedPrice": false,
+									"showDiscount": false,
+									"showFrom": false,
+									"showPercentage": false,
+									"showUpTo": false
+								},
+								"displayedCurrency": "£",
+								"hasStar": false,
+								"hasVat": false,
+								"packaging": { "text": "450 g, 500 g" },
+								"price": 2.45,
+								"priceTheme": "red_yellow",
+								"specialTaxes": [],
+								"superscript": ""
+							},
+							"lidlPlusText": "With Lidl Plus",
+							"highlightText": "Save £0.30"
+						}
+					],
+					"multipack": false,
+					"online": false,
+					"preventSelling": false,
+					"price": {
+						"currencyCode": "GBP",
+						"currencyCodeSecond": "",
+						"currencySymbol": "£",
+						"currencySymbolSecond": "",
+						"displayedCurrency": "£",
+						"hasStar": false,
+						"hasVat": false,
+						"specialTaxes": [],
+						"variantsHaveDifferentPrices": false
+					},
+					"productId": 11028469,
+					"productType": "RETAIL_HEAD",
+					"productOrigin": "progress_event",
+					"quickAddToCart": false,
+					"regions": [11, 12, 13, 14, 15, 16, 17, 1, 2, 3, 4, 5, 6, 7, 9, 10],
+					"regionsV2": {
+						"11": {
+							"regionName": "MOT",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"12": {
+							"regionName": "NFL",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"13": {
+							"regionName": "SOU",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"14": {
+							"regionName": "WED",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"15": {
+							"regionName": "EXE",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"16": {
+							"regionName": "DON",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"17": {
+							"regionName": "LTN",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"1": {
+							"regionName": "BEL",
+							"isDefault": true,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"2": {
+							"regionName": "ENF",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"3": {
+							"regionName": "PET",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"4": {
+							"regionName": "BRI-ENG",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"5": {
+							"regionName": "BRI-Wales",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"6": {
+							"regionName": "AVO",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"7": {
+							"regionName": "RUN-ENG",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"9": {
+							"regionName": "RUN-WALES",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"10": {
+							"regionName": "NAY",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						}
+					},
+					"regionsPrices": {
+						"1": {
+							"currentLidlPlusPrice": {
+								"price": {
+									"basePrice": {
+										"prefix": false,
+										"text": "Regular price £2.75"
+									},
+									"currencyCode": "GBP",
+									"currencyCodeSecond": "",
+									"currencySymbol": "£",
+									"currencySymbolSecond": "",
+									"discount": {
+										"discountHasStar": false,
+										"discountText": "Save £0.30",
+										"fromNormalPriceForLidlPlus": false,
+										"fromRecommendedPrice": false,
+										"showDiscount": false,
+										"showFrom": false,
+										"showPercentage": false,
+										"showUpTo": false
+									},
+									"displayedCurrency": "£",
+									"endDate": "2026-12-30T23:59:59Z",
+									"endDateExclusive": "2026-12-31T00:00Z",
+									"hasStar": false,
+									"hasVat": true,
+									"oldPrice": 2.45,
+									"packaging": { "text": "450 g, 500 g" },
+									"price": 2.45,
+									"priceTheme": "white_red",
+									"specialTaxes": [],
+									"startDate": "2026-12-11T00:33:11.212Z",
+									"superscript": "",
+									"variantsHaveDifferentPrices": false
+								},
+								"lidlPlusText": "With Lidl Plus",
+								"highlightText": "Save £0.30"
+							},
+							"futureLidlPlusPrices": []
+						}
+					},
+					"ribbons": [],
+					"renderedTs": 1797852145,
+					"seals": [],
+					"stockAvailability": {
+						"availabilityIndicator": 0,
+						"badgeInfo": {
+							"badges": [
+								{
+									"text": "In store from 24.12",
+									"type": "IN_STORE_FROM_FUTURE_DATE_RANGE"
+								}
+							]
+						},
+						"badgeInfoV2": [
+							{
+								"badges": [
+									{
+										"text": "In store from 24.12",
+										"type": "IN_STORE_FROM_FUTURE_DATE_RANGE"
+									}
+								],
+								"validFrom": 1798070400,
+								"validUntil": 1798675199
+							}
+						],
+						"onlineAvailable": false,
+						"minOrderableQuantity": 0,
+						"backInStockNotification": false,
+						"backInStockNotificationSoldOut": false
+					},
+					"store": false,
+					"storeStartDate": 1798070400,
+					"storeEndDate": 1798675199,
+					"title": "Deluxe Dessert Assorted",
+					"timezoneId": "Europe/London",
+					"zones": {}
+				},
+				"productId": 11028469,
+				"meta": {
+					"categoryPaths": [],
+					"campaignPaths": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10053070",
+								"name": "Lidl Plus Offers - Upcoming Deals",
+								"url": "/c/store/lidl-plus-offers-upcoming/a10053070"
+							}
+						]
+					],
+					"fullTitle": "DELUXE Deluxe Dessert Assorted",
+					"ean": "20074067",
+					"retailLists": [
+						[
+							{ "id": 0 },
+							{ "id": 35459 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 35457 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 40909 },
+							{ "id": 36814 },
+							{ "id": 49521 },
+							{ "id": 40909 },
+							{ "id": 60465 },
+							{ "id": 49521 },
+							{ "id": 40909 },
+							{ "id": 60465 },
+							{ "id": 49521 },
+							{ "id": 40909 },
+							{ "id": 60465 },
+							{ "id": 49521 },
+							{ "id": 40909 },
+							{ "id": 60465 },
+							{ "id": 49521 },
+							{ "id": 40909 },
+							{ "id": 60465 },
+							{ "id": 49521 },
+							{ "id": 40909 },
+							{ "id": 60465 },
+							{ "id": 49521 },
+							{ "id": 40909 },
+							{ "id": 60465 },
+							{ "id": 49521 },
+							{ "id": 40909 },
+							{ "id": 60465 },
+							{ "id": 49521 },
+							{ "id": 40909 },
+							{ "id": 60465 },
+							{ "id": 49521 },
+							{ "id": 40909 },
+							{ "id": 60465 },
+							{ "id": 49521 },
+							{ "id": 40909 },
+							{ "id": 60465 },
+							{ "id": 49521 },
+							{ "id": 40909 },
+							{ "id": 60465 },
+							{ "id": 49521 },
+							{ "id": 40909 },
+							{ "id": 60465 },
+							{ "id": 49521 },
+							{ "id": 40909 },
+							{ "id": 60465 },
+							{ "id": 49521 },
+							{ "id": 40909 },
+							{ "id": 60465 },
+							{ "id": 49521 },
+							{ "id": 40909 },
+							{ "id": 60465 },
+							{ "id": 49521 }
+						]
+					],
+					"lists": [
+						0, 35459, 35457, 40909, 36814, 40909, 36814, 49521, 35457, 40909,
+						36814, 49521, 35457, 40909, 36814, 49521, 35457, 40909, 36814,
+						49521, 35457, 40909, 36814, 49521, 35457, 40909, 36814, 49521,
+						35457, 40909, 36814, 49521, 35457, 40909, 36814, 49521, 35457,
+						40909, 36814, 49521, 35457, 40909, 36814, 49521, 35457, 40909,
+						36814, 49521, 35457, 40909, 36814, 49521, 35457, 40909, 36814,
+						49521, 35457, 40909, 36814, 49521, 35457, 40909, 36814, 49521,
+						35457, 40909, 36814, 49521, 35457, 40909, 36814, 49521, 35457,
+						40909, 36814, 49521, 35457, 40909, 36814, 49521, 35457, 40909,
+						36814, 49521, 35457, 40909, 36814, 49521, 35457, 40909, 36814,
+						49521, 35457, 40909, 36814, 49521, 35457, 40909, 36814, 49521,
+						35457, 40909, 36814, 49521, 35457, 40909, 36814, 49521, 35457,
+						40909, 36814, 49521, 35457, 40909, 36814, 49521, 35457, 40909,
+						36814, 49521, 35457, 40909, 36814, 49521, 40909, 36814, 49521,
+						40909, 60465, 49521, 40909, 60465, 49521, 40909, 60465, 49521,
+						40909, 60465, 49521, 40909, 60465, 49521, 40909, 60465, 49521,
+						40909, 60465, 49521, 40909, 60465, 49521, 40909, 60465, 49521,
+						40909, 60465, 49521, 40909, 60465, 49521, 40909, 60465, 49521,
+						40909, 60465, 49521, 40909, 60465, 49521, 40909, 60465, 49521,
+						40909, 60465, 49521
+					],
+					"wonCategoryBreadcrumbs": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10068374",
+								"name": "Food & Drink",
+								"url": "/c/food-drink/s10068374"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10095761",
+								"name": "Cheese, Dairy & Eggs",
+								"url": "/h/cheese-dairy-eggs/h10095761"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096080",
+								"name": "Desserts",
+								"url": "/h/desserts/h10096080"
+							}
+						]
+					],
+					"worldOfNeeds": [
+						{
+							"code": "173915",
+							"isMain": true,
+							"name": "Desserts",
+							"parent": "1739",
+							"superCategories": [
+								{
+									"code": "1739",
+									"name": "Cheese, dairy products & eggs",
+									"parent": "17"
+								},
+								{ "code": "17", "name": "Food and near food", "parent": "0" },
+								{ "code": "0", "name": "Worlds of need", "parent": "" }
+							]
+						}
+					],
+					"preview": false
+				},
+				"action": "UPDATE",
+				"language": "en",
+				"eventType": "GRIDBOX",
+				"id": "11028469"
+			},
+			"tracking": {
+				"position": 13,
+				"xPayload": {
+					"searchTrackingMasterId": "Product.11028469",
+					"searchTrackingTitle": "Deluxe+Dessert+Assorted",
+					"searchTrackingPageSize": 36,
+					"searchTrackingPage": 1,
+					"searchTrackingEvent": "click",
+					"list": "search",
+					"searchTrackingId": "Product.11028469",
+					"searchTrackingQuery": "milk",
+					"searchTrackingOrigPos": 1,
+					"searchTrackingPos": 13,
+					"searchTrackingOrigPageSize": 36,
+					"searchTrackingChannel": "GB",
+					"category": "Food"
+				}
+			}
+		},
+		{
+			"resultClass": "product",
+			"type": "product",
+			"code": "11005706",
+			"label": "",
+			"url": "",
+			"xPayload": {
+				"metaData": {
+					"relevancyScore": "KGYquvFai4efhopTzpcvvfCS44X3LNswjn7EMDhvSA6kD/5CLqrZNz7Y9r4=",
+					"keywordScore": "rrKpUti7yjtxo/l2xBE2zvPh98clNEaBwJOAbboZPRJmJYwwmDXTnI6ztJo=",
+					"semanticScore": "RzAYIWnFhQSD9INLhFONpJ80D9TDD7wGM+wBHmAG3q9mJ1D+wkrapjhQKMQ=",
+					"keywordScoreRaw": "vkw5G6hiiHV/Y9IB/p8yJstPDmSfllMVGc+y5ZN2R9jjYJDITfkHnWuqqEg=",
+					"ratingScore": "szbCDxTFs5v2iot1Y67fbLtVvNN7/+j1f3zt3jZGyp7WDXP4RbLJ9YyGAb4=",
+					"freshnessScore": "8M7nrc2InzA5wTXm+fWV7EwRkYyrXTLkaSn/aQMR0I9qolFxwDZXjlfga68=",
+					"searchHubImpressions": "kz6iGaF31TxO2xK4LVQEoxOdW0BWpTZg6kmpeOmQz+MlS1l/mmmAEDJc7y8=",
+					"searchHubClicks": "W+vzp0EyBqnHMTGEds1J6ir4NFdanJBJMnTfmTRfkztZica5pIn10pGem+0=",
+					"searchHubCarts": "x/N6eE2fDxfqVeqe8TWO3ILuDv9Fd0lc9xu6GPf0xTbH8lPvNkcJTVOuKy8=",
+					"businessRuleFactor": "UtoquLi3aGniQ91TUEBFu1jpAH2QoIDQpV1pZmc2BGb7fCldcJknhr2ympo="
+				}
+			},
+			"gridbox": {
+				"country": "GB",
+				"sequence": 1797848840074269,
+				"data": {
+					"ageRestriction": false,
+					"hasColors": false,
+					"awards": [],
+					"brand": {
+						"name": "NESCAFÉ",
+						"url": "/q/search?q=nescaf%C3%A9",
+						"id": "NESC",
+						"showBrand": true
+					},
+					"canonicalPath": "/p/nescafe-nescafe-dolce-gusto-coffee-capsules/p11005706",
+					"canonicalUrl": "/p/nescafe-nescafe-dolce-gusto-coffee-capsules/p11005706",
+					"category": "Food",
+					"cutoutimageV2": [],
+					"dealOfDay": { "active": false },
+					"designTheme": "default",
+					"disclaimers": [
+						{ "id": "code_11005706_552bea2b", "type": "CODE", "value": "Basic" }
+					],
+					"displayFreeDelivery": false,
+					"energyLabels": [],
+					"erpNumber": "11005706",
+					"flashSales": false,
+					"fullTitle": "NESCAFÉ Nescafé Dolce Gusto Coffee Capsules",
+					"gs1Attributes": [],
+					"guaranteeLabels": [],
+					"havingPrice": true,
+					"havingThreesixty": false,
+					"havingVideos": false,
+					"highlightedSeals": 0,
+					"ians": ["177688"],
+					"image": "https://www.lidl.co.uk/assets/gcp66d0d36f55214397b071e7160c52329e.png",
+					"image_V1": {
+						"image": "https://www.lidl.co.uk/assets/gcp66d0d36f55214397b071e7160c52329e.png",
+						"accessibility": "Cappuccino coffee capsule pack with 15 servings and Nutri-Score classification."
+					},
+					"isLidlGiftCard": false,
+					"isUsedProduct": false,
+					"itemId": 11005706,
+					"imageList": [
+						"https://www.lidl.co.uk/assets/gcp66d0d36f55214397b071e7160c52329e.png",
+						"https://www.lidl.co.uk/assets/gcpe2eb89b2c31d47d59eb0848951dd5d31.png"
+					],
+					"imageList_V1": [
+						{
+							"image": "https://www.lidl.co.uk/assets/gcp66d0d36f55214397b071e7160c52329e.png",
+							"accessibility": "Cappuccino coffee capsule pack with 15 servings and Nutri-Score classification."
+						},
+						{
+							"image": "https://www.lidl.co.uk/assets/gcpe2eb89b2c31d47d59eb0848951dd5d31.png",
+							"accessibility": "Coffee capsule pack with 30 capsules and a cup of café au lait, new recipe."
+						}
+					],
+					"imageList_V2": [
+						{
+							"accessibility": "Cappuccino coffee capsule pack with 15 servings and Nutri-Score classification.",
+							"variants": [
+								{
+									"ratio": "4:3",
+									"sizes": {
+										"mediumUrl": "https://www.lidl.co.uk/assets/gcp5ecce35a6b534e4db3a89302f82f6836.png",
+										"smallUrl": "https://www.lidl.co.uk/assets/gcp66d0d36f55214397b071e7160c52329e.png"
+									}
+								}
+							]
+						},
+						{
+							"accessibility": "Coffee capsule pack with 30 capsules and a cup of café au lait, new recipe.",
+							"variants": [
+								{
+									"ratio": "4:3",
+									"sizes": {
+										"mediumUrl": "https://www.lidl.co.uk/assets/gcp92c3fc079a4b44b99c4a6c8389d264d9.png",
+										"smallUrl": "https://www.lidl.co.uk/assets/gcpe2eb89b2c31d47d59eb0848951dd5d31.png"
+									}
+								},
+								{
+									"ratio": "3:4",
+									"sizes": {
+										"mediumUrl": "https://www.lidl.co.uk/assets/gcp6911a8a33fbc480db3e852b08f65ed7c.png",
+										"smallUrl": "https://www.lidl.co.uk/assets/gcp9cf09882cb944145ae6a5f5770cdcdfb.png"
+									}
+								}
+							]
+						}
+					],
+					"keyfacts": {
+						"analyticsCategory": "Food",
+						"description": "<ul><li>Compatible with Nescafe Dolce Gusto machines</li><li>Creamy milk combined with intense coffee</li><li>Quick and simple preparation</li><li>Convenient single-serve capsule format</li></ul>",
+						"fullTitle": "NESCAFÉ Nescafé Dolce Gusto Coffee Capsules",
+						"moreDetails": "More details",
+						"title": "Nescafé Dolce Gusto Coffee Capsules",
+						"wonCategoryPrimary": "Worlds of need/Food and near food/Coffee, tea & cocoa",
+						"wonCategoryPrimaryPath": "0/17/1730"
+					},
+					"lidlPlus": [
+						{
+							"price": {
+								"basePrice": {
+									"prefix": false,
+									"text": "Regular price £6.49 (£18.57/kg, £18.49/kg)"
+								},
+								"discount": {
+									"discountHasStar": false,
+									"fromNormalPriceForLidlPlus": false,
+									"fromRecommendedPrice": false,
+									"showDiscount": false,
+									"showFrom": false,
+									"showPercentage": false,
+									"showUpTo": false
+								},
+								"displayedCurrency": "£",
+								"hasStar": false,
+								"hasVat": false,
+								"packaging": {
+									"text": "349,5 g, 351 g | £17.71/kg, £17.64/kg"
+								},
+								"price": 6.19,
+								"priceTheme": "red_yellow",
+								"specialTaxes": [],
+								"superscript": ""
+							},
+							"lidlPlusText": "With Lidl Plus",
+							"highlightText": "Save £0.30"
+						}
+					],
+					"multipack": false,
+					"online": false,
+					"preventSelling": false,
+					"price": {
+						"basePrice": { "prefix": false, "text": "£21.64/kg" },
+						"currencyCode": "GBP",
+						"currencyCodeSecond": "",
+						"currencySymbol": "£",
+						"currencySymbolSecond": "",
+						"displayedCurrency": "£",
+						"hasStar": false,
+						"hasVat": false,
+						"packaging": { "text": "300 g" },
+						"price": 6.49,
+						"priceTheme": "white_red",
+						"specialTaxes": [],
+						"variantsHaveDifferentPrices": false
+					},
+					"productId": 11005706,
+					"productType": "RETAIL_HEAD",
+					"productOrigin": "progress_event",
+					"quickAddToCart": false,
+					"regions": [11, 12, 13, 14, 15, 16, 17, 1, 2, 3, 4, 5, 6, 7, 9, 10],
+					"regionsV2": {
+						"11": {
+							"regionName": "MOT",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"12": {
+							"regionName": "NFL",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"13": {
+							"regionName": "SOU",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"14": {
+							"regionName": "WED",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"15": {
+							"regionName": "EXE",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"16": {
+							"regionName": "DON",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"17": {
+							"regionName": "LTN",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"1": {
+							"regionName": "BEL",
+							"isDefault": true,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"2": {
+							"regionName": "ENF",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"3": {
+							"regionName": "PET",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"4": {
+							"regionName": "BRI-ENG",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"5": {
+							"regionName": "BRI-Wales",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"6": {
+							"regionName": "AVO",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"7": {
+							"regionName": "RUN-ENG",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"9": {
+							"regionName": "RUN-WALES",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"10": {
+							"regionName": "NAY",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						}
+					},
+					"regionsPrices": {
+						"1": {
+							"currentPrice": {
+								"basePrice": { "prefix": false, "text": "£21.64/kg" },
+								"currencyCode": "GBP",
+								"currencyCodeSecond": "",
+								"currencySymbol": "£",
+								"currencySymbolSecond": "",
+								"displayedCurrency": "£",
+								"endDate": "2027-01-20T23:59:59Z",
+								"endDateExclusive": "2027-01-21T00:00Z",
+								"hasStar": false,
+								"hasVat": true,
+								"packaging": { "text": "300 g" },
+								"price": 6.49,
+								"priceTheme": "white_red",
+								"specialTaxes": [],
+								"startDate": "2026-12-21T10:26:39.549Z",
+								"superscript": "",
+								"variantsHaveDifferentPrices": false
+							},
+							"currentLidlPlusPrice": {
+								"price": {
+									"basePrice": {
+										"prefix": false,
+										"text": "Regular price £6.49 (£18.57/kg, £18.49/kg)"
+									},
+									"currencyCode": "GBP",
+									"currencyCodeSecond": "",
+									"currencySymbol": "£",
+									"currencySymbolSecond": "",
+									"discount": {
+										"deletedPrice": 6.49,
+										"discountHasStar": false,
+										"discountText": "Save £0.30",
+										"fromNormalPriceForLidlPlus": true,
+										"fromRecommendedPrice": false,
+										"hideBargainHint": false,
+										"bargainHintEnabled": false,
+										"bargainHintText": "BargainHint_Text",
+										"showDiscount": true,
+										"showFrom": false,
+										"showPercentage": false,
+										"showUpTo": false,
+										"suffix": ""
+									},
+									"displayedCurrency": "£",
+									"endDate": "2026-12-23T23:59:59Z",
+									"endDateExclusive": "2026-12-24T00:00Z",
+									"hasStar": false,
+									"hasVat": true,
+									"oldPrice": 6.19,
+									"packaging": {
+										"text": "349,5 g, 351 g | £17.71/kg, £17.64/kg"
+									},
+									"price": 6.19,
+									"priceTheme": "white_red",
+									"specialTaxes": [],
+									"startDate": "2026-12-04T12:11:33.015Z",
+									"superscript": "",
+									"variantsHaveDifferentPrices": false
+								},
+								"lidlPlusText": "With Lidl Plus",
+								"highlightText": "Save £0.30"
+							},
+							"futureLidlPlusPrices": []
+						}
+					},
+					"ribbons": [],
+					"renderedTs": 1797848839,
+					"seals": [],
+					"stockAvailability": {
+						"availabilityIndicator": 0,
+						"badgeInfo": {
+							"badges": [
+								{
+									"text": "Available in store now",
+									"type": "IN_STORE_PAST_DATE_RANGE"
+								}
+							]
+						},
+						"badgeInfoV2": [
+							{
+								"badges": [
+									{
+										"text": "Available in store now",
+										"type": "IN_STORE_PAST_DATE_RANGE"
+									}
+								],
+								"validFrom": 1797465600,
+								"validUntil": 1798070399
+							}
+						],
+						"onlineAvailable": false,
+						"minOrderableQuantity": 0,
+						"backInStockNotification": false,
+						"backInStockNotificationSoldOut": false
+					},
+					"store": true,
+					"storeStartDate": 1797465600,
+					"storeEndDate": 1798070399,
+					"title": "Nescafé Dolce Gusto Coffee Capsules",
+					"timezoneId": "Europe/London",
+					"zones": {}
+				},
+				"productId": 11005706,
+				"meta": {
+					"categoryPaths": [],
+					"campaignPaths": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10053222",
+								"name": "Lidl Plus Offers - Current Deals",
+								"url": "/c/store/lidl-plus-offers-current/a10053222"
+							}
+						]
+					],
+					"fullTitle": "NESCAFÉ Nescafé Dolce Gusto Coffee Capsules",
+					"ean": "7613034875716",
+					"retailLists": [[{ "id": 0 }]],
+					"lists": [0],
+					"wonCategoryBreadcrumbs": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10068374",
+								"name": "Food & Drink",
+								"url": "/c/food-drink/s10068374"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10071683",
+								"name": "Coffee, Tea & Cocoa",
+								"url": "/h/coffee-tea-cocoa/h10071683"
+							}
+						]
+					],
+					"worldOfNeeds": [
+						{
+							"code": "1730",
+							"isMain": true,
+							"name": "Coffee, tea & cocoa",
+							"parent": "17",
+							"superCategories": [
+								{ "code": "17", "name": "Food and near food", "parent": "0" },
+								{ "code": "0", "name": "Worlds of need", "parent": "" }
+							]
+						}
+					],
+					"preview": false
+				},
+				"action": "UPDATE",
+				"language": "en",
+				"eventType": "GRIDBOX",
+				"id": "11005706"
+			},
+			"tracking": {
+				"position": 14,
+				"xPayload": {
+					"searchTrackingMasterId": "Product.11005706",
+					"searchTrackingTitle": "Nescaf%C3%A9+Dolce+Gusto+Coffee+Capsules",
+					"searchTrackingPageSize": 36,
+					"searchTrackingPage": 1,
+					"searchTrackingEvent": "click",
+					"list": "search",
+					"searchTrackingId": "Product.11005706",
+					"searchTrackingQuery": "milk",
+					"searchTrackingOrigPos": 1,
+					"searchTrackingPos": 14,
+					"searchTrackingOrigPageSize": 36,
+					"searchTrackingChannel": "GB",
+					"category": "Food"
+				}
+			}
+		},
+		{
+			"resultClass": "product",
+			"type": "product",
+			"code": "11317099",
+			"label": "",
+			"url": "",
+			"xPayload": {
+				"metaData": {
+					"relevancyScore": "nsiWJjCG+0ZSKQQeDOviHESAXO7gzjiXUGTKsTH/lvmMTpfvhB8fwYhCHfs=",
+					"keywordScore": "by81nOjaK2/pkrEMdWwaKKp5h49ZOAlbW40Nv6PYSI9zC/9rIMNrOlOA5XQ=",
+					"semanticScore": "8RGZLW3BMEaVEJGVocXr9REacVPTm+vyI+PydYM1TlYaYj5OuvBuXhLHWaw=",
+					"keywordScoreRaw": "YSlcIN0gQJUdpFqruQIRptQvQ/QhWCG/nzeG2YQJUPWhL9EtFibStHOlvXo=",
+					"ratingScore": "l7/ZzUckcrRm77c/W3nO17Im6BbLMaNnhwvXl8ZNzmth2WEXrGE0zJKZarg=",
+					"freshnessScore": "By6l3poA7H20VHa/jFUe1BQfbhsgMaZAwYYg7ANrck1iHnYmRq/FJGSCbJk=",
+					"searchHubImpressions": "I749jID/76YgzStSUKW+rCQC7SWmEwcot5Z8CWepwyHgNkRgfhwQ5b9YaTk=",
+					"searchHubClicks": "YGkTKg14s9LRJvq6rd0BF+adjfJFJI26K02cMqBCwjf/9xlcQ/3qkSOZlZA=",
+					"searchHubCarts": "3MjP9xJ1uCw2sbBxCqkf7goJBucnNb4VcomkmRhDfVkDS4SvZ4l+4hBPKZ8=",
+					"businessRuleFactor": "jlAzIq/QBNXhQdrGOIZ4/Dgczkk06W1vvJSg4LPwR4XyttptO6IVyHpjhbQ="
+				}
+			},
+			"gridbox": {
+				"country": "GB",
+				"sequence": 1797843854311357,
+				"data": {
+					"ageRestriction": false,
+					"hasColors": false,
+					"awards": [],
+					"brand": {
+						"name": "MILBONA",
+						"url": "/q/search?q=milbona",
+						"id": "MILA",
+						"showBrand": true
+					},
+					"canonicalPath": "/p/milbona-christmas-post-box-showtopper/p11317099",
+					"canonicalUrl": "/p/milbona-christmas-post-box-showtopper/p11317099",
+					"category": "Food",
+					"cutoutimageV2": [],
+					"dealOfDay": { "active": false },
+					"designTheme": "default",
+					"disclaimers": [
+						{ "id": "code_11317099_1088a431", "type": "CODE", "value": "Basic" }
+					],
+					"displayFreeDelivery": false,
+					"energyLabels": [],
+					"erpNumber": "11317099",
+					"flashSales": false,
+					"fullTitle": "MILBONA Christmas Post Box Showtopper",
+					"gs1Attributes": [],
+					"guaranteeLabels": [],
+					"havingPrice": true,
+					"havingThreesixty": false,
+					"havingVideos": false,
+					"highlightedSeals": 0,
+					"ians": ["5238186"],
+					"image": "https://www.lidl.co.uk/assets/gcp8e3481430b0343aa808f34ae3f7bbacc.png",
+					"image_V1": {
+						"image": "https://www.lidl.co.uk/assets/gcp8e3481430b0343aa808f34ae3f7bbacc.png",
+						"accessibility": "Packaging of Deluxe Belgian Chocolate Christmas Post Box"
+					},
+					"isLidlGiftCard": false,
+					"isUsedProduct": false,
+					"itemId": 11317099,
+					"imageList": [
+						"https://www.lidl.co.uk/assets/gcp8e3481430b0343aa808f34ae3f7bbacc.png"
+					],
+					"imageList_V1": [
+						{
+							"image": "https://www.lidl.co.uk/assets/gcp8e3481430b0343aa808f34ae3f7bbacc.png",
+							"accessibility": "Packaging of Deluxe Belgian Chocolate Christmas Post Box"
+						}
+					],
+					"imageList_V2": [
+						{
+							"accessibility": "Packaging of Deluxe Belgian Chocolate Christmas Post Box",
+							"variants": [
+								{
+									"ratio": "3:4",
+									"sizes": {
+										"mediumUrl": "https://www.lidl.co.uk/assets/gcpb71fb0a063c049e68188651913a427af.png",
+										"smallUrl": "https://www.lidl.co.uk/assets/gcp24f122e03ac84b2babe70f6bf2e51bec.png"
+									}
+								},
+								{
+									"ratio": "4:3",
+									"sizes": {
+										"mediumUrl": "https://www.lidl.co.uk/assets/gcp32714b20121047fbb06b303addc8192e.png",
+										"smallUrl": "https://www.lidl.co.uk/assets/gcp8e3481430b0343aa808f34ae3f7bbacc.png"
+									}
+								}
+							]
+						}
+					],
+					"keyfacts": {
+						"analyticsCategory": "Food",
+						"description": "<ul><li>Festive postbox-shaped chocolate showstopper</li><li>Crafted with premium milk chocolate</li><li>Detailed decorative Christmas design</li><li>Perfect for seasonal gifting and sharing</li><li>per 535 g</li></ul>",
+						"fullTitle": "MILBONA Christmas Post Box Showtopper",
+						"moreDetails": "More details",
+						"title": "Christmas Post Box Showtopper",
+						"wonCategoryPrimary": "Worlds of need/Living & Furnishing/Decoration",
+						"wonCategoryPrimaryPath": "0/14/1417"
+					},
+					"lidlPlus": [],
+					"multipack": false,
+					"nat": "5238186",
+					"online": false,
+					"preventSelling": false,
+					"price": {
+						"currencyCode": "GBP",
+						"currencyCodeSecond": "",
+						"currencySymbol": "£",
+						"currencySymbolSecond": "",
+						"displayedCurrency": "£",
+						"hasStar": false,
+						"hasVat": false,
+						"price": 7.99,
+						"priceTheme": "white_red",
+						"specialTaxes": [],
+						"variantsHaveDifferentPrices": false
+					},
+					"productId": 11317099,
+					"productType": "RETAIL",
+					"productOrigin": "progress_event",
+					"quickAddToCart": false,
+					"regions": [11, 12, 13, 14, 15, 16, 17, 1, 2, 3, 4, 5, 6, 7, 9, 10],
+					"regionsV2": {
+						"11": {
+							"regionName": "MOT",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"12": {
+							"regionName": "NFL",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"13": {
+							"regionName": "SOU",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"14": {
+							"regionName": "WED",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"15": {
+							"regionName": "EXE",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"16": {
+							"regionName": "DON",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"17": {
+							"regionName": "LTN",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"1": {
+							"regionName": "BEL",
+							"isDefault": true,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"2": {
+							"regionName": "ENF",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"3": {
+							"regionName": "PET",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"4": {
+							"regionName": "BRI-ENG",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"5": {
+							"regionName": "BRI-Wales",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"6": {
+							"regionName": "AVO",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"7": {
+							"regionName": "RUN-ENG",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"9": {
+							"regionName": "RUN-WALES",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"10": {
+							"regionName": "NAY",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						}
+					},
+					"regionsPrices": {
+						"1": {
+							"currentPrice": {
+								"basePrice": { "prefix": false },
+								"currencyCode": "GBP",
+								"currencyCodeSecond": "",
+								"currencySymbol": "£",
+								"currencySymbolSecond": "",
+								"displayedCurrency": "£",
+								"endDate": "2026-12-31T23:59:59Z",
+								"endDateExclusive": "2027-01-01T00:00Z",
+								"hasStar": false,
+								"hasVat": true,
+								"price": 7.99,
+								"priceTheme": "white_red",
+								"specialTaxes": [],
+								"startDate": "2026-10-30T11:41:53.578Z",
+								"superscript": "",
+								"variantsHaveDifferentPrices": false
+							},
+							"futureLidlPlusPrices": []
+						}
+					},
+					"ribbons": [],
+					"renderedTs": 1797843854,
+					"seals": [
+						{
+							"altText": "Deep-freeze symbol.",
+							"image": "https://www.lidl.co.uk/assets/gcpb7b9efe5417b4512a7fa44a04447476e.png"
+						}
+					],
+					"stockAvailability": {
+						"availabilityIndicator": 0,
+						"badgeInfo": {
+							"badges": [
+								{ "text": "Available in store now", "type": "IN_STORE" }
+							]
+						},
+						"badgeInfoV2": [
+							{
+								"badges": [
+									{ "text": "Available in store now", "type": "IN_STORE" }
+								]
+							}
+						],
+						"onlineAvailable": false,
+						"minOrderableQuantity": 1,
+						"backInStockNotification": false,
+						"backInStockNotificationSoldOut": false
+					},
+					"store": true,
+					"title": "Christmas Post Box Showtopper",
+					"timezoneId": "Europe/London",
+					"zones": {}
+				},
+				"productId": 11317099,
+				"meta": {
+					"categoryPaths": [],
+					"campaignPaths": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10032090",
+								"name": "Christmas Desserts",
+								"url": "/c/store/christmas-desserts/a10032090"
+							}
+						]
+					],
+					"fullTitle": "MILBONA Christmas Post Box Showtopper",
+					"ean": "4335619491717",
+					"retailLists": [
+						[
+							{ "id": 0 },
+							{ "id": 41439 },
+							{ "id": 41439 },
+							{ "id": 41439 },
+							{ "id": 41439 },
+							{ "id": 41439 },
+							{ "id": 41439 },
+							{ "id": 41439 },
+							{ "id": 41439 },
+							{ "id": 41439 },
+							{ "id": 41439 },
+							{ "id": 41439 },
+							{ "id": 41439 },
+							{ "id": 41439 }
+						]
+					],
+					"lists": [
+						0, 41439, 41439, 41439, 41439, 41439, 41439, 41439, 41439, 41439,
+						41439, 41439, 41439, 41439
+					],
+					"wonCategoryBreadcrumbs": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10068371",
+								"name": "Home",
+								"url": "/c/living-furnishing/s10068371"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10067559",
+								"name": "Decoration",
+								"url": "/h/decoration/h10067559"
+							}
+						]
+					],
+					"worldOfNeeds": [
+						{
+							"code": "1417",
+							"isMain": true,
+							"name": "Decoration",
+							"parent": "14",
+							"superCategories": [
+								{ "code": "14", "name": "Living & Furnishing", "parent": "0" },
+								{ "code": "0", "name": "Worlds of need", "parent": "" }
+							]
+						}
+					],
+					"preview": false
+				},
+				"action": "UPDATE",
+				"language": "en",
+				"eventType": "GRIDBOX",
+				"id": "11317099"
+			},
+			"tracking": {
+				"position": 15,
+				"xPayload": {
+					"searchTrackingMasterId": "Product.11317099",
+					"searchTrackingTitle": "Christmas+Post+Box+Showtopper",
+					"searchTrackingPageSize": 36,
+					"searchTrackingPage": 1,
+					"searchTrackingEvent": "click",
+					"list": "search",
+					"searchTrackingId": "Product.11317099",
+					"searchTrackingQuery": "milk",
+					"searchTrackingOrigPos": 1,
+					"searchTrackingPos": 15,
+					"searchTrackingOrigPageSize": 36,
+					"searchTrackingChannel": "GB",
+					"category": "Food"
+				}
+			}
+		},
+		{
+			"resultClass": "product",
+			"type": "product",
+			"code": "11388788",
+			"label": "",
+			"url": "",
+			"xPayload": {
+				"metaData": {
+					"relevancyScore": "C2Xxg+nyo05CySstnRA+VpXpS46iv3NPUSxwt7M/EnzYQ6j33TMOz4jvBbA=",
+					"keywordScore": "H0zEEJKMkvUEomYVh5wWj5cNNothZxlu+KhsdSCHiUfDzSRBFSaIsQZHYTY=",
+					"semanticScore": "M0/gbxOQsWQ4NsE6LeBG/dc0Hb1AreAPyltpMPhg/mdNg64MQ6u+mLwFels=",
+					"keywordScoreRaw": "fn/+FVRvsXDW1/aRTPfCPAs6r6q4xWoPDs+O+g85BSsM8EyKTE9zsqyZFFk=",
+					"ratingScore": "eCY75d37HhvuxoSaxm2VUMj6LvSPLRrqu6FglC7ZHDQGgdxGQfBefXXOBfw=",
+					"freshnessScore": "LHsETdEz44adu4DWJX2WPW4WVTAql3f5rgqBy2JfsqcV/qwxmJbpoUECsv8=",
+					"searchHubImpressions": "27kdFWgIVpRbPyWFKEbqAlZ789e2z9v4PAe5aF7AZGdBS4y94XaWJWSyDQ0=",
+					"searchHubClicks": "+TW4Vc8hxhkQCazSS5LWael9VJX6dzpFbJQb5zSO9BMKjO1RAqphNnkjbBY=",
+					"searchHubCarts": "5xfVdzXXf3k+lJyaw9VxV7E72CXLPPbstTxiZmauJivJagY5RzjW83B0J/0=",
+					"businessRuleFactor": "7VbtbusoTm+nMyLJgvhE8fuWU59vE7E5ius3hi0sUmDRD+LHMlk/dcysJt4="
+				}
+			},
+			"gridbox": {
+				"country": "GB",
+				"sequence": 1797552523401845,
+				"data": {
+					"ageRestriction": false,
+					"hasColors": false,
+					"awards": [],
+					"canonicalPath": "/p/tunnock-s-mini-caramel-wafer-tub/p11388788",
+					"canonicalUrl": "/p/tunnock-s-mini-caramel-wafer-tub/p11388788",
+					"category": "Food",
+					"cutoutimageV2": [],
+					"dealOfDay": { "active": false },
+					"designTheme": "default",
+					"disclaimers": [
+						{ "id": "code_11388788_0b282243", "type": "CODE", "value": "Basic" }
+					],
+					"displayFreeDelivery": false,
+					"energyLabels": [],
+					"erpNumber": "11388788",
+					"flashSales": false,
+					"fullTitle": "Tunnock's Mini Caramel Wafer Tub",
+					"gs1Attributes": [],
+					"guaranteeLabels": [],
+					"havingPrice": true,
+					"havingThreesixty": false,
+					"havingVideos": false,
+					"highlightedSeals": 0,
+					"ians": ["5205751"],
+					"image": "https://www.lidl.co.uk/assets/gcpa13ebf434a814642a6a7de4ed53a0fc2.png",
+					"image_V1": {
+						"image": "https://www.lidl.co.uk/assets/gcpa13ebf434a814642a6a7de4ed53a0fc2.png",
+						"accessibility": "Tunnock's Mini Real Milk Chocolate Caramel Wafer Biscuits in 350g packaging"
+					},
+					"isLidlGiftCard": false,
+					"isUsedProduct": false,
+					"itemId": 11388788,
+					"imageList": [
+						"https://www.lidl.co.uk/assets/gcpa13ebf434a814642a6a7de4ed53a0fc2.png"
+					],
+					"imageList_V1": [
+						{
+							"image": "https://www.lidl.co.uk/assets/gcpa13ebf434a814642a6a7de4ed53a0fc2.png",
+							"accessibility": "Tunnock's Mini Real Milk Chocolate Caramel Wafer Biscuits in 350g packaging"
+						}
+					],
+					"imageList_V2": [
+						{
+							"accessibility": "Tunnock's Mini Real Milk Chocolate Caramel Wafer Biscuits in 350g packaging",
+							"variants": [
+								{
+									"ratio": "4:3",
+									"sizes": {
+										"mediumUrl": "https://www.lidl.co.uk/assets/gcpd3683fa0b95540188519d1f61b6c85c0.png",
+										"smallUrl": "https://www.lidl.co.uk/assets/gcpa13ebf434a814642a6a7de4ed53a0fc2.png"
+									}
+								},
+								{
+									"ratio": "3:4",
+									"sizes": {
+										"mediumUrl": "https://www.lidl.co.uk/assets/gcp4bf6d9289e4444318d9471bac1b2a73e.png",
+										"smallUrl": "https://www.lidl.co.uk/assets/gcp065f4eb3c3504ddc89364d0f481f4242.png"
+									}
+								}
+							]
+						}
+					],
+					"keyfacts": {
+						"analyticsCategory": "Food",
+						"description": "<ul><li>Tunnock's Mini Caramel Wafer Tub – a delightful treat</li><li>Crispy wafers with a luscious caramel filling</li><li>Coated in smooth, rich milk chocolate</li><li>Perfect for sharing or a personal indulgence</li><li>A classic British confectionery favourite</li></ul>",
+						"fullTitle": "Tunnock's Mini Caramel Wafer Tub",
+						"moreDetails": "More details",
+						"supplementalDescription": "<p>Available in Scotland only</p>",
+						"title": "Tunnock's Mini Caramel Wafer Tub",
+						"wonCategoryPrimary": "Worlds of need/Food and near food/Candy & Snacks/Cookies & Pastries",
+						"wonCategoryPrimaryPath": "0/17/1744/174413"
+					},
+					"lidlPlus": [],
+					"multipack": false,
+					"nat": "5205751",
+					"online": false,
+					"preventSelling": false,
+					"price": {
+						"basePrice": { "prefix": false, "text": "£11.40/kg" },
+						"currencyCode": "GBP",
+						"currencyCodeSecond": "",
+						"currencySymbol": "£",
+						"currencySymbolSecond": "",
+						"displayedCurrency": "£",
+						"hasStar": false,
+						"hasVat": false,
+						"packaging": { "text": "350 g" },
+						"price": 3.99,
+						"priceTheme": "white_red",
+						"specialTaxes": [],
+						"variantsHaveDifferentPrices": false
+					},
+					"productId": 11388788,
+					"productType": "RETAIL",
+					"productOrigin": "progress_event",
+					"quickAddToCart": false,
+					"regions": [11, 12, 13, 14, 15, 16, 17, 1, 2, 3, 4, 5, 6, 7, 9, 10],
+					"regionsV2": {
+						"11": {
+							"regionName": "MOT",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"12": {
+							"regionName": "NFL",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"13": {
+							"regionName": "SOU",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"14": {
+							"regionName": "WED",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"15": {
+							"regionName": "EXE",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"16": {
+							"regionName": "DON",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"17": {
+							"regionName": "LTN",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"1": {
+							"regionName": "BEL",
+							"isDefault": true,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"2": {
+							"regionName": "ENF",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"3": {
+							"regionName": "PET",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"4": {
+							"regionName": "BRI-ENG",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"5": {
+							"regionName": "BRI-Wales",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"6": {
+							"regionName": "AVO",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"7": {
+							"regionName": "RUN-ENG",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"9": {
+							"regionName": "RUN-WALES",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						},
+						"10": {
+							"regionName": "NAY",
+							"isDefault": false,
+							"regionPriceId": "1",
+							"status": "ONLINE",
+							"hasVat": false,
+							"priceHasZeroVat": false
+						}
+					},
+					"regionsPrices": {
+						"1": {
+							"currentPrice": {
+								"basePrice": { "prefix": false, "text": "£11.40/kg" },
+								"currencyCode": "GBP",
+								"currencyCodeSecond": "",
+								"currencySymbol": "£",
+								"currencySymbolSecond": "",
+								"displayedCurrency": "£",
+								"endDate": "2026-12-31T23:59:59Z",
+								"endDateExclusive": "2027-01-01T00:00Z",
+								"hasStar": false,
+								"hasVat": true,
+								"packaging": { "text": "350 g" },
+								"price": 3.99,
+								"priceTheme": "white_red",
+								"specialTaxes": [],
+								"startDate": "2026-12-16T15:53:33.541Z",
+								"superscript": "",
+								"variantsHaveDifferentPrices": false
+							},
+							"futureLidlPlusPrices": []
+						}
+					},
+					"ribbons": [],
+					"renderedTs": 1797552523,
+					"seals": [],
+					"stockAvailability": {
+						"availabilityIndicator": 0,
+						"badgeInfo": {
+							"badges": [
+								{
+									"text": "Available in store now",
+									"type": "IN_STORE_PAST_DATE_RANGE"
+								}
+							]
+						},
+						"badgeInfoV2": [
+							{
+								"badges": [
+									{
+										"text": "Available in store now",
+										"type": "IN_STORE_PAST_DATE_RANGE"
+									}
+								],
+								"validFrom": 1797465600,
+								"validUntil": 1798761599
+							}
+						],
+						"onlineAvailable": false,
+						"minOrderableQuantity": 1,
+						"backInStockNotification": false,
+						"backInStockNotificationSoldOut": false
+					},
+					"store": true,
+					"storeStartDate": 1797465600,
+					"storeEndDate": 1798761599,
+					"title": "Tunnock's Mini Caramel Wafer Tub",
+					"timezoneId": "Europe/London",
+					"zones": {}
+				},
+				"productId": 11388788,
+				"meta": {
+					"categoryPaths": [],
+					"campaignPaths": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10084812",
+								"name": "Hogmanay",
+								"url": "/c/store/hogmanay/a10084812"
+							}
+						]
+					],
+					"fullTitle": "Tunnock's Mini Caramel Wafer Tub",
+					"ean": "5010975075175",
+					"retailLists": [
+						[
+							{ "id": 0 },
+							{ "id": 35784 },
+							{ "id": 41104 },
+							{ "id": 35784 },
+							{ "id": 41104 },
+							{ "id": 35784 },
+							{ "id": 41104 },
+							{ "id": 35784 },
+							{ "id": 41104 },
+							{ "id": 35784 },
+							{ "id": 41104 },
+							{ "id": 35784 },
+							{ "id": 41104 },
+							{ "id": 35784 },
+							{ "id": 41104 }
+						]
+					],
+					"lists": [
+						0, 35784, 41104, 35784, 41104, 35784, 41104, 35784, 41104, 35784,
+						41104, 35784, 41104, 35784, 41104
+					],
+					"wonCategoryBreadcrumbs": [
+						[
+							{
+								"hiddenCategory": false,
+								"id": "10068374",
+								"name": "Food & Drink",
+								"url": "/c/food-drink/s10068374"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096205",
+								"name": "Confectionery & Snacks",
+								"url": "/h/confectionery-snacks/h10096205"
+							},
+							{
+								"hiddenCategory": false,
+								"id": "10096209",
+								"name": "Biscuits & Cookies",
+								"url": "/h/cookies-pastries/h10096209"
+							}
+						]
+					],
+					"worldOfNeeds": [
+						{
+							"code": "174413",
+							"isMain": true,
+							"name": "Cookies & Pastries",
+							"parent": "1744",
+							"superCategories": [
+								{ "code": "1744", "name": "Candy & Snacks", "parent": "17" },
+								{ "code": "17", "name": "Food and near food", "parent": "0" },
+								{ "code": "0", "name": "Worlds of need", "parent": "" }
+							]
+						}
+					],
+					"preview": false
+				},
+				"action": "UPDATE",
+				"language": "en",
+				"eventType": "GRIDBOX",
+				"id": "11388788"
+			},
+			"tracking": {
+				"position": 16,
+				"xPayload": {
+					"searchTrackingMasterId": "Product.11388788",
+					"searchTrackingTitle": "Tunnock%27s+Mini+Caramel+Wafer+Tub",
+					"searchTrackingPageSize": 36,
+					"searchTrackingPage": 1,
+					"searchTrackingEvent": "click",
+					"list": "search",
+					"searchTrackingId": "Product.11388788",
+					"searchTrackingQuery": "milk",
+					"searchTrackingOrigPos": 1,
+					"searchTrackingPos": 16,
+					"searchTrackingOrigPageSize": 36,
+					"searchTrackingChannel": "GB",
+					"category": "Food"
+				}
+			}
+		}
+	],
+	"breadcrumbs": [
+		{
+			"code": "query",
+			"label": "milk",
+			"url": "/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&q=milk",
+			"link": { "type": "search", "filter": {}, "q": "milk" }
+		}
+	],
+	"details": {},
+	"teasers": {},
+	"advisors": []
+}

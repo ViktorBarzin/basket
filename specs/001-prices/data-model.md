@@ -27,7 +27,7 @@ Seeded by migration. Every Chain, Store, Source and Price belongs to one Country
 | country_code | text FK country | |
 | slug | text | unique per country, such as `tesco`, `kaufland` |
 | name | text | display name |
-| loyalty_card_name | text null | `Clubcard`, `Nectar`, `More Card`, `Kaufland Card`; null when the Chain has no Card price |
+| loyalty_card_name | text null | `Clubcard`, `Nectar`, `More Card`, `Lidl Plus`, `Kaufland Card`; null when the Chain has no Card price |
 | kzp_eik | text null | ЕИК of the company in the gov file name; unique when set |
 
 Seeded by migration for the 11 UK Chains and the Bulgarian Chains with sources. Gov-file Chains not seeded are created on first sight from the file name.
@@ -60,7 +60,7 @@ Gov-file Prices are written only for Stores in a watched settlement (research R7
 | Field | Type | Rules |
 |---|---|---|
 | id | uuid PK | |
-| slug | text unique | `kzp-file`, `tesco-xapi`, `asda-algolia`, `lidl-gb-leaflet`, `receipts-gb`, `receipts-bg`, ... |
+| slug | text unique | `kzp-file`, `tesco-xapi`, `asda-algolia`, `lidl-gb`, `lidl-gb-leaflet`, `lidl-bg-offers`, `receipts-gb`, `receipts-bg`, ... |
 | country_code | text FK country | |
 | chain_id | uuid FK chain null | null for the gov file (many Chains) |
 | kind | enum `in_store`, `online`, `leaflet`, `receipt` | `in_store` and `receipt` Prices are In-store prices; `online` Prices carry the "online" label |
@@ -185,6 +185,6 @@ Indexes: open rows `(product_id, store_id, source_id, kind) where seen_to is nul
 - fresh when `as_of - last sighting <= freshness_days` (fresh.stale-after-limit), or for leaflets when `as_of <= valid_to`;
 - valid when `valid_from <= valid_on` (or null) and `valid_on <= valid_to` (or null).
 
-**Comparison pick** (price.in-store-wins): for a Product at a Store, a fresh In-store price (gov file or receipt at that Store) is used before any Online price; within the chosen group, the lowest eligible kind wins (Card only when the Shopper holds the card, 003).
+**Comparison pick** (price.in-store-wins): for a Product at a Store, a fresh In-store price (gov file or receipt at that Store) is used before any Online price; within the chosen group, the lowest eligible kind wins (Card only when the Shopper holds the card, 003). A Price from a `leaflet` Source counts for a Chain and Product type only when no Source of another kind has a fresh Price for that type (collect.lidl-both-countries, research R6).
 
 **Size band** (price.size-band): a Product is in a comparison for its type only when `size_quantity * pack_count` lies in `band_min .. band_max`.

@@ -1,6 +1,6 @@
 # Research: Prices
 
-Phase 0 for `specs/001-prices/spec.md`. Sources read: the spec, `GLOSSARY.md`, ADR-0001 and ADR-0002, the constitution, `AGENTS.md`, app-kit `docs/stack.md`, the three 2026-12-21 grocery-compare reports in `~/code/plans`, and the infra stacks named below. Each section is Decision, Rationale, Alternatives.
+Phase 0 for `specs/001-prices/spec.md`. Sources read: the spec, `GLOSSARY.md`, ADR-0001 and ADR-0002, the constitution, `AGENTS.md`, app-kit `docs/stack.md`, the three 2026-12-21 grocery-compare reports in `~/code/plans`, `docs/research/2026-12-21-uk-price-sources.md`, `docs/research/2026-12-21-live-probes.md`, and the infra stacks named below. Each section is Decision, Rationale, Alternatives.
 
 ## R1. Stack and process layout
 
@@ -20,10 +20,11 @@ Phase 0 for `specs/001-prices/spec.md`. Sources read: the spec, `GLOSSARY.md`, A
 
 ## R3. UK Chrome fingerprint route: curl_cffi in a Python sidecar
 
-**Decision**: Tesco, Sainsbury's, Waitrose and M&S requests go through a small Python HTTP service in the worker pod (`fetcher/`, image `ghcr.io/viktorbarzin/basket-fetch`), built on **curl_cffi** with `impersonate="chrome"`. It is a transport only: it takes one request and returns status, headers and body (`contracts/fetch-sidecar.md`). Paging, parsing, the request budget, the stop on 401/403/429 and the Run record all stay in TypeScript. The sidecar also extracts text from Lidl leaflet PDFs with pypdfium2 (R6).
+**Decision**: Tesco, Sainsbury's, Waitrose, M&S and Lidl UK requests go through a small Python HTTP service in the worker pod (`fetcher/`, image `ghcr.io/viktorbarzin/basket-fetch`), built on **curl_cffi** with `impersonate="chrome"`. It is a transport only: it takes one request and returns status, headers and body (`contracts/fetch-sidecar.md`). Paging, parsing, the request budget, the stop on 401/403/429 and the Run record all stay in TypeScript. The sidecar also extracts text from Lidl leaflet PDFs with pypdfium2 (R6).
 
 **Rationale**:
 - Bun's `fetch` cannot change its TLS or HTTP/2 fingerprint, and the 2026-12-21 probes show the Akamai block follows the fingerprint: the Sofia ISP address got the same 403 as the UK proxy.
+- Lidl UK's search answered a plain GET 401 and the same URL through curl_cffi 200 (R6), so one sidecar serves five Chains.
 - curl_cffi is what the working projects cited in the UK sources report use against these exact chains on 2026-12-21: CompareGroceryPrices (Tesco browse pages), albertwine (Sainsbury's flight payload, Waitrose with `chrome131`, M&S with a store cookie). It ships current Chrome targets and the patched libcurl in one wheel.
 - **curl-impersonate** directly would mean shipping its binary and shared libraries into the distroless Bun image and calling it as a subprocess per request with hand-copied header sets, or writing a `bun:ffi` binding to libcurl-impersonate. Both are custom code that curl_cffi already is.
 - A transport-only sidecar keeps one implementation of the run rules (collect.one-attempt-per-run, collect.records-run) and lets every source be tested in TypeScript against saved responses. The Python part is about 100 lines with its own tests.
@@ -49,7 +50,8 @@ All UK prices are national Online prices (spec Assumptions), stored per Chain wi
 | Waitrose | `api/content-prod/v2/cms/publish/productcontent/search/-1`, `Authorization: Bearer unauthenticated` | sidecar | shelf, promo | |
 | M&S | `/food/_data/api/fetch-plp` with cookie `MS_FOOD_STORE=919` (Southbank Place) | sidecar | shelf, promo | Category-driven: each M&S food category is mapped to the Product types it holds. |
 | Ocado | `chrome-service` over CDP: a fresh context loads ocado.com once to clear the AWS WAF challenge, then calls `webproductpagews/v6/product-pages/search` from the page | browser | shelf, promo | Same pattern as wealth's Fidelity connector (`stacks/wealth/jobs.tf`); needs chrome-service's NetworkPolicy to admit namespace `basket` on 9222. |
-| Lidl UK | Schwarz leaflet API `endpoints.leaflets.schwarz/v4/overview?client_locale=lidl/en-GB` | direct + sidecar PDF text | shelf, promo, valid from/to | R6. |
+| Lidl UK (`lidl-gb`, primary) | `www.lidl.co.uk/q/api/search`, `assortment=GB`, `locale=en_GB`, Food & Drink category `10068374` | sidecar | shelf, promo, card (Lidl Plus), valid from/to | Category-driven, like M&S: one listing of Lidl's online food range a day. R6. |
+| Lidl UK (`lidl-gb-leaflet`, fallback) | Schwarz leaflet API `endpoints.leaflets.schwarz/v4/overview?client_locale=lidl/en-GB` | direct + sidecar PDF text | shelf, promo, valid from/to | Source kind `leaflet`; its Prices count only where `lidl-gb` has none fresh. R6. |
 | Co-op | none | none | none | Imperva challenge, per-store prices, no current working code anywhere (report, Co-op row). Source row exists with status `no_route`. |
 
 Co-op is the 11th Chain without a route; outcome.uk-chains-covered (9 of 11) leaves room for one more failing source on a given day.
@@ -62,13 +64,72 @@ Co-op is the 11th Chain without a route; outcome.uk-chains-covered (9 of 11) lea
 
 **Alternatives**: `proxy-egress-uk` (rejected above); a gluetun sidecar per pod (documented in `stacks/proxy/README.md` but never run).
 
-## R6. Lidl UK leaflets
+## R6. Lidl in both Countries (collect.lidl-both-countries)
 
-**Decision**: Daily pg-boss schedule (collect.uk-daily), one overview request a day. Read the leaflet overview, and for each new GB flyer download the PDF once, archive it in the bucket under `leaflets/lidl-gb/<flyer id>.pdf`, ask the sidecar for per-page text, and send the text to Claude (haiku, no tools) to list offers as `{name, price, was_price, unit_text, valid_from, valid_to}`. Each offer becomes a Lidl UK Product and a Price whose `valid_to` is the leaflet end date. A day with no new flyer counts the offers of flyers the overview still lists as valid, so the Run is `ok`, not `empty`. A page with no text layer is rendered to a JPEG by the sidecar and sent as an image instead.
+Lidl is one Chain in each Country, with two Sources in each.
 
-**Rationale**: The leaflet API answered 200 with PDF URLs; nothing else prices Lidl UK. The Source freshness limit is the leaflet end date (spec Assumptions).
+| Country | Source | Role | Source kind | Transport | Built in |
+|---|---|---|---|---|---|
+| UK | `lidl-gb` | primary: Lidl's own website product data | `online` | sidecar | London phase |
+| UK | `lidl-gb-leaflet` | fallback: the weekly leaflet PDFs | `leaflet` | direct + sidecar PDF text | London phase |
+| BG | `kzp-file` | every Lidl Store's prices (R7) | `in_store` | direct | Sofia phase |
+| BG | `lidl-bg-offers` | lidl.bg's weekly offers | `leaflet` | direct; sidecar if refused | Sofia phase |
 
-**Alternatives**: Lidl's catalogue search (401 from Sofia); Lidl Plus (needs a login).
+### What was measured
+
+- 2026-12-21 21:24 UTC, plain GET of `https://www.lidl.co.uk/q/api/search?q=milk&locale=en_GB&assortment=GB&version=2.1.0`: **401**, empty body ([uk-price-sources](../../docs/research/2026-12-21-uk-price-sources.md)).
+- 22:09 UTC, the same URL through curl_cffi 0.17.1 with `impersonate="chrome"`, `Accept: application/json, text/plain, */*` and `Referer: https://www.lidl.co.uk/`: **200**, `server: myracloud`, `content-type: application/mindshift.search+json;version=2`, 128,533 bytes ([live probes](../../docs/research/2026-12-21-live-probes.md)). Saved as `src/server/sources/lidl-gb/fixtures/search-milk.json`.
+- That probe changed the fingerprint and the headers together, so it does not show which of the two the 401 followed. A project that reads lidl.bg every day with plain Java HTTP notes "Accept: application/json alone is rejected with HTTP 401" ([sofia-supermarkets-api LidlProductsExtractor.kt](https://github.com/StefanBratanov/sofia-supermarkets-api/blob/master/src/main/kotlin/com/stefanbratanov/sofiasupermarketsapi/extractors/LidlProductsExtractor.kt), last commit 2026-12-20).
+- The answer: `numFound` 16, `maxfetchsize` 1000; 15 items in Food & Drink (facet value `10068374`) and 1 in Home. Each item's `gridbox.data` holds `productId`, `ians`, `fullTitle`, `brand.name`, `price.price`, `price.oldPrice`, `price.packaging.text`, `price.basePrice.text` (unit price), `regionsPrices["1"].currentPrice` with `startDate` and `endDate`, the Lidl Plus price in `lidlPlus[]` and `regionsPrices["1"].currentLidlPlusPrice`, `storeStartDate` and `storeEndDate` (Unix seconds), and `keyfacts.wonCategoryPrimary` (for example `Worlds of need/Food and near food/Cheese, dairy products & eggs/Milk & Cream`).
+- Coverage: none of the 16 items is milk to drink; they are chocolate, cream, biscuits and coffee. All 16 carry the "New arrivals" flag. 14 have a dated in-store window, such as 2026-12-10 to 2026-12-24. 2 have only a Lidl Plus price. 4 give a pack size. So lidl.co.uk lists Lidl's dated and seasonal ranges and few of its everyday lines. The same gap was reported for lidl.nl in November 2026: Lidl "clearly no longer publishes the full store range online" (translated from Dutch), 538 food products ([supermarket-scraper PR #49](https://github.com/shelly-nas/supermarket-scraper/pull/49)). This is one query; the first scheduled listing run gives the real count for GB.
+
+### Decision: `lidl-gb`, the primary UK source
+
+- Daily pg-boss schedule (collect.uk-daily). Each run pages `GET https://www.lidl.co.uk/q/api/search?assortment=GB&locale=en_GB&version=v2.0.0&category.id=10068374&offset=<n>&fetchsize=1000` until `offset >= numFound`, at most 5 requests. This category id with `assortment=GB` is in [lidl-guesser useLidlApi.ts](https://github.com/YeDoly/lidl-guesser/blob/main/server/utils/useLidlApi.ts) (March 2026); sofia-supermarkets-api and supermarket-scraper use the same id on lidl.bg and lidl.nl.
+- Transport `impersonate` through the sidecar, with the probe's headers. The first 401, 403 or 429 stops the run, as for every source (R12). `transport` is a Source column, so a later probe that shows plain HTTP works moves it to `direct` without code.
+- Coverage `partial` (R8): a Product missing from the listing closes nothing; its Price ends at its own `valid_to`.
+- Each item becomes one Product: code `productId`, name `fullTitle`, brand `brand.name`, size text `price.packaging.text`. `ians` and `wonCategoryPrimary` stay in `raw`. An item with no price at all is skipped and counted.
+- Prices per item:
+  - `price.price` is a Shelf price. When `price.oldPrice` or `discount.deletedPrice` is above it, `price.price` is a Promo price and the old price a Shelf price, as for Asda's `WASPRICE`.
+  - The Lidl Plus price is a Card price for the Lidl Plus Loyalty card (price.card-needs-card).
+  - `validFrom` and `validTo` come from `regionsPrices["1"].currentPrice` `startDate` and `endDate`, else from `storeStartDate` and `storeEndDate`, as Europe/London dates. An item whose window starts after the run date is stored with that `validFrom` and counts only from that day (spec edge case on promo dates).
+- Source kind `online`, like every UK website source, so its Prices carry the "online" label (spec Assumptions: UK online prices are national). Freshness limit 2 days.
+- The parser is built against `search-milk.json`, which has the listing's item shape. No second live request is sent during development.
+
+### Decision: `lidl-gb-leaflet`, the UK fallback
+
+- Daily pg-boss schedule (collect.uk-daily), one overview request a day. Read the leaflet overview, and for each new GB flyer download the PDF once, archive it in the bucket under `leaflets/lidl-gb/<flyer id>.pdf`, ask the sidecar for per-page text, and send the text to Claude (haiku, no tools) to list offers as `{name, price, was_price, unit_text, valid_from, valid_to}`. Each offer becomes a Lidl UK Product and a Price whose `valid_to` is the leaflet end date. A day with no new flyer counts the offers of flyers the overview still lists as valid, so the Run is `ok`, not `empty`. A page with no text layer is rendered to a JPEG by the sidecar and sent as an image instead.
+- **Fallback rule**, in the comparison query (`prices/query.server.ts`): for one Chain and one Product type, a Price from a Source of kind `leaflet` is used only when no Source of another kind has a fresh Price for that type. In the UK this makes the leaflet count only where `lidl-gb` has nothing fresh, which covers a day `lidl-gb` is blocked. In Bulgaria the same rule puts `lidl-bg-offers` behind the gov file, which price.in-store-wins already asks for.
+- The leaflet source runs every day even while `lidl-gb` is healthy. So a broken leaflet route raises its own alert before it is needed. The cost is one overview request a day and Claude calls for each new flyer, through claude-agent-service.
+- Freshness limit: the leaflet end date (spec Assumptions).
+
+### Decision: Lidl in Bulgaria
+
+- `kzp-file` already holds Lidl: 149 Stores (43 in Sofia) and 798 Product codes in the 2026-12-20 file, and no Lidl code has two regular prices across Stores ([bg-feasibility](../../docs/research/2026-12-21-bg-feasibility.md) §3).
+- `lidl-bg-offers` is built in the Sofia phase, after the gov file. Daily schedule at 09:00 Europe/Sofia. It reads lidl.bg's current weekly offers, the route sofia-supermarkets-api reads every day ([LidlSublinksScraper.kt](https://github.com/StefanBratanov/sofia-supermarkets-api/blob/master/src/main/kotlin/com/stefanbratanov/sofiasupermarketsapi/links/LidlSublinksScraper.kt)):
+  1. `GET https://www.lidl.bg/` and take the current-week links `/c/<slug>/a<id>` from the hero block (`AHeroStage__Body-Current`), keeping the page's cookies.
+  2. `GET` each campaign page and take its embedded `/q/api/search?assortment=BG&...` path.
+  3. Page that search with `locale=bg_BG&version=v2.0.0&fetchsize=100`, with `Accept: application/json, text/plain, */*`, `X-Requested-With: XMLHttpRequest`, the campaign page as `Referer`, and the cookies.
+  About 10 to 20 requests a day.
+- Transport `direct` first, as sofia-supermarkets-api does. One probe at the start of the Sofia phase fixes it, as for eBag and Glovo (R13); a 401 there moves the source to `impersonate`.
+- The items have the same shape as on lidl.co.uk, so `lidl-gb`'s parser reads them, with amounts in EUR. Prices apply to the whole Chain (`storeKey` null), since Lidl's prices in Bulgaria are national. Kinds and dates follow `lidl-gb`.
+- Source kind `leaflet`: a fresh gov-file In-store price wins where both exist. The offers add what the gov file lacks: the offer dates, next week's offers, and Lidl Plus Card prices, which the gov file folds into its promo column.
+- Joining to the gov file: GB items carry 7-digit `ians` such as `5200836`, and the gov file's Lidl codes are 7-digit, such as `7201323`. Whether they are the same number is not checked; the Sofia probe checks it. If they join, an offer attaches to the gov-file Product and keeps its seeded type. If not, each offer is a new Product for `types.assign`.
+
+### Rationale
+
+- collect.lidl-both-countries asks for Lidl's own website data first in the UK, and the measured route answers 200 with structured prices, Card prices and dates.
+- A category listing beats type-driven search here: the probe's "milk" search returned chocolate and cream, so a search per Product type would spend requests on wrong matches. The whole online food range fits in 1 or 2 requests at `fetchsize` 1000.
+- lidl.co.uk and lidl.bg run the same search service (`mindshift` content type, `gridbox.data` items), so one parser serves both Countries.
+- The measured coverage gap means Lidl UK's everyday lines, such as milk and bread, come mainly from Receipts (002). outcome.uk-chains-covered still holds while `lidl-gb` runs daily; Lidl adds few rows to outcome.uk-staples-priced.
+
+### Alternatives
+
+- `/q/search?q=` HTML with `data-grid-data` attributes, read with plain urllib by [albertwine aldi_lidl.py](https://github.com/joshp123/albertwine/blob/main/src/albertwine/stores/gb/aldi_lidl.py): the same item data inside a page whose markup changes more often.
+- The weekly campaign page `/c/store/pick-of-the-week/a<id>` for GB, as [mealplanner1108](https://github.com/qasdasd554/mealplanner1108/blob/main/backend/app/services/uk_leaflet_promotions.py) reads it: that week's picks only; the listing holds them too.
+- Leaflets only for GB, the previous decision: offers only, and every price passes through Claude.
+- Lidl Plus app API: needs a Shopper's login.
+- lidl.bg `ExportFirstList.xlsx`: the same per-Store data the gov file already has.
 
 ## R7. Bulgarian government file
 
@@ -135,7 +196,7 @@ Co-op is the 11th Chain without a route; outcome.uk-chains-covered (9 of 11) lea
 
 ## R13. Bulgarian online shops
 
-**Decision**: Built in the Sofia phase, after the gov file. T Market: tmarketonline.bg search pages per active BG type, then product pages for unknown Products only, reading JSON-LD `sku`, `barcode` and price, at 3 s per request. eBag and Glovo (Kaufland, Billa, Fantastico): the JSON calls their web apps make; each route is fixed by one probe request at the start of the Sofia phase, and a source with no working route stays `no_route` while the gov file covers the 101 categories. Glovo names carry Kaufland's 8-digit codes, which join to the gov file's codes.
+**Decision**: Built in the Sofia phase, after the gov file. T Market: tmarketonline.bg search pages per active BG type, then product pages for unknown Products only, reading JSON-LD `sku`, `barcode` and price, at 3 s per request. eBag and Glovo (Kaufland, Billa, Fantastico): the JSON calls their web apps make; each route is fixed by one probe request at the start of the Sofia phase, and a source with no working route stays `no_route` while the gov file covers the 101 categories. Glovo names carry Kaufland's 8-digit codes, which join to the gov file's codes. Lidl's weekly offers on lidl.bg are `lidl-bg-offers` (R6).
 
 **Rationale**: The feasibility reports confirmed T Market's JSON-LD by measurement but did not probe eBag's or Glovo's APIs. Probing now would spend requests on a phase that starts after London.
 

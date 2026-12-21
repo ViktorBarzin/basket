@@ -6,7 +6,7 @@
 
 ## Summary
 
-Basket collects a daily Price for each Product it can see, from UK Chains' own website endpoints (London first) and from the Bulgarian government's daily file and online shops (Sofia second). A pg-boss worker runs one adapter per Source under a shared run engine that makes one attempt per item, stops a Source at its first 401, 403 or 429, and records each Run. Prices are stored as change intervals, so the full history stays small. Claude, through Viktor's claude-agent-service, assigns new Products to Basket's own Product types in batches; a Shopper's correction always wins. Requests that need Chrome's TLS fingerprint (Tesco, Sainsbury's, Waitrose, M&S) go through a small curl_cffi sidecar in the worker pod; Ocado goes through the cluster's chrome-service. Source status is exported as Prometheus gauges, and a `Basket` rule group alerts Viktor the day a Source stops. Details: [research.md](research.md).
+Basket collects a daily Price for each Product it can see, from UK Chains' own website endpoints (London first) and from the Bulgarian government's daily file and online shops (Sofia second). A pg-boss worker runs one adapter per Source under a shared run engine that makes one attempt per item, stops a Source at its first 401, 403 or 429, and records each Run. Prices are stored as change intervals, so the full history stays small. Claude, through Viktor's claude-agent-service, assigns new Products to Basket's own Product types in batches; a Shopper's correction always wins. Requests that need Chrome's TLS fingerprint (Tesco, Sainsbury's, Waitrose, M&S, Lidl UK) go through a small curl_cffi sidecar in the worker pod; Ocado goes through the cluster's chrome-service. Lidl is a Chain in both Countries: in the UK from lidl.co.uk's product data, with the weekly leaflets as the fallback, and in Bulgaria from the government file plus lidl.bg's weekly offers. Source status is exported as Prometheus gauges, and a `Basket` rule group alerts Viktor the day a Source stops. Details: [research.md](research.md).
 
 ## Technical Context
 
@@ -82,10 +82,11 @@ src/
 │   │   └── active-types.server.ts
 │   ├── sources/<slug>/            # one adapter each, with fixtures/ and tests
 │   │   # asda-algolia, iceland-algolia, aldi-search, morrisons-ws, tesco-xapi,
-│   │   # sainsburys-api, waitrose-content, ms-plp, ocado-cdp, lidl-gb-leaflet,
-│   │   # kzp-file; Sofia phase: tmarket-online, ebag, glovo-kaufland, glovo-billa, glovo-fantastico
+│   │   # sainsburys-api, waitrose-content, ms-plp, ocado-cdp, lidl-gb,
+│   │   # lidl-gb-leaflet (fallback), kzp-file; Sofia phase: tmarket-online,
+│   │   # ebag, glovo-kaufland, glovo-billa, glovo-fantastico, lidl-bg-offers
 │   ├── types/assign.server.ts     # types.assign job
-│   ├── prices/query.server.ts     # current_price, comparison pick, unit price, size band
+│   ├── prices/query.server.ts     # current_price, comparison pick, leaflet fallback, unit price, size band
 │   ├── prices.functions.ts        # contracts/ui.md
 │   └── metrics/gauges.server.ts   # basket_source_* gauges
 ├── lib/
@@ -107,12 +108,12 @@ fetcher/                           # Python sidecar: app.py, tests/, pyproject.t
 
 ## Delivery order
 
-1. Run engine, schema, fixture transport, unit and band functions, the type page (UK, fixtures only).
+1. Run engine, schema, fixture transport, unit and band functions, the comparison query with the leaflet rule, the type page (UK, fixtures only).
 2. Direct UK sources: Asda, Aldi, Iceland, Morrisons. Live run, one source at a time.
-3. Sidecar and the Akamai sources: Tesco, Sainsbury's, Waitrose, then M&S.
-4. Ocado over chrome-service; Lidl UK leaflets.
+3. Sidecar and the Akamai sources: Tesco, Sainsbury's, Waitrose, then M&S; then Lidl UK from lidl.co.uk's product data over the same sidecar, and the Lidl UK leaflets as the fallback, which need the sidecar's PDF text.
+4. Ocado over chrome-service; the Co-op probe.
 5. Gauges, the `Basket` alert group and `/sources`.
-6. Sofia: gov file with archive and backfill, then T Market, eBag, Glovo.
+6. Sofia: gov file with archive and backfill, then T Market, eBag, Glovo, then lidl.bg's weekly offers.
 
 ## Infra changes (infra repo, Terraform, Viktor's stacks)
 
@@ -131,4 +132,4 @@ fetcher/                           # Python sidecar: app.py, tests/, pyproject.t
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| Python sidecar (`fetcher/`) beside the Bun app | Bun's `fetch` cannot present Chrome's TLS and HTTP/2 fingerprint, which Akamai checks for Tesco, Sainsbury's and Waitrose; curl_cffi is the maintained library that does, and it also reads leaflet PDFs | curl-impersonate as a subprocess or `bun:ffi` binding is custom glue for the same library; chrome-service for every chain would hold a shared browser for hours a day (research R3) |
+| Python sidecar (`fetcher/`) beside the Bun app | Bun's `fetch` cannot present Chrome's TLS and HTTP/2 fingerprint, which Akamai checks for Tesco, Sainsbury's and Waitrose; Lidl UK answered a plain request 401 and the curl_cffi one 200 (research R6); curl_cffi is the maintained library that does this, and it also reads leaflet PDFs | curl-impersonate as a subprocess or `bun:ffi` binding is custom glue for the same library; chrome-service for every chain would hold a shared browser for hours a day (research R3) |
