@@ -1,4 +1,4 @@
-# starter
+# basket
 
 > [!WARNING]
 > TanStack Start is NOT Next.js. There is no `getServerSideProps`, no
@@ -8,7 +8,7 @@
 > HTTP endpoints are server routes (`createFileRoute(...)({ server: { handlers } })`).
 > If you catch yourself writing a Next.js pattern, load the skills below first.
 
-`starter` is built on the default app stack (ADR-0001, in app-kit at `docs/adr/0001-default-app-stack.md`):
+`basket` is built on the default app stack (ADR-0001, in app-kit at `docs/adr/0001-default-app-stack.md`):
 TanStack Start on Bun, Drizzle on the shared CNPG Postgres, Authentik
 accounts through app-side OIDC, realtime over Postgres LISTEN/NOTIFY and SSE.
 The shared plumbing lives in the `@viktorbarzin/*` packages (table below);
@@ -375,10 +375,10 @@ To opt out for good, set `telemetry.enabled: false` in `src/app.config.ts`.
 - Logs: the app writes JSON lines to stdout, and the cluster ships every
   pod's output to Loki (`cloud logs` on Cloud, Grafana elsewhere).
 - Errors on the infra path: the `tanstack_app` module's first apply creates
-  the GlitchTip projects `starter` (browser) and `starter-server` (server),
-  stores their DSNs in Vault `secret/glitchtip` (`dsn_starter`,
-  `dsn_starter_server`) and gives the pod `SENTRY_DSN` and
-  `SENTRY_BROWSER_DSN` from the `starter-errors` Secret. Do not set either
+  the GlitchTip projects `basket` (browser) and `basket-server` (server),
+  stores their DSNs in Vault `secret/glitchtip` (`dsn_basket`,
+  `dsn_basket_server`) and gives the pod `SENTRY_DSN` and
+  `SENTRY_BROWSER_DSN` from the `basket-errors` Secret. Do not set either
   name yourself: the module refuses it. `error_reports = false` on the
   module turns this off.
 - Errors on Cloud: Cloud creates a `server` and a `browser` project for
@@ -386,7 +386,7 @@ To opt out for good, set `telemetry.enabled: false` in `src/app.config.ts`.
   so `cloud secrets set` refuses them. Cloud deletes the projects when the
   App leaves the Project or the Project is purged.
 
-Server Errors from `starter-server` go to the daily error bridge only once
+Server Errors from `basket-server` go to the daily error bridge only once
 its slug is in the bridge's `projects.json` (claude-agent-service); Cloud
 App errors stay in GlitchTip. Browser Errors wait for Viktor's `approved`.
 
