@@ -32,11 +32,19 @@ _Avoid_: Clubcard (one Chain's brand), membership
 
 **Product type**:
 A kind of item at a set size that any brand can fill, such as "fresh milk 3%, 1 L". Basket keeps its own list, seeded from the Bulgarian government's 101 basic types.
-_Avoid_: Category, item, KZP category
+_Avoid_: Item, KZP category (a Category groups Product types)
+
+**Category**:
+A group of **Product types** that shoppers think of together, such as dairy or bakery. Each Product type sits in one Category.
+_Avoid_: Department, aisle, section
 
 **Product**:
 One **Chain**'s sellable item, with its own name and code, assigned to one **Product type**.
 _Avoid_: Item, SKU, article
+
+**Price index**:
+The total that one **Chain** charges for the same fixed set of **Product types**, so Chains can be ranked against each other per **Category**.
+_Avoid_: Basket index, score
 
 **Pinned brand**:
 A **Shopper**'s choice that a **Product type** on their list must be filled by one brand, not by the cheapest brand.

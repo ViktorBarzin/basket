@@ -81,7 +81,7 @@ Viktor learns on the day a source stops returning prices, and Shoppers never see
 - The government file's legal duty ends on 9 August 2027: from then on, Bulgarian prices come only from online shops and Receipts, and the file source shows as stopped.
 - A Chain lists the same Product under two codes: both are kept and both are assigned to the same Product type.
 - A promo has ended but the source still shows it: the Promo price is used only on the dates the source reports it.
-- Lidl UK publishes only weekly leaflets: its prices cover the leaflet's offers and dates, and Lidl UK has no full catalogue in Basket.
+- Lidl UK's own product search refuses plain requests: Basket reads Lidl UK through the same Chrome-like route as Tesco, and falls back to the weekly leaflets, whose prices cover only the leaflet's offers and dates.
 - The same Product is sold by Chains in two Countries: Products are per Chain, so they are never compared across Countries.
 
 ## Requirements *(mandatory)*
@@ -90,9 +90,10 @@ Viktor learns on the day a source stops returning prices, and Shoppers never see
 
 **Collection**
 
-- **collect.uk-daily**: Basket MUST collect Prices once a day from every UK Chain it has a source for: Tesco, Sainsbury's, Asda, Morrisons, Aldi, Waitrose, Ocado, Iceland, Co-op, M&S and Lidl (leaflet offers only).
+- **collect.uk-daily**: Basket MUST collect Prices once a day from every UK Chain it has a source for: Tesco, Sainsbury's, Asda, Morrisons, Aldi, Waitrose, Ocado, Iceland, Co-op, M&S and Lidl.
 - **collect.bg-government-file**: Basket MUST load the Bulgarian government's daily per-Store price file every day it is published.
 - **collect.bg-online-shops**: Basket MUST collect Prices once a day from every Bulgarian Chain with an online shop: eBag, Kaufland, Billa and Fantastico through Glovo, and T Market.
+- **collect.lidl-both-countries**: Lidl MUST be a Chain in both Countries: in the UK from Lidl's own website product data, with its weekly leaflets as the fallback, and in Bulgaria from the government file plus lidl.bg's weekly offers.
 - **collect.archive-government-file**: Basket MUST keep every daily government file it downloads, unchanged, for as long as Basket runs.
 - **collect.one-attempt-per-run**: Each source MUST make at most one attempt per item per run and MUST stop all requests to that source in that run at its first 401, 403 or 429 answer.
 - **collect.london-fallback**: A UK source that still refuses Basket's requests MUST be able to send its requests out through the London home connection instead.
@@ -138,7 +139,7 @@ Viktor learns on the day a source stops returning prices, and Shoppers never see
 
 ### Measurable Outcomes
 
-- **outcome.uk-chains-covered**: On a normal day, at least 9 of the 11 UK Chains have Prices no older than 24 hours.
+- **outcome.uk-chains-covered**: On a normal day, at least 9 of the 11 UK Chains, Lidl among them, have Prices no older than 24 hours.
 - **outcome.uk-staples-priced**: For the 50 Product types the London Shoppers buy most, at least 80% have a fresh Price from at least 3 UK Chains.
 - **outcome.bg-file-every-day**: Every government file published while Basket runs is loaded and archived; none is missed.
 - **outcome.types-mostly-right**: In a sample of 100 Products checked by hand, at least 90 sit in the right Product type before any correction.
@@ -151,6 +152,6 @@ Viktor learns on the day a source stops returning prices, and Shoppers never see
 - The London prototype is first; Bulgarian collection follows, and both share the same Product types.
 - UK online prices are national. London Store-level prices exist only from Receipts.
 - Viktor accepts the terms-of-service risk of reading UK Chains' website endpoints for a private prototype (ADR-0001). A legal check comes before UK prices reach anyone outside invited Shoppers.
-- A source's freshness limit defaults to 2 days for daily sources and to the leaflet's end date for Lidl UK.
+- A source's freshness limit defaults to 2 days for daily sources and to the leaflet's end date for Prices that come only from a leaflet.
 - Assigning Products to Product types uses Viktor's existing Claude access, so it adds no new spend while Basket stays invite-only.
 - Travel cost, public sign-up and payments are out of scope.
