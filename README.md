@@ -1,9 +1,16 @@
 # Basket
 
-A new app on the default app stack (ADR-0001): TanStack Start on Bun, Drizzle
-on the shared Postgres, Authentik sign-in through app-side OIDC, realtime over
-LISTEN/NOTIFY and SSE. The example domain is a list of items, each person's
-own; AGENTS.md, "Replacing the example", says how to swap in your own data.
+Basket learns what a Shopper buys from photographed receipts, lists what is
+due again, and splits that list across the Shopper's own stores at the lowest
+total. It covers the UK (prototyped in London first) and Bulgaria. The words
+are in [GLOSSARY.md](GLOSSARY.md), the decisions in [docs/adr/](docs/adr/),
+the behaviour in [specs/](specs/) and the evidence in
+[docs/research/](docs/research/).
+
+It runs on the default app stack (ADR-0001 in app-kit): TanStack Start on Bun,
+Drizzle on the shared Postgres, Authentik sign-in through app-side OIDC,
+realtime over LISTEN/NOTIFY and SSE. The code is still the template's example
+of a list of items until the specs are built.
 
 ## On Cloud
 
