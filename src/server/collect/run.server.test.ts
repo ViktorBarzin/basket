@@ -740,7 +740,7 @@ describe.skipIf(!testAdminUrl)("run engine", () => {
 		expect(await stored()).toBe("https://cdn.tesco.test/new.jpeg");
 	});
 
-	test("product.photo: another Source with the same code fills a missing photo but never replaces the first Source's", async () => {
+	test("product.photo: another Source with the same code fills a missing photo and replaces only its own; the origin Source replaces any", async () => {
 		const chainId = await chainIdBySlug(database.db, "BG", "ebag");
 		const seen = (slug: string, code: string, imageUrl?: string) =>
 			runSource({
@@ -762,17 +762,28 @@ describe.skipIf(!testAdminUrl)("run engine", () => {
 				routes: noRoutes,
 				activeTypes: [],
 			});
+		const stored = async (code: string) => {
+			const [row] = await database.db
+				.select({ imageUrl: product.imageUrl })
+				.from(product)
+				.where(and(eq(product.chainId, chainId), eq(product.code, code)));
+			return row?.imageUrl;
+		};
+		// The gov file first sees it, with no photo; eBag fills it.
 		await seen("kzp-file", "photo-shared");
 		await seen("ebag", "photo-shared", "https://ebag.test/first.jpg");
+		expect(await stored("photo-shared")).toBe("https://ebag.test/first.jpg");
+		// eBag set it, so eBag's new address replaces it.
 		await seen("ebag", "photo-shared", "https://ebag.test/second.jpg");
+		expect(await stored("photo-shared")).toBe("https://ebag.test/second.jpg");
+		// The origin Source replaces any photo, and then eBag no longer can.
+		await seen("kzp-file", "photo-shared", "https://gov.test/shared.jpg");
+		expect(await stored("photo-shared")).toBe("https://gov.test/shared.jpg");
+		await seen("ebag", "photo-shared", "https://ebag.test/third.jpg");
+		expect(await stored("photo-shared")).toBe("https://gov.test/shared.jpg");
+		// eBag first saw this one; the gov file never replaces its photo.
 		await seen("ebag", "photo-own", "https://ebag.test/own-1.jpg");
 		await seen("kzp-file", "photo-own", "https://gov.test/other.jpg");
-		const rows = await database.db
-			.select({ code: product.code, imageUrl: product.imageUrl })
-			.from(product)
-			.where(eq(product.chainId, chainId));
-		const byCode = Object.fromEntries(rows.map((r) => [r.code, r.imageUrl]));
-		expect(byCode["photo-shared"]).toBe("https://ebag.test/first.jpg");
-		expect(byCode["photo-own"]).toBe("https://ebag.test/own-1.jpg");
+		expect(await stored("photo-own")).toBe("https://ebag.test/own-1.jpg");
 	});
 });

@@ -140,7 +140,8 @@ One row per archived ZIP; outcome.bg-file-every-day is checked against this tabl
 | pack_count | int | default 1 |
 | source_size | jsonb null | `{quantity, unit, packCount}` the origin Source's own text gave at its last run; a size change means this changed, since `size_*` may hold `types.assign`'s better reading |
 | ean | text null | when the source gives one (T Market) |
-| image_url | text null | product.photo: the photo address the Source gives, kept only when it is https and at most 1,000 characters (`photoUrl`, `src/lib/photo.ts`). The origin Source replaces it; another Source fills it only when it is null; a run that gives none keeps it. The browser loads it from the Chain's address; Basket never fetches it |
+| image_url | text null | product.photo: the photo address the Source gives, kept only when it is https and at most 1,000 characters (`photoUrl`, `src/lib/photo.ts`). The origin Source and the Source that gave it (`image_source_id`) replace it; another Source fills it only when it is null; a run that gives none keeps it. The browser loads it from the Chain's address; Basket never fetches it |
+| image_source_id | uuid null → source | The Source that gave `image_url`, so a non-origin Source such as eBag can replace its own photo when its address changes |
 | product_type_id | uuid FK product_type null | null until assigned |
 | type_source | enum `rule`, `claude`, `shopper` null | `shopper` is never overwritten automatically |
 | type_assigned_at | timestamptz null | |
@@ -150,7 +151,7 @@ One row per archived ZIP; outcome.bg-file-every-day is checked against this tabl
 
 Unique `(chain_id, code)` where `superseded_by is null`. Two codes of the same Chain may share a type (edge case "same Product under two codes"). A size change creates a new Product row and points the old one at it, so the old Prices keep their unit price.
 
-**Product type photo** (explore.photos): in one Country, the photo of the type's cheapest fresh Product. `index.refresh` ranks each type's Products with a photo once per Country and day and keeps the pick in `product_type_photo` (specs/004-explore/data-model.md): fresh first, a size inside the band, then the lowest unit price; with no fresh one, any of them. A read is one lookup (`typePhotos`, `src/server/prices/photos.server.ts`), so it never ranks every Price in Bulgaria on each call (outcome.explore-fast). Only a type the latest refresh has no row for is ranked on the read, over its own Products.
+**Product type photo** (explore.photos): in one Country, the photo of the type's cheapest fresh Product. `index.refresh` ranks each type's Products with a photo once per Country and day and keeps the pick in `product_type_photo` (specs/004-explore/data-model.md): fresh first, a size inside the band, then the lowest unit price; with no fresh one, any of them. A read is one lookup (`typePhotos`, `src/server/prices/photos.server.ts`), so it never ranks every Price in Bulgaria on each call (outcome.explore-fast). Only a type the latest refresh has no row for, or whose picked Product a Shopper has since moved to another type, is ranked on the read, over its own Products.
 
 ## type_correction
 

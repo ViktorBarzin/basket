@@ -18,6 +18,7 @@ import {
 	startBuiltServer,
 	startMockAuthentik,
 } from "@viktorbarzin/auth/testing";
+import { and, inArray, isNull } from "drizzle-orm";
 import { fromCrossJSON, type SerovalNode, toJSONAsync } from "seroval";
 
 import { app } from "#/app.config";
@@ -31,7 +32,7 @@ import {
 import { buildExploreFixture, type ExploreFixture } from "#/test/explore-data";
 import { questions } from "#/test/questions";
 import { buy, chainId, makeStore, typeId } from "#/test/receipts-data.server";
-import { agentLinkCode } from "../db/schema.server";
+import { agentLinkCode, product } from "../db/schema.server";
 import { Catalog } from "../explore/catalog.server";
 import { TypeDetail } from "../explore/history.server";
 import { runView } from "../explore/run-view.server";
@@ -513,6 +514,34 @@ describe.skipIf(!ready)("MCP tools", () => {
 		expect(split.isError).toBeFalsy();
 		expect(SplitAnswer.parse(split.structuredContent).country).toBe("GB");
 		await linked.close();
+	});
+
+	test("product.photo: get_split's answer with Product photos matches the output schema a client reads from tools/list", async () => {
+		const rest = SplitAnswer.parse(
+			await (
+				await api("/api/v1/split?country=GB", { token: agentToken })
+			).json(),
+		);
+		const ids = rest.split.stores.flatMap((st) =>
+			st.items.map((i) => i.productId),
+		);
+		expect(ids.length).toBeGreaterThan(0);
+		await database.db
+			.update(product)
+			.set({ imageUrl: "https://cdn.test/agent-split.jpg" })
+			.where(and(inArray(product.id, ids), isNull(product.imageUrl)));
+		const client = await mcpClient(agentToken);
+		// tools/list first: the SDK client then checks each answer against
+		// the tool's output schema, as Claude Code does.
+		await client.listTools();
+		const split = await client.callTool({
+			name: "get_split",
+			arguments: { country: "GB" },
+		});
+		expect(split.isError).toBeFalsy();
+		const answer = SplitAnswer.parse(split.structuredContent);
+		for (const id of ids) expect(answer.productPhotos[id]).toBeString();
+		await client.close();
 	});
 
 	test("agent.tools: get_price_index takes one Country and no show", async () => {

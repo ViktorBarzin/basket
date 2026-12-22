@@ -8,7 +8,8 @@
  * `index.refresh` ranks every type once per Country and day
  * (`typePhotoInsert`), and a read is one lookup in `product_type_photo`.
  * Only a type the latest refresh has no row for, such as one whose first
- * photo came after it, is ranked on the read, over its own Products.
+ * photo came after it, or whose picked Product a Shopper has since moved to
+ * another type, is ranked on the read, over its own Products.
  */
 import { type SQL, sql } from "drizzle-orm";
 
@@ -117,6 +118,7 @@ export async function typePhotos(
 			select p.product_type_id as id, pr.image_url
 			from product_type_photo p
 			join product pr on pr.id = p.product_id
+				and pr.product_type_id = p.product_type_id
 			where p.country_code = ${opts.country}
 				and p.day = (
 					select max(day) from product_type_photo

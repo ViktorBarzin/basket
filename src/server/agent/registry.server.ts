@@ -203,6 +203,11 @@ export const SplitAnswer = z.object({
 			}),
 		),
 	}),
+	productPhotos: z
+		.record(z.string(), z.string())
+		.describe(
+			"product.photo: the photo (https) of each Product the Split buys, by Product id, on the Chain's own site. A Product with no photo is left out.",
+		),
 });
 
 /** The Due list (002 contracts/ui.md `getDueList`). */

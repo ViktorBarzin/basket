@@ -230,6 +230,7 @@ export async function supersedeProduct(
 		| "sourceSize"
 		| "ean"
 		| "imageUrl"
+		| "imageSourceId"
 		| "raw"
 	>,
 ): Promise<string> {

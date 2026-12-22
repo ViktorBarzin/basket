@@ -6,6 +6,7 @@
  * last reads a type the index has no row for.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { eq } from "drizzle-orm";
 
 import {
 	type SeededDatabase,
@@ -234,5 +235,29 @@ describe.skipIf(!testAdminUrl)("typePhotos", () => {
 			"https://cdn.test/after-index-cheap.jpg",
 		);
 		expect(await photoOf(type.id, "BG", { index: false })).toBeNull();
+	});
+
+	test("explore.photos: a Product moved to another type since the index was written no longer gives its old type a photo", async () => {
+		const butter = await newType();
+		const margarine = await newType();
+		const moved = await newProduct({
+			typeId: butter.id,
+			imageUrl: "https://cdn.test/moved-cheap.jpg",
+			price: 50,
+		});
+		await newProduct({
+			typeId: butter.id,
+			imageUrl: "https://cdn.test/stays-dear.jpg",
+			price: 90,
+		});
+		expect(await photoOf(butter.id)).toBe("https://cdn.test/moved-cheap.jpg");
+		// A Shopper moves it; no refresh runs before the next read.
+		await database.db
+			.update(product)
+			.set({ productTypeId: margarine.id })
+			.where(eq(product.id, moved.id));
+		expect(await photoOf(butter.id, "GB", { index: false })).toBe(
+			"https://cdn.test/stays-dear.jpg",
+		);
 	});
 });

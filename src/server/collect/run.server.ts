@@ -354,6 +354,7 @@ class Writer {
 							chainId,
 							code,
 							...fields,
+							imageSourceId: fields.imageUrl === null ? null : this.src.id,
 							...(size ? { sourceSize: size } : {}),
 							productTypeId: o.typeHint?.productTypeId ?? null,
 							typeSource: o.typeHint?.fixed ? "rule" : null,
@@ -373,6 +374,8 @@ class Writer {
 						...fields,
 						brand: fields.brand ?? row.brand,
 						imageUrl: fields.imageUrl ?? row.imageUrl,
+						imageSourceId:
+							fields.imageUrl === null ? row.imageSourceId : this.src.id,
 						sourceSize: size,
 					});
 					productIds.set(`${chainId}|${code}`, id);
@@ -382,12 +385,16 @@ class Writer {
 				}
 				productIds.set(`${chainId}|${code}`, row.id);
 				const hinted = typeFromHint(o, row);
-				// product.photo: the origin Source replaces its photo; another
-				// Source only fills a missing one. No photo keeps the old one.
+				// product.photo: the origin Source, or the Source that gave the
+				// photo, replaces it; another Source only fills a missing one, so
+				// a photo a non-origin Source gave can change when its address
+				// does. No photo keeps the old one.
 				const newPhoto =
 					fields.imageUrl !== null &&
 					fields.imageUrl !== row.imageUrl &&
-					(ownSource || row.imageUrl === null);
+					(ownSource ||
+						row.imageUrl === null ||
+						row.imageSourceId === this.src.id);
 				const newSourceSize =
 					ownSource && size && !(before && sameSize(size, before));
 				const changed =
@@ -406,7 +413,9 @@ class Writer {
 							...(ownSource ? { name: fields.name, raw: fields.raw } : {}),
 							...(newSourceSize ? { sourceSize: size } : {}),
 							...(hinted ?? {}),
-							...(newPhoto ? { imageUrl: fields.imageUrl } : {}),
+							...(newPhoto
+								? { imageUrl: fields.imageUrl, imageSourceId: this.src.id }
+								: {}),
 							...(row.ean === null && fields.ean !== null
 								? { ean: fields.ean }
 								: {}),

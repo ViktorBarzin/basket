@@ -331,6 +331,11 @@ export const product = pgTable(
 		 * address; Basket never fetches it.
 		 */
 		imageUrl: text("image_url"),
+		/**
+		 * The Source that gave `image_url`. It and the origin Source may
+		 * replace the photo; another Source only fills a missing one.
+		 */
+		imageSourceId: uuid("image_source_id").references(() => source.id),
 		productTypeId: uuid("product_type_id").references(() => productType.id),
 		/** `shopper` is never overwritten automatically. */
 		typeSource: typeSource("type_source"),

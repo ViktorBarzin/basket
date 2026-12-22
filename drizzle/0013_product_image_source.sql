@@ -1,0 +1,2 @@
+ALTER TABLE "product" ADD COLUMN "image_source_id" uuid;--> statement-breakpoint
+ALTER TABLE "product" ADD CONSTRAINT "product_image_source_id_source_id_fk" FOREIGN KEY ("image_source_id") REFERENCES "public"."source"("id") ON DELETE no action ON UPDATE no action;
