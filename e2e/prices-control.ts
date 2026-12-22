@@ -12,6 +12,7 @@ import { drizzle } from "drizzle-orm/bun-sql";
 import { addDays, todayIn } from "../src/lib/dates";
 import * as schema from "../src/server/db/schema.server";
 import { chainIdBySlug, sourceIdBySlug } from "../src/server/db/seed.server";
+import { E2E_PHOTO_HOST } from "./fixtures";
 
 const { price, product, productType, run, source, store } = schema;
 
@@ -91,6 +92,7 @@ export async function seedPrices(client: SQL): Promise<PriceFixture> {
 		name: string,
 		ml: number | null,
 		productTypeId: string,
+		imageUrl: string | null = null,
 	) => {
 		const [row] = await db
 			.insert(product)
@@ -102,6 +104,7 @@ export async function seedPrices(client: SQL): Promise<PriceFixture> {
 				sizeUnit: ml === null ? null : "ml",
 				productTypeId,
 				typeSource: "claude",
+				imageUrl,
 			})
 			.returning({ id: product.id });
 		if (!row) throw new Error(`no product ${key}`);
@@ -140,6 +143,8 @@ export async function seedPrices(client: SQL): Promise<PriceFixture> {
 		"ASDA Semi Skimmed Milk 4 Pints",
 		2272,
 		ukMilkTypeId,
+		// product.photo: e2e/fixtures.ts serves every photo on this host.
+		`${E2E_PHOTO_HOST}/asda-4pt.png`,
 	);
 	await addPrice({
 		productId: asda4,
@@ -171,6 +176,7 @@ export async function seedPrices(client: SQL): Promise<PriceFixture> {
 		"Tesco British Semi Skimmed Milk 2 Pints",
 		1136,
 		ukMilkTypeId,
+		`${E2E_PHOTO_HOST}/tesco-2pt.png`,
 	);
 	await addPrice({
 		productId: tesco2,

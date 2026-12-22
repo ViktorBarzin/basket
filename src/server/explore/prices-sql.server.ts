@@ -206,7 +206,7 @@ function baseCte(today: Today, filters: ReadonlyArray<[FilterKey, SQL]>): SQL {
 			k.slug as category, k.name_en as category_name, k.name_bg as category_name_bg,
 			k.sort_order as category_order,
 			pt.slug as type, pt.name_en as type_name, pt.name_bg as type_name_bg,
-			pr.id as product_id, pr.name as product_name, pr.brand,
+			pr.id as product_id, pr.name as product_name, pr.brand, pr.image_url,
 			pr.size_quantity, pr.size_unit::text as size_unit, pr.pack_count,
 			p.kind::text as kind, p.amount_minor,
 			${unitPriceExpr} as unit_price, u.unit as unit_f,

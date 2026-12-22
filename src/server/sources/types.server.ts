@@ -72,6 +72,12 @@ export interface Observation {
 		/** Size text such as "2.272L" or "4 pints"; the name is read when absent. */
 		sizeText?: string;
 		ean?: string;
+		/**
+		 * The photo address the Source gives (product.photo). The run engine
+		 * keeps it only when `photoUrl` (src/lib/photo.ts) accepts it: https,
+		 * at most 1,000 characters.
+		 */
+		imageUrl?: string;
 		raw: unknown;
 	};
 	/** Null: the whole Chain; else `store.external_key`. */

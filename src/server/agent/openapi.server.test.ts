@@ -90,6 +90,28 @@ describe("OpenAPI description", () => {
 		}
 	});
 
+	test("explore.photos: every answer that names Products or Product types describes their imageUrl", () => {
+		const described = (path: string, method: "get" | "post") => {
+			const op = paths[path]?.[method];
+			const json = JSON.stringify(op?.responses);
+			const resolved = refs(op?.responses).map((ref) =>
+				JSON.stringify(resolvePointer(doc, ref)),
+			);
+			return [json, ...resolved].join("");
+		};
+		for (const [path, method] of [
+			["/api/v1/search", "get"],
+			["/api/v1/query", "post"],
+			["/api/v1/types/{slug}", "get"],
+			["/api/v1/due", "get"],
+			["/api/v1/split", "get"],
+		] as const) {
+			const text = described(path, method);
+			expect(text).toContain('"imageUrl"');
+			expect(text).toContain("https");
+		}
+	});
+
 	test("agent.self-describing: every $ref resolves inside the document", () => {
 		const all = refs(doc);
 		expect(all.length).toBeGreaterThan(0);

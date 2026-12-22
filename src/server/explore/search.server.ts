@@ -8,9 +8,10 @@
 import { type SQL, sql } from "drizzle-orm";
 import { z } from "zod";
 
-import { sizeText } from "#/lib/explore-rows";
+import { ProductPhoto, sizeText, TypePhoto } from "#/lib/explore-rows";
 import type { CountryCode } from "#/lib/view";
 import type { Db, Tx } from "../db.server";
+import { typePhotos } from "../prices/photos.server";
 import { escapeLike } from "./prices-sql.server";
 
 export const SearchAnswer = z.object({
@@ -21,6 +22,9 @@ export const SearchAnswer = z.object({
 			nameBg: z.string(),
 			category: z.string(),
 			unit: z.enum(["g", "ml", "piece"]),
+			imageUrl: TypePhoto.describe(
+				"A photo for the Product type (https): its cheapest fresh Product's photo, in the asked Country (absent: GB, then BG); null when none has one.",
+			),
 		}),
 	),
 	products: z.array(
@@ -28,6 +32,7 @@ export const SearchAnswer = z.object({
 			id: z.string(),
 			name: z.string(),
 			brand: z.string().nullable(),
+			imageUrl: ProductPhoto,
 			chain: z.string().describe("Chain key."),
 			type: z.string().nullable().describe("Product type slug."),
 			sizeLabel: z.string().nullable(),
@@ -73,7 +78,7 @@ export async function searchCatalog(
 		unit: "g" | "ml" | "piece";
 	}>;
 	const products = (await db.execute(sql`
-		select p.id, p.name, p.brand, lower(c.country_code) || '-' || c.slug as chain,
+		select p.id, p.name, p.brand, p.image_url, lower(c.country_code) || '-' || c.slug as chain,
 			pt.slug as type, p.size_quantity, p.size_unit::text as size_unit, p.pack_count,
 			${pos(sql`p.name`)} as at
 		from product p
@@ -88,12 +93,18 @@ export async function searchCatalog(
 		id: string;
 		name: string;
 		brand: string | null;
+		image_url: string | null;
 		chain: string;
 		type: string | null;
 		size_quantity: string | number | null;
 		size_unit: string | null;
 		pack_count: number;
 	}>;
+	const slugs = types.map((t) => t.slug);
+	const photo = new Map<string, string>();
+	for (const country of opts.country ? [opts.country] : (["GB", "BG"] as const))
+		for (const p of await typePhotos(db, { country, slugs }))
+			if (!photo.has(p.slug)) photo.set(p.slug, p.imageUrl);
 	return {
 		types: types.map((t) => ({
 			slug: t.slug,
@@ -101,11 +112,13 @@ export async function searchCatalog(
 			nameBg: t.name_bg,
 			category: t.category,
 			unit: t.unit,
+			imageUrl: photo.get(t.slug) ?? null,
 		})),
 		products: products.map((p) => ({
 			id: p.id,
 			name: p.name,
 			brand: p.brand,
+			imageUrl: p.image_url,
 			chain: p.chain,
 			type: p.type,
 			sizeLabel: sizeText(p.size_quantity, p.size_unit, p.pack_count),

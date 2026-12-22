@@ -35,14 +35,19 @@ export function fakeAdapter(
 export function chainPrice(
 	code: string,
 	amountMinor: number,
-	extra: Partial<Observation> & { name?: string; sizeText?: string } = {},
+	extra: Partial<Observation> & {
+		name?: string;
+		sizeText?: string;
+		imageUrl?: string;
+	} = {},
 ): Observation {
-	const { name, sizeText, ...rest } = extra;
+	const { name, sizeText, imageUrl, ...rest } = extra;
 	return {
 		product: {
 			code,
 			name: name ?? `Product ${code} 1L`,
 			...(sizeText !== undefined ? { sizeText } : {}),
+			...(imageUrl !== undefined ? { imageUrl } : {}),
 			raw: { code },
 		},
 		storeKey: null,

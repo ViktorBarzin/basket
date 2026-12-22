@@ -26,6 +26,7 @@ import {
 	trip,
 } from "../db/schema.server";
 import type { Db, Tx } from "../db.server";
+import { typePhotoById } from "../prices/photos.server";
 import { realtime } from "../realtime.server";
 import { topicOf } from "../receipts/common.server";
 
@@ -39,6 +40,8 @@ export interface DueItem {
 		nameEn: string;
 		nameBg: string;
 		unit: "g" | "ml" | "piece";
+		/** explore.photos: the photo of its cheapest fresh Product in the Country. */
+		imageUrl: string | null;
 	};
 	/** The usual pack size in the type's unit; null when no size is known. */
 	usualSize: number | null;
@@ -240,6 +243,7 @@ export async function getDueList(
 					)})`)) as unknown as { id: string }[]
 		).map((r) => r.id),
 	);
+	const photos = await typePhotoById(db, code, typeIds);
 	const storeIds = [...new Set(bought.map((p) => p.storeId))];
 	const stores = new Map(
 		storeIds.length === 0
@@ -268,6 +272,7 @@ export async function getDueList(
 				nameEn: t.nameEn,
 				nameBg: t.nameBg,
 				unit: t.unit,
+				imageUrl: photos.get(t.id) ?? null,
 			},
 			usualSize: w.usualSize,
 			quantity: w.quantity,

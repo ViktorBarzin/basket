@@ -64,6 +64,8 @@ Every question is a **View**: filters, a grouping, a pivot and a sort. The brows
 
 Unit prices are in minor units (pence, euro cents) per kg, per L or per piece. Money is in minor units.
 
+Photos: a row that names a Product has `imageUrl`, the https address of the Product's photo as its Source gave it. A row that names a Product type has `imageUrl` too: the photo of the type's cheapest fresh Product in the Country, or of any of its Products when none is fresh. Groups and pivot rows have one when grouped by `product` or `type`. `imageUrl` is `null` when there is no photo. The address is on the Chain's own site; Basket does not copy the photo.
+
 Example: UK dairy promo prices in the last 7 days, by Chain, cheapest first.
 
 ```json

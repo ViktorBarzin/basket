@@ -9,6 +9,7 @@ import { type CSSProperties, type FormEvent, useState } from "react";
 
 import { app } from "#/app.config";
 import { AppShell } from "#/components/app-shell";
+import { ProductPhoto } from "#/components/product-photo";
 import { Button } from "#/components/ui/button";
 import { type CountryCode, money, shortDate, sizeText } from "#/lib/format";
 import { typeName, useLanguage } from "#/lib/i18n";
@@ -207,10 +208,7 @@ function DueItems({
 							className="rise flex items-start gap-3 px-3.5 py-3"
 							style={{ "--i": Math.min(i, 12) } as CSSProperties}
 						>
-							<span
-								aria-hidden="true"
-								className="mt-2 size-2 shrink-0 rotate-45 bg-foreground/50"
-							/>
+							<ProductPhoto src={item.type.imageUrl} label={name} />
 							<div className="flex min-w-0 flex-1 flex-col gap-1">
 								<span className="flex flex-wrap items-baseline gap-x-2">
 									<Link

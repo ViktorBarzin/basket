@@ -7,7 +7,7 @@
  */
 import { z } from "zod";
 
-import { ViewAnswer } from "#/lib/explore-rows";
+import { TypePhoto, ViewAnswer } from "#/lib/explore-rows";
 import { CountryCode, Slug, ViewSchema } from "#/lib/view";
 import { Catalog } from "../explore/catalog.server";
 import { TypeDetail } from "../explore/history.server";
@@ -142,9 +142,10 @@ export const SplitAnswer = z.object({
 				slug: z.string(),
 				nameEn: z.string(),
 				nameBg: z.string(),
+				imageUrl: TypePhoto,
 			}),
 		)
-		.describe("The Due list's Product types, for names."),
+		.describe("The Due list's Product types, for names and photos."),
 	myStores: z
 		.array(z.object({ id: z.string(), name: z.string(), chain: z.string() }))
 		.describe("My stores in the Country, in the order they were added."),
@@ -221,6 +222,7 @@ export const DueListAnswer = z.object({
 				nameEn: z.string(),
 				nameBg: z.string(),
 				unit: z.enum(["g", "ml", "piece"]),
+				imageUrl: TypePhoto,
 			}),
 			usualSize: z
 				.number()

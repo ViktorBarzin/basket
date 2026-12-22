@@ -9,6 +9,7 @@ import { and, asc, eq, ilike, or, sql } from "drizzle-orm";
 import type { SizeUnit } from "#/lib/units";
 import { chain, product, productType } from "../db/schema.server";
 import type { Db, Tx } from "../db.server";
+import { typePhotoById } from "./photos.server";
 
 export interface TypeSummary {
 	id: string;
@@ -19,6 +20,8 @@ export interface TypeSummary {
 	nameBg: string;
 	unit: SizeUnit;
 	band: [number, number];
+	/** explore.photos: the photo of its cheapest fresh Product in the Country. */
+	imageUrl: string | null;
 }
 
 export function languageOf(countryCode: string): "en" | "bg" {
@@ -68,6 +71,11 @@ export async function searchTypes(
 		)
 		.orderBy(asc(name))
 		.limit(opts.limit ?? 50);
+	const photos = await typePhotoById(
+		db,
+		opts.country,
+		rows.map((r) => r.id),
+	);
 	return rows.map((r) => ({
 		id: r.id,
 		slug: r.slug,
@@ -76,5 +84,6 @@ export async function searchTypes(
 		nameBg: r.nameBg,
 		unit: r.unit,
 		band: [Number(r.bandMin), Number(r.bandMax)],
+		imageUrl: photos.get(r.id) ?? null,
 	}));
 }

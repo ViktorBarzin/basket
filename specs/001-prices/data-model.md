@@ -140,6 +140,7 @@ One row per archived ZIP; outcome.bg-file-every-day is checked against this tabl
 | pack_count | int | default 1 |
 | source_size | jsonb null | `{quantity, unit, packCount}` the origin Source's own text gave at its last run; a size change means this changed, since `size_*` may hold `types.assign`'s better reading |
 | ean | text null | when the source gives one (T Market) |
+| image_url | text null | product.photo: the photo address the Source gives, kept only when it is https and at most 1,000 characters (`photoUrl`, `src/lib/photo.ts`). The origin Source replaces it; another Source fills it only when it is null; a run that gives none keeps it. The browser loads it from the Chain's address; Basket never fetches it |
 | product_type_id | uuid FK product_type null | null until assigned |
 | type_source | enum `rule`, `claude`, `shopper` null | `shopper` is never overwritten automatically |
 | type_assigned_at | timestamptz null | |
@@ -148,6 +149,8 @@ One row per archived ZIP; outcome.bg-file-every-day is checked against this tabl
 | first_seen_run_id | uuid FK run | |
 
 Unique `(chain_id, code)` where `superseded_by is null`. Two codes of the same Chain may share a type (edge case "same Product under two codes"). A size change creates a new Product row and points the old one at it, so the old Prices keep their unit price.
+
+**Product type photo** (explore.photos) is computed, not stored: in one Country, the photo of the type's cheapest fresh Product by unit price, in band first; when no fresh Product has a photo, any of the type's Products there with one (`typePhotos`, `src/server/prices/photos.server.ts`).
 
 ## type_correction
 

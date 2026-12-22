@@ -8,6 +8,7 @@
 import { Link } from "@tanstack/react-router";
 
 import { KindChip, Label } from "#/components/price-bits";
+import { ProductPhoto } from "#/components/product-photo";
 import { priceTypeName, sizeWords } from "#/lib/explore-labels";
 import type { PriceRow } from "#/lib/explore-rows";
 import { activeSort } from "#/lib/explore-url";
@@ -89,19 +90,30 @@ export function PriceTable({
 										r.stale && "text-stale opacity-60 grayscale",
 									)}
 								>
-									<td className="max-w-72 px-2.5 py-2">
-										<Link
-											to="/products/$productId"
-											params={{ productId: r.productId }}
-											data-testid="row-product"
-											className="font-medium underline-offset-2 hover:underline"
-										>
-											{r.productName}
-										</Link>
-										<span className="block text-xs text-muted-foreground">
-											{[r.brand, sizeWords(r.sizeLabel, language)]
-												.filter(Boolean)
-												.join(" · ")}
+									<td className="max-w-80 px-2.5 py-2">
+										<span className="flex items-start gap-2.5">
+											<ProductPhoto
+												src={r.imageUrl}
+												label={
+													r.category ? categoryName(r.category) : r.productName
+												}
+												size="sm"
+											/>
+											<span className="min-w-0">
+												<Link
+													to="/products/$productId"
+													params={{ productId: r.productId }}
+													data-testid="row-product"
+													className="font-medium underline-offset-2 hover:underline"
+												>
+													{r.productName}
+												</Link>
+												<span className="block text-xs text-muted-foreground">
+													{[r.brand, sizeWords(r.sizeLabel, language)]
+														.filter(Boolean)
+														.join(" · ")}
+												</span>
+											</span>
 										</span>
 									</td>
 									<td className="px-2.5 py-2 whitespace-nowrap">
@@ -236,46 +248,52 @@ function PriceCards({
 						key={r.priceId}
 						data-stale={r.stale}
 						className={cn(
-							"rounded-lg border-2 border-foreground/80 bg-paper p-3",
+							"flex gap-3 rounded-lg border-2 border-foreground/80 bg-paper p-3",
 							r.stale && "text-stale opacity-60 grayscale",
 						)}
 					>
-						<div className="flex items-baseline justify-between gap-3">
-							<span className="figures text-lg font-bold">
-								{perUnit(r.unitPriceMinor, r.unit, r.currency, language)}
+						<ProductPhoto
+							src={r.imageUrl}
+							label={r.category ? categoryName(r.category) : r.productName}
+						/>
+						<div className="min-w-0 flex-1">
+							<div className="flex items-baseline justify-between gap-3">
+								<span className="figures text-lg font-bold">
+									{perUnit(r.unitPriceMinor, r.unit, r.currency, language)}
+								</span>
+								<span className="figures text-sm whitespace-nowrap">
+									{money(r.amountMinor, country, language)}
+								</span>
+							</div>
+							<div className="mt-1 flex items-baseline justify-between gap-3">
+								<span className="font-display font-bold uppercase">
+									{r.chainName}
+								</span>
+								<KindChip kind={r.kind}>{t(`explore.kind.${r.kind}`)}</KindChip>
+							</div>
+							<Link
+								to="/products/$productId"
+								params={{ productId: r.productId }}
+								className="mt-1 block font-medium underline-offset-2 hover:underline"
+							>
+								{r.productName}
+							</Link>
+							<span className="block text-xs text-muted-foreground">
+								{[
+									r.brand,
+									sizeWords(r.sizeLabel, language),
+									priceTypeName(r, language),
+									r.category ? categoryName(r.category) : null,
+								]
+									.filter((x) => x && x !== "-")
+									.join(" · ")}
 							</span>
-							<span className="figures text-sm whitespace-nowrap">
-								{money(r.amountMinor, country, language)}
+							<span className="mt-1 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+								<span>{r.storeName ?? t("explore.allChains")}</span>
+								<Seen row={r} language={language} t={t} />
 							</span>
+							<RowLabels row={r} t={t} idPrefix="card-" />
 						</div>
-						<div className="mt-1 flex items-baseline justify-between gap-3">
-							<span className="font-display font-bold uppercase">
-								{r.chainName}
-							</span>
-							<KindChip kind={r.kind}>{t(`explore.kind.${r.kind}`)}</KindChip>
-						</div>
-						<Link
-							to="/products/$productId"
-							params={{ productId: r.productId }}
-							className="mt-1 block font-medium underline-offset-2 hover:underline"
-						>
-							{r.productName}
-						</Link>
-						<span className="block text-xs text-muted-foreground">
-							{[
-								r.brand,
-								sizeWords(r.sizeLabel, language),
-								priceTypeName(r, language),
-								r.category ? categoryName(r.category) : null,
-							]
-								.filter((x) => x && x !== "-")
-								.join(" · ")}
-						</span>
-						<span className="mt-1 flex items-center justify-between gap-2 text-xs text-muted-foreground">
-							<span>{r.storeName ?? t("explore.allChains")}</span>
-							<Seen row={r} language={language} t={t} />
-						</span>
-						<RowLabels row={r} t={t} idPrefix="card-" />
 					</li>
 				);
 			})}

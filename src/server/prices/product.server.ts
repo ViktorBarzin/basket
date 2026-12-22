@@ -47,6 +47,8 @@ export interface ProductDetail {
 		name: string;
 		brand: string | null;
 		ean: string | null;
+		/** product.photo: the Source's photo address, or null. */
+		imageUrl: string | null;
 		size: Size | null;
 		typeSource: TypeSource | null;
 		supersededBy: string | null;
@@ -97,6 +99,7 @@ export async function getProductDetail(
 			name: row.product.name,
 			brand: row.product.brand,
 			ean: row.product.ean,
+			imageUrl: row.product.imageUrl,
 			size,
 			typeSource: row.product.typeSource,
 			supersededBy: row.product.supersededBy,

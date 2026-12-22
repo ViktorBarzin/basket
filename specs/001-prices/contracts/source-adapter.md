@@ -11,7 +11,8 @@ interface SourceHttp {
 }
 
 interface Observation {
-  product: { code: string; name: string; brand?: string; sizeText?: string; ean?: string; raw: unknown };
+  product: { code: string; name: string; brand?: string; sizeText?: string; ean?: string; imageUrl?: string; raw: unknown };
+                                    // imageUrl: the photo address the Source already sends (product.photo); no extra request
   storeKey: string | null;          // null: whole Chain; else store.external_key
   chainKey?: string;                // gov file only: which Chain the row belongs to
   kind: "shelf" | "promo" | "card";
@@ -43,6 +44,7 @@ Rules every adapter keeps:
 - No retries and no second request for the same item in a run (collect.one-attempt-per-run).
 - A parse failure of one item is skipped and counted (`ctx.skip`, `run.items_skipped`); a response that does not match the adapter's zod schema at all (throw the ZodError or `ParseError`) ends the run `failed` with `parse_error`.
 - Each adapter ships saved responses in `fixtures/` and a parser test per fixture. Tests run with a fixture transport; no test sends a live request.
+- A photo address comes from the response the adapter already reads (product.photo). An adapter never sends a request only for a photo. The engine keeps an address only when `photoUrl` (`src/lib/photo.ts`) accepts it: https, at most 1,000 characters.
 - A new source is a new row in `source` (migration) plus its adapter; nothing else changes.
 
 ## Run engine results

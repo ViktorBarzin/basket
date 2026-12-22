@@ -229,6 +229,7 @@ export async function supersedeProduct(
 		| "packCount"
 		| "sourceSize"
 		| "ean"
+		| "imageUrl"
 		| "raw"
 	>,
 ): Promise<string> {

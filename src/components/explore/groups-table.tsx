@@ -8,6 +8,7 @@
  * column is never off screen.
  */
 
+import { ProductPhoto } from "#/components/product-photo";
 import { fieldValueLabel } from "#/lib/explore-labels";
 import type { GroupRow } from "#/lib/explore-rows";
 import { activeSort, likeForLike } from "#/lib/explore-url";
@@ -18,6 +19,18 @@ import { FIELDS, type Field, type SortKey, type View } from "#/lib/view";
 import { fieldLabel, SortHeader } from "./controls";
 
 const MAX_GROUP_FIELDS = 3;
+
+/**
+ * explore.photos: the group field whose rows carry a photo, Product before
+ * Product type, as `runView` picks it; null when neither is grouped.
+ */
+export function photoField(
+	fields: readonly Field[],
+): "product" | "type" | null {
+	if (fields.includes("product")) return "product";
+	if (fields.includes("type")) return "type";
+	return null;
+}
 
 /** Pick group fields in order; Country stays first when two are in scope. */
 export function GroupPicker({
@@ -98,6 +111,7 @@ export function GroupsTable({
 }) {
 	const fields = view.groupBy ?? [];
 	const sort = activeSort(view);
+	const pictured = photoField(fields);
 	return (
 		<>
 			{likeForLike(fields, view) ? null : (
@@ -158,7 +172,20 @@ export function GroupsTable({
 											i === 0 && "font-display font-bold uppercase",
 										)}
 									>
-										{keyLabel(r, f, language, t)}
+										{f === pictured ? (
+											<span className="flex items-center gap-2.5">
+												<ProductPhoto
+													src={r.imageUrl}
+													label={keyLabel(r, f, language, t)}
+													size="sm"
+												/>
+												<span className="min-w-0">
+													{keyLabel(r, f, language, t)}
+												</span>
+											</span>
+										) : (
+											keyLabel(r, f, language, t)
+										)}
 									</td>
 								))}
 								<td className="figures px-2.5 py-2 text-right">{r.count}</td>
@@ -217,6 +244,7 @@ function GroupCards({
 	t: Translate;
 	onSort: (by: SortKey) => void;
 }) {
+	const pictured = photoField(fields);
 	const lead =
 		sort?.by === "median"
 			? "medianUnit"
@@ -260,39 +288,47 @@ function GroupCards({
 					<li
 						key={JSON.stringify(r.key)}
 						data-testid="group-card"
-						className="rounded-lg border-2 border-foreground/80 bg-paper p-3"
+						className="flex gap-3 rounded-lg border-2 border-foreground/80 bg-paper p-3"
 					>
-						<div className="flex items-baseline justify-between gap-3">
-							<span className="font-display font-bold uppercase">
-								{fields[0] ? keyLabel(r, fields[0], language, t) : null}
-							</span>
-							<span
-								data-testid="group-card-lead"
-								className="figures text-lg font-bold whitespace-nowrap"
-							>
-								{perUnit(r[lead], r.unit, r.currency, language)}
-							</span>
-						</div>
-						{fields.length > 1 ? (
-							<span className="block text-sm">
-								{fields
-									.slice(1)
-									.map((f) => keyLabel(r, f, language, t))
-									.join(" · ")}
-							</span>
+						{pictured ? (
+							<ProductPhoto
+								src={r.imageUrl}
+								label={keyLabel(r, pictured, language, t)}
+							/>
 						) : null}
-						<dl className="mt-1 grid grid-cols-4 gap-1 text-xs">
-							{STATS.map((s) => (
-								<div key={s.key} className="flex flex-col">
-									<dt className="text-muted-foreground">{t(s.label)}</dt>
-									<dd className="figures whitespace-nowrap">
-										{s.key === "count"
-											? r.count
-											: perUnit(r[s.key], r.unit, r.currency, language)}
-									</dd>
-								</div>
-							))}
-						</dl>
+						<div className="min-w-0 flex-1">
+							<div className="flex items-baseline justify-between gap-3">
+								<span className="font-display font-bold uppercase">
+									{fields[0] ? keyLabel(r, fields[0], language, t) : null}
+								</span>
+								<span
+									data-testid="group-card-lead"
+									className="figures text-lg font-bold whitespace-nowrap"
+								>
+									{perUnit(r[lead], r.unit, r.currency, language)}
+								</span>
+							</div>
+							{fields.length > 1 ? (
+								<span className="block text-sm">
+									{fields
+										.slice(1)
+										.map((f) => keyLabel(r, f, language, t))
+										.join(" · ")}
+								</span>
+							) : null}
+							<dl className="mt-1 grid grid-cols-4 gap-1 text-xs">
+								{STATS.map((s) => (
+									<div key={s.key} className="flex flex-col">
+										<dt className="text-muted-foreground">{t(s.label)}</dt>
+										<dd className="figures whitespace-nowrap">
+											{s.key === "count"
+												? r.count
+												: perUnit(r[s.key], r.unit, r.currency, language)}
+										</dd>
+									</div>
+								))}
+							</dl>
+						</div>
 					</li>
 				))}
 			</ul>

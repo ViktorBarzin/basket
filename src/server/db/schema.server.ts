@@ -325,6 +325,12 @@ export const product = pgTable(
 			packCount: number;
 		}>(),
 		ean: text("ean"),
+		/**
+		 * The photo address the Source gives (product.photo): https only, at
+		 * most 1,000 characters. The browser loads it from the Chain's own
+		 * address; Basket never fetches it.
+		 */
+		imageUrl: text("image_url"),
 		productTypeId: uuid("product_type_id").references(() => productType.id),
 		/** `shopper` is never overwritten automatically. */
 		typeSource: typeSource("type_source"),

@@ -25,6 +25,22 @@ const UnitPer = z
 	.describe("What a unit price is per.");
 const Day = z.string().describe("A calendar date, YYYY-MM-DD.");
 
+/** A Product's photo address (product.photo), shared by every row that names a Product. */
+export const ProductPhoto = z
+	.string()
+	.nullable()
+	.describe(
+		"The Product's photo on the Chain's own site (https), as its Source gave it; null when it gave none.",
+	);
+
+/** A Product type's photo (explore.photos). */
+export const TypePhoto = z
+	.string()
+	.nullable()
+	.describe(
+		"A photo for the Product type (https): its cheapest fresh Product's photo in the Country, else any of its Products' photos; null when none has one.",
+	);
+
 export const PriceRow = z
 	.object({
 		priceId: z.number().int(),
@@ -47,6 +63,7 @@ export const PriceRow = z
 		productId: z.string(),
 		productName: z.string(),
 		brand: z.string().nullable(),
+		imageUrl: ProductPhoto,
 		sizeLabel: z.string().nullable().describe("Such as 4 x 500 g."),
 		kind: z.enum(PRICE_KINDS),
 		amountMinor: z
@@ -100,6 +117,12 @@ export const GroupRow = z
 		maxUnit: z.number().nullable(),
 		unit: UnitPer.nullable(),
 		currency: Currency,
+		imageUrl: z
+			.string()
+			.nullable()
+			.describe(
+				"Grouped by product: the Product's photo. Else grouped by type: the Product type's photo (its cheapest fresh Product's). Null otherwise, or when there is none.",
+			),
 	})
 	.describe("One group: count, min, median and max unit price.");
 export type GroupRow = z.infer<typeof GroupRow>;
@@ -120,6 +143,12 @@ export const PivotCell = z
 		unit: UnitPer.nullable(),
 		mixedUnits: z.boolean(),
 		currency: Currency,
+		imageUrl: z
+			.string()
+			.nullable()
+			.describe(
+				"Rows by product: the Product's photo. Rows by type: the Product type's photo. Null otherwise, or when there is none.",
+			),
 	})
 	.describe("One pivot cell.");
 export type PivotCell = z.infer<typeof PivotCell>;

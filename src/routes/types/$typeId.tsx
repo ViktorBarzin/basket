@@ -11,6 +11,7 @@ import {
 	Label,
 	staleReasonText,
 } from "#/components/price-bits";
+import { ProductPhoto } from "#/components/product-photo";
 import { COUNTRIES } from "#/components/type-search";
 import { todayIn } from "#/lib/dates";
 import {
@@ -171,9 +172,22 @@ function TypeView({
 	return (
 		<>
 			<header className="flex flex-col gap-3">
-				<h1 className="font-display text-3xl leading-none font-bold tracking-tight">
-					{typeName(data.type, language)}
-				</h1>
+				<div className="flex items-center gap-3">
+					<ProductPhoto
+						src={data.type.imageUrl}
+						label={
+							category
+								? language === "bg"
+									? category.nameBg
+									: category.nameEn
+								: typeName(data.type, language)
+						}
+						size="lg"
+					/>
+					<h1 className="min-w-0 font-display text-3xl leading-none font-bold tracking-tight">
+						{typeName(data.type, language)}
+					</h1>
+				</div>
 				<p className="text-sm text-muted-foreground">
 					{t("type.band")}:{" "}
 					<span className="figures text-foreground">
@@ -423,7 +437,7 @@ function RankedRow({
 							<li
 								key={other.product.id}
 								data-testid="type-row-other"
-								className="flex items-baseline justify-between gap-3"
+								className="flex items-center justify-between gap-3"
 							>
 								<ProductLine row={other} language={language} />
 								<span className="figures shrink-0">
@@ -443,16 +457,24 @@ function RankedRow({
 	);
 }
 
+/** The Product with its photo (product.photo), linking to its page. */
 function ProductLine({ row, language }: { row: Row; language: Language }) {
 	const size = sizeText(row.product.size, language);
 	return (
 		<Link
 			to="/products/$productId"
 			params={{ productId: row.product.id }}
-			className="min-w-0 text-sm underline-offset-2 hover:underline"
+			className="group flex min-w-0 items-center gap-2.5 text-sm"
 		>
-			<span data-testid="product-name">{row.product.name}</span>
-			{size ? <span className="text-muted-foreground"> · {size}</span> : null}
+			<ProductPhoto
+				src={row.product.imageUrl}
+				label={row.product.name}
+				size="sm"
+			/>
+			<span className="min-w-0 underline-offset-2 group-hover:underline">
+				<span data-testid="product-name">{row.product.name}</span>
+				{size ? <span className="text-muted-foreground"> · {size}</span> : null}
+			</span>
 		</Link>
 	);
 }

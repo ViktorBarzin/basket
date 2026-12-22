@@ -8,10 +8,11 @@ import { sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { addDays } from "#/lib/dates";
-import { PriceRow } from "#/lib/explore-rows";
+import { PriceRow, TypePhoto } from "#/lib/explore-rows";
 import { type CountryCode, ViewSchema } from "#/lib/view";
 import type { Shopper } from "../agent/shopper.server";
 import type { Db, Tx } from "../db.server";
+import { typePhotos } from "../prices/photos.server";
 import { runView, todayByCountry } from "./run-view.server";
 
 export const HistoryPoint = z.object({
@@ -34,6 +35,7 @@ export const TypeDetail = z.object({
 		unit: z.enum(["g", "ml", "piece"]),
 		bandMin: z.number(),
 		bandMax: z.number(),
+		imageUrl: TypePhoto,
 	}),
 	category: z.object({
 		slug: z.string(),
@@ -170,6 +172,10 @@ export async function typeDetail(
 	const outsideBand = (answer.rows as PriceRow[]).filter(
 		(r) => !(r.unit === unitOk && inBand.has(r.productId)),
 	);
+	const [photo] = await typePhotos(db, {
+		country: opts.country,
+		ids: [type.id],
+	});
 	return {
 		type: {
 			slug: type.slug,
@@ -178,6 +184,7 @@ export async function typeDetail(
 			unit: type.unit,
 			bandMin: min,
 			bandMax: max,
+			imageUrl: photo?.imageUrl ?? null,
 		},
 		category: {
 			slug: type.category,

@@ -37,8 +37,14 @@ export interface SplitView {
 	trip: { id: string; date: string } | null;
 	country: SplitCountry;
 	currency: string;
-	/** The Due list's Product types, for names. */
-	types: Array<{ id: string; slug: string; nameEn: string; nameBg: string }>;
+	/** The Due list's Product types, for names and photos (explore.photos). */
+	types: Array<{
+		id: string;
+		slug: string;
+		nameEn: string;
+		nameBg: string;
+		imageUrl: string | null;
+	}>;
 	/** My stores in the Country, in the order they were added. */
 	myStores: Array<{ id: string; name: string; chain: string }>;
 	split: Split;
@@ -139,6 +145,7 @@ export async function computeSplit(
 			slug: i.type.slug,
 			nameEn: i.type.nameEn,
 			nameBg: i.type.nameBg,
+			imageUrl: i.type.imageUrl,
 		})),
 		myStores: stores.map((s) => ({ id: s.id, name: s.name, chain: s.chain })),
 		split: split({

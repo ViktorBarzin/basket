@@ -1,4 +1,4 @@
-import type { Browser, Page } from "@playwright/test";
+import type { Browser, BrowserContext, Page } from "@playwright/test";
 
 const control = `http://127.0.0.1:${process.env.E2E_CONTROL_PORT}`;
 
@@ -33,6 +33,23 @@ export function collectErrors(page: Page): string[] {
 	return errors;
 }
 
+/**
+ * The host of the e2e Products' photos (product.photo). Browsers answer it
+ * locally with a 1 x 1 PNG, so no test reaches the internet.
+ */
+export const E2E_PHOTO_HOST = "https://photos.basket.test";
+
+const PNG = Buffer.from(
+	"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+	"base64",
+);
+
+export async function servePhotos(context: BrowserContext): Promise<void> {
+	await context.route(`${E2E_PHOTO_HOST}/**`, (route) =>
+		route.fulfill({ status: 200, contentType: "image/png", body: PNG }),
+	);
+}
+
 /** A fresh browser context signed in as `username` through the mock provider. */
 export async function signedInPage(
 	browser: Browser,
@@ -40,6 +57,7 @@ export async function signedInPage(
 	path = "/",
 ): Promise<Page> {
 	const context = await browser.newContext();
+	await servePhotos(context);
 	const page = await context.newPage();
 	await call("/login-as", { username });
 	await page.goto(`/api/auth/start?return=${encodeURIComponent(path)}`);

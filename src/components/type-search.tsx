@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 
 import { app } from "#/app.config";
+import { ProductPhoto } from "#/components/product-photo";
 import type { CountryCode } from "#/lib/format";
 import { bandText } from "#/lib/format";
 import { typeName, useLanguage } from "#/lib/i18n";
@@ -110,9 +111,16 @@ export function TypeSearch({
 										to="/types/$typeId"
 										params={{ typeId: type.id }}
 										search={{ country }}
-										className="flex items-baseline justify-between gap-3 px-4 py-3 transition-colors hover:bg-muted"
+										className="flex items-center gap-3 px-3 py-2 transition-colors hover:bg-muted"
 									>
-										<span data-testid="type-result" className="font-medium">
+										<ProductPhoto
+											src={type.imageUrl}
+											label={typeName(type, language)}
+										/>
+										<span
+											data-testid="type-result"
+											className="min-w-0 flex-1 font-medium"
+										>
 											{typeName(type, language)}
 										</span>
 										<span className="figures shrink-0 text-xs text-muted-foreground">
@@ -185,14 +193,20 @@ function CatalogResults({ country, q }: { country: CountryCode; q: string }) {
 									const id = idOf.get(type.slug);
 									const body = (
 										<>
-											<span data-testid="type-result" className="font-medium">
-												{typeName(type, language)}
-											</span>
-											<span
-												lang={other}
-												className="text-sm text-muted-foreground"
-											>
-												{typeName(type, other)}
+											<ProductPhoto
+												src={type.imageUrl}
+												label={typeName(type, language)}
+											/>
+											<span className="flex min-w-0 flex-col">
+												<span data-testid="type-result" className="font-medium">
+													{typeName(type, language)}
+												</span>
+												<span
+													lang={other}
+													className="text-sm text-muted-foreground"
+												>
+													{typeName(type, other)}
+												</span>
 											</span>
 										</>
 									);
@@ -203,12 +217,12 @@ function CatalogResults({ country, q }: { country: CountryCode; q: string }) {
 													to="/types/$typeId"
 													params={{ typeId: id }}
 													search={{ country }}
-													className="flex flex-col px-4 py-2.5 transition-colors hover:bg-muted"
+													className="flex items-center gap-3 px-3 py-2 transition-colors hover:bg-muted"
 												>
 													{body}
 												</Link>
 											) : (
-												<span className="flex flex-col px-4 py-2.5">
+												<span className="flex items-center gap-3 px-3 py-2">
 													{body}
 												</span>
 											)}
@@ -229,9 +243,13 @@ function CatalogResults({ country, q }: { country: CountryCode; q: string }) {
 										<Link
 											to="/products/$productId"
 											params={{ productId: p.id }}
-											className="flex items-baseline justify-between gap-3 px-4 py-2.5 transition-colors hover:bg-muted"
+											className="flex items-center gap-3 px-3 py-2 transition-colors hover:bg-muted"
 										>
-											<span data-testid="product-result" className="min-w-0">
+											<ProductPhoto src={p.imageUrl} label={p.name} />
+											<span
+												data-testid="product-result"
+												className="min-w-0 flex-1"
+											>
 												{p.name}
 												{p.sizeLabel ? (
 													<span className="text-muted-foreground">

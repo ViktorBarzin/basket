@@ -669,4 +669,110 @@ describe.skipIf(!testAdminUrl)("run engine", () => {
 			typeSource: "shopper",
 		});
 	});
+
+	test("product.photo: a new Product keeps the Source's photo address; one that is not https is no photo", async () => {
+		const tesco = await chainIdBySlug(database.db, "GB", "tesco");
+		await runSource({
+			db: database.db,
+			adapter: fakeAdapter("tesco-xapi", () =>
+				yieldAll([
+					chainPrice("photo-1", 120, {
+						imageUrl: "https://cdn.tesco.test/photo-1.jpeg",
+					}),
+					chainPrice("photo-2", 130, {
+						imageUrl: "http://cdn.tesco.test/photo-2.jpeg",
+					}),
+					chainPrice("photo-3", 140),
+				]),
+			),
+			forDate: "2026-11-10",
+			mode: fixtureMode(),
+			routes: noRoutes,
+			activeTypes: [],
+		});
+		const rows = await database.db
+			.select({ code: product.code, imageUrl: product.imageUrl })
+			.from(product)
+			.where(eq(product.chainId, tesco));
+		const byCode = Object.fromEntries(rows.map((r) => [r.code, r.imageUrl]));
+		expect(byCode["photo-1"]).toBe("https://cdn.tesco.test/photo-1.jpeg");
+		expect(byCode["photo-2"]).toBeNull();
+		expect(byCode["photo-3"]).toBeNull();
+	});
+
+	test("product.photo: a later run with a new photo replaces it, and a run with none keeps the old one", async () => {
+		const tesco = await chainIdBySlug(database.db, "GB", "tesco");
+		const once = (forDate: string, imageUrl?: string) =>
+			runSource({
+				db: database.db,
+				adapter: fakeAdapter("tesco-xapi", () =>
+					yieldAll([
+						chainPrice(
+							"photo-later",
+							120,
+							imageUrl !== undefined ? { imageUrl } : {},
+						),
+					]),
+				),
+				forDate,
+				mode: fixtureMode(),
+				routes: noRoutes,
+				activeTypes: [],
+			});
+		const stored = async () => {
+			const [row] = await database.db
+				.select({ imageUrl: product.imageUrl })
+				.from(product)
+				.where(
+					and(eq(product.chainId, tesco), eq(product.code, "photo-later")),
+				);
+			return row?.imageUrl;
+		};
+		await once("2026-11-11");
+		expect(await stored()).toBeNull();
+		await once("2026-11-12", "https://cdn.tesco.test/old.jpeg");
+		expect(await stored()).toBe("https://cdn.tesco.test/old.jpeg");
+		await once("2026-11-13", "https://cdn.tesco.test/new.jpeg");
+		expect(await stored()).toBe("https://cdn.tesco.test/new.jpeg");
+		await once("2026-11-14");
+		expect(await stored()).toBe("https://cdn.tesco.test/new.jpeg");
+		await once("2026-11-15", "ftp://cdn.tesco.test/bad.jpeg");
+		expect(await stored()).toBe("https://cdn.tesco.test/new.jpeg");
+	});
+
+	test("product.photo: another Source with the same code fills a missing photo but never replaces the first Source's", async () => {
+		const chainId = await chainIdBySlug(database.db, "BG", "ebag");
+		const seen = (slug: string, code: string, imageUrl?: string) =>
+			runSource({
+				db: database.db,
+				adapter: fakeAdapter(
+					slug,
+					() =>
+						yieldAll([
+							chainPrice(code, 250, {
+								name: "Прясно мляко 3% 1 л",
+								...(slug === "kzp-file" ? { chainKey: "204786976" } : {}),
+								...(imageUrl !== undefined ? { imageUrl } : {}),
+							}),
+						]),
+					slug === "kzp-file" ? { coverage: "snapshot" } : {},
+				),
+				forDate: "2026-11-20",
+				mode: fixtureMode(),
+				routes: noRoutes,
+				activeTypes: [],
+			});
+		await seen("kzp-file", "photo-shared");
+		await seen("ebag", "photo-shared", "https://ebag.test/first.jpg");
+		await seen("ebag", "photo-shared", "https://ebag.test/second.jpg");
+		await seen("ebag", "photo-own", "https://ebag.test/own-1.jpg");
+		await seen("kzp-file", "photo-own", "https://gov.test/other.jpg");
+		const rows = await database.db
+			.select({ code: product.code, imageUrl: product.imageUrl })
+			.from(product)
+			.where(eq(product.chainId, chainId));
+		const byCode = Object.fromEntries(rows.map((r) => [r.code, r.imageUrl]));
+		expect(byCode["photo-shared"]).toBe("https://ebag.test/first.jpg");
+		expect(byCode["photo-own"]).toBe("https://ebag.test/own-1.jpg");
+	});
 });

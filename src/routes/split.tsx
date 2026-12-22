@@ -5,6 +5,7 @@ import { type CSSProperties, useEffect, useRef } from "react";
 import { app } from "#/app.config";
 import { AppShell } from "#/components/app-shell";
 import { KindChip, kindLabel, Label } from "#/components/price-bits";
+import { ProductPhoto } from "#/components/product-photo";
 import { type CountryCode, money, shortDate } from "#/lib/format";
 import { type Translate, typeName, useLanguage } from "#/lib/i18n";
 import { memberAccess } from "#/lib/page-access";
@@ -234,6 +235,7 @@ function SplitBody({ view }: { view: SplitView }) {
 							const ty = typeOf(id);
 							return ty ? typeName(ty, language) : "";
 						}}
+						photo={(id) => typeOf(id)?.imageUrl ?? null}
 					/>
 				))}
 			</div>
@@ -257,13 +259,19 @@ function SplitBody({ view }: { view: SplitView }) {
 									data-testid="unpriced-item"
 									data-type={ty?.slug}
 									data-reason={u.reason}
-									className="flex flex-col gap-0.5 px-3.5 py-2.5"
+									className="flex items-center gap-3 px-3.5 py-2.5"
 								>
-									<span className="font-medium">
-										{ty ? typeName(ty, language) : u.productTypeId}
-									</span>
-									<span className="text-xs text-muted-foreground">
-										{reasonText(u.reason, storeName(u.storeId), t)}
+									<ProductPhoto
+										src={ty?.imageUrl}
+										label={ty ? typeName(ty, language) : ""}
+									/>
+									<span className="flex min-w-0 flex-col gap-0.5">
+										<span className="font-medium">
+											{ty ? typeName(ty, language) : u.productTypeId}
+										</span>
+										<span className="text-xs text-muted-foreground">
+											{reasonText(u.reason, storeName(u.storeId), t)}
+										</span>
 									</span>
 								</li>
 							);
@@ -418,11 +426,14 @@ function StoreSlip({
 	store,
 	country,
 	name,
+	photo,
 }: {
 	index: number;
 	store: SplitResult["stores"][number];
 	country: CountryCode;
 	name: (productTypeId: string) => string;
+	/** explore.photos: the Product type's photo. */
+	photo: (productTypeId: string) => string | null;
 }) {
 	const { language, t } = useLanguage();
 	return (
@@ -457,6 +468,11 @@ function StoreSlip({
 						data-kind={item.kind}
 						className="flex items-start gap-3 border-b border-dotted py-2 last:border-b-0"
 					>
+						<ProductPhoto
+							src={photo(item.productTypeId)}
+							label={name(item.productTypeId) || item.productName}
+							size="sm"
+						/>
 						<div className="flex min-w-0 flex-1 flex-col gap-0.5">
 							<span className="text-sm font-medium">{item.productName}</span>
 							<span className="text-xs text-muted-foreground">

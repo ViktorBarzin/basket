@@ -7,6 +7,7 @@
  * different items (yoghurt against cheddar), so there a note says so.
  * Labels follow the Shopper's language.
  */
+import { ProductPhoto } from "#/components/product-photo";
 import { fieldValueLabel, pivotRowLabel } from "#/lib/explore-labels";
 import type { PivotCell } from "#/lib/explore-rows";
 import { likeForLike } from "#/lib/explore-url";
@@ -113,6 +114,8 @@ export function PivotGrid({
 	const rows: Array<{
 		id: string;
 		label: string;
+		/** explore.photos: rows by Product or Product type carry its photo. */
+		imageUrl: string | null;
 		cells: Map<string, PivotCell>;
 	}> = [];
 	const rowById = new Map<string, (typeof rows)[number]>();
@@ -121,10 +124,16 @@ export function PivotGrid({
 		const id = stableJson(c.row);
 		let row = rowById.get(id);
 		if (!row) {
-			row = { id, label: pivotRowLabel(c, language, t), cells: new Map() };
+			row = {
+				id,
+				label: pivotRowLabel(c, language, t),
+				imageUrl: null,
+				cells: new Map(),
+			};
 			rowById.set(id, row);
 			rows.push(row);
 		}
+		row.imageUrl ??= c.imageUrl;
 		const col = c.col ?? "";
 		row.cells.set(col, c);
 		cols.set(
@@ -143,6 +152,7 @@ export function PivotGrid({
 	const colList = [...cols.entries()].sort((a, b) => a[1].localeCompare(b[1]));
 	const rowsField = view.pivot?.rows;
 	const fair = rowsField ? likeForLike([rowsField], view) : false;
+	const pictured = rowsField === "product" || rowsField === "type";
 
 	return (
 		<>
@@ -204,7 +214,18 @@ export function PivotGrid({
 										scope="row"
 										className="sticky left-0 z-[1] bg-paper px-3 py-2 text-left font-display font-bold"
 									>
-										{row.label}
+										{pictured ? (
+											<span className="flex items-center gap-2.5">
+												<ProductPhoto
+													src={row.imageUrl}
+													label={row.label}
+													size="sm"
+												/>
+												<span className="min-w-0">{row.label}</span>
+											</span>
+										) : (
+											row.label
+										)}
 									</th>
 									{colList.map(([key]) => {
 										const c = row.cells.get(key);

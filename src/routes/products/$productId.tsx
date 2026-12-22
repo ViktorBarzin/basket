@@ -10,6 +10,7 @@ import { type FormEvent, useState } from "react";
 import { app } from "#/app.config";
 import { AppShell } from "#/components/app-shell";
 import { KindChip, kindLabel } from "#/components/price-bits";
+import { ProductPhoto } from "#/components/product-photo";
 import {
 	asCountry,
 	type CountryCode,
@@ -84,16 +85,26 @@ function ProductPage() {
 							&larr; {typeName(data.type, language)}
 						</Link>
 					) : null}
-					<header className="flex flex-col gap-1">
-						<p className="font-display text-sm font-bold tracking-wide text-muted-foreground uppercase">
-							{data.chain.name}
-						</p>
-						<h1
-							data-testid="product-title"
-							className="font-display text-3xl leading-tight font-bold tracking-tight"
-						>
-							{data.product.name}
-						</h1>
+					<header className="flex items-center gap-4">
+						<ProductPhoto
+							src={data.product.imageUrl}
+							label={
+								data.type ? typeName(data.type, language) : data.product.name
+							}
+							size="xl"
+							className="shadow-[3px_3px_0_var(--border)]"
+						/>
+						<div className="flex min-w-0 flex-col gap-1">
+							<p className="font-display text-sm font-bold tracking-wide text-muted-foreground uppercase">
+								{data.chain.name}
+							</p>
+							<h1
+								data-testid="product-title"
+								className="font-display text-3xl leading-tight font-bold tracking-tight break-words"
+							>
+								{data.product.name}
+							</h1>
+						</div>
 					</header>
 					<dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-lg border bg-paper p-4 text-sm">
 						<dt className="text-muted-foreground">{t("product.code")}</dt>

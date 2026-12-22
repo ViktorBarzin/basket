@@ -32,6 +32,7 @@ import {
 	type SourceKind,
 } from "../db/schema.server";
 import type { Db, Tx } from "../db.server";
+import { typePhotos } from "./photos.server";
 
 export interface ComparisonPrice {
 	priceId: number;
@@ -71,6 +72,8 @@ export interface ComparisonRow extends ComparisonPrice {
 		code: string;
 		name: string;
 		brand: string | null;
+		/** product.photo: the Source's photo address, or null. */
+		imageUrl: string | null;
 		size: Size | null;
 	};
 	unitLabel: string;
@@ -98,6 +101,8 @@ export interface Comparison {
 		unit: SizeUnit;
 		bandMin: number;
 		bandMax: number;
+		/** explore.photos: the photo of its cheapest fresh Product in the Country. */
+		imageUrl: string | null;
 	};
 	country: string;
 	date: string;
@@ -132,6 +137,7 @@ interface CandidateRow {
 	code: string;
 	name: string;
 	brand: string | null;
+	image_url: string | null;
 	size_quantity: string | number | null;
 	size_unit: SizeUnit | null;
 	pack_count: number;
@@ -179,7 +185,7 @@ export async function getTypeComparison(
 			s.slug as source_slug, s.coverage as source_coverage,
 			s.freshness_days, c.id as chain_id, c.slug as chain_slug,
 			c.name as chain_name, c.loyalty_card_name, st.name as store_name,
-			p.code, p.name, p.brand, p.size_quantity, p.size_unit, p.pack_count
+			p.code, p.name, p.brand, p.image_url, p.size_quantity, p.size_unit, p.pack_count
 		from price_status(${date}::date, ${date}::date) ps
 		join product p on p.id = ps.product_id
 		join source s on s.id = ps.source_id
@@ -278,6 +284,7 @@ export async function getTypeComparison(
 				code: pick.code,
 				name: pick.name,
 				brand: pick.brand,
+				imageUrl: pick.image_url,
 				size,
 			},
 			unitLabel: unitLabel(type.unit),
@@ -313,6 +320,14 @@ export async function getTypeComparison(
 		a.product.name.localeCompare(b.product.name);
 	stale.sort(byName);
 	outsideBand.sort(byName);
+	const [photo] =
+		opts.country === "GB" || opts.country === "BG"
+			? await typePhotos(db, {
+					country: opts.country,
+					ids: [type.id],
+					day: date,
+				})
+			: [];
 
 	return {
 		type: {
@@ -323,6 +338,7 @@ export async function getTypeComparison(
 			unit: type.unit,
 			bandMin: Number(type.bandMin),
 			bandMax: Number(type.bandMax),
+			imageUrl: photo?.imageUrl ?? null,
 		},
 		country: opts.country,
 		date,

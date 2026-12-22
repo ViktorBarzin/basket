@@ -12,6 +12,7 @@ import { and, eq, inArray, isNull, max, sql } from "drizzle-orm";
 import { ZodError } from "zod";
 
 import { addDays, todayIn } from "#/lib/dates";
+import { photoUrl } from "#/lib/photo";
 import { priceKeys, sourceKeys } from "#/lib/query-keys";
 import { parseSize, type Size } from "#/lib/units";
 import { type ClaudeClient, createClaudeClient } from "../claude/client.server";
@@ -342,6 +343,7 @@ class Writer {
 					sizeUnit: size?.unit ?? null,
 					packCount: size?.packCount ?? 1,
 					ean: o.product.ean ?? null,
+					imageUrl: photoUrl(o.product.imageUrl),
 					raw: o.product.raw,
 				};
 				const row = existing.get(code);
@@ -370,6 +372,7 @@ class Writer {
 					const id = await supersedeProduct(tx, this.interval, row, {
 						...fields,
 						brand: fields.brand ?? row.brand,
+						imageUrl: fields.imageUrl ?? row.imageUrl,
 						sourceSize: size,
 					});
 					productIds.set(`${chainId}|${code}`, id);
@@ -379,6 +382,12 @@ class Writer {
 				}
 				productIds.set(`${chainId}|${code}`, row.id);
 				const hinted = typeFromHint(o, row);
+				// product.photo: the origin Source replaces its photo; another
+				// Source only fills a missing one. No photo keeps the old one.
+				const newPhoto =
+					fields.imageUrl !== null &&
+					fields.imageUrl !== row.imageUrl &&
+					(ownSource || row.imageUrl === null);
 				const newSourceSize =
 					ownSource && size && !(before && sameSize(size, before));
 				const changed =
@@ -387,6 +396,7 @@ class Writer {
 						(row.name !== fields.name ||
 							JSON.stringify(row.raw) !== JSON.stringify(fields.raw))) ||
 					(row.ean === null && fields.ean !== null) ||
+					newPhoto ||
 					(row.sizeQuantity === null && size !== null) ||
 					hinted !== null;
 				if (changed)
@@ -396,6 +406,7 @@ class Writer {
 							...(ownSource ? { name: fields.name, raw: fields.raw } : {}),
 							...(newSourceSize ? { sourceSize: size } : {}),
 							...(hinted ?? {}),
+							...(newPhoto ? { imageUrl: fields.imageUrl } : {}),
 							...(row.ean === null && fields.ean !== null
 								? { ean: fields.ean }
 								: {}),

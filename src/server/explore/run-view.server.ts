@@ -18,6 +18,7 @@ import {
 } from "#/lib/explore-rows";
 import {
 	type CountryCode,
+	type Field,
 	type FilterKey,
 	normaliseView,
 	type View,
@@ -25,6 +26,7 @@ import {
 import type { Shopper } from "../agent/shopper.server";
 import { seedCountries } from "../db/seed-data.server";
 import type { Db, Tx } from "../db.server";
+import { productPhotos, typePhotos } from "../prices/photos.server";
 import { cardsHeldBy } from "./cards.server";
 import { isStatementTimeout, ViewError } from "./errors.server";
 import { indexRows } from "./index.server";
@@ -90,6 +92,7 @@ export function toPriceRow(raw: Raw): PriceRow {
 		productId: String(raw.product_id),
 		productName: String(raw.product_name),
 		brand: s(raw.brand),
+		imageUrl: s(raw.image_url),
 		sizeLabel: sizeText(
 			n(raw.size_quantity),
 			s(raw.size_unit),
@@ -135,6 +138,7 @@ function toGroupRow(raw: Raw, view: View): GroupRow {
 		maxUnit: round2(raw.max_unit),
 		unit,
 		currency: String(raw.currency) as GroupRow["currency"],
+		imageUrl: null,
 	};
 }
 
@@ -167,7 +171,62 @@ function toPivotCell(raw: Raw, view: View): PivotCell {
 		unit: mixed ? null : (s(raw.unit) as PivotCell["unit"]),
 		mixedUnits: mixed,
 		currency: String(raw.currency) as PivotCell["currency"],
+		imageUrl: null,
 	};
+}
+
+const COUNTRY_OF: Record<GroupRow["currency"], CountryCode> = {
+	GBP: "GB",
+	EUR: "BG",
+};
+
+/**
+ * explore.photos: a photo per group or pivot row grouped by Product (the
+ * Product's own) or else by Product type (the type's, in the row's Country).
+ * Two lookups for the whole page, never one per row.
+ */
+async function withPhotos<Row extends GroupRow | PivotCell>(
+	tx: Tx,
+	rows: Row[],
+	fields: readonly Field[],
+): Promise<Row[]> {
+	const keysOf = (row: Row) => ("row" in row ? row.row : row.key);
+	if (fields.includes("product")) {
+		const ids = [
+			...new Set(
+				rows.flatMap((r) => {
+					const id = keysOf(r).product;
+					return id ? [id] : [];
+				}),
+			),
+		];
+		const photos = await productPhotos(tx, ids);
+		return rows.map((r) => {
+			const id = keysOf(r).product;
+			return { ...r, imageUrl: (id && photos.get(id)) || null };
+		});
+	}
+	if (!fields.includes("type")) return rows;
+	const byCountry = new Map<CountryCode, Map<string, string>>();
+	for (const country of ["GB", "BG"] as const) {
+		const slugs = [
+			...new Set(
+				rows.flatMap((r) => {
+					const slug = keysOf(r).type;
+					return slug && COUNTRY_OF[r.currency] === country ? [slug] : [];
+				}),
+			),
+		];
+		const photos = await typePhotos(tx, { country, slugs });
+		byCountry.set(country, new Map(photos.map((p) => [p.slug, p.imageUrl])));
+	}
+	return rows.map((r) => {
+		const slug = keysOf(r).type;
+		const photo = slug
+			? byCountry.get(COUNTRY_OF[r.currency])?.get(slug)
+			: undefined;
+		return { ...r, imageUrl: photo ?? null };
+	});
 }
 
 /** The first filter that takes the count to zero, tried in the fixed order. */
@@ -234,9 +293,18 @@ async function answer(
 			)) as unknown as Raw[];
 			const page = raw.slice(0, view.pageSize);
 			return {
-				rows: page.map((r) =>
-					view.show === "groups" ? toGroupRow(r, view) : toPivotCell(r, view),
-				),
+				rows:
+					view.show === "groups"
+						? await withPhotos(
+								tx,
+								page.map((r) => toGroupRow(r, view)),
+								view.groupBy ?? [],
+							)
+						: await withPhotos(
+								tx,
+								page.map((r) => toPivotCell(r, view)),
+								pivotRowFields(view),
+							),
 				nextCursor:
 					raw.length > view.pageSize
 						? nextOffsetCursor(view, offset + view.pageSize)
