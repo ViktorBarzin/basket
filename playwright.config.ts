@@ -53,6 +53,7 @@ process.env.E2E_CLOUD_PORT ??= String(await freePort());
 process.env.E2E_CLOUD_CONTROL_PORT ??= String(await freePort());
 const port = Number(process.env.E2E_PORT);
 const EXPLORE_SPECS = /(explore[\w-]*|categories)\.spec\.ts$/;
+const SPLIT_SPECS = /(stores|split|pin)\.spec\.ts$/;
 const cloudPort = Number(process.env.E2E_CLOUD_PORT);
 
 export default defineConfig({
@@ -73,7 +74,7 @@ export default defineConfig({
 	projects: [
 		{
 			name: "desktop-chromium",
-			testIgnore: [/cloud\.spec\.ts$/, EXPLORE_SPECS],
+			testIgnore: [/cloud\.spec\.ts$/, EXPLORE_SPECS, SPLIT_SPECS],
 			use: { ...devices["Desktop Chrome"] },
 		},
 		{
@@ -85,6 +86,15 @@ export default defineConfig({
 			name: "explore",
 			testMatch: EXPLORE_SPECS,
 			dependencies: ["desktop-chromium"],
+			use: { ...devices["Desktop Chrome"] },
+		},
+		{
+			// The Split specs add Prices for pantry, meat and drinks types at
+			// Tesco, Aldi and Sainsbury's, which would change the Explore grid,
+			// so they run after the Explore specs.
+			name: "split",
+			testMatch: SPLIT_SPECS,
+			dependencies: ["explore"],
 			use: { ...devices["Desktop Chrome"] },
 		},
 		{

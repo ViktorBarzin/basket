@@ -68,6 +68,10 @@ PK `trip_id`; each opening replaces it.
 
 ## Split (computed value, `src/lib/split.ts`)
 
+`getSplit`, `/api/v1/split` and the MCP tool `get_split` answer a `SplitView` (`src/server/split/split.server.ts`): `{trip, country, currency, types, myStores, split}`, where `types` names the Due list's Product types, `myStores` lists My stores in the Country with their Chain, and `split` is the value below. Its zod schema is `SplitAnswer` in `src/server/agent/registry.server.ts`.
+
+Unpriced reasons: `no_fresh_price`, `no_size` (a fresh Price, but no pack inside the size band) and `pinned_brand_not_sold` come from the offers; when Stores disagree, `no_size` wins, and `pinned_brand_not_sold` needs every Store to say it. `only_at_skipped_store` names the Store the Minimum saving kept out. `only_at_unused_store` names the cheapest Store that prices the item when the Split does not use it because N was reached.
+
 ```ts
 type Split = {
   country: "GB" | "BG"; tripDate: string; maxStores: number; minSavingMinor: number;
@@ -76,9 +80,9 @@ type Split = {
   cheapestSingle: { storeId: string; totalMinor: number; itemsCompared: number } | null;
   savingMinor: number | null;            // null with one Store in the Country
   skipped: { storeId: string; savingMinor: number; onlyPrices: string[] } | null;
-  unpriced: { productTypeId: string; reason: "no_fresh_price" | "pinned_brand_not_sold" | "no_size" | "only_at_skipped_store"; storeId?: string }[];
+  unpriced: { productTypeId: string; reason: "no_fresh_price" | "pinned_brand_not_sold" | "no_size" | "only_at_skipped_store" | "only_at_unused_store"; storeId?: string }[];
 };
-type SplitItem = {
+type SplitItem = { // `sizeLabel` such as "2,272 ml" or "4 x 250 g"; `costMinor` is the pack price times `quantity`
   productTypeId: string; productId: string; productName: string; sizeLabel: string;
   quantity: number; kind: "shelf" | "promo" | "card"; costMinor: number;
   online: boolean; mayIncludeCard: boolean;

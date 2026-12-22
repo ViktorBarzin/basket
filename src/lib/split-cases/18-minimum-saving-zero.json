@@ -1,0 +1,56 @@
+{
+	"title": "with a Minimum saving of 0, a Store that saves 1 is added",
+	"ids": ["split.min-saving-gate"],
+	"working": "Tesco 100 + 200 = 300, Aldi 101 + 198 = 299: Aldi. The pair: 100 + 198 = 298, saving 1 >= 0, so Tesco is added for x.",
+	"settings": {
+		"country": "GB",
+		"tripDate": "2026-12-22",
+		"maxStores": 2,
+		"minSavingMinor": 0
+	},
+	"stores": [
+		{
+			"id": "A",
+			"name": "Tesco Express Shoreditch"
+		},
+		{
+			"id": "B",
+			"name": "Aldi Hackney"
+		}
+	],
+	"items": ["x", "y"],
+	"costs": {
+		"x": {
+			"A": 100,
+			"B": 101
+		},
+		"y": {
+			"A": 200,
+			"B": 198
+		}
+	},
+	"noOffers": {},
+	"expected": {
+		"stores": [
+			{
+				"id": "A",
+				"totalMinor": 100,
+				"items": ["x"]
+			},
+			{
+				"id": "B",
+				"totalMinor": 198,
+				"items": ["y"]
+			}
+		],
+		"totalMinor": 298,
+		"cheapestSingle": {
+			"id": "B",
+			"totalMinor": 299,
+			"itemsCompared": 2
+		},
+		"savingMinor": 1,
+		"skipped": null,
+		"unpriced": []
+	}
+}

@@ -17,13 +17,14 @@ import { Catalog, getCatalog } from "../explore/catalog.server";
 import { ViewError } from "../explore/errors.server";
 import { runView } from "../explore/run-view.server";
 import { SearchAnswer, searchCatalog } from "../explore/search.server";
-import { notAvailableYet, parseView, requireOwnData } from "./api.server";
+import { splitForCountry } from "../split/split.server";
+import { parseView, requireOwnData } from "./api.server";
 import {
 	CountryQuery,
 	DueListAnswer,
 	entry,
-	PerShopperAnswer,
 	SearchQuery,
+	SplitAnswer,
 } from "./registry.server";
 import type { Shopper } from "./shopper.server";
 
@@ -179,13 +180,16 @@ export function buildMcpServer(db: Db, shopper: Shopper): McpServer {
 			title: "Split",
 			description: entry("get_split").summary,
 			inputSchema: CountryQuery,
-			outputSchema: PerShopperAnswer,
+			outputSchema: SplitAnswer,
 			annotations: READ_ONLY,
 		},
-		() =>
+		(input) =>
 			attempt(async () => {
 				requireOwnData(shopper);
-				throw notAvailableYet("The Split");
+				const view = await splitForCountry(db, shopper.sub, {
+					country: input.country,
+				});
+				return { ...view };
 			}),
 	);
 	return server;

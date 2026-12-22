@@ -1,0 +1,463 @@
+import { queryOptions, useQuery } from "@tanstack/react-query";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import type { CSSProperties } from "react";
+
+import { app } from "#/app.config";
+import { AppShell } from "#/components/app-shell";
+import { KindChip, kindLabel, Label } from "#/components/price-bits";
+import { type CountryCode, money, shortDate } from "#/lib/format";
+import { type Translate, typeName, useLanguage } from "#/lib/i18n";
+import { memberAccess } from "#/lib/page-access";
+import { dueKeys, splitKeys } from "#/lib/query-keys";
+import { cn } from "#/lib/utils";
+import { getDueList } from "#/server/due.functions";
+import { getSplit } from "#/server/split.functions";
+
+interface SplitSearch {
+	country?: CountryCode;
+}
+
+function dueQuery(country: CountryCode | undefined) {
+	return queryOptions({
+		queryKey: dueKeys.list(country),
+		queryFn: () => getDueList({ data: country ? { country } : {} }),
+	});
+}
+
+function splitQuery(tripId: string) {
+	return queryOptions({
+		queryKey: splitKeys.trip(tripId),
+		queryFn: () => getSplit({ data: { tripId } }),
+	});
+}
+
+type SplitView = Awaited<ReturnType<typeof getSplit>>;
+type SplitResult = SplitView["split"];
+
+const COUNTRIES: readonly CountryCode[] = ["GB", "BG"];
+
+/**
+ * The Split of the open Trip (specs/003-split contracts/ui.md `/split`):
+ * each Store's items and total, the Split total, the cheapest single Store,
+ * the Saving, the Store the Minimum saving kept out and the items no Store
+ * prices (split.shows-saving, split.shows-sources, split.unpriced-listed,
+ * split.reports-skipped-saving). A Due list write refreshes it, since
+ * `splitKeys` sit under `dueKeys`.
+ */
+export const Route = createFileRoute("/split")({
+	validateSearch: (search: Record<string, unknown>): SplitSearch =>
+		search.country === "GB" || search.country === "BG"
+			? { country: search.country }
+			: {},
+	loaderDeps: ({ search }) => ({ country: search.country }),
+	loader: async ({ context, location, deps }) => {
+		const status = await memberAccess(location.href);
+		const list = await context.queryClient.ensureQueryData(
+			dueQuery(deps.country),
+		);
+		if (list.trip)
+			await context.queryClient.ensureQueryData(splitQuery(list.trip.id));
+		return { status };
+	},
+	component: SplitPage,
+});
+
+function SplitPage() {
+	const { status } = Route.useLoaderData();
+	const search = Route.useSearch();
+	const { language, t } = useLanguage();
+	const poll = status.realtime ? false : app.pollMs;
+	const due = useQuery({
+		...dueQuery(search.country),
+		refetchInterval: poll,
+		placeholderData: (previous) => previous,
+	});
+	const tripId = due.data?.trip?.id;
+	const view = useQuery({
+		...splitQuery(tripId ?? ""),
+		enabled: Boolean(tripId),
+		refetchInterval: poll,
+		placeholderData: (previous) => previous,
+	});
+	const country = due.data?.country ?? search.country ?? "GB";
+	const data = view.data;
+
+	return (
+		<AppShell status={status}>
+			<header className="flex flex-col gap-2">
+				<h1 className="font-display text-3xl font-bold tracking-tight uppercase">
+					{t("split.title")}
+				</h1>
+				<p className="text-sm text-muted-foreground">{t("split.lead")}</p>
+			</header>
+
+			<div className="flex flex-wrap items-center justify-between gap-3">
+				<fieldset data-testid="country-switch" className="flex gap-1.5">
+					<legend className="sr-only">{t("country.label")}</legend>
+					{COUNTRIES.map((code) => (
+						<Link
+							key={code}
+							to="/split"
+							search={{ country: code }}
+							aria-pressed={country === code}
+							data-country={code}
+							className={cn(
+								"rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
+								country === code
+									? "border-foreground bg-foreground text-background"
+									: "bg-paper text-muted-foreground hover:text-foreground",
+							)}
+						>
+							{t(`country.${code}`)}
+						</Link>
+					))}
+				</fieldset>
+				{data ? (
+					<p className="figures text-xs text-muted-foreground">
+						{t("split.trip", {
+							date: shortDate(data.split.tripDate, language),
+						})}
+					</p>
+				) : null}
+			</div>
+
+			{view.isError ? (
+				<p role="alert" className="text-sm text-destructive">
+					{t("receipt.error", { message: view.error.message })}
+				</p>
+			) : null}
+
+			{data ? <SplitBody view={data} /> : null}
+		</AppShell>
+	);
+}
+
+function SplitBody({ view }: { view: SplitView }) {
+	const { language, t } = useLanguage();
+	const s = view.split;
+	const country = view.country;
+	const amount = (minor: number) => money(minor, country, language);
+	const storeName = (id: string | undefined) =>
+		view.myStores.find((m) => m.id === id)?.name ?? "";
+	const typeOf = (id: string) => view.types.find((ty) => ty.id === id);
+
+	const limits = (
+		<p className="flex flex-wrap items-baseline gap-x-2 text-xs text-muted-foreground">
+			<span data-testid="split-limits">
+				{t("split.limits", {
+					n: String(s.maxStores),
+					amount: amount(s.minSavingMinor),
+				})}
+			</span>
+			<Link
+				to="/stores"
+				search={{ country }}
+				className="font-semibold text-foreground underline underline-offset-4"
+			>
+				{t("split.change")}
+			</Link>
+		</p>
+	);
+
+	if (view.myStores.length === 0)
+		return (
+			<div
+				data-testid="split-no-stores"
+				className="flex flex-col items-center gap-3 rounded-lg border-2 border-dashed px-4 py-10 text-center"
+			>
+				<p className="font-medium">{t("split.noStores")}</p>
+				<Link
+					to="/stores"
+					search={{ country }}
+					className="rounded-md bg-foreground px-4 py-2 text-sm font-semibold text-background"
+				>
+					{t("split.noStoresLink")}
+				</Link>
+			</div>
+		);
+
+	if (view.types.length === 0)
+		return (
+			<>
+				<p
+					data-testid="split-nothing"
+					className="rounded-lg border border-dashed px-4 py-8 text-center text-sm text-muted-foreground"
+				>
+					{t("split.nothing")}
+				</p>
+				{limits}
+			</>
+		);
+
+	const itemsInSplit = s.stores.reduce((n, st) => n + st.items.length, 0);
+	return (
+		<>
+			<Summary view={view} itemsInSplit={itemsInSplit} />
+			{limits}
+
+			{s.skipped ? (
+				<p
+					data-testid="skipped-store"
+					data-store={s.skipped.storeId}
+					className="rounded-lg border-2 border-dashed border-foreground/40 bg-paper px-3.5 py-3 text-sm"
+				>
+					{t("split.skipped", {
+						store: storeName(s.skipped.storeId),
+						amount: amount(s.skipped.savingMinor),
+						min: amount(s.minSavingMinor),
+					})}
+				</p>
+			) : null}
+
+			<div className="flex flex-col gap-8 pt-2">
+				{s.stores.map((st, i) => (
+					<StoreSlip
+						key={st.storeId}
+						index={i}
+						store={st}
+						country={country}
+						name={(id) => {
+							const ty = typeOf(id);
+							return ty ? typeName(ty, language) : "";
+						}}
+					/>
+				))}
+			</div>
+
+			{s.unpriced.length > 0 ? (
+				<section className="flex flex-col gap-2">
+					<div className="flex items-baseline justify-between border-b-2 border-foreground pb-1">
+						<h2 className="font-display text-lg font-bold tracking-tight uppercase">
+							{t("split.unpriced")}
+						</h2>
+						<span className="text-xs text-muted-foreground">
+							{t("split.unpricedLead")}
+						</span>
+					</div>
+					<ul className="flex flex-col divide-y divide-dashed rounded-lg border border-dashed">
+						{s.unpriced.map((u) => {
+							const ty = typeOf(u.productTypeId);
+							return (
+								<li
+									key={u.productTypeId}
+									data-testid="unpriced-item"
+									data-type={ty?.slug}
+									data-reason={u.reason}
+									className="flex flex-col gap-0.5 px-3.5 py-2.5"
+								>
+									<span className="font-medium">
+										{ty ? typeName(ty, language) : u.productTypeId}
+									</span>
+									<span className="text-xs text-muted-foreground">
+										{reasonText(u.reason, storeName(u.storeId), t)}
+									</span>
+								</li>
+							);
+						})}
+					</ul>
+				</section>
+			) : null}
+		</>
+	);
+}
+
+function reasonText(
+	reason: SplitResult["unpriced"][number]["reason"],
+	store: string,
+	t: Translate,
+): string {
+	return t(`split.reason.${reason}`, { store });
+}
+
+/** The Split total, the cheapest single Store and the Saving, as a shelf tag. */
+function Summary({
+	view,
+	itemsInSplit,
+}: {
+	view: SplitView;
+	itemsInSplit: number;
+}) {
+	const { language, t } = useLanguage();
+	const s = view.split;
+	const amount = (minor: number) => money(minor, view.country, language);
+	const single = s.cheapestSingle;
+	const singleName =
+		view.myStores.find((m) => m.id === single?.storeId)?.name ?? "";
+	return (
+		<section className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-stretch">
+			<div className="flex flex-col justify-between gap-3 rounded-lg border-2 border-foreground bg-paper p-4">
+				<div className="flex items-baseline justify-between gap-3">
+					<span className="font-display text-sm font-bold tracking-wide uppercase">
+						{t("split.total")}
+					</span>
+					<span
+						data-testid="split-total"
+						className="figures text-3xl font-black tracking-tight"
+					>
+						{amount(s.totalMinor)}
+					</span>
+				</div>
+				<p className="figures text-xs text-muted-foreground">
+					{t("split.items", { n: String(itemsInSplit) })} ·{" "}
+					{s.stores.map((st) => st.name).join(" + ")}
+				</p>
+				{single ? (
+					<div
+						data-testid="cheapest-single"
+						data-store={single.storeId}
+						className="flex items-baseline justify-between gap-3 border-t border-dashed pt-2 text-sm"
+					>
+						<span className="flex flex-col">
+							<span className="text-xs text-muted-foreground">
+								{t("split.cheapestSingle")}
+							</span>
+							<span className="font-medium">{singleName}</span>
+						</span>
+						<span className="flex flex-col items-end">
+							<span className="figures font-semibold">
+								{amount(single.totalMinor)}
+							</span>
+							{single.itemsCompared < itemsInSplit ? (
+								<span
+									data-testid="items-compared"
+									className="figures text-xs text-muted-foreground"
+								>
+									{t("split.onItems", {
+										k: String(single.itemsCompared),
+										n: String(itemsInSplit),
+									})}
+								</span>
+							) : null}
+						</span>
+					</div>
+				) : null}
+			</div>
+			{s.savingMinor !== null ? (
+				<div
+					data-testid="saving"
+					className="relative flex min-w-44 -rotate-2 flex-col justify-center gap-1 rounded-md bg-tag px-5 py-4 text-tag-foreground shadow-[3px_4px_0_var(--foreground)]"
+				>
+					<span
+						aria-hidden="true"
+						className="absolute top-3 right-3 size-2.5 rounded-full border-2 border-tag-foreground/60 bg-background"
+					/>
+					<span className="font-display text-sm font-bold tracking-wide uppercase">
+						{t("split.saving")}
+					</span>
+					<span
+						data-testid="saving-amount"
+						className="figures text-4xl leading-none font-black"
+					>
+						{amount(s.savingMinor)}
+					</span>
+					<span className="text-xs font-medium">
+						{t("split.savingLead", { store: singleName })}
+					</span>
+				</div>
+			) : (
+				<p
+					data-testid="no-saving"
+					className="rounded-lg border border-dashed px-3.5 py-3 text-sm text-muted-foreground sm:max-w-56"
+				>
+					{t("split.oneStore")}
+				</p>
+			)}
+		</section>
+	);
+}
+
+/** One Store's share of the Split, as a slip of till paper. */
+function StoreSlip({
+	index,
+	store,
+	country,
+	name,
+}: {
+	index: number;
+	store: SplitResult["stores"][number];
+	country: CountryCode;
+	name: (productTypeId: string) => string;
+}) {
+	const { language, t } = useLanguage();
+	return (
+		<article
+			data-testid="split-store"
+			data-store={store.storeId}
+			className="slip rise relative bg-paper px-4 pt-4 pb-3 shadow-[0_1px_0_var(--border)]"
+			style={{ "--i": index } as CSSProperties}
+		>
+			<header className="flex items-center gap-3 border-b border-dashed pb-2">
+				<span
+					aria-hidden="true"
+					className="figures grid size-8 shrink-0 -rotate-6 place-items-center rounded-sm bg-foreground text-sm font-black text-background"
+				>
+					{index + 1}
+				</span>
+				<h2
+					data-testid="split-store-name"
+					className="min-w-0 flex-1 font-display text-xl leading-tight font-bold tracking-tight break-words uppercase"
+				>
+					{store.name}
+				</h2>
+				<span className="figures text-xs text-muted-foreground">
+					{t("split.items", { n: String(store.items.length) })}
+				</span>
+			</header>
+			<ul className="flex flex-col">
+				{store.items.map((item) => (
+					<li
+						key={item.productTypeId}
+						data-testid="split-item"
+						data-kind={item.kind}
+						className="flex items-start gap-3 border-b border-dotted py-2 last:border-b-0"
+					>
+						<div className="flex min-w-0 flex-1 flex-col gap-0.5">
+							<span className="text-sm font-medium">{item.productName}</span>
+							<span className="text-xs text-muted-foreground">
+								{name(item.productTypeId)} · {item.sizeLabel}
+								{item.quantity > 1 ? (
+									<span className="figures font-bold text-foreground">
+										{" "}
+										&times;{item.quantity}
+									</span>
+								) : null}
+							</span>
+							<span className="flex flex-wrap items-center gap-1.5 pt-0.5">
+								<KindChip kind={item.kind}>
+									{kindLabel(item.kind, null, t)}
+								</KindChip>
+								{item.online ? (
+									<Label testId="label-online" tone="online">
+										{t("label.online")}
+									</Label>
+								) : null}
+								{item.mayIncludeCard ? (
+									<Label testId="label-may-need-card" tone="card">
+										{t("label.mayNeedCard")}
+									</Label>
+								) : null}
+							</span>
+						</div>
+						<span
+							data-testid="split-item-cost"
+							className="figures shrink-0 pt-0.5 text-sm font-semibold"
+						>
+							{money(item.costMinor, country, language)}
+						</span>
+					</li>
+				))}
+			</ul>
+			<footer className="flex items-baseline justify-between border-t-2 border-foreground pt-2">
+				<span className="font-display text-sm font-bold tracking-widest uppercase">
+					{t("split.storeTotal")}
+				</span>
+				<span
+					data-testid="split-store-total"
+					className="figures text-lg font-black"
+				>
+					{money(store.totalMinor, country, language)}
+				</span>
+			</footer>
+		</article>
+	);
+}

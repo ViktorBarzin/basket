@@ -1,0 +1,64 @@
+{
+	"title": "an item tied between two Stores in the Split goes to the one with more items",
+	"ids": ["split.fewer-stores-on-tie"],
+	"working": "Singles: Tesco 300+300+100+200 = 900, Aldi 100+100+300+200 = 700: Aldi. The pair: 100+100+100+200 = 500, saving 200 >= 100. Aldi wins x1 and x2, Tesco wins y1. z costs 200 at both; Aldi has 2 items and Tesco 1, so z goes to Aldi.",
+	"settings": {
+		"country": "GB",
+		"tripDate": "2026-12-22",
+		"maxStores": 2,
+		"minSavingMinor": 100
+	},
+	"stores": [
+		{
+			"id": "A",
+			"name": "Tesco Express Shoreditch"
+		},
+		{
+			"id": "B",
+			"name": "Aldi Hackney"
+		}
+	],
+	"items": ["x1", "x2", "y1", "z"],
+	"costs": {
+		"x1": {
+			"A": 300,
+			"B": 100
+		},
+		"x2": {
+			"A": 300,
+			"B": 100
+		},
+		"y1": {
+			"A": 100,
+			"B": 300
+		},
+		"z": {
+			"A": 200,
+			"B": 200
+		}
+	},
+	"noOffers": {},
+	"expected": {
+		"stores": [
+			{
+				"id": "A",
+				"totalMinor": 100,
+				"items": ["y1"]
+			},
+			{
+				"id": "B",
+				"totalMinor": 400,
+				"items": ["x1", "x2", "z"]
+			}
+		],
+		"totalMinor": 500,
+		"cheapestSingle": {
+			"id": "B",
+			"totalMinor": 700,
+			"itemsCompared": 4
+		},
+		"savingMinor": 200,
+		"skipped": null,
+		"unpriced": []
+	}
+}

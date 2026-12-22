@@ -1,0 +1,79 @@
+{
+	"title": "pairs that save the same: the one that prices more items wins, then the lower total",
+	"ids": ["split.lowest-total"],
+	"working": "Tesco prices x and y (600); Lidl prices x and z (200 + 400 = 600); same count and total, so Tesco, first. Pairs that price x and y: Tesco+Aldi saves 100 and prices 2 items; Tesco+Sainsbury's saves 100 and prices 3 items for 1000; Tesco+Lidl saves 100 and prices 3 items for 900. Tesco+Lidl wins on items, then total. Split: Tesco y 300, Lidl x 200 and z 400, total 900. Saving over x and y: 600 - 500 = 100.",
+	"settings": {
+		"country": "GB",
+		"tripDate": "2026-12-22",
+		"maxStores": 2,
+		"minSavingMinor": 50
+	},
+	"stores": [
+		{
+			"id": "A",
+			"name": "Tesco Express Shoreditch"
+		},
+		{
+			"id": "B",
+			"name": "Aldi Hackney"
+		},
+		{
+			"id": "C",
+			"name": "Sainsbury's Dalston"
+		},
+		{
+			"id": "D",
+			"name": "Lidl Bethnal Green"
+		}
+	],
+	"items": ["x", "y", "z"],
+	"costs": {
+		"x": {
+			"A": 300,
+			"B": 200,
+			"C": 200,
+			"D": 200
+		},
+		"y": {
+			"A": 300
+		},
+		"z": {
+			"C": 500,
+			"D": 400
+		}
+	},
+	"noOffers": {
+		"y": {
+			"B": "no_fresh_price",
+			"C": "no_fresh_price",
+			"D": "no_fresh_price"
+		},
+		"z": {
+			"A": "no_fresh_price",
+			"B": "no_fresh_price"
+		}
+	},
+	"expected": {
+		"stores": [
+			{
+				"id": "A",
+				"totalMinor": 300,
+				"items": ["y"]
+			},
+			{
+				"id": "D",
+				"totalMinor": 600,
+				"items": ["x", "z"]
+			}
+		],
+		"totalMinor": 900,
+		"cheapestSingle": {
+			"id": "A",
+			"totalMinor": 600,
+			"itemsCompared": 2
+		},
+		"savingMinor": 100,
+		"skipped": null,
+		"unpriced": []
+	}
+}

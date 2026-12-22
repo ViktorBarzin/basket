@@ -1,0 +1,72 @@
+{
+	"title": "the best pair leaves out the cheapest single Store",
+	"ids": ["split.lowest-total"],
+	"working": "Singles: Tesco 2000, Aldi 2200, Sainsbury's 2200, so Tesco. Pairs: Tesco+Aldi 200+200+500+500 = 1400, Tesco+Sainsbury's 1400, Aldi+Sainsbury's 200*4 = 800. Adding one Store to Tesco would give 1400; the best pair is Aldi+Sainsbury's at 800, saving 1200.",
+	"settings": {
+		"country": "GB",
+		"tripDate": "2026-12-22",
+		"maxStores": 2,
+		"minSavingMinor": 500
+	},
+	"stores": [
+		{
+			"id": "A",
+			"name": "Tesco Express Shoreditch"
+		},
+		{
+			"id": "B",
+			"name": "Aldi Hackney"
+		},
+		{
+			"id": "C",
+			"name": "Sainsbury's Dalston"
+		}
+	],
+	"items": ["x", "y", "z", "w"],
+	"costs": {
+		"x": {
+			"A": 500,
+			"B": 200,
+			"C": 900
+		},
+		"y": {
+			"A": 500,
+			"B": 200,
+			"C": 900
+		},
+		"z": {
+			"A": 500,
+			"B": 900,
+			"C": 200
+		},
+		"w": {
+			"A": 500,
+			"B": 900,
+			"C": 200
+		}
+	},
+	"noOffers": {},
+	"expected": {
+		"stores": [
+			{
+				"id": "B",
+				"totalMinor": 400,
+				"items": ["x", "y"]
+			},
+			{
+				"id": "C",
+				"totalMinor": 400,
+				"items": ["z", "w"]
+			}
+		],
+		"totalMinor": 800,
+		"cheapestSingle": {
+			"id": "A",
+			"totalMinor": 2000,
+			"itemsCompared": 4
+		},
+		"savingMinor": 1200,
+		"skipped": null,
+		"unpriced": []
+	}
+}

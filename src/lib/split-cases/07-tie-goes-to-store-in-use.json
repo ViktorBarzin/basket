@@ -1,0 +1,67 @@
+{
+	"title": "an item tied at three Stores goes to a Store in the Split, the first in My stores",
+	"ids": ["split.fewer-stores-on-tie"],
+	"working": "Singles: Tesco 650, Aldi 650, Sainsbury's 1050; Tesco and Aldi tie, so Tesco, first in My stores. Pairs: Tesco+Aldi 100+100+250 = 450 (saves 200), Tesco+Sainsbury's 650 (0), Aldi+Sainsbury's 650 (0). Tesco+Aldi, 200 >= 100. x goes to Aldi, y to Tesco. z costs 250 at all three; Sainsbury's is not in the Split, and Tesco and Aldi have one item each, so z goes to Tesco, first in My stores.",
+	"settings": {
+		"country": "GB",
+		"tripDate": "2026-12-22",
+		"maxStores": 2,
+		"minSavingMinor": 100
+	},
+	"stores": [
+		{
+			"id": "A",
+			"name": "Tesco Express Shoreditch"
+		},
+		{
+			"id": "B",
+			"name": "Aldi Hackney"
+		},
+		{
+			"id": "C",
+			"name": "Sainsbury's Dalston"
+		}
+	],
+	"items": ["x", "y", "z"],
+	"costs": {
+		"x": {
+			"A": 300,
+			"B": 100,
+			"C": 400
+		},
+		"y": {
+			"A": 100,
+			"B": 300,
+			"C": 400
+		},
+		"z": {
+			"A": 250,
+			"B": 250,
+			"C": 250
+		}
+	},
+	"noOffers": {},
+	"expected": {
+		"stores": [
+			{
+				"id": "A",
+				"totalMinor": 350,
+				"items": ["y", "z"]
+			},
+			{
+				"id": "B",
+				"totalMinor": 100,
+				"items": ["x"]
+			}
+		],
+		"totalMinor": 450,
+		"cheapestSingle": {
+			"id": "A",
+			"totalMinor": 650,
+			"itemsCompared": 3
+		},
+		"savingMinor": 200,
+		"skipped": null,
+		"unpriced": []
+	}
+}

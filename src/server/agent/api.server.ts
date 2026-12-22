@@ -56,15 +56,6 @@ export function notLinked(): ViewError {
 	);
 }
 
-/** Areas 002 (Due list) and 003 (Split) answer these once they land. */
-export function notAvailableYet(what: string): ViewError {
-	return new ViewError(
-		501,
-		"not_available_yet",
-		`${what} is not available yet: that part of Basket has not been built.`,
-	);
-}
-
 export function requireOwnData(shopper: Shopper): void {
 	if (!shopper.ownData) throw notLinked();
 }

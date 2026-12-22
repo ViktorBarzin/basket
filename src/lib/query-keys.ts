@@ -83,3 +83,29 @@ export const settingsKeys = {
 	all: ["settings"] as const,
 	detail: () => [...settingsKeys.all, "detail"] as const,
 };
+
+/** A Shopper's My stores, Loyalty cards and Split settings (003): the owner's own topic. */
+export const storeKeys = {
+	all: ["stores"] as const,
+	mine: (country: string) => [...storeKeys.all, "mine", country] as const,
+	search: (country: string, filter: unknown) =>
+		[...storeKeys.all, "search", country, filter] as const,
+	settlements: (country: string) =>
+		[...storeKeys.all, "settlements", country] as const,
+};
+
+/**
+ * A Shopper's Splits (003): the owner's own topic. Under `dueKeys.all`, so
+ * every Due list write also refreshes an open Split.
+ */
+export const splitKeys = {
+	all: [...dueKeys.all, "split"] as const,
+	trip: (tripId: string) => [...splitKeys.all, "trip", tripId] as const,
+};
+
+/** A Shopper's Pinned brands (003): the owner's own topic, with `dueKeys`. */
+export const pinKeys = {
+	all: [...dueKeys.all, "pins"] as const,
+	brands: (typeId: string, country: string) =>
+		[...pinKeys.all, "brands", typeId, country] as const,
+};

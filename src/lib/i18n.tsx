@@ -349,6 +349,79 @@ const en = {
 	"settings.languageLead":
 		"Pages and Product types show in this language. Receipt lines keep the shop's wording.",
 	"settings.saved": "Saved",
+	"nav.split": "Split",
+	"nav.stores": "My stores",
+	"stores.title": "My stores",
+	"stores.lead":
+		"The Stores you are willing to visit in each Country. The Split sends you only to these.",
+	"stores.none": "No Stores yet. Add one below.",
+	"stores.count": "{n} of 20",
+	"stores.removeNamed": "Remove {name}",
+	"stores.pick": "Add a Store",
+	"stores.pickLeadGB": "Pick a Store other Shoppers added, or add your own.",
+	"stores.pickLeadBG": "Pick the town, then the Chain, then the Store.",
+	"stores.settlement": "Town",
+	"stores.chooseSettlement": "Choose a town",
+	"stores.chain": "Chain",
+	"stores.anyChain": "Any Chain",
+	"stores.search": "Search by name or address",
+	"stores.add": "Add",
+	"stores.inMine": "Added",
+	"stores.noMatch": "No Stores match.",
+	"stores.new": "Not listed? Add a Store",
+	"stores.newLead":
+		"UK Prices are the same in every Store of a Chain, so a Store needs only its Chain, name and address.",
+	"stores.name": "Store name",
+	"stores.address": "Address",
+	"stores.addNew": "Add the Store",
+	"stores.cards": "Loyalty cards",
+	"stores.cardsLead": "Card prices count only for the cards you hold.",
+	"stores.cardsNone": "No Chain here has a Loyalty card.",
+	"stores.settings": "Split settings",
+	"stores.maxStores": "Most Stores in one Split",
+	"stores.maxStoresLead": "N. One setting for every Country.",
+	"stores.minSaving": "Minimum saving",
+	"stores.minSavingLead":
+		"Add one more Store only when it saves at least this much.",
+	"stores.save": "Save",
+	"stores.openSplit": "See the Split",
+	"split.title": "Split",
+	"split.lead": "Your Due list across My stores, for the lowest total.",
+	"split.trip": "Trip {date}",
+	"split.limits": "Up to {n} Stores. Minimum saving {amount}.",
+	"split.change": "Change",
+	"split.noStores": "Pick My stores first. The Split uses only them.",
+	"split.noStoresLink": "Pick My stores",
+	"split.nothing":
+		"Nothing is due by the Trip date, so there is nothing to split.",
+	"split.items": "{n} items",
+	"split.storeTotal": "Total",
+	"split.total": "Split total",
+	"split.cheapestSingle": "Cheapest single Store",
+	"split.onItems": "on {k} of {n} items",
+	"split.saving": "Saving",
+	"split.savingLead": "against {store} alone",
+	"split.oneStore":
+		"Only one of My stores is in this Country, so there is no Saving to show.",
+	"split.skipped":
+		"{store} would save {amount} more. That is under your Minimum saving of {min}, so the Split leaves it out.",
+	"split.unpriced": "Not priced",
+	"split.unpricedLead": "Left out of every total.",
+	"split.reason.no_fresh_price": "No fresh price at My stores",
+	"split.reason.pinned_brand_not_sold":
+		"My stores do not sell your Pinned brand",
+	"split.reason.no_size": "No pack inside the size band",
+	"split.reason.only_at_skipped_store":
+		"Only at {store}, which the Minimum saving left out",
+	"split.reason.only_at_unused_store":
+		"Only at {store}, which the Split does not use",
+	"split.card": "Card price",
+	"pin.pinned": "Pinned brand: {brand}",
+	"pin.any": "any brand",
+	"pin.pinNamed": "Pin a brand for {name}",
+	"pin.choose": "Brand",
+	"pin.anyOption": "Any brand",
+	"pin.none": "No brands seen for this Product type yet.",
 } as const;
 
 export type MessageKey = keyof typeof en;
@@ -682,6 +755,83 @@ const bg: Record<MessageKey, string> = {
 	"settings.languageLead":
 		"Страниците и видовете продукти са на този език. Редовете на бележките остават както в магазина.",
 	"settings.saved": "Запазено",
+	"nav.split": "Разпределение",
+	"nav.stores": "Моите магазини",
+	"stores.title": "Моите магазини",
+	"stores.lead":
+		"Магазините, в които сте готови да пазарувате във всяка държава. Разпределението ви праща само в тях.",
+	"stores.none": "Още няма магазини. Добавете по-долу.",
+	"stores.count": "{n} от 20",
+	"stores.removeNamed": "Махни {name}",
+	"stores.pick": "Добави магазин",
+	"stores.pickLeadGB":
+		"Изберете магазин, добавен от друг купувач, или добавете свой.",
+	"stores.pickLeadBG":
+		"Изберете населеното място, после веригата, после магазина.",
+	"stores.settlement": "Населено място",
+	"stores.chooseSettlement": "Изберете населено място",
+	"stores.chain": "Верига",
+	"stores.anyChain": "Всички вериги",
+	"stores.search": "Търсене по име или адрес",
+	"stores.add": "Добави",
+	"stores.inMine": "Добавен",
+	"stores.noMatch": "Няма такива магазини.",
+	"stores.new": "Няма го? Добавете магазин",
+	"stores.newLead":
+		"Цените в Обединеното кралство са еднакви във всички магазини на веригата, затова магазинът иска само верига, име и адрес.",
+	"stores.name": "Име на магазина",
+	"stores.address": "Адрес",
+	"stores.addNew": "Добави магазина",
+	"stores.cards": "Карти за лоялност",
+	"stores.cardsLead": "Цените с карта се броят само за картите, които имате.",
+	"stores.cardsNone": "Тук няма верига с карта за лоялност.",
+	"stores.settings": "Настройки на разпределението",
+	"stores.maxStores": "Най-много магазини в едно разпределение",
+	"stores.maxStoresLead": "N. Една настройка за всички държави.",
+	"stores.minSaving": "Минимална спестена сума",
+	"stores.minSavingLead":
+		"Добавя още един магазин само ако спестява поне толкова.",
+	"stores.save": "Запази",
+	"stores.openSplit": "Виж разпределението",
+	"split.title": "Разпределение",
+	"split.lead":
+		"Списъкът ви за купуване, разпределен между Моите магазини за най-ниска обща сума.",
+	"split.trip": "Пазаруване {date}",
+	"split.limits": "До {n} магазина. Минимална спестена сума {amount}.",
+	"split.change": "Промени",
+	"split.noStores":
+		"Първо изберете Моите магазини. Разпределението ползва само тях.",
+	"split.noStoresLink": "Изберете Моите магазини",
+	"split.nothing":
+		"Нищо не е за купуване до датата, затова няма какво да се разпредели.",
+	"split.items": "{n} артикула",
+	"split.storeTotal": "Общо",
+	"split.total": "Обща сума",
+	"split.cheapestSingle": "Най-евтиният един магазин",
+	"split.onItems": "за {k} от {n} артикула",
+	"split.saving": "Спестено",
+	"split.savingLead": "спрямо само {store}",
+	"split.oneStore":
+		"В тази държава имате само един магазин, затова няма спестена сума за показване.",
+	"split.skipped":
+		"{store} би спестил още {amount}. Това е под минималната ви спестена сума {min}, затова не е включен.",
+	"split.unpriced": "Без цена",
+	"split.unpricedLead": "Не влизат в никоя обща сума.",
+	"split.reason.no_fresh_price": "Няма актуална цена в Моите магазини",
+	"split.reason.pinned_brand_not_sold":
+		"Моите магазини не продават избраната марка",
+	"split.reason.no_size": "Няма опаковка в размерния диапазон",
+	"split.reason.only_at_skipped_store":
+		"Само в {store}, който минималната спестена сума изключи",
+	"split.reason.only_at_unused_store":
+		"Само в {store}, който разпределението не ползва",
+	"split.card": "Цена с карта",
+	"pin.pinned": "Избрана марка: {brand}",
+	"pin.any": "всяка марка",
+	"pin.pinNamed": "Изберете марка за {name}",
+	"pin.choose": "Марка",
+	"pin.anyOption": "Всяка марка",
+	"pin.none": "Още няма видени марки за този вид продукт.",
 };
 
 const messages: Record<Language, Record<MessageKey, string>> = { en, bg };

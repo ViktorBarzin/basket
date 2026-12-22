@@ -1,0 +1,41 @@
+{
+	"title": "with one of My stores in the Country, the Split is that Store and no Saving is shown",
+	"ids": ["split.shows-saving"],
+	"working": "One Store: x 120 + y 80 = 200. With one Store there is nothing to compare, so cheapestSingle and savingMinor are null.",
+	"settings": {
+		"country": "GB",
+		"tripDate": "2026-12-22",
+		"maxStores": 2,
+		"minSavingMinor": 500
+	},
+	"stores": [
+		{
+			"id": "A",
+			"name": "Tesco Express Shoreditch"
+		}
+	],
+	"items": ["x", "y"],
+	"costs": {
+		"x": {
+			"A": 120
+		},
+		"y": {
+			"A": 80
+		}
+	},
+	"noOffers": {},
+	"expected": {
+		"stores": [
+			{
+				"id": "A",
+				"totalMinor": 200,
+				"items": ["x", "y"]
+			}
+		],
+		"totalMinor": 200,
+		"cheapestSingle": null,
+		"savingMinor": null,
+		"skipped": null,
+		"unpriced": []
+	}
+}

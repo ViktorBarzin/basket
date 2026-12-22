@@ -18,6 +18,8 @@ import { Route as HealthzRouteImport } from './routes/healthz'
 import { Route as PendingRouteImport } from './routes/pending'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SourcesRouteImport } from './routes/sources'
+import { Route as SplitRouteImport } from './routes/split'
+import { Route as StoresRouteImport } from './routes/stores'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
 import { Route as ApiEventsRouteImport } from './routes/api/events'
@@ -91,6 +93,16 @@ const SettingsRoute = SettingsRouteImport.update({
 const SourcesRoute = SourcesRouteImport.update({
   id: '/sources',
   path: '/sources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SplitRoute = SplitRouteImport.update({
+  id: '/split',
+  path: '/split',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoresRoute = StoresRouteImport.update({
+  id: '/stores',
+  path: '/stores',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -252,6 +264,8 @@ export interface FileRoutesByFullPath {
   '/pending': typeof PendingRoute
   '/settings': typeof SettingsRoute
   '/sources': typeof SourcesRoute
+  '/split': typeof SplitRoute
+  '/stores': typeof StoresRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/api/events': typeof ApiEventsRoute
   '/api/mcp': typeof ApiMcpRoute
@@ -292,6 +306,8 @@ export interface FileRoutesByTo {
   '/pending': typeof PendingRoute
   '/settings': typeof SettingsRoute
   '/sources': typeof SourcesRoute
+  '/split': typeof SplitRoute
+  '/stores': typeof StoresRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/api/events': typeof ApiEventsRoute
   '/api/mcp': typeof ApiMcpRoute
@@ -333,6 +349,8 @@ export interface FileRoutesById {
   '/pending': typeof PendingRoute
   '/settings': typeof SettingsRoute
   '/sources': typeof SourcesRoute
+  '/split': typeof SplitRoute
+  '/stores': typeof StoresRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/api/events': typeof ApiEventsRoute
   '/api/mcp': typeof ApiMcpRoute
@@ -375,6 +393,8 @@ export interface FileRouteTypes {
     | '/pending'
     | '/settings'
     | '/sources'
+    | '/split'
+    | '/stores'
     | '/admin/requests'
     | '/api/events'
     | '/api/mcp'
@@ -415,6 +435,8 @@ export interface FileRouteTypes {
     | '/pending'
     | '/settings'
     | '/sources'
+    | '/split'
+    | '/stores'
     | '/admin/requests'
     | '/api/events'
     | '/api/mcp'
@@ -455,6 +477,8 @@ export interface FileRouteTypes {
     | '/pending'
     | '/settings'
     | '/sources'
+    | '/split'
+    | '/stores'
     | '/admin/requests'
     | '/api/events'
     | '/api/mcp'
@@ -496,6 +520,8 @@ export interface RootRouteChildren {
   PendingRoute: typeof PendingRoute
   SettingsRoute: typeof SettingsRoute
   SourcesRoute: typeof SourcesRoute
+  SplitRoute: typeof SplitRoute
+  StoresRoute: typeof StoresRoute
   AdminRequestsRoute: typeof AdminRequestsRoute
   ApiEventsRoute: typeof ApiEventsRoute
   ApiMcpRoute: typeof ApiMcpRoute
@@ -590,6 +616,20 @@ declare module '@tanstack/react-router' {
       path: '/sources'
       fullPath: '/sources'
       preLoaderRoute: typeof SourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/split': {
+      id: '/split'
+      path: '/split'
+      fullPath: '/split'
+      preLoaderRoute: typeof SplitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stores': {
+      id: '/stores'
+      path: '/stores'
+      fullPath: '/stores'
+      preLoaderRoute: typeof StoresRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -808,6 +848,8 @@ const rootRouteChildren: RootRouteChildren = {
   PendingRoute: PendingRoute,
   SettingsRoute: SettingsRoute,
   SourcesRoute: SourcesRoute,
+  SplitRoute: SplitRoute,
+  StoresRoute: StoresRoute,
   AdminRequestsRoute: AdminRequestsRoute,
   ApiEventsRoute: ApiEventsRoute,
   ApiMcpRoute: ApiMcpRoute,

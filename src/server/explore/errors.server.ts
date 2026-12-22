@@ -13,8 +13,7 @@ export type ViewErrorCode =
 	| "view_too_large"
 	| "agent_not_linked"
 	| "link_code_invalid"
-	| "not_found"
-	| "not_available_yet";
+	| "not_found";
 
 export interface IssueDetail {
 	path: string;

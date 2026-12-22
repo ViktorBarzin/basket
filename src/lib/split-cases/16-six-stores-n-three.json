@@ -1,0 +1,117 @@
+{
+	"title": "six Stores, N 3: the search finds the best three",
+	"ids": ["split.lowest-total"],
+	"working": "Every price is 500 except: Tesco i1 200; Aldi i2 150; Sainsbury's i3 100, i4 300; Lidl i4 200, i5 250; Waitrose i5 100; Co-op i6 50, i1 300. Singles: 2700, 2650, 2400, 2450, 2600, 2350, so Co-op. Best pair by discount from 500: Sainsbury's+Co-op 200+400+200+450 = 1250 (Lidl+Co-op 1200, Waitrose+Co-op 1050), total 1750, saving 600 >= 200. Best three: Sainsbury's+Waitrose+Co-op 200+400+200+400+450 = 1650 (Aldi+Sainsbury's+Co-op and Sainsbury's+Lidl+Co-op 1600), total 1350, saving 400 >= 200. Items: i1 Co-op 300, i3 and i4 Sainsbury's, i5 Waitrose, i6 Co-op. i2 is 500 at all three; Sainsbury's and Co-op have 2 items each, Waitrose 1, so Sainsbury's, first in My stores. Sainsbury's 500+100+300 = 900, Waitrose 100, Co-op 350. Saving 2350 - 1350 = 1000.",
+	"settings": {
+		"country": "GB",
+		"tripDate": "2026-12-22",
+		"maxStores": 3,
+		"minSavingMinor": 200
+	},
+	"stores": [
+		{
+			"id": "A",
+			"name": "Tesco Express Shoreditch"
+		},
+		{
+			"id": "B",
+			"name": "Aldi Hackney"
+		},
+		{
+			"id": "C",
+			"name": "Sainsbury's Dalston"
+		},
+		{
+			"id": "D",
+			"name": "Lidl Bethnal Green"
+		},
+		{
+			"id": "E",
+			"name": "Waitrose Islington"
+		},
+		{
+			"id": "F",
+			"name": "Co-op Hoxton"
+		}
+	],
+	"items": ["i1", "i2", "i3", "i4", "i5", "i6"],
+	"costs": {
+		"i1": {
+			"A": 200,
+			"B": 500,
+			"C": 500,
+			"D": 500,
+			"E": 500,
+			"F": 300
+		},
+		"i2": {
+			"A": 500,
+			"B": 150,
+			"C": 500,
+			"D": 500,
+			"E": 500,
+			"F": 500
+		},
+		"i3": {
+			"A": 500,
+			"B": 500,
+			"C": 100,
+			"D": 500,
+			"E": 500,
+			"F": 500
+		},
+		"i4": {
+			"A": 500,
+			"B": 500,
+			"C": 300,
+			"D": 200,
+			"E": 500,
+			"F": 500
+		},
+		"i5": {
+			"A": 500,
+			"B": 500,
+			"C": 500,
+			"D": 250,
+			"E": 100,
+			"F": 500
+		},
+		"i6": {
+			"A": 500,
+			"B": 500,
+			"C": 500,
+			"D": 500,
+			"E": 500,
+			"F": 50
+		}
+	},
+	"noOffers": {},
+	"expected": {
+		"stores": [
+			{
+				"id": "C",
+				"totalMinor": 900,
+				"items": ["i2", "i3", "i4"]
+			},
+			{
+				"id": "E",
+				"totalMinor": 100,
+				"items": ["i5"]
+			},
+			{
+				"id": "F",
+				"totalMinor": 350,
+				"items": ["i1", "i6"]
+			}
+		],
+		"totalMinor": 1350,
+		"cheapestSingle": {
+			"id": "F",
+			"totalMinor": 2350,
+			"itemsCompared": 6
+		},
+		"savingMinor": 1000,
+		"skipped": null,
+		"unpriced": []
+	}
+}

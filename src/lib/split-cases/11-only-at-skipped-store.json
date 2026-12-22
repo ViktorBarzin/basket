@@ -1,0 +1,70 @@
+{
+	"title": "an item only the skipped Store prices names that Store",
+	"ids": ["split.unpriced-listed", "split.reports-skipped-saving"],
+	"working": "Tesco prices x and y (300 + 200 = 500), Aldi prices x and z (180 + 400 = 580). Both price 2 items, so the lower total: Tesco. The pair prices x, y and z; over x and y it costs 180 + 200 = 380, saving 120 < 500. Aldi is skipped with 120 and would price z, so z is unpriced as only_at_skipped_store at Aldi.",
+	"settings": {
+		"country": "GB",
+		"tripDate": "2026-12-22",
+		"maxStores": 2,
+		"minSavingMinor": 500
+	},
+	"stores": [
+		{
+			"id": "A",
+			"name": "Tesco Express Shoreditch"
+		},
+		{
+			"id": "B",
+			"name": "Aldi Hackney"
+		}
+	],
+	"items": ["x", "y", "z"],
+	"costs": {
+		"x": {
+			"A": 300,
+			"B": 180
+		},
+		"y": {
+			"A": 200
+		},
+		"z": {
+			"B": 400
+		}
+	},
+	"noOffers": {
+		"y": {
+			"B": "no_fresh_price"
+		},
+		"z": {
+			"A": "no_fresh_price"
+		}
+	},
+	"expected": {
+		"stores": [
+			{
+				"id": "A",
+				"totalMinor": 500,
+				"items": ["x", "y"]
+			}
+		],
+		"totalMinor": 500,
+		"cheapestSingle": {
+			"id": "A",
+			"totalMinor": 500,
+			"itemsCompared": 2
+		},
+		"savingMinor": 0,
+		"skipped": {
+			"id": "B",
+			"savingMinor": 120,
+			"onlyPrices": ["z"]
+		},
+		"unpriced": [
+			{
+				"type": "z",
+				"reason": "only_at_skipped_store",
+				"store": "B"
+			}
+		]
+	}
+}

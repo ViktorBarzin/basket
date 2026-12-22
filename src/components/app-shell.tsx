@@ -94,6 +94,8 @@ export function AppShell({
 				>
 					<NavLink to="/receipts">{t("nav.receipts")}</NavLink>
 					<NavLink to="/due">{t("nav.due")}</NavLink>
+					<NavLink to="/split">{t("nav.split")}</NavLink>
+					<NavLink to="/stores">{t("nav.stores")}</NavLink>
 					<NavLink to="/explore">{t("nav.explore")}</NavLink>
 					<NavLink to="/types">{t("nav.types")}</NavLink>
 					<NavLink to="/categories">{t("nav.categories")}</NavLink>
@@ -143,7 +145,15 @@ function NavLink({
 	to,
 	children,
 }: {
-	to: "/receipts" | "/due" | "/explore" | "/types" | "/categories" | "/sources";
+	to:
+		| "/receipts"
+		| "/due"
+		| "/split"
+		| "/stores"
+		| "/explore"
+		| "/types"
+		| "/categories"
+		| "/sources";
 	children: ReactNode;
 }) {
 	return (

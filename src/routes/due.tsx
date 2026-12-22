@@ -13,10 +13,15 @@ import { Button } from "#/components/ui/button";
 import { type CountryCode, money, shortDate, sizeText } from "#/lib/format";
 import { typeName, useLanguage } from "#/lib/i18n";
 import { memberAccess } from "#/lib/page-access";
-import { dueKeys, typeKeys } from "#/lib/query-keys";
+import { dueKeys, pinKeys, typeKeys } from "#/lib/query-keys";
 import { cn } from "#/lib/utils";
 import { editDue, getDueList, setTripDate } from "#/server/due.functions";
 import { searchTypes } from "#/server/prices.functions";
+import {
+	brandsForType,
+	listPinnedBrands,
+	setPinnedBrand,
+} from "#/server/split.functions";
 
 interface DueSearch {
 	country?: CountryCode;
@@ -250,6 +255,11 @@ function DueItems({
 										</span>
 									) : null}
 								</span>
+								<PinBrand
+									productTypeId={item.type.id}
+									name={name}
+									country={country}
+								/>
 								{!item.compared ? (
 									<span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
 										<span
@@ -417,5 +427,102 @@ function AddDue({
 				</Button>
 			</div>
 		</form>
+	);
+}
+
+/**
+ * The Pinned brand of one Due list item (split.pinned-brand): "any brand"
+ * by default; a tap opens the brands seen for the type in this Country.
+ */
+function PinBrand({
+	productTypeId,
+	name,
+	country,
+}: {
+	productTypeId: string;
+	name: string;
+	country: CountryCode;
+}) {
+	const { t } = useLanguage();
+	const queryClient = useQueryClient();
+	const [open, setOpen] = useState(false);
+	const pins = useQuery({
+		queryKey: pinKeys.all,
+		queryFn: () => listPinnedBrands(),
+	});
+	const brands = useQuery({
+		queryKey: pinKeys.brands(productTypeId, country),
+		queryFn: () => brandsForType({ data: { productTypeId, country } }),
+		enabled: open,
+	});
+	const save = useMutation({
+		mutationFn: (brand: string | null) =>
+			setPinnedBrand({ data: { productTypeId, brand } }),
+		onSuccess: () => {
+			setOpen(false);
+			void queryClient.invalidateQueries({ queryKey: dueKeys.all });
+		},
+	});
+	const pinned = pins.data?.find(
+		(p) => p.productTypeId === productTypeId,
+	)?.brand;
+	const options = brands.data ?? [];
+	return (
+		<span className="flex flex-wrap items-center gap-2 text-xs">
+			<button
+				type="button"
+				data-testid="pin-toggle"
+				aria-expanded={open}
+				aria-label={t("pin.pinNamed", { name })}
+				onClick={() => setOpen(!open)}
+				className={cn(
+					"inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-medium transition-colors",
+					pinned
+						? "border-foreground bg-foreground text-background"
+						: "border-dashed border-foreground/40 text-muted-foreground hover:text-foreground",
+				)}
+			>
+				<svg
+					aria-hidden="true"
+					viewBox="0 0 24 24"
+					className="size-3"
+					fill="none"
+					stroke="currentColor"
+					strokeWidth="2.4"
+					strokeLinecap="round"
+				>
+					<path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4z" />
+				</svg>
+				<span data-testid="pinned-brand">
+					{pinned ? t("pin.pinned", { brand: pinned }) : t("pin.any")}
+				</span>
+			</button>
+			{open ? (
+				brands.data && options.length === 0 && !pinned ? (
+					<span className="text-muted-foreground">{t("pin.none")}</span>
+				) : (
+					<label className="flex items-center gap-1.5">
+						<span className="sr-only">{t("pin.choose")}</span>
+						<select
+							data-testid="pin-brand"
+							value={pinned ?? ""}
+							disabled={save.isPending || !brands.data}
+							onChange={(e) => save.mutate(e.target.value || null)}
+							className="h-8 rounded-md border-2 border-foreground/20 bg-background px-2 text-sm text-foreground"
+						>
+							<option value="">{t("pin.anyOption")}</option>
+							{pinned && !options.includes(pinned) ? (
+								<option value={pinned}>{pinned}</option>
+							) : null}
+							{options.map((b) => (
+								<option key={b} value={b}>
+									{b}
+								</option>
+							))}
+						</select>
+					</label>
+				)
+			) : null}
+		</span>
 	);
 }

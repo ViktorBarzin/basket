@@ -35,8 +35,9 @@ import { Catalog } from "../explore/catalog.server";
 import { TypeDetail } from "../explore/history.server";
 import { runView } from "../explore/run-view.server";
 import { SearchAnswer } from "../explore/search.server";
+import { addMyStore } from "../split/my-stores.server";
 import { MCP_TOOLS } from "./mcp.server";
-import { AgentLinked, DueListAnswer, Me } from "./registry.server";
+import { AgentLinked, DueListAnswer, Me, SplitAnswer } from "./registry.server";
 import { createLinkCode, type Shopper } from "./shopper.server";
 
 const APP_DIR = resolve(import.meta.dir, "../../..");
@@ -277,7 +278,7 @@ describe.skipIf(!ready)("agent HTTP routes", () => {
 		expect(me.ownData).toBe(true);
 	});
 
-	test("agent.tools: a linked token reads its Shopper's Due list; the Split answers 501 not_available_yet", async () => {
+	test("agent.tools: a linked token reads its Shopper's Due list and Split", async () => {
 		const due = await api("/api/v1/due?country=GB", { token: agentToken });
 		expect(due.status).toBe(200);
 		const empty = DueListAnswer.parse(await due.json());
@@ -286,12 +287,13 @@ describe.skipIf(!ready)("agent HTTP routes", () => {
 		// Read-only: an agent's read makes no Trip.
 		expect(empty.trip).toBeNull();
 		const milk = await typeId(database.db, "semi-skimmed-milk-2-pints");
+		const tescoStore = await makeStore(database.db, {
+			chainId: await chainId(database.db, "GB", "tesco"),
+			name: "Tesco Express Agent Test",
+		});
 		await buy(database.db, {
 			ownerSub: memberSub,
-			storeId: await makeStore(database.db, {
-				chainId: await chainId(database.db, "GB", "tesco"),
-				name: "Tesco Express Agent Test",
-			}),
+			storeId: tescoStore,
 			countryCode: "GB",
 			typeId: milk,
 			today: fixture.gbToday,
@@ -301,11 +303,27 @@ describe.skipIf(!ready)("agent HTTP routes", () => {
 			await (await api("/api/v1/due", { token: agentToken })).json(),
 		);
 		expect(list.items.map((i) => i.type.id)).toEqual([milk]);
-		const split = await api("/api/v1/split?country=GB", { token: agentToken });
-		expect(split.status).toBe(501);
-		expect(
-			((await split.json()) as { error: { code: string } }).error.code,
-		).toBe("not_available_yet");
+		// No My stores yet: the milk is listed apart, and nothing is totalled.
+		const before = await api("/api/v1/split?country=GB", { token: agentToken });
+		expect(before.status).toBe(200);
+		const empty2 = SplitAnswer.parse(await before.json());
+		expect(empty2.split.stores).toEqual([]);
+		expect(empty2.split.unpriced.map((u) => u.productTypeId)).toEqual([milk]);
+		await addMyStore(database.db, memberSub, tescoStore, {
+			send: async () => null,
+		});
+		const split = SplitAnswer.parse(
+			await (
+				await api("/api/v1/split?country=GB", { token: agentToken })
+			).json(),
+		);
+		expect(split.trip).toBeNull();
+		expect(split.myStores.map((s) => s.id)).toEqual([tescoStore]);
+		expect(split.split.stores.map((s) => s.storeId)).toEqual([tescoStore]);
+		expect(split.split.stores[0]?.items.map((i) => i.productTypeId)).toEqual([
+			milk,
+		]);
+		expect(split.split.totalMinor).toBeGreaterThan(0);
 	});
 
 	test("agent.self-describing: a wrong View answers 400 invalid_view with the field that is wrong", async () => {
@@ -432,7 +450,8 @@ describe.skipIf(!ready)("MCP tools", () => {
 			name: "get_split",
 			arguments: { country: "GB" },
 		});
-		expect(JSON.stringify(split.content)).toContain("not_available_yet");
+		expect(split.isError).toBeFalsy();
+		expect(SplitAnswer.parse(split.structuredContent).country).toBe("GB");
 		await linked.close();
 	});
 

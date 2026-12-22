@@ -17,10 +17,13 @@ test("shopper.language: switching to bg shows the pages in Bulgarian and Product
 		receiptId: string;
 	};
 	await page.goto("/settings");
-	await page.getByTestId("language-setting").getByLabel("Български").check();
-	await expect(
-		page.getByRole("link", { name: "Касови бележки" }),
-	).toBeVisible();
+	// A click before hydration changes nothing, so retry until the page answers.
+	await expect(async () => {
+		await page.getByTestId("language-setting").getByLabel("Български").click();
+		await expect(
+			page.getByRole("link", { name: "Касови бележки" }),
+		).toBeVisible({ timeout: 1_000 });
+	}).toPass();
 	await expect(page.getByRole("heading", { name: "Настройки" })).toBeVisible();
 
 	await page.goto("/due?country=GB");

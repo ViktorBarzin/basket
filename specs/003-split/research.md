@@ -23,6 +23,8 @@ A Promo price with `may_include_card` (Bulgarian gov file) counts as a Promo pri
 4. Assign each item in `C(current)` to its cheapest Store in `current`; on a tie, to the Store that already has the most items, then the Store first in My stores (split.fewer-stores-on-tie). A Store left with no items is dropped, so the Split uses fewer Stores.
 5. Items outside `C(current)` are listed apart with their reason and left out of every total (split.unpriced-listed). An item that only a skipped Store prices names that Store in its reason.
 
+Found in the build: a step is taken only when it gains something, a saving above 0 or a newly priced item; a set that only ties gives no step and no skipped report, so a Store that would only take tied items stays out (case 12). When the best larger set does not hold every Store of `current`, the skipped Store is the added Store that takes the most items. Within one size, equal sets keep the first in My stores order. A random search over 400,000 small lists found no case where a chosen Store ends with no items, so the drop in step 4 is a safeguard.
+
 My stores is capped at 20 per Country and N at 5, so the search is at most C(20,5) = 15,504 sets of 40 items, well inside 2 s in Bun (outcome.split-instant).
 
 **Rationale**: The search is exact for each size (split.lowest-total), and the gate applies to every added Store, including one that would only price an extra item: the spec says a Store is added "only when doing so lowers the total by at least the Minimum saving", and adding a Store for one item is the extra trip the setting exists to avoid. The hand-worked test lists (outcome.split-is-optimal) follow these steps.

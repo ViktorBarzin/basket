@@ -512,11 +512,22 @@ export const tripStatus = pgEnum("trip_status", ["open", "done"]);
 export const dueAction = pgEnum("due_action", ["add", "remove"]);
 
 /** One row per Shopper (shopper.language); 003 adds Split settings. */
-export const shopperSettings = pgTable("shopper_settings", {
-	sub: text("sub").primaryKey(),
-	language: language("language").notNull().default("en"),
-	createdAt: createdAt(),
-});
+export const shopperSettings = pgTable(
+	"shopper_settings",
+	{
+		sub: text("sub").primaryKey(),
+		language: language("language").notNull().default("en"),
+		createdAt: createdAt(),
+		/** N, the most Stores a Split may use (split.max-stores-setting). */
+		maxStores: integer("max_stores").notNull().default(2),
+	},
+	(t) => [
+		check(
+			"shopper_settings_max_stores_check",
+			sql`${t.maxStores} between 1 and 5`,
+		),
+	],
+);
 
 export const receipt = pgTable(
 	"receipt",
@@ -675,6 +686,78 @@ export const dueEdit = pgTable(
 		),
 	],
 );
+
+/* The Split (specs/003-split/data-model.md). Per Shopper through `owner_sub`. */
+
+/** The Minimum saving per Country (split.min-saving-setting); no row: 500. */
+export const shopperCountrySetting = pgTable(
+	"shopper_country_setting",
+	{
+		ownerSub: text("owner_sub").notNull(),
+		countryCode: text("country_code")
+			.notNull()
+			.references(() => country.code),
+		minSavingMinor: integer("min_saving_minor").notNull().default(500),
+	},
+	(t) => [
+		primaryKey({ columns: [t.ownerSub, t.countryCode] }),
+		check(
+			"shopper_country_setting_min_saving_check",
+			sql`${t.minSavingMinor} >= 0`,
+		),
+	],
+);
+
+/** My stores (stores.pick-per-country); at most 20 per Country, kept in code. */
+export const myStore = pgTable(
+	"my_store",
+	{
+		ownerSub: text("owner_sub").notNull(),
+		storeId: uuid("store_id")
+			.notNull()
+			.references(() => store.id),
+		addedAt: timestamp("added_at", { withTimezone: true, mode: "date" })
+			.defaultNow()
+			.notNull(),
+	},
+	(t) => [primaryKey({ columns: [t.ownerSub, t.storeId] })],
+);
+
+/** A Chain whose Loyalty card the Shopper holds (stores.loyalty-cards). */
+export const loyaltyCard = pgTable(
+	"loyalty_card",
+	{
+		ownerSub: text("owner_sub").notNull(),
+		chainId: uuid("chain_id")
+			.notNull()
+			.references(() => chain.id),
+	},
+	(t) => [primaryKey({ columns: [t.ownerSub, t.chainId] })],
+);
+
+/** A Pinned brand (split.pinned-brand): kept as typed, compared folded. */
+export const pinnedBrand = pgTable(
+	"pinned_brand",
+	{
+		ownerSub: text("owner_sub").notNull(),
+		productTypeId: uuid("product_type_id")
+			.notNull()
+			.references(() => productType.id),
+		brand: text("brand").notNull(),
+	},
+	(t) => [primaryKey({ columns: [t.ownerSub, t.productTypeId] })],
+);
+
+/** The last Split opened for a Trip, kept to compare with its Receipts later. */
+export const splitSnapshot = pgTable("split_snapshot", {
+	tripId: uuid("trip_id")
+		.primaryKey()
+		.references(() => trip.id, { onDelete: "cascade" }),
+	computedAt: timestamp("computed_at", { withTimezone: true, mode: "date" })
+		.defaultNow()
+		.notNull(),
+	result: jsonb("result").$type<unknown>().notNull(),
+});
 
 /**
  * One row per `item` line of a confirmed Receipt (data-model.md "purchase

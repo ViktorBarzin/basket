@@ -75,7 +75,6 @@ const ERRORS: Record<string, string> = {
 	"409":
 		"agent_not_linked: a per-Shopper route with an unlinked token; steps say how to link.",
 	"422": "view_too_large (narrow the View) or validation_error.",
-	"501": "not_available_yet: the area behind this route has not landed.",
 };
 
 const ErrorEnvelope = {

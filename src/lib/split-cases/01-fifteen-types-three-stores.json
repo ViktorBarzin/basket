@@ -1,0 +1,143 @@
+{
+	"title": "15 types, 3 London Stores, N 2: Aldi takes t01 to t08 and Tesco t09 to t15",
+	"ids": ["split.at-most-n", "split.lowest-total", "split.shows-saving"],
+	"working": "Totals: Tesco 3405, Aldi 868 + 2965 = 3833, Sainsbury's 3500, so Tesco is the cheapest single Store. Pairs over all 15 items: Tesco+Aldi = 868 (Aldi t01-t08) + 2005 (Tesco t09-t15) = 2873, saving 532; Aldi+Sainsbury's = 868 + 2055 = 2923, saving 482; Tesco+Sainsbury's = 1395 + 2005 = 3400, saving 5. Best pair Tesco+Aldi saves 532 >= 500, so it is taken. N is 2, so the search stops. Saving 3405 - 2873 = 532.",
+	"settings": {
+		"country": "GB",
+		"tripDate": "2026-12-22",
+		"maxStores": 2,
+		"minSavingMinor": 500
+	},
+	"stores": [
+		{
+			"id": "A",
+			"name": "Tesco Express Shoreditch"
+		},
+		{
+			"id": "B",
+			"name": "Aldi Hackney"
+		},
+		{
+			"id": "C",
+			"name": "Sainsbury's Dalston"
+		}
+	],
+	"items": [
+		"t01",
+		"t02",
+		"t03",
+		"t04",
+		"t05",
+		"t06",
+		"t07",
+		"t08",
+		"t09",
+		"t10",
+		"t11",
+		"t12",
+		"t13",
+		"t14",
+		"t15"
+	],
+	"costs": {
+		"t01": {
+			"A": 145,
+			"B": 79,
+			"C": 150
+		},
+		"t02": {
+			"A": 120,
+			"B": 65,
+			"C": 125
+		},
+		"t03": {
+			"A": 200,
+			"B": 129,
+			"C": 210
+		},
+		"t04": {
+			"A": 95,
+			"B": 49,
+			"C": 100
+		},
+		"t05": {
+			"A": 300,
+			"B": 199,
+			"C": 310
+		},
+		"t06": {
+			"A": 180,
+			"B": 119,
+			"C": 175
+		},
+		"t07": {
+			"A": 250,
+			"B": 159,
+			"C": 260
+		},
+		"t08": {
+			"A": 110,
+			"B": 69,
+			"C": 115
+		},
+		"t09": {
+			"A": 350,
+			"B": 520,
+			"C": 360
+		},
+		"t10": {
+			"A": 275,
+			"B": 430,
+			"C": 280
+		},
+		"t11": {
+			"A": 160,
+			"B": 290,
+			"C": 170
+		},
+		"t12": {
+			"A": 500,
+			"B": 675,
+			"C": 510
+		},
+		"t13": {
+			"A": 230,
+			"B": 330,
+			"C": 235
+		},
+		"t14": {
+			"A": 90,
+			"B": 160,
+			"C": 95
+		},
+		"t15": {
+			"A": 400,
+			"B": 560,
+			"C": 405
+		}
+	},
+	"noOffers": {},
+	"expected": {
+		"stores": [
+			{
+				"id": "A",
+				"totalMinor": 2005,
+				"items": ["t09", "t10", "t11", "t12", "t13", "t14", "t15"]
+			},
+			{
+				"id": "B",
+				"totalMinor": 868,
+				"items": ["t01", "t02", "t03", "t04", "t05", "t06", "t07", "t08"]
+			}
+		],
+		"totalMinor": 2873,
+		"cheapestSingle": {
+			"id": "A",
+			"totalMinor": 3405,
+			"itemsCompared": 15
+		},
+		"savingMinor": 532,
+		"skipped": null,
+		"unpriced": []
+	}
+}

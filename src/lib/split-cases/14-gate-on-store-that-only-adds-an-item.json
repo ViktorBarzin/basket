@@ -1,0 +1,70 @@
+{
+	"title": "a Store that prices one extra item but saves under the Minimum saving stays out",
+	"ids": ["split.min-saving-gate"],
+	"working": "Tesco prices x and y (100 + 200 = 300), Aldi prices x and z (50 + 300 = 350): same count, Tesco is lower. The pair adds z and saves 100 - 50 = 50 on x and y; 50 < 500, so Aldi stays out and z is unpriced as only_at_skipped_store.",
+	"settings": {
+		"country": "GB",
+		"tripDate": "2026-12-22",
+		"maxStores": 2,
+		"minSavingMinor": 500
+	},
+	"stores": [
+		{
+			"id": "A",
+			"name": "Tesco Express Shoreditch"
+		},
+		{
+			"id": "B",
+			"name": "Aldi Hackney"
+		}
+	],
+	"items": ["x", "y", "z"],
+	"costs": {
+		"x": {
+			"A": 100,
+			"B": 50
+		},
+		"y": {
+			"A": 200
+		},
+		"z": {
+			"B": 300
+		}
+	},
+	"noOffers": {
+		"y": {
+			"B": "no_fresh_price"
+		},
+		"z": {
+			"A": "no_fresh_price"
+		}
+	},
+	"expected": {
+		"stores": [
+			{
+				"id": "A",
+				"totalMinor": 300,
+				"items": ["x", "y"]
+			}
+		],
+		"totalMinor": 300,
+		"cheapestSingle": {
+			"id": "A",
+			"totalMinor": 300,
+			"itemsCompared": 2
+		},
+		"savingMinor": 0,
+		"skipped": {
+			"id": "B",
+			"savingMinor": 50,
+			"onlyPrices": ["z"]
+		},
+		"unpriced": [
+			{
+				"type": "z",
+				"reason": "only_at_skipped_store",
+				"store": "B"
+			}
+		]
+	}
+}

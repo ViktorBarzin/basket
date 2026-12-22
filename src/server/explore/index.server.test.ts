@@ -198,13 +198,6 @@ describe.skipIf(!testAdminUrl)("the Price index", () => {
 	});
 
 	test("index.cards-toggle: with a Clubcard on file, Tesco's rows use Card prices and set usesCardPrices (question 2)", async () => {
-		// 003 owns loyalty_card; the test makes its table when 003 has not landed yet.
-		await database.db.execute(sql`
-			create table if not exists loyalty_card (
-				owner_sub text not null,
-				chain_id uuid not null references chain(id),
-				primary key (owner_sub, chain_id)
-			)`);
 		await database.db.execute(sql`
 			insert into loyalty_card (owner_sub, chain_id)
 			values (${shopper.sub}, ${fixture.chainIds["gb-tesco"] ?? ""}::uuid)`);

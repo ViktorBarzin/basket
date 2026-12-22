@@ -1,0 +1,65 @@
+{
+	"title": "an item with no fresh price is listed apart and left out of every total",
+	"ids": ["split.unpriced-listed"],
+	"working": "z has no offer at either Store. Over x and y: Tesco 300, Aldi 330, so Tesco. The pair: 100 + 180 = 280, saving 20 < 500, so Aldi is skipped with 20. z is unpriced with no_fresh_price and is in no total.",
+	"settings": {
+		"country": "GB",
+		"tripDate": "2026-12-22",
+		"maxStores": 2,
+		"minSavingMinor": 500
+	},
+	"stores": [
+		{
+			"id": "A",
+			"name": "Tesco Express Shoreditch"
+		},
+		{
+			"id": "B",
+			"name": "Aldi Hackney"
+		}
+	],
+	"items": ["x", "y", "z"],
+	"costs": {
+		"x": {
+			"A": 100,
+			"B": 150
+		},
+		"y": {
+			"A": 200,
+			"B": 180
+		}
+	},
+	"noOffers": {
+		"z": {
+			"A": "no_fresh_price",
+			"B": "no_fresh_price"
+		}
+	},
+	"expected": {
+		"stores": [
+			{
+				"id": "A",
+				"totalMinor": 300,
+				"items": ["x", "y"]
+			}
+		],
+		"totalMinor": 300,
+		"cheapestSingle": {
+			"id": "A",
+			"totalMinor": 300,
+			"itemsCompared": 2
+		},
+		"savingMinor": 0,
+		"skipped": {
+			"id": "B",
+			"savingMinor": 20,
+			"onlyPrices": []
+		},
+		"unpriced": [
+			{
+				"type": "z",
+				"reason": "no_fresh_price"
+			}
+		]
+	}
+}

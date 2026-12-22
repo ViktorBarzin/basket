@@ -1,0 +1,56 @@
+{
+	"title": "a Sofia list: a second Store that saves exactly 5.00 EUR is added",
+	"ids": ["split.min-saving-gate"],
+	"working": "Kaufland 900 + 300 = 1200, Lidl 300 + 800 = 1100: Lidl. The pair: x at Lidl 300, y at Kaufland 300, total 600, saving 500 euro cents, which reaches the Minimum saving of 500, so Kaufland is added.",
+	"settings": {
+		"country": "BG",
+		"tripDate": "2026-12-22",
+		"maxStores": 2,
+		"minSavingMinor": 500
+	},
+	"stores": [
+		{
+			"id": "K",
+			"name": "Kaufland Mladost"
+		},
+		{
+			"id": "L",
+			"name": "Lidl Mladost"
+		}
+	],
+	"items": ["x", "y"],
+	"costs": {
+		"x": {
+			"K": 900,
+			"L": 300
+		},
+		"y": {
+			"K": 300,
+			"L": 800
+		}
+	},
+	"noOffers": {},
+	"expected": {
+		"stores": [
+			{
+				"id": "K",
+				"totalMinor": 300,
+				"items": ["y"]
+			},
+			{
+				"id": "L",
+				"totalMinor": 300,
+				"items": ["x"]
+			}
+		],
+		"totalMinor": 600,
+		"cheapestSingle": {
+			"id": "L",
+			"totalMinor": 1100,
+			"itemsCompared": 2
+		},
+		"savingMinor": 500,
+		"skipped": null,
+		"unpriced": []
+	}
+}

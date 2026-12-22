@@ -111,8 +111,96 @@ export const SourcesAnswer = z.object({
 	),
 });
 
-/** The Split (003) answer; its area defines the fields. */
-export const PerShopperAnswer = z.looseObject({});
+const SplitItemAnswer = z.object({
+	productTypeId: z.string(),
+	productId: z.string(),
+	productName: z.string(),
+	sizeLabel: z.string().describe("The pack bought, such as 2,272 ml."),
+	quantity: z.number().describe("Packs on the Due list."),
+	kind: z.enum(["shelf", "promo", "card"]),
+	costMinor: z.number().describe("Pack price times quantity, minor units."),
+	online: z.boolean().describe("An Online price."),
+	mayIncludeCard: z
+		.boolean()
+		.describe("A gov-file Promo price, which may need a card."),
+});
+
+/** The Split (003 data-model.md "Split", with the names a reader needs). */
+export const SplitAnswer = z.object({
+	trip: z
+		.object({ id: z.string(), date: z.string() })
+		.nullable()
+		.describe("The open Trip; null when the Shopper has none yet."),
+	country: CountryCode,
+	currency: z.string(),
+	types: z
+		.array(
+			z.object({
+				id: z.string(),
+				slug: z.string(),
+				nameEn: z.string(),
+				nameBg: z.string(),
+			}),
+		)
+		.describe("The Due list's Product types, for names."),
+	myStores: z
+		.array(z.object({ id: z.string(), name: z.string(), chain: z.string() }))
+		.describe("My stores in the Country, in the order they were added."),
+	split: z.object({
+		country: CountryCode,
+		tripDate: z.string(),
+		maxStores: z.number().describe("N, the most Stores the Split may use."),
+		minSavingMinor: z
+			.number()
+			.describe("The Minimum saving that justifies one more Store."),
+		stores: z.array(
+			z.object({
+				storeId: z.string(),
+				name: z.string(),
+				totalMinor: z.number(),
+				items: z.array(SplitItemAnswer),
+			}),
+		),
+		totalMinor: z.number().describe("The Split total, minor units."),
+		cheapestSingle: z
+			.object({
+				storeId: z.string(),
+				totalMinor: z.number(),
+				itemsCompared: z.number(),
+			})
+			.nullable()
+			.describe(
+				"The cheapest single Store over the items it prices; null with one Store.",
+			),
+		savingMinor: z
+			.number()
+			.nullable()
+			.describe("Cheapest single Store minus the Split, over the same items."),
+		skipped: z
+			.object({
+				storeId: z.string(),
+				savingMinor: z.number(),
+				onlyPrices: z.array(z.string()),
+			})
+			.nullable()
+			.describe(
+				"The Store the Minimum saving kept out, and what it would save.",
+			),
+		unpriced: z.array(
+			z.object({
+				productTypeId: z.string(),
+				reason: z.enum([
+					"no_fresh_price",
+					"pinned_brand_not_sold",
+					"no_size",
+					"only_at_skipped_store",
+					"only_at_unused_store",
+				]),
+				storeId: z.string().optional(),
+			}),
+		),
+	}),
+});
 
 /** The Due list (002 contracts/ui.md `getDueList`). */
 export const DueListAnswer = z.object({
@@ -288,10 +376,10 @@ export const registry: readonly RouteEntry[] = [
 		path: "/api/v1/split",
 		operationId: "get_split",
 		summary:
-			"The linked Shopper's Split for the open Trip of a Country, without saving it. Needs a linked token. Not available until the split area lands.",
+			"The linked Shopper's Split of the Due list for a Country: each item at one of My stores, at most N Stores, the totals, the cheapest single Store, the Saving, the Store the Minimum saving kept out and the items no Store prices. Computed on each call and not saved. Absent country: the Country of their latest Receipt. Needs a linked token.",
 		auth: "linked",
 		query: CountryQuery,
-		output: PerShopperAnswer,
+		output: SplitAnswer,
 		example: { query: { country: "GB" } },
 	},
 ];

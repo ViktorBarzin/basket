@@ -1,0 +1,69 @@
+{
+	"title": "the price kind, online and may-need-a-card flags and the quantity reach each Split item",
+	"ids": ["split.shows-sources"],
+	"working": "Tesco 150 + 200 = 350, Aldi 180 + 250 = 430: Tesco. The pair costs 350 too, saving 0 and no new item, so one Store. x is a Card price for 2 packs; y is an Online Promo price that may need a card.",
+	"settings": {
+		"country": "GB",
+		"tripDate": "2026-12-22",
+		"maxStores": 2,
+		"minSavingMinor": 500
+	},
+	"stores": [
+		{
+			"id": "A",
+			"name": "Tesco Express Shoreditch"
+		},
+		{
+			"id": "B",
+			"name": "Aldi Hackney"
+		}
+	],
+	"items": [
+		{
+			"type": "x",
+			"quantity": 2
+		},
+		"y"
+	],
+	"costs": {
+		"x": {
+			"A": {
+				"cost": 150,
+				"kind": "card",
+				"size": "4 x 250 g"
+			},
+			"B": 180
+		},
+		"y": {
+			"A": {
+				"cost": 200,
+				"kind": "promo",
+				"online": true,
+				"mayIncludeCard": true
+			},
+			"B": {
+				"cost": 250,
+				"online": true
+			}
+		}
+	},
+	"noOffers": {},
+	"expected": {
+		"stores": [
+			{
+				"id": "A",
+				"totalMinor": 350,
+				"items": ["x", "y"]
+			}
+		],
+		"totalMinor": 350,
+		"cheapestSingle": {
+			"id": "A",
+			"totalMinor": 350,
+			"itemsCompared": 2
+		},
+		"savingMinor": 0,
+		"skipped": null,
+		"unpriced": []
+	}
+}

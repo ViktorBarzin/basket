@@ -1,0 +1,55 @@
+{
+	"title": "N 1 gives the cheapest single Store",
+	"ids": ["split.at-most-n"],
+	"working": "Same prices as case 03. Tesco 1600 against Aldi 1610: Tesco. N is 1, so no pair is tried and nothing is skipped.",
+	"settings": {
+		"country": "GB",
+		"tripDate": "2026-12-22",
+		"maxStores": 1,
+		"minSavingMinor": 500
+	},
+	"stores": [
+		{
+			"id": "A",
+			"name": "Tesco Express Shoreditch"
+		},
+		{
+			"id": "B",
+			"name": "Aldi Hackney"
+		}
+	],
+	"items": ["x", "y", "z"],
+	"costs": {
+		"x": {
+			"A": 900,
+			"B": 200
+		},
+		"y": {
+			"A": 300,
+			"B": 700
+		},
+		"z": {
+			"A": 400,
+			"B": 710
+		}
+	},
+	"noOffers": {},
+	"expected": {
+		"stores": [
+			{
+				"id": "A",
+				"totalMinor": 1600,
+				"items": ["x", "y", "z"]
+			}
+		],
+		"totalMinor": 1600,
+		"cheapestSingle": {
+			"id": "A",
+			"totalMinor": 1600,
+			"itemsCompared": 3
+		},
+		"savingMinor": 0,
+		"skipped": null,
+		"unpriced": []
+	}
+}

@@ -17,6 +17,7 @@ import {
 	seedReceipt,
 	startReceipts,
 } from "./receipts-control";
+import { SplitSeedBody, seedSplitFor } from "./split-control";
 import { seed, writeType } from "./types-control";
 
 const APP_DIR = resolve(import.meta.dir, "..");
@@ -145,6 +146,10 @@ const control = Bun.serve({
 			await seedDue(database.client, DueSeed.parse(body));
 			return Response.json({ ok: true });
 		}
+		if (pathname === "/seed-split")
+			return Response.json(
+				await seedSplitFor(database.client, SplitSeedBody.parse(body)),
+			);
 		if (pathname === "/seed-receipt")
 			return Response.json(
 				await seedReceipt(database.client, String(body.sub)),

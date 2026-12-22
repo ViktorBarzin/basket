@@ -1,0 +1,65 @@
+{
+	"title": "the cheapest single Store prices 2 of the 3 items, so the Saving is over those 2",
+	"ids": ["split.shows-saving"],
+	"working": "Tesco prices x and y (300 + 200 = 500), Aldi prices x and z (100 + 400 = 500): same count and total, so Tesco, first in My stores. The pair prices all 3; over x and y it costs 100 + 200 = 300, saving 200 >= 100. Split: Tesco y 200, Aldi x and z 500, total 700. Cheapest single: Tesco 500 on 2 items; the Split pays 300 for those, so the Saving is 200.",
+	"settings": {
+		"country": "GB",
+		"tripDate": "2026-12-22",
+		"maxStores": 2,
+		"minSavingMinor": 100
+	},
+	"stores": [
+		{
+			"id": "A",
+			"name": "Tesco Express Shoreditch"
+		},
+		{
+			"id": "B",
+			"name": "Aldi Hackney"
+		}
+	],
+	"items": ["x", "y", "z"],
+	"costs": {
+		"x": {
+			"A": 300,
+			"B": 100
+		},
+		"y": {
+			"A": 200
+		},
+		"z": {
+			"B": 400
+		}
+	},
+	"noOffers": {
+		"y": {
+			"B": "no_fresh_price"
+		},
+		"z": {
+			"A": "no_fresh_price"
+		}
+	},
+	"expected": {
+		"stores": [
+			{
+				"id": "A",
+				"totalMinor": 200,
+				"items": ["y"]
+			},
+			{
+				"id": "B",
+				"totalMinor": 500,
+				"items": ["x", "z"]
+			}
+		],
+		"totalMinor": 700,
+		"cheapestSingle": {
+			"id": "A",
+			"totalMinor": 500,
+			"itemsCompared": 2
+		},
+		"savingMinor": 200,
+		"skipped": null,
+		"unpriced": []
+	}
+}

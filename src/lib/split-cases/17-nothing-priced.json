@@ -1,0 +1,50 @@
+{
+	"title": "every item unpriced: no Stores and a total of 0",
+	"ids": ["split.unpriced-listed"],
+	"working": "No Store has an offer. x: Tesco has no fresh price and Aldi has a Product with no size in the band, so no_size. y: neither sells the Pinned brand, so pinned_brand_not_sold.",
+	"settings": {
+		"country": "GB",
+		"tripDate": "2026-12-22",
+		"maxStores": 2,
+		"minSavingMinor": 500
+	},
+	"stores": [
+		{
+			"id": "A",
+			"name": "Tesco Express Shoreditch"
+		},
+		{
+			"id": "B",
+			"name": "Aldi Hackney"
+		}
+	],
+	"items": ["x", "y"],
+	"costs": {},
+	"noOffers": {
+		"x": {
+			"A": "no_fresh_price",
+			"B": "no_size"
+		},
+		"y": {
+			"A": "pinned_brand_not_sold",
+			"B": "pinned_brand_not_sold"
+		}
+	},
+	"expected": {
+		"stores": [],
+		"totalMinor": 0,
+		"cheapestSingle": null,
+		"savingMinor": null,
+		"skipped": null,
+		"unpriced": [
+			{
+				"type": "x",
+				"reason": "no_size"
+			},
+			{
+				"type": "y",
+				"reason": "pinned_brand_not_sold"
+			}
+		]
+	}
+}

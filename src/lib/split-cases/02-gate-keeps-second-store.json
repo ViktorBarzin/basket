@@ -1,0 +1,59 @@
+{
+	"title": "a second Store that saves 3.20 GBP stays out under a 5 GBP Minimum saving",
+	"ids": ["split.min-saving-gate", "split.reports-skipped-saving"],
+	"working": "Tesco 460 + 200 + 500 = 1160, Aldi 140 + 520 + 520 = 1180: Tesco is the single Store. The pair takes x at Aldi: 140 + 200 + 500 = 840, saving 1160 - 840 = 320 < 500. One Store; Aldi is skipped with 320.",
+	"settings": {
+		"country": "GB",
+		"tripDate": "2026-12-22",
+		"maxStores": 2,
+		"minSavingMinor": 500
+	},
+	"stores": [
+		{
+			"id": "A",
+			"name": "Tesco Express Shoreditch"
+		},
+		{
+			"id": "B",
+			"name": "Aldi Hackney"
+		}
+	],
+	"items": ["x", "y", "z"],
+	"costs": {
+		"x": {
+			"A": 460,
+			"B": 140
+		},
+		"y": {
+			"A": 200,
+			"B": 520
+		},
+		"z": {
+			"A": 500,
+			"B": 520
+		}
+	},
+	"noOffers": {},
+	"expected": {
+		"stores": [
+			{
+				"id": "A",
+				"totalMinor": 1160,
+				"items": ["x", "y", "z"]
+			}
+		],
+		"totalMinor": 1160,
+		"cheapestSingle": {
+			"id": "A",
+			"totalMinor": 1160,
+			"itemsCompared": 3
+		},
+		"savingMinor": 0,
+		"skipped": {
+			"id": "B",
+			"savingMinor": 320,
+			"onlyPrices": []
+		},
+		"unpriced": []
+	}
+}

@@ -32,23 +32,13 @@ export async function seedExplore(client: SQL): Promise<ExploreFixture> {
 	return seeded;
 }
 
-/**
- * Gives the Shopper `sub` the Loyalty card of `chain` (a Chain key). 003
- * owns `loyalty_card`; until its migration lands, the table is made here
- * with the columns 003's data model names, as the index tests do.
- */
+/** Gives the Shopper `sub` the Loyalty card of `chain` (a Chain key; 003 owns `loyalty_card`). */
 export async function holdCard(
 	client: SQL,
 	sub: string,
 	chainKey: string,
 ): Promise<void> {
 	const db = drizzle({ client, schema });
-	await db.execute(sql`
-		create table if not exists loyalty_card (
-			owner_sub text not null,
-			chain_id uuid not null references chain(id),
-			primary key (owner_sub, chain_id)
-		)`);
 	await db.execute(sql`
 		insert into loyalty_card (owner_sub, chain_id)
 		select ${sub}, c.id from chain c

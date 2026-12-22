@@ -61,6 +61,8 @@ A Shopper who only drinks one brand of coffee pins it, so the Split never swaps 
 
 - No Store in My stores has a fresh price for an item: the item is listed as unpriced and left out of the totals and the Saving, with the reason.
 - Two Stores offer the same lowest price: the item goes to a Store already in the Split, so fewer Stores are used.
+- A Store would only take items that another Store in the Split prices the same: it is left out, and the Split uses fewer Stores.
+- An item is priced only at a Store of My stores that the Split does not use: it is listed as unpriced, naming that Store.
 - Only one of My stores exists in that Country: the Split is that Store, and no Saving is shown.
 - A Price is an Online price: it can be used, and the item shows the label "online".
 - A Promo price ends before the Trip date: it is not used for that Trip.
