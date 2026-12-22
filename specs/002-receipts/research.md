@@ -75,6 +75,8 @@ On confirm, each matched line writes its In-store price into the `receipts-<coun
 
 **Decision**: `shopper_settings.language` (`en` or `bg`), defaulted from `Accept-Language` on first sign-in. UI strings live in one typed dictionary, `src/lib/i18n.ts`, with both languages required by the type; Product types show `name_en` or `name_bg`. Receipt lines keep the shop's wording. Sign-in is invite-only through `signup_mode = "request"` and the admin's approval (shopper.invite-only). Basket sends nothing outside the app (shopper.no-notifications).
 
+The server renders each page in the language of the `basket-lang` cookie that 001 added. With no cookie yet, a signed-in Shopper gets the language of their `shopper_settings` row, made from `Accept-Language` on the first visit. `/settings` writes both.
+
 **Rationale**: Two languages and a few dozen strings do not need an i18n library.
 
 ## R11. Ownership

@@ -176,3 +176,17 @@ export async function setReceiptStore(
 		});
 	});
 }
+
+export interface ChainOption {
+	id: string;
+	name: string;
+	countryCode: string;
+}
+
+/** Every Chain, by Country then name, for the "add Store" form. */
+export async function listChains(db: Db | Tx): Promise<ChainOption[]> {
+	return db
+		.select({ id: chain.id, name: chain.name, countryCode: chain.countryCode })
+		.from(chain)
+		.orderBy(chain.countryCode, chain.name);
+}

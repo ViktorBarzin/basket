@@ -16,7 +16,10 @@ import {
 	updateLine as update,
 	updateReceiptDetails as updateDetails,
 } from "./receipts/lines.server";
-import { setReceiptStore as setStore } from "./receipts/store.server";
+import {
+	listChains as chains,
+	setReceiptStore as setStore,
+} from "./receipts/store.server";
 import { getReceiptView, listReceipts as list } from "./receipts/view.server";
 
 const ReceiptId = z.object({ receiptId: z.uuid() });
@@ -140,3 +143,11 @@ export const confirmReceipt = createServerFn({ method: "POST" })
 		const shopper = await sessionShopper();
 		return withStatus(() => confirm(pool.getDb(), shopper.sub, data.receiptId));
 	});
+
+/** Every Chain, for the "add Store" form when the read found none. */
+export const listChains = createServerFn({ method: "GET" }).handler(
+	async () => {
+		await sessionShopper();
+		return chains(pool.getDb());
+	},
+);

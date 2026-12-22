@@ -61,15 +61,39 @@ export function AppShell({
 							{app.displayName}
 						</span>
 					</Link>
-					<LanguageSwitch />
+					<div className="flex items-center gap-2">
+						<LanguageSwitch />
+						<Link
+							to="/settings"
+							aria-label={t("nav.settings")}
+							title={t("nav.settings")}
+							className="grid size-8 place-items-center rounded-full border bg-background text-muted-foreground transition-colors hover:text-foreground data-[status=active]:border-foreground data-[status=active]:text-foreground"
+						>
+							<svg
+								aria-hidden="true"
+								viewBox="0 0 24 24"
+								className="size-4"
+								fill="none"
+								stroke="currentColor"
+								strokeWidth="2"
+								strokeLinecap="round"
+							>
+								<path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+								<circle cx="16" cy="7" r="2" />
+								<circle cx="10" cy="17" r="2" />
+							</svg>
+						</Link>
+					</div>
 				</div>
 				<nav
 					aria-label={app.displayName}
 					className={cn(
-						"mx-auto flex flex-wrap gap-1 px-3 pt-2 pb-2 text-sm",
+						"mx-auto flex gap-1 overflow-x-auto px-3 pt-2 pb-2 text-sm whitespace-nowrap [scrollbar-width:none]",
 						width,
 					)}
 				>
+					<NavLink to="/receipts">{t("nav.receipts")}</NavLink>
+					<NavLink to="/due">{t("nav.due")}</NavLink>
 					<NavLink to="/explore">{t("nav.explore")}</NavLink>
 					<NavLink to="/types">{t("nav.types")}</NavLink>
 					<NavLink to="/categories">{t("nav.categories")}</NavLink>
@@ -119,7 +143,7 @@ function NavLink({
 	to,
 	children,
 }: {
-	to: "/explore" | "/types" | "/categories" | "/sources";
+	to: "/receipts" | "/due" | "/explore" | "/types" | "/categories" | "/sources";
 	children: ReactNode;
 }) {
 	return (

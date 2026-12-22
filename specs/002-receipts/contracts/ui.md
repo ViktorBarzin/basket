@@ -12,7 +12,9 @@ Query keys: `receiptKeys`, `dueKeys`, `settingsKeys` in `src/lib/query-keys.ts`.
 | `/due` | the open Trip's Country switch and date; due types with usual size; manual add and remove; "not compared" items with last price and Store | due.* |
 | `/settings` | language | shopper.language |
 
-Test ids: `receipt-lines`, `receipt-line`, `total-difference`, `unreadable-part`, `confirm-receipt`, `due-items`, `due-item`, `not-compared`, `country-switch`.
+The header links Receipts and the Due list first, and Settings as an icon beside the language switch. On a phone the review page folds the photo into a "Photo" panel above the lines and keeps Confirm at the bottom of the screen.
+
+Test ids: `receipt-lines`, `receipt-line`, `total-difference`, `unreadable-part`, `confirm-receipt`, `due-items`, `due-item`, `not-compared`, `country-switch`. The upload page has `photo-camera` (`capture="environment"`), `photo-choose` (several photos), one `tile` per tile with `data-state`, `upload-progress` and `read-receipt`.
 
 ## /api routes (raw bodies cannot go through server functions)
 
@@ -38,4 +40,6 @@ All use `appAuth.handleApi`, so the CSRF check covers browser calls. Zod schemas
 | `getDueList` | `{country?: "GB"\|"BG"}` | `{trip, country, currency, date, items: {type, usualSize, quantity, nextDue, reason, lastPaid, compared}[]}`; `lastPaid` is null when `compared` |
 | `setTripDate` | `{tripId, date}` | the Due list |
 | `editDue` | `{tripId, productTypeId, action: "add"\|"remove", quantity?}` | the Due list |
-| `setLanguage` | `{language: "en"\|"bg"}` | settings |
+| `listChains` | none | every Chain, for "add Store" when the read found none |
+| `getSettings` | none | settings; the row is made from Accept-Language on the first visit |
+| `setLanguage` | `{language: "en"\|"bg"}` | settings; also sets the language cookie the server renders with |

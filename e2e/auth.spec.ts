@@ -109,3 +109,15 @@ test("the approval page refuses a member who is not an admin", async ({
 	);
 	await expect(page.getByRole("alert")).toContainText("admins only");
 });
+
+test("shopper.invite-only: a person not approved lands on the access request page and cannot open /receipts", async ({
+	browser,
+}) => {
+	await addUser("uninvited@example.com", []);
+	const page = await signedInPage(browser, "uninvited@example.com");
+	await expect(page).toHaveURL(/\/pending$/);
+	await page.goto("/receipts");
+	await expect(page).toHaveURL(/\/pending$/);
+	await page.goto("/due");
+	await expect(page).toHaveURL(/\/pending$/);
+});

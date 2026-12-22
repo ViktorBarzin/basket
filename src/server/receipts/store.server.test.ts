@@ -16,6 +16,7 @@ import { receipt, store } from "../db/schema.server";
 import {
 	countryOfCurrency,
 	findChain,
+	listChains,
 	preselect,
 	setReceiptStore,
 	storeCandidates,
@@ -114,5 +115,17 @@ describe.skipIf(!testAdminUrl)("Receipt Store", () => {
 		await setReceiptStore(database.db, "store-a", receiptId, {
 			storeId: whitechapel,
 		});
+	});
+});
+
+describe.skipIf(!testAdminUrl)("listChains", () => {
+	test("lists every Chain with its Country, for the add Store form", async () => {
+		const chains = await listChains(database.db);
+		expect(chains).toContainEqual({
+			id: tesco,
+			name: "Tesco",
+			countryCode: "GB",
+		});
+		expect(chains.some((c) => c.countryCode === "BG")).toBe(true);
 	});
 });

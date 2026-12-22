@@ -12,15 +12,20 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AgentsRouteImport } from './routes/agents'
 import { Route as CategoriesRouteImport } from './routes/categories'
+import { Route as DueRouteImport } from './routes/due'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as HealthzRouteImport } from './routes/healthz'
 import { Route as PendingRouteImport } from './routes/pending'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SourcesRouteImport } from './routes/sources'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
 import { Route as ApiEventsRouteImport } from './routes/api/events'
 import { Route as ApiMcpRouteImport } from './routes/api/mcp'
 import { Route as ProductsProductIdRouteImport } from './routes/products/$productId'
+import { Route as ReceiptsIndexRouteImport } from './routes/receipts/index'
+import { Route as ReceiptsReceiptIdRouteImport } from './routes/receipts/$receiptId'
+import { Route as ReceiptsNewRouteImport } from './routes/receipts/new'
 import { Route as TypesIndexRouteImport } from './routes/types/index'
 import { Route as TypesTypeIdRouteImport } from './routes/types/$typeId'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
@@ -58,6 +63,11 @@ const CategoriesRoute = CategoriesRouteImport.update({
   path: '/categories',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DueRoute = DueRouteImport.update({
+  id: '/due',
+  path: '/due',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExploreRoute = ExploreRouteImport.update({
   id: '/explore',
   path: '/explore',
@@ -71,6 +81,11 @@ const HealthzRoute = HealthzRouteImport.update({
 const PendingRoute = PendingRouteImport.update({
   id: '/pending',
   path: '/pending',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SourcesRoute = SourcesRouteImport.update({
@@ -101,6 +116,21 @@ const ApiMcpRoute = ApiMcpRouteImport.update({
 const ProductsProductIdRoute = ProductsProductIdRouteImport.update({
   id: '/products/$productId',
   path: '/products/$productId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReceiptsIndexRoute = ReceiptsIndexRouteImport.update({
+  id: '/receipts/',
+  path: '/receipts/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReceiptsReceiptIdRoute = ReceiptsReceiptIdRouteImport.update({
+  id: '/receipts/$receiptId',
+  path: '/receipts/$receiptId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReceiptsNewRoute = ReceiptsNewRouteImport.update({
+  id: '/receipts/new',
+  path: '/receipts/new',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TypesIndexRoute = TypesIndexRouteImport.update({
@@ -216,16 +246,21 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/agents': typeof AgentsRoute
   '/categories': typeof CategoriesRoute
+  '/due': typeof DueRoute
   '/explore': typeof ExploreRoute
   '/healthz': typeof HealthzRoute
   '/pending': typeof PendingRoute
+  '/settings': typeof SettingsRoute
   '/sources': typeof SourcesRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/api/events': typeof ApiEventsRoute
   '/api/mcp': typeof ApiMcpRoute
   '/products/$productId': typeof ProductsProductIdRoute
+  '/receipts/$receiptId': typeof ReceiptsReceiptIdRoute
+  '/receipts/new': typeof ReceiptsNewRoute
   '/types/$typeId': typeof TypesTypeIdRoute
   '/admin/': typeof AdminIndexRoute
+  '/receipts/': typeof ReceiptsIndexRoute
   '/types/': typeof TypesIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/auth/finish': typeof ApiAuthFinishRoute
@@ -251,16 +286,21 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/agents': typeof AgentsRoute
   '/categories': typeof CategoriesRoute
+  '/due': typeof DueRoute
   '/explore': typeof ExploreRoute
   '/healthz': typeof HealthzRoute
   '/pending': typeof PendingRoute
+  '/settings': typeof SettingsRoute
   '/sources': typeof SourcesRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/api/events': typeof ApiEventsRoute
   '/api/mcp': typeof ApiMcpRoute
   '/products/$productId': typeof ProductsProductIdRoute
+  '/receipts/$receiptId': typeof ReceiptsReceiptIdRoute
+  '/receipts/new': typeof ReceiptsNewRoute
   '/types/$typeId': typeof TypesTypeIdRoute
   '/admin': typeof AdminIndexRoute
+  '/receipts': typeof ReceiptsIndexRoute
   '/types': typeof TypesIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/auth/finish': typeof ApiAuthFinishRoute
@@ -287,16 +327,21 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/agents': typeof AgentsRoute
   '/categories': typeof CategoriesRoute
+  '/due': typeof DueRoute
   '/explore': typeof ExploreRoute
   '/healthz': typeof HealthzRoute
   '/pending': typeof PendingRoute
+  '/settings': typeof SettingsRoute
   '/sources': typeof SourcesRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/api/events': typeof ApiEventsRoute
   '/api/mcp': typeof ApiMcpRoute
   '/products/$productId': typeof ProductsProductIdRoute
+  '/receipts/$receiptId': typeof ReceiptsReceiptIdRoute
+  '/receipts/new': typeof ReceiptsNewRoute
   '/types/$typeId': typeof TypesTypeIdRoute
   '/admin/': typeof AdminIndexRoute
+  '/receipts/': typeof ReceiptsIndexRoute
   '/types/': typeof TypesIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/auth/finish': typeof ApiAuthFinishRoute
@@ -324,16 +369,21 @@ export interface FileRouteTypes {
     | '/'
     | '/agents'
     | '/categories'
+    | '/due'
     | '/explore'
     | '/healthz'
     | '/pending'
+    | '/settings'
     | '/sources'
     | '/admin/requests'
     | '/api/events'
     | '/api/mcp'
     | '/products/$productId'
+    | '/receipts/$receiptId'
+    | '/receipts/new'
     | '/types/$typeId'
     | '/admin/'
+    | '/receipts/'
     | '/types/'
     | '/api/auth/$'
     | '/api/auth/finish'
@@ -359,16 +409,21 @@ export interface FileRouteTypes {
     | '/'
     | '/agents'
     | '/categories'
+    | '/due'
     | '/explore'
     | '/healthz'
     | '/pending'
+    | '/settings'
     | '/sources'
     | '/admin/requests'
     | '/api/events'
     | '/api/mcp'
     | '/products/$productId'
+    | '/receipts/$receiptId'
+    | '/receipts/new'
     | '/types/$typeId'
     | '/admin'
+    | '/receipts'
     | '/types'
     | '/api/auth/$'
     | '/api/auth/finish'
@@ -394,16 +449,21 @@ export interface FileRouteTypes {
     | '/'
     | '/agents'
     | '/categories'
+    | '/due'
     | '/explore'
     | '/healthz'
     | '/pending'
+    | '/settings'
     | '/sources'
     | '/admin/requests'
     | '/api/events'
     | '/api/mcp'
     | '/products/$productId'
+    | '/receipts/$receiptId'
+    | '/receipts/new'
     | '/types/$typeId'
     | '/admin/'
+    | '/receipts/'
     | '/types/'
     | '/api/auth/$'
     | '/api/auth/finish'
@@ -430,16 +490,21 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AgentsRoute: typeof AgentsRoute
   CategoriesRoute: typeof CategoriesRoute
+  DueRoute: typeof DueRoute
   ExploreRoute: typeof ExploreRoute
   HealthzRoute: typeof HealthzRoute
   PendingRoute: typeof PendingRoute
+  SettingsRoute: typeof SettingsRoute
   SourcesRoute: typeof SourcesRoute
   AdminRequestsRoute: typeof AdminRequestsRoute
   ApiEventsRoute: typeof ApiEventsRoute
   ApiMcpRoute: typeof ApiMcpRoute
   ProductsProductIdRoute: typeof ProductsProductIdRoute
+  ReceiptsReceiptIdRoute: typeof ReceiptsReceiptIdRoute
+  ReceiptsNewRoute: typeof ReceiptsNewRoute
   TypesTypeIdRoute: typeof TypesTypeIdRoute
   AdminIndexRoute: typeof AdminIndexRoute
+  ReceiptsIndexRoute: typeof ReceiptsIndexRoute
   TypesIndexRoute: typeof TypesIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiAuthFinishRoute: typeof ApiAuthFinishRoute
@@ -485,6 +550,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CategoriesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/due': {
+      id: '/due'
+      path: '/due'
+      fullPath: '/due'
+      preLoaderRoute: typeof DueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/explore': {
       id: '/explore'
       path: '/explore'
@@ -504,6 +576,13 @@ declare module '@tanstack/react-router' {
       path: '/pending'
       fullPath: '/pending'
       preLoaderRoute: typeof PendingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sources': {
@@ -546,6 +625,27 @@ declare module '@tanstack/react-router' {
       path: '/products/$productId'
       fullPath: '/products/$productId'
       preLoaderRoute: typeof ProductsProductIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/receipts/': {
+      id: '/receipts/'
+      path: '/receipts'
+      fullPath: '/receipts/'
+      preLoaderRoute: typeof ReceiptsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/receipts/$receiptId': {
+      id: '/receipts/$receiptId'
+      path: '/receipts/$receiptId'
+      fullPath: '/receipts/$receiptId'
+      preLoaderRoute: typeof ReceiptsReceiptIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/receipts/new': {
+      id: '/receipts/new'
+      path: '/receipts/new'
+      fullPath: '/receipts/new'
+      preLoaderRoute: typeof ReceiptsNewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/types/': {
@@ -702,16 +802,21 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AgentsRoute: AgentsRoute,
   CategoriesRoute: CategoriesRoute,
+  DueRoute: DueRoute,
   ExploreRoute: ExploreRoute,
   HealthzRoute: HealthzRoute,
   PendingRoute: PendingRoute,
+  SettingsRoute: SettingsRoute,
   SourcesRoute: SourcesRoute,
   AdminRequestsRoute: AdminRequestsRoute,
   ApiEventsRoute: ApiEventsRoute,
   ApiMcpRoute: ApiMcpRoute,
   ProductsProductIdRoute: ProductsProductIdRoute,
+  ReceiptsReceiptIdRoute: ReceiptsReceiptIdRoute,
+  ReceiptsNewRoute: ReceiptsNewRoute,
   TypesTypeIdRoute: TypesTypeIdRoute,
   AdminIndexRoute: AdminIndexRoute,
+  ReceiptsIndexRoute: ReceiptsIndexRoute,
   TypesIndexRoute: TypesIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiAuthFinishRoute: ApiAuthFinishRoute,

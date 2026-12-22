@@ -67,6 +67,8 @@ export const receiptKeys = {
 	list: () => [...receiptKeys.all, "list"] as const,
 	detail: (receiptId: string) =>
 		[...receiptKeys.all, "detail", receiptId] as const,
+	/** The Chains the "add Store" form offers. */
+	chains: () => [...receiptKeys.all, "chains"] as const,
 };
 
 /** A Shopper's Due list and Trips (002): published to the owner's own topic. */
@@ -79,4 +81,5 @@ export const dueKeys = {
 /** A Shopper's settings (002, 003): published to the owner's own topic. */
 export const settingsKeys = {
 	all: ["settings"] as const,
+	detail: () => [...settingsKeys.all, "detail"] as const,
 };

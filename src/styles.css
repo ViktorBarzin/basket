@@ -152,4 +152,58 @@
 			transform: none;
 		}
 	}
+
+	/* A slip of till paper: torn top and bottom edges (Receipts). */
+	.slip::before,
+	.slip::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+		height: 6px;
+	}
+	.slip::before {
+		top: -6px;
+		background: linear-gradient(-135deg, transparent 4px, var(--paper) 0) 0 0 /
+				8px 8px repeat-x,
+			linear-gradient(135deg, transparent 4px, var(--paper) 0) 0 0 / 8px 8px
+				repeat-x;
+	}
+	.slip::after {
+		bottom: -6px;
+		background: linear-gradient(-45deg, transparent 4px, var(--paper) 0) 0 0 /
+				8px 8px repeat-x,
+			linear-gradient(45deg, transparent 4px, var(--paper) 0) 0 0 / 8px 8px
+				repeat-x;
+	}
+	/* The scan line that runs down a photo while Basket reads it. */
+	@media (prefers-reduced-motion: no-preference) {
+		.scanning {
+			position: relative;
+			overflow: hidden;
+		}
+		.scanning::after {
+			content: "";
+			position: absolute;
+			left: 0;
+			right: 0;
+			top: 0;
+			height: 18%;
+			background: linear-gradient(
+				to bottom,
+				transparent,
+				color-mix(in oklab, var(--tag) 55%, transparent),
+				transparent
+			);
+			animation: scan 2.2s ease-in-out infinite alternate;
+		}
+	}
+	@keyframes scan {
+		from {
+			transform: translateY(-100%);
+		}
+		to {
+			transform: translateY(560%);
+		}
+	}
 }

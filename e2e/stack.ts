@@ -11,6 +11,12 @@ import { migratedTestDatabase } from "@viktorbarzin/pg/testing";
 import { app } from "../src/app.config";
 import { holdCard, seedExplore } from "./explore-control";
 import { ageSource, seedPrices } from "./prices-control";
+import {
+	DueSeed,
+	seedDue,
+	seedReceipt,
+	startReceipts,
+} from "./receipts-control";
 import { seed, writeType } from "./types-control";
 
 const APP_DIR = resolve(import.meta.dir, "..");
@@ -33,6 +39,9 @@ const mock = await startMockAuthentik({
 	usersGroup: app.usersGroup,
 });
 mock.addUser({ username: "guest", email: null, groups: ["Public Guests"] });
+// The bucket, the fake claude-agent-service and the Receipt jobs, before the
+// server, so pg-boss has made its schema and queues when the server sends.
+const receipts = await startReceipts(database.client, database.url);
 
 // This stack runs the Authentik mode: no Cloud variables from the shell.
 const inherited: Record<string, string | undefined> = { ...process.env };
@@ -57,6 +66,7 @@ const server = Bun.spawn(
 			AUTHENTIK_API_URL: mock.apiUrl,
 			AUTHENTIK_READER_TOKEN: mock.readerToken,
 			AUTHENTIK_APPROVER_TOKEN: mock.approverToken,
+			...receipts.env,
 		},
 		stdout: "inherit",
 		stderr: "inherit",
@@ -126,6 +136,19 @@ const control = Bun.serve({
 			await ageSource(database.client, String(body.slug), Number(body.days));
 			return Response.json({ ok: true });
 		}
+		if (pathname === "/receipt-fixture") {
+			receipts.setReadFixture(String(body.name));
+			return Response.json({ ok: true });
+		}
+		if (pathname === "/claude-calls") return Response.json(receipts.calls());
+		if (pathname === "/seed-due") {
+			await seedDue(database.client, DueSeed.parse(body));
+			return Response.json({ ok: true });
+		}
+		if (pathname === "/seed-receipt")
+			return Response.json(
+				await seedReceipt(database.client, String(body.sub)),
+			);
 		if (pathname === "/kill-listen") {
 			const pid = await listenPid();
 			if (pid === null) return new Response("no LISTEN", { status: 409 });
@@ -146,6 +169,7 @@ async function stop() {
 	await Promise.race([server.exited, Bun.sleep(3_000)]);
 	server.kill(9);
 	await control.stop(true);
+	await receipts.stop();
 	await mock.stop();
 	await database.drop();
 	process.exit(0);
