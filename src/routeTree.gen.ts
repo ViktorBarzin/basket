@@ -10,23 +10,41 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AgentsRouteImport } from './routes/agents'
 import { Route as HealthzRouteImport } from './routes/healthz'
 import { Route as PendingRouteImport } from './routes/pending'
 import { Route as SourcesRouteImport } from './routes/sources'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
 import { Route as ApiEventsRouteImport } from './routes/api/events'
+import { Route as ApiMcpRouteImport } from './routes/api/mcp'
 import { Route as ProductsProductIdRouteImport } from './routes/products/$productId'
 import { Route as TypesIndexRouteImport } from './routes/types/index'
 import { Route as TypesTypeIdRouteImport } from './routes/types/$typeId'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiAuthFinishRouteImport } from './routes/api/auth/finish'
 import { Route as ApiAuthStartRouteImport } from './routes/api/auth/start'
+import { Route as ApiV1AgentLinkRouteImport } from './routes/api/v1/agent-link'
+import { Route as ApiV1CatalogRouteImport } from './routes/api/v1/catalog'
+import { Route as ApiV1DueRouteImport } from './routes/api/v1/due'
+import { Route as ApiV1ExportDotcsvRouteImport } from './routes/api/v1/export[.]csv'
+import { Route as ApiV1GuideDotmdRouteImport } from './routes/api/v1/guide[.]md'
+import { Route as ApiV1MeRouteImport } from './routes/api/v1/me'
+import { Route as ApiV1OpenapiDotjsonRouteImport } from './routes/api/v1/openapi[.]json'
+import { Route as ApiV1QueryRouteImport } from './routes/api/v1/query'
+import { Route as ApiV1SearchRouteImport } from './routes/api/v1/search'
 import { Route as ApiV1SourcesRouteImport } from './routes/api/v1/sources'
+import { Route as ApiV1SplitRouteImport } from './routes/api/v1/split'
+import { Route as ApiV1TypesSlugRouteImport } from './routes/api/v1/types/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgentsRoute = AgentsRouteImport.update({
+  id: '/agents',
+  path: '/agents',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HealthzRoute = HealthzRouteImport.update({
@@ -59,6 +77,11 @@ const ApiEventsRoute = ApiEventsRouteImport.update({
   path: '/api/events',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiMcpRoute = ApiMcpRouteImport.update({
+  id: '/api/mcp',
+  path: '/api/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsProductIdRoute = ProductsProductIdRouteImport.update({
   id: '/products/$productId',
   path: '/products/$productId',
@@ -89,19 +112,76 @@ const ApiAuthStartRoute = ApiAuthStartRouteImport.update({
   path: '/api/auth/start',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1AgentLinkRoute = ApiV1AgentLinkRouteImport.update({
+  id: '/api/v1/agent-link',
+  path: '/api/v1/agent-link',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1CatalogRoute = ApiV1CatalogRouteImport.update({
+  id: '/api/v1/catalog',
+  path: '/api/v1/catalog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1DueRoute = ApiV1DueRouteImport.update({
+  id: '/api/v1/due',
+  path: '/api/v1/due',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1ExportDotcsvRoute = ApiV1ExportDotcsvRouteImport.update({
+  id: '/api/v1/export.csv',
+  path: '/api/v1/export.csv',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1GuideDotmdRoute = ApiV1GuideDotmdRouteImport.update({
+  id: '/api/v1/guide.md',
+  path: '/api/v1/guide.md',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1MeRoute = ApiV1MeRouteImport.update({
+  id: '/api/v1/me',
+  path: '/api/v1/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1OpenapiDotjsonRoute = ApiV1OpenapiDotjsonRouteImport.update({
+  id: '/api/v1/openapi.json',
+  path: '/api/v1/openapi.json',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1QueryRoute = ApiV1QueryRouteImport.update({
+  id: '/api/v1/query',
+  path: '/api/v1/query',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1SearchRoute = ApiV1SearchRouteImport.update({
+  id: '/api/v1/search',
+  path: '/api/v1/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1SourcesRoute = ApiV1SourcesRouteImport.update({
   id: '/api/v1/sources',
   path: '/api/v1/sources',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1SplitRoute = ApiV1SplitRouteImport.update({
+  id: '/api/v1/split',
+  path: '/api/v1/split',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1TypesSlugRoute = ApiV1TypesSlugRouteImport.update({
+  id: '/api/v1/types/$slug',
+  path: '/api/v1/types/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agents': typeof AgentsRoute
   '/healthz': typeof HealthzRoute
   '/pending': typeof PendingRoute
   '/sources': typeof SourcesRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/api/events': typeof ApiEventsRoute
+  '/api/mcp': typeof ApiMcpRoute
   '/products/$productId': typeof ProductsProductIdRoute
   '/types/$typeId': typeof TypesTypeIdRoute
   '/admin/': typeof AdminIndexRoute
@@ -109,15 +189,28 @@ export interface FileRoutesByFullPath {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/auth/finish': typeof ApiAuthFinishRoute
   '/api/auth/start': typeof ApiAuthStartRoute
+  '/api/v1/agent-link': typeof ApiV1AgentLinkRoute
+  '/api/v1/catalog': typeof ApiV1CatalogRoute
+  '/api/v1/due': typeof ApiV1DueRoute
+  '/api/v1/export.csv': typeof ApiV1ExportDotcsvRoute
+  '/api/v1/guide.md': typeof ApiV1GuideDotmdRoute
+  '/api/v1/me': typeof ApiV1MeRoute
+  '/api/v1/openapi.json': typeof ApiV1OpenapiDotjsonRoute
+  '/api/v1/query': typeof ApiV1QueryRoute
+  '/api/v1/search': typeof ApiV1SearchRoute
   '/api/v1/sources': typeof ApiV1SourcesRoute
+  '/api/v1/split': typeof ApiV1SplitRoute
+  '/api/v1/types/$slug': typeof ApiV1TypesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agents': typeof AgentsRoute
   '/healthz': typeof HealthzRoute
   '/pending': typeof PendingRoute
   '/sources': typeof SourcesRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/api/events': typeof ApiEventsRoute
+  '/api/mcp': typeof ApiMcpRoute
   '/products/$productId': typeof ProductsProductIdRoute
   '/types/$typeId': typeof TypesTypeIdRoute
   '/admin': typeof AdminIndexRoute
@@ -125,16 +218,29 @@ export interface FileRoutesByTo {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/auth/finish': typeof ApiAuthFinishRoute
   '/api/auth/start': typeof ApiAuthStartRoute
+  '/api/v1/agent-link': typeof ApiV1AgentLinkRoute
+  '/api/v1/catalog': typeof ApiV1CatalogRoute
+  '/api/v1/due': typeof ApiV1DueRoute
+  '/api/v1/export.csv': typeof ApiV1ExportDotcsvRoute
+  '/api/v1/guide.md': typeof ApiV1GuideDotmdRoute
+  '/api/v1/me': typeof ApiV1MeRoute
+  '/api/v1/openapi.json': typeof ApiV1OpenapiDotjsonRoute
+  '/api/v1/query': typeof ApiV1QueryRoute
+  '/api/v1/search': typeof ApiV1SearchRoute
   '/api/v1/sources': typeof ApiV1SourcesRoute
+  '/api/v1/split': typeof ApiV1SplitRoute
+  '/api/v1/types/$slug': typeof ApiV1TypesSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/agents': typeof AgentsRoute
   '/healthz': typeof HealthzRoute
   '/pending': typeof PendingRoute
   '/sources': typeof SourcesRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/api/events': typeof ApiEventsRoute
+  '/api/mcp': typeof ApiMcpRoute
   '/products/$productId': typeof ProductsProductIdRoute
   '/types/$typeId': typeof TypesTypeIdRoute
   '/admin/': typeof AdminIndexRoute
@@ -142,17 +248,30 @@ export interface FileRoutesById {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/auth/finish': typeof ApiAuthFinishRoute
   '/api/auth/start': typeof ApiAuthStartRoute
+  '/api/v1/agent-link': typeof ApiV1AgentLinkRoute
+  '/api/v1/catalog': typeof ApiV1CatalogRoute
+  '/api/v1/due': typeof ApiV1DueRoute
+  '/api/v1/export.csv': typeof ApiV1ExportDotcsvRoute
+  '/api/v1/guide.md': typeof ApiV1GuideDotmdRoute
+  '/api/v1/me': typeof ApiV1MeRoute
+  '/api/v1/openapi.json': typeof ApiV1OpenapiDotjsonRoute
+  '/api/v1/query': typeof ApiV1QueryRoute
+  '/api/v1/search': typeof ApiV1SearchRoute
   '/api/v1/sources': typeof ApiV1SourcesRoute
+  '/api/v1/split': typeof ApiV1SplitRoute
+  '/api/v1/types/$slug': typeof ApiV1TypesSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/agents'
     | '/healthz'
     | '/pending'
     | '/sources'
     | '/admin/requests'
     | '/api/events'
+    | '/api/mcp'
     | '/products/$productId'
     | '/types/$typeId'
     | '/admin/'
@@ -160,15 +279,28 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/api/auth/finish'
     | '/api/auth/start'
+    | '/api/v1/agent-link'
+    | '/api/v1/catalog'
+    | '/api/v1/due'
+    | '/api/v1/export.csv'
+    | '/api/v1/guide.md'
+    | '/api/v1/me'
+    | '/api/v1/openapi.json'
+    | '/api/v1/query'
+    | '/api/v1/search'
     | '/api/v1/sources'
+    | '/api/v1/split'
+    | '/api/v1/types/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/agents'
     | '/healthz'
     | '/pending'
     | '/sources'
     | '/admin/requests'
     | '/api/events'
+    | '/api/mcp'
     | '/products/$productId'
     | '/types/$typeId'
     | '/admin'
@@ -176,15 +308,28 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/api/auth/finish'
     | '/api/auth/start'
+    | '/api/v1/agent-link'
+    | '/api/v1/catalog'
+    | '/api/v1/due'
+    | '/api/v1/export.csv'
+    | '/api/v1/guide.md'
+    | '/api/v1/me'
+    | '/api/v1/openapi.json'
+    | '/api/v1/query'
+    | '/api/v1/search'
     | '/api/v1/sources'
+    | '/api/v1/split'
+    | '/api/v1/types/$slug'
   id:
     | '__root__'
     | '/'
+    | '/agents'
     | '/healthz'
     | '/pending'
     | '/sources'
     | '/admin/requests'
     | '/api/events'
+    | '/api/mcp'
     | '/products/$productId'
     | '/types/$typeId'
     | '/admin/'
@@ -192,16 +337,29 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/api/auth/finish'
     | '/api/auth/start'
+    | '/api/v1/agent-link'
+    | '/api/v1/catalog'
+    | '/api/v1/due'
+    | '/api/v1/export.csv'
+    | '/api/v1/guide.md'
+    | '/api/v1/me'
+    | '/api/v1/openapi.json'
+    | '/api/v1/query'
+    | '/api/v1/search'
     | '/api/v1/sources'
+    | '/api/v1/split'
+    | '/api/v1/types/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AgentsRoute: typeof AgentsRoute
   HealthzRoute: typeof HealthzRoute
   PendingRoute: typeof PendingRoute
   SourcesRoute: typeof SourcesRoute
   AdminRequestsRoute: typeof AdminRequestsRoute
   ApiEventsRoute: typeof ApiEventsRoute
+  ApiMcpRoute: typeof ApiMcpRoute
   ProductsProductIdRoute: typeof ProductsProductIdRoute
   TypesTypeIdRoute: typeof TypesTypeIdRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -209,7 +367,18 @@ export interface RootRouteChildren {
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiAuthFinishRoute: typeof ApiAuthFinishRoute
   ApiAuthStartRoute: typeof ApiAuthStartRoute
+  ApiV1AgentLinkRoute: typeof ApiV1AgentLinkRoute
+  ApiV1CatalogRoute: typeof ApiV1CatalogRoute
+  ApiV1DueRoute: typeof ApiV1DueRoute
+  ApiV1ExportDotcsvRoute: typeof ApiV1ExportDotcsvRoute
+  ApiV1GuideDotmdRoute: typeof ApiV1GuideDotmdRoute
+  ApiV1MeRoute: typeof ApiV1MeRoute
+  ApiV1OpenapiDotjsonRoute: typeof ApiV1OpenapiDotjsonRoute
+  ApiV1QueryRoute: typeof ApiV1QueryRoute
+  ApiV1SearchRoute: typeof ApiV1SearchRoute
   ApiV1SourcesRoute: typeof ApiV1SourcesRoute
+  ApiV1SplitRoute: typeof ApiV1SplitRoute
+  ApiV1TypesSlugRoute: typeof ApiV1TypesSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -219,6 +388,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agents': {
+      id: '/agents'
+      path: '/agents'
+      fullPath: '/agents'
+      preLoaderRoute: typeof AgentsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/healthz': {
@@ -263,6 +439,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiEventsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/mcp': {
+      id: '/api/mcp'
+      path: '/api/mcp'
+      fullPath: '/api/mcp'
+      preLoaderRoute: typeof ApiMcpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/$productId': {
       id: '/products/$productId'
       path: '/products/$productId'
@@ -305,6 +488,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthStartRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/agent-link': {
+      id: '/api/v1/agent-link'
+      path: '/api/v1/agent-link'
+      fullPath: '/api/v1/agent-link'
+      preLoaderRoute: typeof ApiV1AgentLinkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/catalog': {
+      id: '/api/v1/catalog'
+      path: '/api/v1/catalog'
+      fullPath: '/api/v1/catalog'
+      preLoaderRoute: typeof ApiV1CatalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/due': {
+      id: '/api/v1/due'
+      path: '/api/v1/due'
+      fullPath: '/api/v1/due'
+      preLoaderRoute: typeof ApiV1DueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/export.csv': {
+      id: '/api/v1/export.csv'
+      path: '/api/v1/export.csv'
+      fullPath: '/api/v1/export.csv'
+      preLoaderRoute: typeof ApiV1ExportDotcsvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/guide.md': {
+      id: '/api/v1/guide.md'
+      path: '/api/v1/guide.md'
+      fullPath: '/api/v1/guide.md'
+      preLoaderRoute: typeof ApiV1GuideDotmdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/me': {
+      id: '/api/v1/me'
+      path: '/api/v1/me'
+      fullPath: '/api/v1/me'
+      preLoaderRoute: typeof ApiV1MeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/openapi.json': {
+      id: '/api/v1/openapi.json'
+      path: '/api/v1/openapi.json'
+      fullPath: '/api/v1/openapi.json'
+      preLoaderRoute: typeof ApiV1OpenapiDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/query': {
+      id: '/api/v1/query'
+      path: '/api/v1/query'
+      fullPath: '/api/v1/query'
+      preLoaderRoute: typeof ApiV1QueryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/search': {
+      id: '/api/v1/search'
+      path: '/api/v1/search'
+      fullPath: '/api/v1/search'
+      preLoaderRoute: typeof ApiV1SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/sources': {
       id: '/api/v1/sources'
       path: '/api/v1/sources'
@@ -312,16 +558,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1SourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/split': {
+      id: '/api/v1/split'
+      path: '/api/v1/split'
+      fullPath: '/api/v1/split'
+      preLoaderRoute: typeof ApiV1SplitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/types/$slug': {
+      id: '/api/v1/types/$slug'
+      path: '/api/v1/types/$slug'
+      fullPath: '/api/v1/types/$slug'
+      preLoaderRoute: typeof ApiV1TypesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AgentsRoute: AgentsRoute,
   HealthzRoute: HealthzRoute,
   PendingRoute: PendingRoute,
   SourcesRoute: SourcesRoute,
   AdminRequestsRoute: AdminRequestsRoute,
   ApiEventsRoute: ApiEventsRoute,
+  ApiMcpRoute: ApiMcpRoute,
   ProductsProductIdRoute: ProductsProductIdRoute,
   TypesTypeIdRoute: TypesTypeIdRoute,
   AdminIndexRoute: AdminIndexRoute,
@@ -329,7 +591,18 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiAuthFinishRoute: ApiAuthFinishRoute,
   ApiAuthStartRoute: ApiAuthStartRoute,
+  ApiV1AgentLinkRoute: ApiV1AgentLinkRoute,
+  ApiV1CatalogRoute: ApiV1CatalogRoute,
+  ApiV1DueRoute: ApiV1DueRoute,
+  ApiV1ExportDotcsvRoute: ApiV1ExportDotcsvRoute,
+  ApiV1GuideDotmdRoute: ApiV1GuideDotmdRoute,
+  ApiV1MeRoute: ApiV1MeRoute,
+  ApiV1OpenapiDotjsonRoute: ApiV1OpenapiDotjsonRoute,
+  ApiV1QueryRoute: ApiV1QueryRoute,
+  ApiV1SearchRoute: ApiV1SearchRoute,
   ApiV1SourcesRoute: ApiV1SourcesRoute,
+  ApiV1SplitRoute: ApiV1SplitRoute,
+  ApiV1TypesSlugRoute: ApiV1TypesSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

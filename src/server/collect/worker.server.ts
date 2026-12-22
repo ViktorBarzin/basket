@@ -18,6 +18,7 @@ import { createClaudeClient } from "../claude/client.server";
 import { country, source } from "../db/schema.server";
 import type { Db } from "../db.server";
 import type { CollectRoutes } from "../env.server";
+import { queueIndexRefresh, startIndexJobs } from "../explore/refresh.server";
 import { startKzpBackfill } from "../sources/kzp-file/backfill.server";
 import { adapterFor } from "../sources/registry.server";
 import { assignTypes, chainsWaiting } from "../types/assign.server";
@@ -69,6 +70,7 @@ export interface Scheduled {
 	queue: string;
 	cron: string;
 	tz: string;
+	country: string;
 }
 
 /** The collect schedules the worker keeps: enabled Sources with an adapter, a route and a schedule. */
@@ -91,6 +93,7 @@ export async function desiredSchedules(
 			queue: collectQueue(r.source.slug),
 			cron: r.source.schedule ?? "",
 			tz: r.timeZone,
+			country: r.source.countryCode,
 		}));
 }
 
@@ -124,6 +127,9 @@ export async function startJobs({
 	// kzp.backfill: a newly watched settlement's Prices from the archived gov files.
 	await startKzpBackfill({ boss, db });
 
+	// index.refresh: the Price index grid, after each ok Run and at 00:30.
+	await startIndexJobs({ boss, db });
+
 	const desired = await desiredSchedules(db);
 	const wanted = new Set(desired.map((d) => d.queue));
 	for (const old of await boss.getSchedules())
@@ -147,6 +153,12 @@ export async function startJobs({
 				routes,
 				onNewProducts: (chainIds) => queueTypesAssign(boss, chainIds),
 			});
+			if (
+				finished.outcome === "ok" &&
+				(d.country === "GB" || d.country === "BG")
+			)
+				// Today only: type_best reads open Prices, so a past day would be wrong.
+				await queueIndexRefresh(boss, d.country, todayIn(d.tz));
 			log.info("source run finished", {
 				source: slug,
 				outcome: finished.outcome,

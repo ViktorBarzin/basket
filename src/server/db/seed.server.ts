@@ -14,8 +14,10 @@ import kzpCategories from "../../../data/kzp-categories.json";
 import ukStaples from "../../../data/uk-staples.json";
 import type { Db, Tx } from "../db.server";
 import {
+	category,
 	chain,
 	country,
+	OTHER_CATEGORY_ID,
 	productType,
 	source,
 	watchedSettlement,
@@ -34,7 +36,7 @@ const seedType = z.object({
 	unit: z.enum(["g", "ml", "piece"]),
 	band_min: z.number().positive(),
 	band_max: z.number().positive(),
-	/** A Category slug (004 adds the table); kept in the file for now. */
+	/** A Category slug (category.every-type-has-one); unknown slugs land in `other`. */
 	category: z.string().min(1),
 	kzp_category: z.number().int().min(1).max(101).optional(),
 	uk_staple: z.boolean().optional(),
@@ -101,10 +103,17 @@ export async function seedDatabase(db: Db | Tx): Promise<void> {
 				.onConflictDoUpdate({ target: source.slug, set: values });
 		}
 
+		const categories = await tx
+			.select({ id: category.id, slug: category.slug })
+			.from(category);
+		const categoryId = (slug: string) =>
+			categories.find((c) => c.slug === slug)?.id ?? OTHER_CATEGORY_ID;
+
 		await tx
 			.insert(productType)
 			.values(
 				seedTypes().map((t) => ({
+					categoryId: categoryId(t.category),
 					slug: t.slug,
 					nameEn: t.name_en,
 					nameBg: t.name_bg,

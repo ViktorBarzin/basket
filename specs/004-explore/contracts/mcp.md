@@ -11,7 +11,7 @@ Streamable HTTP, stateless, JSON answers (research R11). `@modelcontextprotocol/
 3. `buildMcpServer(shopper)` from `src/server/agent/mcp.server.ts`: a new `McpServer({name: "basket", version: SERVICE_VERSION}, {instructions})` with the tools below bound to that Shopper.
 4. A new `WebStandardStreamableHTTPServerTransport({sessionIdGenerator: undefined, enableJsonResponse: true})`, `server.connect(transport)`, then `return transport.handleRequest(request)`.
 
-GET and DELETE answer as the SDK does in stateless mode (405). Nothing is kept between requests. `/api/mcp` is in `known` in `src/start.ts`.
+GET and DELETE answer 405 from the route itself, with `allow: POST`: the SDK's stateless transport would open an event stream on GET. Nothing is kept between requests. `/api/mcp` is in `known` in `src/start.ts`.
 
 `instructions`: "Basket compares grocery prices in the UK and Bulgaria. Call get_catalog first for valid chain, category and source keys. Prices are never compared across Countries. Read /api/v1/guide.md for worked examples."
 

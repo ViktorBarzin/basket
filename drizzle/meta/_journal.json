@@ -29,6 +29,20 @@
       "when": 1797893210526,
       "tag": "0003_drop_items",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797897999793,
+      "tag": "0004_explore",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797898068492,
+      "tag": "0005_type_best_agent_views",
+      "breakpoints": true
     }
   ]
 }

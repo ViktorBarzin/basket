@@ -15,7 +15,7 @@ Server functions live in `src/server/explore.functions.ts`, `categories.function
 | `/categories` | Each Category with its Product types; a "Move to" select per type. | category.every-type-has-one |
 | `/types` (001) | Search box searches Product types and Products in Bulgarian or English; results show both. The header search box goes here. | explore.search |
 | `/types/$typeId` (001, extended) | 001's ranked rows, plus the Category with "change", and a price history chart: one step line per Chain, last 90 days, stale stretches dashed. | explore.product-type-page |
-| `/agents` | The agent guide (rendered from `src/content/agent-guide.md`); "Link an agent" shows a one-time code and its expiry; a list of linked agents with username, linked and last used dates, and "Unlink". | agent.guide, agent.token-required |
+| `/agents` | The agent guide (`docs/agents.md`, shown as preformatted text below the controls); "Link an agent" shows a one-time code and its expiry; a list of linked agents with username, linked and last used dates, and "Unlink". | agent.guide, agent.token-required |
 
 The filter bar debounces text input by 250 ms. Each change replaces the URL (`navigate({search, replace: true})`), and the table keeps the old rows on screen until the new ones arrive (`placeholderData: keepPreviousData`).
 

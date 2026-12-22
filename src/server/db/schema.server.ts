@@ -22,6 +22,7 @@ import {
 	numeric,
 	pgEnum,
 	pgTable,
+	primaryKey,
 	text,
 	timestamp,
 	unique,
@@ -215,6 +216,21 @@ export const kzpFile = pgTable("kzp_file", {
 	loadedRunId: uuid("loaded_run_id").references(() => run.id),
 });
 
+/** The seeded `other` Category: every Product type without one lands here (004 R1). */
+export const OTHER_CATEGORY_ID = "00000000-0000-4000-8000-000000000001";
+
+/** A group of Product types shoppers think of together (004 data-model.md). Shared. */
+export const category = pgTable("category", {
+	/** Seeded rows have fixed ids (migration 0004). */
+	id: uuid("id").primaryKey().defaultRandom(),
+	slug: text("slug").notNull().unique(),
+	nameEn: text("name_en").notNull(),
+	nameBg: text("name_bg").notNull(),
+	/** Grid row order. */
+	sortOrder: integer("sort_order").notNull(),
+	createdAt: createdAt(),
+});
+
 export const productType = pgTable(
 	"product_type",
 	{
@@ -239,9 +255,43 @@ export const productType = pgTable(
 		/** Always active for UK sources. */
 		ukStaple: boolean("uk_staple").notNull().default(false),
 		origin: typeOrigin("origin").notNull(),
+		/** category.every-type-has-one: exactly one Category, `other` by default. */
+		categoryId: uuid("category_id")
+			.notNull()
+			.default(OTHER_CATEGORY_ID)
+			.references(() => category.id),
 		createdAt: createdAt(),
 	},
-	(t) => [check("product_type_band_check", sql`${t.bandMin} <= ${t.bandMax}`)],
+	(t) => [
+		check("product_type_band_check", sql`${t.bandMin} <= ${t.bandMax}`),
+		index("product_type_category_idx").on(t.categoryId),
+	],
+);
+
+/** Audit of Category moves (category.every-type-has-one). Shared. */
+export const categoryMove = pgTable(
+	"category_move",
+	{
+		id: uuid("id").primaryKey().defaultRandom(),
+		productTypeId: uuid("product_type_id")
+			.notNull()
+			.references(() => productType.id),
+		fromCategoryId: uuid("from_category_id")
+			.notNull()
+			.references(() => category.id),
+		toCategoryId: uuid("to_category_id")
+			.notNull()
+			.references(() => category.id),
+		/** Who moved it. */
+		shopperSub: text("shopper_sub").notNull(),
+		createdAt: createdAt(),
+	},
+	(t) => [
+		check(
+			"category_move_differs",
+			sql`${t.fromCategoryId} <> ${t.toCategoryId}`,
+		),
+	],
 );
 
 export const product = pgTable(
@@ -342,7 +392,100 @@ export const price = pgTable(
 		index("price_source_open_idx")
 			.on(t.sourceId)
 			.where(sql`${t.seenTo} is null`),
+		index("price_open_product_idx")
+			.on(t.productId)
+			.where(sql`${t.seenTo} is null`),
+		index("price_seen_idx").on(t.seenFrom, t.seenTo),
 	],
+);
+
+/**
+ * Each Chain's best unit price per Product type, per Country and day, with
+ * and without card prices (004 research R3). Derived: written only by
+ * `index.refresh` from the `type_best` SQL function, never by hand.
+ */
+export const chainTypeBest = pgTable(
+	"chain_type_best",
+	{
+		countryCode: text("country_code")
+			.notNull()
+			.references(() => country.code),
+		/** In the Country's time zone. */
+		day: date("day", { mode: "string" }).notNull(),
+		chainId: uuid("chain_id")
+			.notNull()
+			.references(() => chain.id),
+		productTypeId: uuid("product_type_id")
+			.notNull()
+			.references(() => productType.id),
+		bestUnitNoCard: numeric("best_unit_no_card", {
+			precision: 14,
+			scale: 4,
+			mode: "number",
+		}),
+		bestUnitWithCard: numeric("best_unit_with_card", {
+			precision: 14,
+			scale: 4,
+			mode: "number",
+		}),
+		priceIdNoCard: bigint("price_id_no_card", { mode: "number" }).references(
+			() => price.id,
+		),
+		priceIdWithCard: bigint("price_id_with_card", {
+			mode: "number",
+		}).references(() => price.id),
+		productIdNoCard: uuid("product_id_no_card").references(() => product.id),
+		productIdWithCard: uuid("product_id_with_card").references(
+			() => product.id,
+		),
+		storeCount: integer("store_count").notNull(),
+		computedAt: timestamp("computed_at", { withTimezone: true, mode: "date" })
+			.defaultNow()
+			.notNull(),
+	},
+	(t) => [
+		primaryKey({
+			columns: [t.countryCode, t.day, t.chainId, t.productTypeId],
+		}),
+		check(
+			"chain_type_best_has_value",
+			sql`${t.bestUnitNoCard} is not null or ${t.bestUnitWithCard} is not null`,
+		),
+	],
+);
+
+/** An agent's service account acting for one Shopper (agent.token-required). Per Shopper. */
+export const agentLink = pgTable(
+	"agent_link",
+	{
+		/** The service account's OIDC `sub`; one Shopper per agent. */
+		agentSub: text("agent_sub").primaryKey(),
+		/** The Shopper it acts for. */
+		ownerSub: text("owner_sub").notNull(),
+		agentUsername: text("agent_username").notNull(),
+		createdAt: createdAt(),
+		/** Moved at most once an hour. */
+		lastUsedAt: timestamp("last_used_at", { withTimezone: true, mode: "date" }),
+	},
+	(t) => [index("agent_link_owner_idx").on(t.ownerSub)],
+);
+
+/** One-time codes a Shopper makes on /agents to link an agent. Per Shopper. */
+export const agentLinkCode = pgTable(
+	"agent_link_code",
+	{
+		/** SHA-256 of the 8-character code; the code itself is never stored. */
+		codeHash: text("code_hash").primaryKey(),
+		ownerSub: text("owner_sub").notNull(),
+		expiresAt: timestamp("expires_at", {
+			withTimezone: true,
+			mode: "date",
+		}).notNull(),
+		usedAt: timestamp("used_at", { withTimezone: true, mode: "date" }),
+		usedBySub: text("used_by_sub"),
+		createdAt: createdAt(),
+	},
+	(t) => [index("agent_link_code_owner_idx").on(t.ownerSub)],
 );
 
 export type Country = typeof country.$inferSelect;
@@ -350,6 +493,7 @@ export type Chain = typeof chain.$inferSelect;
 export type Store = typeof store.$inferSelect;
 export type Source = typeof source.$inferSelect;
 export type Run = typeof run.$inferSelect;
+export type Category = typeof category.$inferSelect;
 export type ProductType = typeof productType.$inferSelect;
 export type Product = typeof product.$inferSelect;
 export type Price = typeof price.$inferSelect;

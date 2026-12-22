@@ -85,6 +85,19 @@ const control = Bun.serve({
 			});
 			return Response.json({ uid: user.uid });
 		}
+		if (pathname === "/agent-token") {
+			// A service account in the agents group and its bearer token.
+			const user = mock.addUser({
+				username: String(body.username),
+				groups: [app.agentsGroup],
+			});
+			const token = await mock.mintAccessToken({
+				sub: user.uid,
+				preferred_username: user.username,
+				groups: user.groups,
+			});
+			return Response.json({ token });
+		}
 		if (pathname === "/login-as") {
 			mock.session = null;
 			mock.loginAs = String(body.username);

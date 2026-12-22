@@ -25,3 +25,35 @@ export const sourceKeys = {
 	list: (country?: string) =>
 		[...sourceKeys.all, "list", country ?? null] as const,
 };
+
+/**
+ * Explore (004). A View's key sits under `priceKeys.all`, so every Price
+ * write 001 publishes also refreshes open Explore views and the index grid.
+ */
+export const exploreKeys = {
+	all: [...priceKeys.all, "explore"] as const,
+	/** `view` is the normalised View. */
+	view: (view: unknown) => [...exploreKeys.all, view] as const,
+	catalog: (country?: string) =>
+		[...priceKeys.all, "catalog", country ?? null] as const,
+	search: (q: string, country?: string) =>
+		[...priceKeys.all, "search", q, country ?? null] as const,
+	typeHistory: (typeId: string, country: string, days: number) =>
+		[...priceKeys.all, "type-history", typeId, country, days] as const,
+};
+
+export const indexKeys = {
+	all: [...priceKeys.all, "index"] as const,
+};
+
+/** Categories are shared: a move publishes these to topic `null`. */
+export const categoryKeys = {
+	all: ["categories"] as const,
+	list: () => [...categoryKeys.all, "list"] as const,
+};
+
+/** A Shopper's agent links: published to the owner's own topic. */
+export const agentKeys = {
+	all: ["agents"] as const,
+	links: () => [...agentKeys.all, "links"] as const,
+};

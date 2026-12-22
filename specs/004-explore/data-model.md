@@ -41,7 +41,7 @@ Seeded by migration. Shoppers do not add or rename Categories in this area (spec
 | shopper_sub | text | who moved it |
 | created_at | timestamptz | |
 
-The Product type row holds the current Category (category.every-type-has-one). A move writes this row and the new `category_id` in one transaction, publishes `categoryKeys.all`, `typeKeys.all` and `indexKeys.all` to `null`, and queues `index.refresh` for today in the type's Countries.
+The Product type row holds the current Category (category.every-type-has-one). A move writes this row and the new `category_id` in one transaction, publishes `categoryKeys.all`, `typeKeys.all` and `indexKeys.all` to `null`. It queues no `index.refresh`: the grid reads each type's Category when it reads.
 
 ## type_best (SQL function, new)
 
@@ -72,7 +72,7 @@ Eligible: the Price is chosen by 001's comparison pick from `current_price(day, 
 | store_count | int | |
 | computed_at | timestamptz | |
 
-PK `(country_code, day, chain_id, product_type_id)`. Written only by `index.refresh` and `index.backfill`: delete the Country and day, then insert from `type_best(country, day, null)`, in one transaction. Never edited by hand. Size: about 25 Chains by a few hundred types per Country per day, a few million rows a year.
+PK `(country_code, day, chain_id, product_type_id)`. Written only by `index.refresh`: delete the Country and day, then insert from `type_best(country, day, null)`, in one transaction. Never edited by hand. Size: about 25 Chains by a few hundred types per Country per day, a few million rows a year.
 
 ## Price index (computed, not stored)
 

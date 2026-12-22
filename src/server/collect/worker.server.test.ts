@@ -12,6 +12,7 @@ import {
 } from "#/test/database.server";
 import { noRoutes } from "#/test/fake-adapter.server";
 import { source } from "../db/schema.server";
+import { INDEX_REFRESH } from "../explore/refresh.server";
 import { KZP_BACKFILL } from "../sources/kzp-file/backfill.server";
 import { adapters } from "../sources/registry.server";
 import {
@@ -62,6 +63,17 @@ describe.skipIf(!testAdminUrl)("worker", () => {
 		);
 		expect(typeof id).toBe("string");
 		expect((await boss.getQueue(KZP_BACKFILL))?.name).toBe(KZP_BACKFILL);
+	});
+
+	test("index.refresh: the worker serves the queue and schedules 00:30 in each Country", async () => {
+		expect((await boss.getQueue(INDEX_REFRESH))?.name).toBe(INDEX_REFRESH);
+		const index = (await boss.getSchedules()).filter(
+			(s) => s.name === INDEX_REFRESH,
+		);
+		expect(index.map((s) => [s.key, s.cron, s.timezone]).sort()).toEqual([
+			["BG", "30 0 * * *", "Europe/Sofia"],
+			["GB", "30 0 * * *", "Europe/London"],
+		]);
 	});
 
 	test("only enabled Sources with an adapter, a route and a schedule are scheduled", async () => {

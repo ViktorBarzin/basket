@@ -71,6 +71,9 @@ export function AppShell({
 						{status.username}
 					</span>
 					<span className="flex gap-4">
+						<Link className="underline" to="/agents">
+							{t("nav.agents")}
+						</Link>
 						{status.admin ? (
 							<a className="underline" href="/admin">
 								{t("nav.admin")}

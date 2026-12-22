@@ -1,6 +1,6 @@
 # Contract: the agent guide
 
-`src/content/agent-guide.md`, served at `GET /api/v1/guide.md` and rendered on `/agents` (research R14). At most about 2 pages. Plain sentences, one worked example per item (agent.guide).
+`docs/agents.md`, served at `GET /api/v1/guide.md` and rendered on `/agents` (research R14). At most about 2 pages. Plain sentences, one worked example per item (agent.guide).
 
 ## Outline
 

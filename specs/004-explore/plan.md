@@ -75,14 +75,14 @@ src/
 │   ├── csv.ts                        # RFC 4180 encoder
 │   └── query-keys.ts                 # + exploreKeys, indexKeys, categoryKeys, agentKeys
 ├── content/
-│   └── agent-guide.md                # the guide, imported with ?raw
+│   └── agent-guide.md                # outline only; the guide is docs/agents.md, imported with ?raw
 ├── server/
 │   ├── db/schema.server.ts           # + category, category_move, chain_type_best, agent_link, agent_link_code
 │   ├── explore/
 │   │   ├── run-view.server.ts        # runView: dispatch by show, emptiedBy, timeout
 │   │   ├── prices-sql.server.ts      # View to SQL for prices, groups, pivot; keyset cursor
 │   │   ├── index.server.ts           # grid rows from chain_type_best or live type_best
-│   │   ├── refresh.server.ts         # index.refresh and index.backfill job bodies
+│   │   ├── refresh.server.ts         # index.refresh job body and its 00:30 schedules
 │   │   ├── search.server.ts          # ICU-collated search
 │   │   ├── history.server.ts         # per-Chain daily best unit price for a type
 │   │   └── export.server.ts          # streamed CSV
@@ -108,7 +108,7 @@ src/
 ├── components/
 │   ├── explore/                      # filter bar, index grid, price table, groups, pivot, agent-call dialog
 │   └── charts/echarts.ts             # tree-shaken ECharts setup (wealth's pattern)
-├── entrypoints/worker.ts             # 001's worker + index.refresh, index.backfill, 00:30 schedules
+├── entrypoints/worker.ts             # 001's worker; startJobs also starts index.refresh
 └── test/
     ├── explore-data.ts               # builds the fixture day and the 400,000-Price set
     └── questions.ts                  # the 10 Views from contracts/questions.md
@@ -124,7 +124,7 @@ Each step ends with its tests passing.
 
 1. Category: table, seed, column, `category_move`, `/categories`, type page Category.
 2. View: `ViewSchema`, `normaliseView`, `runView` for `prices`, `groups`, `pivot`, `emptiedBy`; `/explore` Prices, Groups and Pivot tabs with the View in the URL.
-3. Index: `type_best`, `chain_type_best`, `index.refresh` and `index.backfill` in the worker, the grid with coverage, like-for-like and cards.
+3. Index: `type_best`, `chain_type_best`, `index.refresh` in the worker, the grid with coverage, like-for-like and cards.
 4. Search on `/types`; the type page history chart.
 5. CSV export.
 6. Agent access: `resolveShopper`, link codes, `/agents`, the `/api/v1` routes, the registry and `openapi.json`.
