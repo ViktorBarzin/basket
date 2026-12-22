@@ -84,7 +84,9 @@ export function ProductPhoto({
 				referrerPolicy="no-referrer"
 				onError={() => setFailedUrl(url)}
 				className={cn(
-					"size-full object-contain",
+					// Absolute, so a portrait photo is sized by the frame, not by
+					// its own aspect ratio, and object-contain fits it inside.
+					"absolute inset-0 size-full object-contain",
 					size === "xl" ? "p-2" : "p-0.5",
 				)}
 			/>

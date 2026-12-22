@@ -186,3 +186,43 @@ test("explore.photos: Explore's Prices rows and Groups by Product type show a ph
 	).toBeVisible();
 	expect(errors).toEqual([]);
 });
+
+// A 10 x 20 PNG: taller than wide, as many Chains' photos of bottles and
+// clothes are.
+const PORTRAIT = Buffer.from(
+	"iVBORw0KGgoAAAANSUhEUgAAAAoAAAAUCAAAAACRhfOKAAAAD0lEQVR4nGNogAOG4cYEAPtSZAEfHgIKAAAAAElFTkSuQmCC",
+	"base64",
+);
+
+test("product.photo: a portrait photo fits inside its square frame and is not cropped", async ({
+	browser,
+}) => {
+	const page = await signedInPage(
+		browser,
+		SHOPPER,
+		`/types/${fixture.ukMilkTypeId}?country=GB`,
+	);
+	await page
+		.context()
+		.route(ASDA, (route) =>
+			route.fulfill({ status: 200, contentType: "image/png", body: PORTRAIT }),
+		);
+	await page.reload();
+	const photo = page
+		.locator('[data-testid="type-row"][data-chain="asda"]')
+		.getByTestId("product-photo");
+	await expect
+		.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalHeight))
+		.toBe(20);
+	const fit = await photo.evaluate((img: HTMLImageElement) => {
+		const box = img.getBoundingClientRect();
+		const frame = (img.parentElement as HTMLElement).getBoundingClientRect();
+		return (
+			box.top >= frame.top &&
+			box.bottom <= frame.bottom &&
+			box.left >= frame.left &&
+			box.right <= frame.right
+		);
+	});
+	expect(fit).toBe(true);
+});

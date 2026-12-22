@@ -243,7 +243,7 @@ describe("tesco-xapi", () => {
 		}
 	});
 
-	test("product.photo: tesco-xapi keeps the prices of a Product whose photo is missing, broken or not https", async () => {
+	test("product.photo: tesco-xapi keeps the prices of a Product whose photo is missing, broken, not https or the no-image picture", async () => {
 		const page = JSON.parse(saved) as {
 			data: {
 				search: {
@@ -261,6 +261,10 @@ describe("tesco-xapi", () => {
 		set("305977270", undefined);
 		set("309173667", 42);
 		set("277925449", "http://digitalcontent.api.tesco.com/v2/media/ghs/x.jpeg");
+		set(
+			"293257410",
+			"https://digitalcontent.api.tesco.com/v2/media/ghs-mktg/b0b04216-fa73-466d-a9d7-c9fcfa1ce9b3/no-image.jpeg",
+		);
 		const { out, skipped } = await collect(answer(JSON.stringify(page)));
 		expect(skipped).toEqual([]);
 		expect(new Set(out.map((o) => o.product.code)).size).toBe(24);
@@ -269,7 +273,7 @@ describe("tesco-xapi", () => {
 			["card", 375],
 			["shelf", 545],
 		]);
-		for (const code of ["305977270", "309173667", "277925449"]) {
+		for (const code of ["305977270", "309173667", "277925449", "293257410"]) {
 			const [first] = out.filter((o) => o.product.code === code);
 			expect(first?.product.imageUrl).toBeUndefined();
 		}

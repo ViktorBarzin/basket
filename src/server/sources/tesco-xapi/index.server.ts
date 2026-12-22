@@ -148,8 +148,9 @@ export function readTescoNode(raw: unknown): Read {
 		},
 	};
 	if (n.brandName) product.brand = n.brandName;
+	// tesco.com gives a Product with no photo a stock "no image" picture.
 	const photo = photoUrl(n.defaultImageUrl);
-	if (photo) product.imageUrl = photo;
+	if (photo && !photo.endsWith("/no-image.jpeg")) product.imageUrl = photo;
 	const code = ean(n.gtin);
 	if (code) product.ean = code;
 
