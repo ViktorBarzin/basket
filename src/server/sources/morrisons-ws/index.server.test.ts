@@ -11,6 +11,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { and, eq } from "drizzle-orm";
+import { photoUrl } from "#/lib/photo";
 import {
 	fixturesDir,
 	fixtureTransport,
@@ -234,6 +235,39 @@ describe("morrisons-ws", () => {
 		await expect(
 			collect({ transport: answering('{"error":"gone"}') }),
 		).rejects.toThrow();
+	});
+
+	test("product.photo: morrisons-ws gives each Product its 300 px photo", async () => {
+		const { observations } = await collect();
+
+		expect(of(observations, "113240422")[0]?.product.imageUrl).toBe(
+			"https://groceries.morrisons.com/images-v3/4b85987b-1398-4173-a0c1-3546047c9d74/3c300050-42e8-44e1-bff3-b75486fa974d/300x300.jpg",
+		);
+		// The one Product the photo capture did not list has no image field.
+		expect(of(observations, "111659529")[0]?.product.imageUrl).toBeUndefined();
+		const withPhoto = observations.filter(
+			(o) => o.product.code !== "111659529",
+		);
+		expect(withPhoto.length).toBeGreaterThan(0);
+		for (const o of withPhoto) {
+			expect(o.product.imageUrl).toBeDefined();
+			expect(photoUrl(o.product.imageUrl)).toBe(o.product.imageUrl ?? null);
+			expect(o.product.raw).not.toHaveProperty("image");
+		}
+	});
+
+	test("product.photo: morrisons-ws keeps the prices of a Product with an unusable photo", async () => {
+		const { observations, skipped } = await collect({
+			transport: answering(
+				await editedBody("113240422", (p) => {
+					p.image = { src: 42 };
+				}),
+			),
+		});
+		expect(skipped).toEqual([]);
+		const [first] = of(observations, "113240422");
+		expect(first?.kind).toBe("shelf");
+		expect(first?.product.imageUrl).toBeUndefined();
 	});
 
 	test("collect.uk-daily: morrisons-ws is registered", () => {

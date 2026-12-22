@@ -7,6 +7,10 @@
  *
  * `price.amount` is in pence and is the Shelf price; when `wasPriceDisplay`
  * names a higher price, that is the Shelf price and `amount` the Promo price.
+ *
+ * The photo (product.photo) is the front asset (`FR01`, else the first),
+ * whose address template takes a width and the item's URL slug, asked
+ * 300 px wide.
  */
 import { z } from "zod";
 
@@ -42,6 +46,12 @@ const item = z.object({
 	brandName: z.string().nullish(),
 	sellingSize: z.string().nullish(),
 	discontinued: z.boolean().optional(),
+	/** A broken photo field drops the photo, never the prices. */
+	urlSlugText: z.string().nullish().catch(null),
+	assets: z
+		.array(z.object({ url: z.string(), assetType: z.string().nullish() }))
+		.nullish()
+		.catch(null),
 	price: z.object({
 		amount: z.number().int().positive(),
 		wasPriceDisplay: z.string().nullish(),
@@ -83,6 +93,24 @@ function displayPence(text: string | null | undefined): number | null {
 	return p?.[1] ? Number(p[1]) : null;
 }
 
+type Item = z.infer<typeof item>;
+
+/** The front photo, 300 px wide (product.photo). */
+function photoOf(it: Item): string | undefined {
+	const assets = it.assets ?? [];
+	const front = assets.find((a) => a.assetType === "FR01") ?? assets[0];
+	if (!front) return undefined;
+	const slug = it.urlSlugText?.trim();
+	const url = front.url
+		.trim()
+		.replaceAll("{width}", "300")
+		.replaceAll(
+			slug ? "{slug}" : "/{slug}",
+			slug ? encodeURIComponent(slug) : "",
+		);
+	return url || undefined;
+}
+
 function decode(body: Uint8Array): unknown {
 	try {
 		return JSON.parse(new TextDecoder().decode(body));
@@ -118,6 +146,7 @@ export const aldiSearch = defineAdapter<Settings>({
 					const it = parsed.data;
 					if (it.discontinued === true || seen.has(it.sku)) continue;
 					seen.add(it.sku);
+					const photo = photoOf(it);
 					const brand = it.brandName?.trim();
 					const name = it.name.replace(/\s+/g, " ").trim();
 					const productFields: Observation["product"] = {
@@ -130,6 +159,7 @@ export const aldiSearch = defineAdapter<Settings>({
 						...(it.sellingSize?.trim()
 							? { sizeText: it.sellingSize.trim() }
 							: {}),
+						...(photo ? { imageUrl: photo } : {}),
 						raw,
 					};
 					const now = it.price.amount;

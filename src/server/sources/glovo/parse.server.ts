@@ -60,6 +60,8 @@ const tile = z.object({
 		name: z.string(),
 		price: z.number(),
 		promotions: z.array(promotion).optional(),
+		/** product.photo: the tile's photo on Glovo's image host; an odd value only loses it. */
+		imageUrl: z.string().optional().catch(undefined),
 	}),
 	actions: z.array(z.unknown()).optional(),
 });
@@ -185,11 +187,13 @@ export function observationsOfTile(t: GlovoTile): Observation[] {
 	const shelf = minor(t.data.price);
 	if (shelf <= 0) return [];
 	const ean = eanOf(t);
+	const imageUrl = t.data.imageUrl?.trim();
 	const base = {
 		product: {
 			code,
 			name: cleanName(t.data.name, code),
 			...(ean ? { ean } : {}),
+			...(imageUrl ? { imageUrl } : {}),
 			raw: { id: String(t.data.id), externalId: code, name: t.data.name, ean },
 		},
 		storeKey: null,

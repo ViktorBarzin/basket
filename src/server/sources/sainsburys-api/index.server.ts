@@ -10,10 +10,15 @@
  * `retail_price.price` is the Shelf price; a promotion with a higher
  * `original_price` makes it a Promo price; a Nectar Price is a Card price
  * (price.card-needs-card). Multi-buys are left out.
+ *
+ * The photo (product.photo) is the smallest of `assets.images[0].sizes` at
+ * least 200 px wide (300x300 in public samples), else `assets.plp_image`,
+ * else `image`, else `image_thumbnail`.
  */
 import { z } from "zod";
 
 import { todayIn } from "#/lib/dates";
+import { photoUrl } from "#/lib/photo";
 import { ParseError } from "#/server/collect/errors.server";
 import {
 	defineAdapter,
@@ -34,6 +39,26 @@ const promotion = z.object({
 	end_date: z.string().nullish(),
 });
 
+const PHOTO_MIN_WIDTH = 200;
+
+/** A broken photo field drops the photo, never the prices. */
+const photoText = z.string().nullish().catch(null);
+const assets = z
+	.object({
+		plp_image: photoText,
+		images: z
+			.array(
+				z.object({
+					sizes: z
+						.array(z.object({ width: z.number(), url: z.string() }))
+						.nullish(),
+				}),
+			)
+			.nullish(),
+	})
+	.nullish()
+	.catch(null);
+
 const product = z.object({
 	product_uid: z.string(),
 	name: z.string(),
@@ -44,10 +69,27 @@ const product = z.object({
 		.nullish(),
 	nectar_price: z.object({ retail_price: z.number().nullish() }).nullish(),
 	full_url: z.string().nullish(),
+	image: photoText,
+	image_thumbnail: photoText,
+	assets,
 	promotions: z.array(promotion).nullish(),
 });
 
 const answer = z.object({ products: z.array(z.unknown()) });
+
+function photoOf(p: z.infer<typeof product>): string | null {
+	const sized = (p.assets?.images?.[0]?.sizes ?? [])
+		.filter((s) => s.width >= PHOTO_MIN_WIDTH)
+		.sort((a, b) => a.width - b.width)
+		.map((s) => photoUrl(s.url))
+		.find((url) => url !== null);
+	return (
+		sized ??
+		photoUrl(p.assets?.plp_image) ??
+		photoUrl(p.image) ??
+		photoUrl(p.image_thumbnail)
+	);
+}
 
 function readJson(res: HttpResponse): unknown {
 	if (res.status !== 200)
@@ -97,6 +139,8 @@ export function readSainsburysProduct(raw: unknown): Read {
 		},
 	};
 	if (p.brand) out.brand = p.brand;
+	const photo = photoOf(p);
+	if (photo) out.imageUrl = photo;
 	const observations: Observation[] = [];
 	const add = (
 		kind: Observation["kind"],

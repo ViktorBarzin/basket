@@ -5,6 +5,7 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { resolve } from "node:path";
 import { and, eq } from "drizzle-orm";
+import { photoUrl } from "#/lib/photo";
 import {
 	fixturesDir,
 	fixtureTransport,
@@ -176,6 +177,50 @@ describe("aldi-search", () => {
 				}),
 			}),
 		).rejects.toThrow();
+	});
+
+	test("product.photo: aldi-search gives each Product its front photo at 300 px wide", async () => {
+		const { observations } = await collect();
+
+		expect(of(observations, "000000000000416563")[0]?.product.imageUrl).toBe(
+			"https://dm.emea.cms.aldi.cx/is/image/aldiprodeu/product/jpg/scaleWidth/300/ac801d8b-1277-411d-9f97-f13a805607a6/cowbelle-uht-semi-skimmed-milk",
+		);
+		expect(observations.length).toBeGreaterThan(0);
+		for (const o of observations) {
+			expect(o.product.imageUrl).toBeDefined();
+			expect(photoUrl(o.product.imageUrl)).toBe(o.product.imageUrl ?? null);
+		}
+	});
+
+	test("product.photo: aldi-search prefers the front photo and keeps the prices of an item with no photo", async () => {
+		const { observations, skipped } = await collect({
+			transport: async (req, signal) => {
+				const res = await real(req, signal);
+				const body = JSON.parse(new TextDecoder().decode(res.body));
+				body.data[0].assets = [
+					{
+						url: "https://dm.emea.cms.aldi.cx/is/image/aldiprodeu/product/jpg/scaleWidth/{width}/back/{slug}",
+						assetType: "GR01",
+					},
+					{
+						url: "https://dm.emea.cms.aldi.cx/is/image/aldiprodeu/product/jpg/scaleWidth/{width}/front/{slug}",
+						assetType: "FR01",
+					},
+				];
+				delete body.data[1].assets;
+				body.data[2].assets = "changed";
+				return { ...res, body: new TextEncoder().encode(JSON.stringify(body)) };
+			},
+		});
+		expect(skipped).toEqual([]);
+		expect(of(observations, "000000000000416563")[0]?.product.imageUrl).toBe(
+			"https://dm.emea.cms.aldi.cx/is/image/aldiprodeu/product/jpg/scaleWidth/300/front/cowbelle-uht-semi-skimmed-milk",
+		);
+		for (const code of ["000000000000534181", "000000000000416713"]) {
+			const [first] = of(observations, code);
+			expect(first?.kind).toBe("shelf");
+			expect(first?.product.imageUrl).toBeUndefined();
+		}
 	});
 
 	test("collect.uk-daily: aldi-search is registered", () => {

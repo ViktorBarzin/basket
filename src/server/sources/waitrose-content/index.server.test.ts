@@ -6,6 +6,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { photoUrl } from "#/lib/photo";
 import { memoryArchive } from "#/server/collect/archive.server";
 import { fixtureTransport } from "#/server/collect/fixture-transport.server";
 import {
@@ -64,6 +65,14 @@ const fixtures = fixtureTransport({
 	dir: FIXTURES,
 	key: (req) => waitroseContent.fixtureKey(req),
 });
+
+function answer(body: string): TransportFn {
+	return async () => ({
+		status: 200,
+		headers: { "content-type": "application/json" },
+		body: new TextEncoder().encode(body),
+	});
+}
 
 function prices(out: Observation[], code: string): [string, number][] {
 	return out
@@ -151,6 +160,60 @@ describe("waitrose-content", () => {
 		]);
 		expect(skipped).toEqual(['search "baked beans" answered 404']);
 		expect(new Set(out.map((o) => o.product.code)).size).toBe(48);
+	});
+
+	test("product.photo: waitrose-content gives each Product the medium photo of productImageUrls", async () => {
+		const { out } = await collect(fixtures);
+		const [essential] = out.filter((o) => o.product.code === "779803");
+		expect(essential?.product.imageUrl).toBe(
+			"https://ecom-su-static-prod.wtrecom.com/images/products/3/LN_779803_BP_3.jpg",
+		);
+		expect(out.length).toBeGreaterThan(0);
+		for (const o of out) {
+			expect(o.product.imageUrl).toBeDefined();
+			expect(photoUrl(o.product.imageUrl)).toBe(o.product.imageUrl ?? null);
+		}
+	});
+
+	test("product.photo: waitrose-content falls back to another size and keeps the prices of a Product with no usable photo", async () => {
+		const page = JSON.parse(saved) as {
+			componentsAndProducts: {
+				searchProduct?: { lineNumber: string; productImageUrls?: unknown };
+			}[];
+		};
+		const set = (lineNumber: string, value: unknown) => {
+			const p = page.componentsAndProducts.find(
+				(c) => c.searchProduct?.lineNumber === lineNumber,
+			)?.searchProduct;
+			if (!p) throw new Error(`no product ${lineNumber}`);
+			if (value === undefined) delete p.productImageUrls;
+			else p.productImageUrls = value;
+		};
+		set("779803", {
+			small:
+				"https://ecom-su-static-prod.wtrecom.com/images/products/9/LN_779803_BP_9.jpg",
+			large:
+				"https://ecom-su-static-prod.wtrecom.com/images/products/11/LN_779803_BP_11.jpg",
+		});
+		set("624369", undefined);
+		set("835778", "not an object");
+		set("002463", { medium: "http://example.com/x.jpg" });
+		const { out, skipped } = await collect(answer(JSON.stringify(page)));
+		expect(skipped).toEqual([]);
+		expect(new Set(out.map((o) => o.product.code)).size).toBe(48);
+		const [essential] = out.filter((o) => o.product.code === "779803");
+		expect(essential?.product.imageUrl).toBe(
+			"https://ecom-su-static-prod.wtrecom.com/images/products/11/LN_779803_BP_11.jpg",
+		);
+		for (const code of ["624369", "835778", "002463"]) {
+			const [first] = out.filter((o) => o.product.code === code);
+			expect(first?.kind).toBe("shelf");
+			expect(first?.product.imageUrl).toBeUndefined();
+		}
+		expect(prices(out, "002463")).toEqual([
+			["promo", 464],
+			["shelf", 580],
+		]);
 	});
 
 	test("waitrose-content fails the run on an answer with no product list", async () => {

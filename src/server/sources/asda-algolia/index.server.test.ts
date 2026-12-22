@@ -5,6 +5,7 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { resolve } from "node:path";
 import { and, eq } from "drizzle-orm";
+import { photoUrl } from "#/lib/photo";
 import {
 	fixturesDir,
 	fixtureTransport,
@@ -198,6 +199,50 @@ describe("asda-algolia", () => {
 				}),
 			}),
 		).rejects.toThrow();
+	});
+
+	test("product.photo: asda-algolia asks for IMAGE_ID and gives each Product its Scene7 photo", async () => {
+		const sent: HttpRequest[] = [];
+		const { observations } = await collect({ sent });
+
+		const asked: unknown = JSON.parse(
+			new URL(sent[0]?.url ?? "").searchParams.get("attributesToRetrieve") ??
+				"[]",
+		);
+		expect(asked).toContain("IMAGE_ID");
+		expect(of(observations, "165468")[0]?.product.imageUrl).toBe(
+			"https://asdagroceries.scene7.com/is/image/asdagroceries/20337087?wid=300",
+		);
+		expect(of(observations, "489747")[0]?.product.imageUrl).toBe(
+			"https://asdagroceries.scene7.com/is/image/asdagroceries/5000181024043?wid=300",
+		);
+		expect(observations.length).toBeGreaterThan(0);
+		for (const o of observations) {
+			expect(o.product.imageUrl).toBeDefined();
+			expect(photoUrl(o.product.imageUrl)).toBe(o.product.imageUrl ?? null);
+		}
+	});
+
+	test("product.photo: asda-algolia keeps the prices of a hit with no usable IMAGE_ID", async () => {
+		const real = fixtureTransport({
+			dir,
+			key: (req) => asdaAlgolia.fixtureKey(req),
+		});
+		const { observations, skipped } = await collect({
+			transport: async (req, signal) => {
+				const res = await real(req, signal);
+				const body = JSON.parse(new TextDecoder().decode(res.body));
+				delete body.hits[0].IMAGE_ID;
+				body.hits[1].IMAGE_ID = 42;
+				return { ...res, body: new TextEncoder().encode(JSON.stringify(body)) };
+			},
+		});
+		expect(skipped).toEqual([]);
+		for (const code of ["165468", "489747"]) {
+			const [first] = of(observations, code);
+			expect(first?.kind).toBe("shelf");
+			expect(first?.product.imageUrl).toBeUndefined();
+		}
 	});
 
 	test("collect.uk-daily: asda-algolia is registered", () => {

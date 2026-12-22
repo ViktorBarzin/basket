@@ -1,11 +1,12 @@
 /**
  * tesco-xapi against one saved xapi.tesco.com `search` answer for "mature
- * cheddar" (fixtures/search-mature-cheddar.json, captured 2026-12-21 through
- * the local sidecar). No live request: the fixture transport answers.
+ * cheddar" (fixtures/search-mature-cheddar.json, captured 2026-12-22 through
+ * curl_cffi with the sidecar's Chrome fingerprint). No live request: the fixture transport answers.
  */
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { photoUrl } from "#/lib/photo";
 import { memoryArchive } from "#/server/collect/archive.server";
 import { ParseError } from "#/server/collect/errors.server";
 import { fixtureTransport } from "#/server/collect/fixture-transport.server";
@@ -221,6 +222,57 @@ describe("tesco-xapi", () => {
 		expect(stats.requests).toBe(2);
 		expect(skipped).toEqual(['search "baked beans" answered 404']);
 		expect(new Set(out.map((o) => o.product.code)).size).toBe(24);
+	});
+
+	test("product.photo: tesco-xapi asks for defaultImageUrl and gives each Product the 225 px photo tesco.com shows", async () => {
+		const seen: HttpRequest[] = [];
+		const { out } = await collect(async (req, signal) => {
+			seen.push(req);
+			return fixtures(req, signal);
+		});
+		const [op] = JSON.parse(seen[0]?.body ?? "[]") as { query: string }[];
+		expect(op?.query).toContain("defaultImageUrl");
+		const [tesco400] = out.filter((o) => o.product.code === "305977270");
+		expect(tesco400?.product.imageUrl).toBe(
+			"https://digitalcontent.api.tesco.com/v2/media/ghs/1ee763e9-3744-43ed-9442-9463050a023a/c4dd5c97-f0c3-4158-896c-10ec7d81c7d1_574503375.jpeg?h=225&w=225",
+		);
+		expect(out.length).toBeGreaterThan(0);
+		for (const o of out) {
+			expect(o.product.imageUrl).toBeDefined();
+			expect(photoUrl(o.product.imageUrl)).toBe(o.product.imageUrl ?? null);
+		}
+	});
+
+	test("product.photo: tesco-xapi keeps the prices of a Product whose photo is missing, broken or not https", async () => {
+		const page = JSON.parse(saved) as {
+			data: {
+				search: {
+					results: { node: { tpnc: string; defaultImageUrl?: unknown } }[];
+				};
+			};
+		}[];
+		const nodes = page[0]?.data.search.results.map((r) => r.node) ?? [];
+		const set = (tpnc: string, value: unknown) => {
+			const node = nodes.find((n) => n.tpnc === tpnc);
+			if (!node) throw new Error(`no node ${tpnc}`);
+			if (value === undefined) delete node.defaultImageUrl;
+			else node.defaultImageUrl = value;
+		};
+		set("305977270", undefined);
+		set("309173667", 42);
+		set("277925449", "http://digitalcontent.api.tesco.com/v2/media/ghs/x.jpeg");
+		const { out, skipped } = await collect(answer(JSON.stringify(page)));
+		expect(skipped).toEqual([]);
+		expect(new Set(out.map((o) => o.product.code)).size).toBe(24);
+		expect(prices(out, "305977270")).toEqual([["shelf", 320]]);
+		expect(prices(out, "277925449")).toEqual([
+			["card", 375],
+			["shelf", 545],
+		]);
+		for (const code of ["305977270", "309173667", "277925449"]) {
+			const [first] = out.filter((o) => o.product.code === code);
+			expect(first?.product.imageUrl).toBeUndefined();
+		}
 	});
 
 	test("tesco-xapi fails the run on a GraphQL error answer", async () => {

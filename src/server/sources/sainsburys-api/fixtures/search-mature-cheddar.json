@@ -5,6 +5,51 @@
 			"product_uid": "1234561",
 			"name": "Sainsbury's Mature Cheddar 400g",
 			"brand": "Sainsbury's",
+			"image": "https://assets.sainsburys-groceries.co.uk/gol/1234561/image.jpg",
+			"image_zoom": null,
+			"image_thumbnail": "https://assets.sainsburys-groceries.co.uk/gol/1234561/1/140x140.jpg",
+			"image_thumbnail_small": "https://assets.sainsburys-groceries.co.uk/gol/1234561/1/100x100.jpg",
+			"assets": {
+				"plp_image": "https://assets.sainsburys-groceries.co.uk/gol/1234561/image.jpg",
+				"images": [
+					{
+						"id": "1",
+						"sizes": [
+							{
+								"width": 100,
+								"height": 100,
+								"url": "https://assets.sainsburys-groceries.co.uk/gol/1234561/1/100x100.jpg"
+							},
+							{
+								"width": 140,
+								"height": 140,
+								"url": "https://assets.sainsburys-groceries.co.uk/gol/1234561/1/140x140.jpg"
+							},
+							{
+								"width": 300,
+								"height": 300,
+								"url": "https://assets.sainsburys-groceries.co.uk/gol/1234561/1/300x300.jpg"
+							},
+							{
+								"width": 640,
+								"height": 640,
+								"url": "https://assets.sainsburys-groceries.co.uk/gol/1234561/1/640x640.jpg"
+							},
+							{
+								"width": 1500,
+								"height": 1500,
+								"url": "https://assets.sainsburys-groceries.co.uk/gol/1234561/1/1500x1500.jpg"
+							},
+							{
+								"width": 2365,
+								"height": 2365,
+								"url": "https://assets.sainsburys-groceries.co.uk/gol/1234561/1/2365x2365.jpg"
+							}
+						]
+					}
+				],
+				"video": []
+			},
 			"retail_price": { "price": 3.2, "measure": "unit" },
 			"unit_price": { "price": 8.0, "measure": "kg", "measure_amount": 1 },
 			"is_available": true,
@@ -15,6 +60,10 @@
 			"product_uid": "1234562",
 			"name": "Cathedral City Mature Cheddar 550g",
 			"brand": "Cathedral City",
+			"image": "https://www.sainsburys.co.uk/wcsstore/ExtendedSitesCatalogAssetStore/images/catalog/productImages/54/5000295145054/5000295145054_L.jpeg",
+			"image_zoom": null,
+			"image_thumbnail": "https://www.sainsburys.co.uk/wcsstore/ExtendedSitesCatalogAssetStore/images/catalog/productImages/54/5000295145054/5000295145054_M.jpeg",
+			"image_thumbnail_small": "https://www.sainsburys.co.uk/wcsstore/ExtendedSitesCatalogAssetStore/images/catalog/productImages/54/5000295145054/5000295145054_S.jpeg",
 			"retail_price": { "price": 5.45, "measure": "unit" },
 			"unit_price": { "price": 9.91, "measure": "kg", "measure_amount": 1 },
 			"nectar_price": { "retail_price": 3.75, "measure": "unit" },
@@ -34,6 +83,11 @@
 			"product_uid": "1234563",
 			"name": "Pilgrims Choice Extra Mature Cheddar 350g",
 			"brand": "Pilgrims Choice",
+			"assets": {
+				"plp_image": "https://assets.sainsburys-groceries.co.uk/gol/1234563/image.jpg",
+				"images": [],
+				"video": []
+			},
 			"retail_price": { "price": 3.0, "measure": "unit" },
 			"unit_price": { "price": 8.57, "measure": "kg", "measure_amount": 1 },
 			"is_available": true,

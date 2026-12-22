@@ -121,6 +121,57 @@ describe("glovo parsing", () => {
 			["promo", 139],
 		]);
 	});
+
+	test.each([
+		["glovo-kaufland", "00036180", "pim-glovo/67e45ad6c7cc7173cb9e7b1f.jpg"],
+		[
+			"glovo-billa",
+			"38136923",
+			"global-catalog-glovo/nv-global-catalog/xe/921ac50f-cd60-4b05-a72d-3dd2232d787a.png",
+		],
+		[
+			"glovo-fantastico",
+			"002036",
+			"global-catalog-glovo/nv-global-catalog/xe/cb9a4042-142a-4a8f-be4f-b7a76428f642.png",
+		],
+	] as const)("product.photo: %s gives each Product its tile's photo from Glovo's image host", async (slug, code, path) => {
+		const tiles = (await storePage(slug)).tiles.map(readTile);
+		const tile = tiles.find((t) => t?.data.externalId === code);
+		if (!tile) throw new Error(`fixture lacks ${code}`);
+		const observations = observationsOfTile(tile);
+		expect(observations.length).toBeGreaterThan(0);
+		for (const o of observations)
+			expect(o.product.imageUrl).toBe(`https://glovo.dhmedia.io/image/${path}`);
+		const all = tiles.flatMap((t) => (t ? observationsOfTile(t) : []));
+		expect(all.every((o) => o.product.imageUrl !== undefined)).toBe(true);
+	});
+
+	test("product.photo: glovo reads a category answer's photos and gives none for a tile without one", async () => {
+		const body: unknown = JSON.parse(
+			await readFile(
+				join(fixturesOf("glovo-kaufland"), "category-presni-i-uht-mleka.json"),
+				"utf8",
+			),
+		);
+		const tiles = categoryTiles(body).map(readTile);
+		const vereya = tiles.find((t) => t?.data.externalId === "00400228");
+		if (!vereya) throw new Error("fixture lacks 00400228");
+		expect(observationsOfTile(vereya)[0]?.product.imageUrl).toBe(
+			"https://glovo.dhmedia.io/image/global-catalog-glovo/nv-global-catalog/xe/0a84a593-8976-40d2-b188-2e2324684391.jpg",
+		);
+		const bare = readTile({
+			type: "PRODUCT_TILE",
+			data: { ...vereya.data, imageUrl: undefined },
+		});
+		if (!bare) throw new Error("a tile without a photo is unreadable");
+		expect(observationsOfTile(bare)[0]?.product.imageUrl).toBeUndefined();
+		const odd = readTile({
+			type: "PRODUCT_TILE",
+			data: { ...vereya.data, imageUrl: 42 },
+		});
+		if (!odd) throw new Error("a tile with an odd photo is unreadable");
+		expect(observationsOfTile(odd)[0]?.product.imageUrl).toBeUndefined();
+	});
 });
 
 describe.skipIf(!testAdminUrl)("glovo runs", () => {

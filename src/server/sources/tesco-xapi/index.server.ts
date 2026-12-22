@@ -9,10 +9,14 @@
  * `beforeDiscount` makes it a Promo price; "£3.75 Clubcard Price" is a Card
  * price (price.card-needs-card). Multi-buy offers ("Any 2 for £4.50") have
  * no single-item price and are left out.
+ *
+ * The photo (product.photo) is `defaultImageUrl`, the 225 px image
+ * tesco.com shows in its own search results.
  */
 import { z } from "zod";
 
 import { todayIn } from "#/lib/dates";
+import { photoUrl } from "#/lib/photo";
 import { ParseError } from "#/server/collect/errors.server";
 import {
 	defineAdapter,
@@ -28,7 +32,7 @@ const settings = z.object({
 	count: z.number().int().min(1).max(48).default(24),
 });
 
-const FIELDS = `id tpnb tpnc gtin title brandName isForSale price { actual unitPrice unitOfMeasure } promotions { id promotionType startDate endDate description unitSellingInfo price { beforeDiscount afterDiscount } attributes }`;
+const FIELDS = `id tpnb tpnc gtin title brandName defaultImageUrl isForSale price { actual unitPrice unitOfMeasure } promotions { id promotionType startDate endDate description unitSellingInfo price { beforeDiscount afterDiscount } attributes }`;
 const QUERY = `query Search($query: String!, $page: Int, $count: Int, $sortBy: String) { search(query: $query, page: $page, count: $count, sortBy: $sortBy) { info { total page count pageSize offset } results { node { ... on ProductType { ${FIELDS} } } } } }`;
 
 const promotion = z.object({
@@ -51,6 +55,8 @@ const node = z.object({
 	gtin: z.string().nullish(),
 	title: z.string(),
 	brandName: z.string().nullish(),
+	/** A broken photo field drops the photo, never the prices. */
+	defaultImageUrl: z.string().nullish().catch(null),
 	price: z.object({
 		actual: z.number(),
 		unitPrice: z.number().nullish(),
@@ -140,6 +146,8 @@ export function readTescoNode(raw: unknown): Read {
 		},
 	};
 	if (n.brandName) product.brand = n.brandName;
+	const photo = photoUrl(n.defaultImageUrl);
+	if (photo) product.imageUrl = photo;
 	const code = ean(n.gtin);
 	if (code) product.ean = code;
 

@@ -5,6 +5,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { photoUrl } from "#/lib/photo";
 import { memoryArchive } from "#/server/collect/archive.server";
 import { fixtureTransport } from "#/server/collect/fixture-transport.server";
 import {
@@ -123,6 +124,55 @@ describe("lidl-gb", () => {
 		expect(cream?.amountMinor).toBe(179);
 		// Every item with a price gives at least one observation.
 		expect(new Set(out.map((o) => o.product.code)).size).toBe(16);
+	});
+
+	test("product.photo: lidl-gb gives each Product the image Lidl's own tile shows", async () => {
+		const { out } = await collect(
+			lidlGb,
+			lidlGb.settings.parse({ categoryId: "10068374" }),
+			fixtures,
+		);
+		const [cream] = byCode(out, "11384528");
+		expect(cream?.product.imageUrl).toBe(
+			"https://www.lidl.co.uk/assets/gcpd209dd9c82ee4d08be80000667518f28.png",
+		);
+		const [balls] = byCode(out, "10054858");
+		expect(balls?.product.imageUrl).toStartWith(
+			"https://imgproxy-retcat.assets.schwarz/",
+		);
+		expect(out.length).toBeGreaterThan(0);
+		for (const o of out) {
+			expect(o.product.imageUrl).toBeDefined();
+			expect(photoUrl(o.product.imageUrl)).toBe(o.product.imageUrl ?? null);
+		}
+	});
+
+	test("product.photo: lidl-gb falls back to imageList and keeps the prices of an item with no usable photo", () => {
+		const fallback = item(11384528);
+		data(fallback).image = null;
+		data(fallback).imageList = ["https://www.lidl.co.uk/assets/other.png"];
+		const read = parseLidlItem(fallback, { timeZone: "Europe/London" });
+		if (read.kind !== "ok") throw new Error(`not read: ${read.kind}`);
+		expect(read.observations[0]?.product.imageUrl).toBe(
+			"https://www.lidl.co.uk/assets/other.png",
+		);
+
+		const none = item(11384528);
+		data(none).image = { url: "broken" };
+		data(none).imageList = "broken";
+		const noneRead = parseLidlItem(none, { timeZone: "Europe/London" });
+		if (noneRead.kind !== "ok") throw new Error(`not read: ${noneRead.kind}`);
+		expect(noneRead.observations.map((o) => [o.kind, o.amountMinor])).toEqual([
+			["shelf", 179],
+		]);
+		expect(noneRead.observations[0]?.product.imageUrl).toBeUndefined();
+
+		const plain = item(11384528);
+		data(plain).image = "http://www.lidl.co.uk/assets/x.png";
+		delete data(plain).imageList;
+		const plainRead = parseLidlItem(plain, { timeZone: "Europe/London" });
+		if (plainRead.kind !== "ok") throw new Error(`not read: ${plainRead.kind}`);
+		expect(plainRead.observations[0]?.product.imageUrl).toBeUndefined();
 	});
 
 	test("collect.lidl-both-countries: lidl-gb gives a Promo price plus a Shelf price when oldPrice is higher", () => {

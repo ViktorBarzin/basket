@@ -10,6 +10,10 @@
  * price, as the Bulgarian price file reports multi-buys; only promotions
  * open to every home-delivery customer count, not those for Rapid delivery
  * or for named customer groups.
+ *
+ * The photo (product.photo) is the `main` image group's `dis_base_link` on
+ * Iceland's image server, asked 300 px wide. The index gives it as http;
+ * the page loads only https, so the adapter asks the same host over https.
  */
 import { z } from "zod";
 
@@ -35,6 +39,7 @@ const ATTRIBUTES = [
 	"in_stock",
 	"bundle",
 	"url",
+	"image_groups",
 ] as const;
 
 const settings = z.object({
@@ -67,6 +72,16 @@ const hit = z.object({
 	productPromotions: z
 		.object({ nearPromos: z.array(z.unknown()).optional() })
 		.nullish(),
+	/** A broken photo field drops the photo, never the prices. */
+	image_groups: z
+		.array(
+			z.object({
+				view_type: z.string().nullish(),
+				images: z.array(z.object({ dis_base_link: z.string() })).nullish(),
+			}),
+		)
+		.nullish()
+		.catch(null),
 });
 
 type Hit = z.infer<typeof hit>;
@@ -98,6 +113,24 @@ function slugOf(term: string): string {
 }
 
 const pence = (pounds: number) => Math.round(pounds * 100);
+
+/** The 300 px https photo of the `main` image group (product.photo). */
+function photoOf(h: Hit): string | undefined {
+	const groups = h.image_groups ?? [];
+	const group = groups.find((g) => g.view_type === "main") ?? groups[0];
+	const link = group?.images?.[0]?.dis_base_link.trim();
+	if (!link) return undefined;
+	let url: URL;
+	try {
+		url = new URL(link);
+	} catch {
+		return undefined;
+	}
+	if (url.protocol !== "http:" && url.protocol !== "https:") return undefined;
+	url.protocol = "https:";
+	if (url.search === "") url.search = "?w=300";
+	return url.href;
+}
 
 function decode(body: Uint8Array): unknown {
 	try {
@@ -171,10 +204,12 @@ export const icelandAlgolia = defineAdapter<Settings>({
 						continue;
 					}
 					seen.add(h.id);
+					const photo = photoOf(h);
 					const productFields: Observation["product"] = {
 						code: h.id,
 						name: h.name.replace(/\s+/g, " ").trim(),
 						...(h.brand?.trim() ? { brand: h.brand.trim() } : {}),
+						...(photo ? { imageUrl: photo } : {}),
 						raw,
 					};
 					const shelf = pence(h.price.GBP);

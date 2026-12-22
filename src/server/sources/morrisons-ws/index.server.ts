@@ -11,6 +11,9 @@
  * - Promo: `promoPrice` backed by a single-item offer, or a multi-buy
  *   ("Buy 2 for £4") at its unit price, as the Bulgarian price file reports
  *   multi-buys. The cheapest one below the Shelf price counts.
+ *
+ * The photo (product.photo) is `image.src`, the 300 px JPEG the shop's own
+ * product tiles use. Product.raw leaves the image fields out.
  */
 import { z } from "zod";
 
@@ -63,6 +66,8 @@ const item = z.object({
 	price: money,
 	promoPrice: money.nullish(),
 	promotions: z.array(promotion).nullish(),
+	/** A broken photo field drops the photo, never the prices. */
+	image: z.object({ src: z.string() }).nullish().catch(null),
 });
 
 type Item = z.infer<typeof item>;
@@ -207,6 +212,7 @@ export const morrisonsWs = defineAdapter<Settings>({
 						...(it.packSizeDescription?.trim()
 							? { sizeText: it.packSizeDescription.trim() }
 							: {}),
+						...(it.image?.src.trim() ? { imageUrl: it.image.src.trim() } : {}),
 						raw: withoutImages(raw),
 					};
 					const shelf = pence(it.price);

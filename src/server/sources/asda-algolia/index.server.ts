@@ -7,6 +7,9 @@
  * A hit whose zone price has a higher `WASPRICE` is a Promo price at
  * `PRICE` plus a Shelf price at `WASPRICE`; otherwise `PRICE` is the Shelf
  * price.
+ *
+ * The photo (product.photo) is `IMAGE_ID` on Asda's Scene7 image server, the
+ * address asda.com loads, asked 300 px wide.
  */
 import { z } from "zod";
 
@@ -30,6 +33,7 @@ const ATTRIBUTES = [
 	"PRICES",
 	"STATUS",
 	"DISPLAY_ONLINE",
+	"IMAGE_ID",
 ] as const;
 
 const settings = z.object({
@@ -58,6 +62,8 @@ const hit = z.object({
 	PACK_SIZE: z.string().nullish(),
 	DISPLAY_ONLINE: z.boolean().optional(),
 	PRICES: z.record(z.string(), z.unknown()),
+	/** A broken photo field drops the photo, never the prices. */
+	IMAGE_ID: z.string().nullish().catch(null),
 });
 
 function searchRequest(s: Settings, term: string): HttpRequest {
@@ -95,6 +101,14 @@ function displayName(name: string, brand: string | null | undefined): string {
 	return clean.toLowerCase().startsWith(brand.trim().toLowerCase())
 		? clean
 		: `${brand.trim()} ${clean}`;
+}
+
+/** The 300 px Scene7 photo for an `IMAGE_ID` (product.photo). */
+function photoOf(imageId: string | null | undefined): string | undefined {
+	const id = imageId?.trim();
+	return id
+		? `https://asdagroceries.scene7.com/is/image/asdagroceries/${encodeURIComponent(id)}?wid=300`
+		: undefined;
 }
 
 function decode(body: Uint8Array): unknown {
@@ -135,11 +149,13 @@ export const asdaAlgolia = defineAdapter<Settings>({
 						continue;
 					}
 					seen.add(h.CIN);
+					const photo = photoOf(h.IMAGE_ID);
 					const productFields: Observation["product"] = {
 						code: h.CIN,
 						name: displayName(h.NAME, h.BRAND),
 						...(h.BRAND?.trim() ? { brand: h.BRAND.trim() } : {}),
 						...(h.PACK_SIZE?.trim() ? { sizeText: h.PACK_SIZE.trim() } : {}),
+						...(photo ? { imageUrl: photo } : {}),
 						raw,
 					};
 					const now = pence(zone.data.PRICE);

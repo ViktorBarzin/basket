@@ -316,6 +316,18 @@ describe("lidl-gb-leaflet", () => {
 		expect(seen).toHaveLength(1);
 	});
 
+	test("product.photo: lidl-gb-leaflet gives no photo, as a leaflet offer has none, and asks for none", async () => {
+		claude.requests.length = 0;
+		claude.answer = answerByPage;
+		const { out, seen } = await collect({ forDate: "2026-12-24" });
+		expect(out.length).toBeGreaterThan(0);
+		for (const o of out) expect(o.product.imageUrl).toBeUndefined();
+		expect(seen.map((r) => new URL(r.url).pathname)).toEqual([
+			"/v4/overview",
+			"/pdf/pages",
+		]);
+	});
+
 	test("lidl-gb-leaflet is a direct, partial Source", () => {
 		const adapter = leaflet();
 		expect(adapter.slug).toBe("lidl-gb-leaflet");

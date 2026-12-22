@@ -4,7 +4,9 @@
  * No live request: the fixture transport answers.
  */
 import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { photoUrl } from "#/lib/photo";
 import { memoryArchive } from "#/server/collect/archive.server";
 import { SourceBlocked } from "#/server/collect/errors.server";
 import { fixtureTransport } from "#/server/collect/fixture-transport.server";
@@ -134,6 +136,53 @@ describe("sainsburys-api", () => {
 		]);
 		expect(skipped).toEqual(['search "baked beans" answered 404']);
 		expect(new Set(out.map((o) => o.product.code)).size).toBe(4);
+	});
+
+	test("product.photo: sainsburys-api picks the 300 px size, else plp_image, else image, and no photo when none is given", async () => {
+		const { out } = await collect(fixtures);
+		const photo = (code: string) =>
+			out.find((o) => o.product.code === code)?.product.imageUrl;
+		expect(photo("1234561")).toBe(
+			"https://assets.sainsburys-groceries.co.uk/gol/1234561/1/300x300.jpg",
+		);
+		expect(photo("1234562")).toBe(
+			"https://www.sainsburys.co.uk/wcsstore/ExtendedSitesCatalogAssetStore/images/catalog/productImages/54/5000295145054/5000295145054_L.jpeg",
+		);
+		expect(photo("1234563")).toBe(
+			"https://assets.sainsburys-groceries.co.uk/gol/1234563/image.jpg",
+		);
+		expect(photo("1234564")).toBeUndefined();
+		for (const o of out)
+			if (o.product.imageUrl !== undefined)
+				expect(photoUrl(o.product.imageUrl)).toBe(o.product.imageUrl);
+	});
+
+	test("product.photo: sainsburys-api keeps the prices of a Product whose photo fields are broken or not https", async () => {
+		const page = JSON.parse(
+			readFileSync(join(FIXTURES, "search-mature-cheddar.json"), "utf8"),
+		) as { products: Record<string, unknown>[] };
+		const [first, second] = page.products;
+		if (!first || !second) throw new Error("fixture has too few products");
+		first.assets = "broken";
+		first.image = 42;
+		first.image_thumbnail = "http://assets.sainsburys-groceries.co.uk/x.jpg";
+		second.image = null;
+		second.image_thumbnail = null;
+		const { out, skipped } = await collect(async () => ({
+			status: 200,
+			headers: { "content-type": "application/json" },
+			body: new TextEncoder().encode(JSON.stringify(page)),
+		}));
+		expect(skipped).toEqual([]);
+		expect(prices(out, "1234561")).toEqual([["shelf", 320]]);
+		expect(prices(out, "1234562")).toEqual([
+			["card", 375],
+			["shelf", 545],
+		]);
+		for (const code of ["1234561", "1234562"])
+			expect(
+				out.find((o) => o.product.code === code)?.product.imageUrl,
+			).toBeUndefined();
 	});
 
 	test("sainsburys-api runs over the sidecar with partial coverage", () => {

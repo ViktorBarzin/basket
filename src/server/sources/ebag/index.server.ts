@@ -48,6 +48,8 @@ const ebagProduct = z.object({
 	brand: z.object({ name: z.string() }).nullish(),
 	seo_category: z.string().nullish(),
 	status: z.number().int().nullish(),
+	/** The id of the product's main photo; an odd value only loses the photo. */
+	main_image_id: z.number().int().positive().nullish().catch(null),
 });
 export type EbagProduct = z.infer<typeof ebagProduct>;
 
@@ -90,17 +92,29 @@ export function promoDates(period: string | null | undefined): {
 	};
 }
 
+const ORIGIN = "https://ebag.bg";
+
 const minor = (text: string) => Math.round(Number(text) * 100);
+
+/**
+ * product.photo: eBag's web app shows a product's photo at
+ * `/products/images/<main_image_id>/<width>/webp`; 200 px is its list size.
+ */
+function photoOf(imageId: number | null | undefined): string | undefined {
+	return imageId ? `${ORIGIN}/products/images/${imageId}/200/webp` : undefined;
+}
 
 export function observationsOfProduct(p: EbagProduct): Observation[] {
 	if (!p.price_eur) return [];
 	const shelf = minor(p.price_eur);
+	const imageUrl = photoOf(p.main_image_id);
 	const base = {
 		product: {
 			code: p.product_code?.trim() || `ebag-${p.id}`,
 			name: p.name.trim(),
 			...(p.brand?.name ? { brand: p.brand.name } : {}),
 			...(p.unit_weight_text ? { sizeText: p.unit_weight_text } : {}),
+			...(imageUrl ? { imageUrl } : {}),
 			raw: {
 				id: p.id,
 				product_code: p.product_code ?? null,
@@ -132,8 +146,6 @@ function readJson(body: Uint8Array, what: string): unknown {
 		throw new ParseError(`${what}: not JSON`);
 	}
 }
-
-const ORIGIN = "https://ebag.bg";
 
 const categoryUrl = (id: number, page: number) =>
 	`${ORIGIN}/categories/${id}/products/json?page=${page}`;

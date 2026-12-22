@@ -6,12 +6,14 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { and, eq } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 
 import { memoryArchive } from "#/server/collect/archive.server";
+import { fixtureTransport } from "#/server/collect/fixture-transport.server";
 import { runSource } from "#/server/collect/run.server";
 import { chain, price, product, source } from "#/server/db/schema.server";
 import { chainIdBySlug } from "#/server/db/seed.server";
+import { parserContext } from "#/test/collect-context.server";
 import {
 	type SeededDatabase,
 	seededTestDatabase,
@@ -109,6 +111,42 @@ describe("lidl-bg-offers parsing", () => {
 		expect(ianCode({ productId: 11, ians: [] })).toBe("lidl-11");
 	});
 
+	test("product.photo: lidl-bg-offers gives each offer the photo its item names, on lidl.bg's own host", async () => {
+		const fromFixtures = fixtureTransport({
+			dir: fixtures,
+			key: (req) => lidlBgOffers.fixtureKey(req),
+		});
+		const observations: Observation[] = [];
+		for await (const o of lidlBgOffers.collect({
+			...parserContext(),
+			http: {
+				request: (req) => fromFixtures(req, new AbortController().signal),
+			},
+			settings: lidlBgOffers.settings.parse({}),
+			forDate: "2026-12-21",
+			activeTypes: [],
+			archive: {
+				put: () => Promise.reject(new Error("no archive")),
+				get: () => Promise.resolve(null),
+			},
+			signal: new AbortController().signal,
+			skip: () => undefined,
+		}))
+			observations.push(o);
+		const pork = observations.filter((o) => o.product.code === "7207059");
+		expect(pork.length).toBeGreaterThan(0);
+		for (const o of pork)
+			expect(o.product.imageUrl).toBe(
+				"https://www.lidl.bg/assets/gcp91ce8708494e4e9ebaff5185e0f8a2c7.png",
+			);
+		expect(new Set(observations.map((o) => o.product.code)).size).toBe(8);
+		expect(
+			observations.every((o) =>
+				o.product.imageUrl?.startsWith("https://www.lidl.bg/assets/"),
+			),
+		).toBe(true);
+	});
+
 	test("lidl-bg-offers keeps cookies from Set-Cookie", () => {
 		expect(
 			cookiesOf(
@@ -196,5 +234,22 @@ describe.skipIf(!testAdminUrl)("lidl-bg-offers runs", () => {
 			new Set(["lidl-bg-offers", "kzp-file"]),
 		);
 		expect(rows[0]?.typeSource).toBe("rule");
+	});
+
+	test("product.photo: an offer gives the gov-file Product, which had no photo, the offer's photo", async () => {
+		const lidl = await chainIdBySlug(database.db, "BG", "lidl");
+		const [row] = await database.db
+			.select({ imageUrl: product.imageUrl })
+			.from(product)
+			.where(
+				and(
+					eq(product.chainId, lidl),
+					eq(product.code, "7207059"),
+					isNull(product.supersededBy),
+				),
+			);
+		expect(row?.imageUrl).toBe(
+			"https://www.lidl.bg/assets/gcp91ce8708494e4e9ebaff5185e0f8a2c7.png",
+		);
 	});
 });

@@ -10,9 +10,15 @@
  * types.assign may still change (`fixed: false`). A Product with no price is
  * not stocked by the Foodhall and is passed over. The price text "£1.25" is
  * a Shelf price; two amounts are a Promo price plus a Shelf price.
+ *
+ * The photo (product.photo): `imageUrl` is a file name such as
+ * "fc188b10deee7480e1d6593365def984.jpg" on M&S's image service, which its
+ * own product pages load as `.../image/upload/w_320,q_auto,c_fill,f_auto/<file>`
+ * (seen on 2026-12-22). Basket asks for the same 320 px width.
  */
 import { z } from "zod";
 
+import { photoUrl } from "#/lib/photo";
 import { ParseError } from "#/server/collect/errors.server";
 import {
 	defineAdapter,
@@ -31,6 +37,10 @@ const DAIRY = [
 	{ id: "SubCategory_48128428", name: "Milk Alternatives" },
 	{ id: "SubCategory_48128691", name: "Yogurt" },
 ];
+
+const PHOTOS =
+	"https://assets.digitalcontent.marksandspencer.app/image/upload/w_320,q_auto,c_fill,f_auto/";
+const PHOTO_FILE = /^[\w-]+\.(?:jpe?g|png|webp)$/i;
 
 const settings = z.object({
 	storeId: z.string().default("919"),
@@ -55,6 +65,8 @@ const item = z.object({
 	price: z.string().nullish(),
 	unitPrice: z.string().nullish(),
 	seoUrl: z.string().nullish(),
+	/** A broken photo field drops the photo, never the prices. */
+	imageUrl: z.string().nullish().catch(null),
 	isRanged: z.boolean().nullish(),
 });
 
@@ -72,6 +84,12 @@ function amounts(text: string): number[] {
 	return [...text.matchAll(AMOUNT)].map((m) =>
 		m[1] ? Math.round(Number(m[1]) * 100) : Number(m[2]),
 	);
+}
+
+/** The 320 px photo of an item's `imageUrl` file name (product.photo). */
+function photoOf(imageUrl: string | null | undefined): string | null {
+	const file = imageUrl?.trim() ?? "";
+	return PHOTO_FILE.test(file) ? photoUrl(`${PHOTOS}${file}`) : null;
 }
 
 function readJson(res: HttpResponse): unknown {
@@ -112,6 +130,8 @@ export function readMsItem(
 	};
 	if (i.weight) product.sizeText = i.weight;
 	if (i.brand) product.brand = i.brand;
+	const photo = photoOf(i.imageUrl);
+	if (photo) product.imageUrl = photo;
 	const make = (
 		kind: Observation["kind"],
 		amountMinor: number,

@@ -7,7 +7,7 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { and, eq } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 
 import { memoryArchive } from "#/server/collect/archive.server";
 import { runSource } from "#/server/collect/run.server";
@@ -84,6 +84,40 @@ describe("ebag parsing", () => {
 		expect(promoDates(null)).toEqual({});
 		expect(promoDates("soon")).toEqual({});
 	});
+
+	test("product.photo: ebag gives each Product the 200 px photo its main image id names", async () => {
+		const p = await page();
+		const vereya2l = p.results.find((r) => r.id === 635267);
+		if (!vereya2l) throw new Error("fixture lacks 635267");
+		const [shelf, promo] = observationsOfProduct(vereya2l);
+		expect(shelf?.product.imageUrl).toBe(
+			"https://ebag.bg/products/images/175298/200/webp",
+		);
+		expect(promo?.product.imageUrl).toBe(shelf?.product.imageUrl);
+		const photos = p.results.map(
+			(r) => observationsOfProduct(r)[0]?.product.imageUrl,
+		);
+		expect(photos.every((u) => u?.startsWith("https://ebag.bg/"))).toBe(true);
+	});
+
+	test("product.photo: ebag gives no photo when a product names no main image", async () => {
+		const p = await page();
+		const first = p.results[0];
+		if (!first) throw new Error("empty fixture");
+		const bare = { ...first, main_image_id: null };
+		expect(observationsOfProduct(bare)[0]?.product.imageUrl).toBeUndefined();
+		const odd = parsePage({
+			count: 1,
+			next: null,
+			results: [
+				{ id: 1, name: "Мляко", price_eur: "1.00", main_image_id: "x" },
+			],
+		});
+		expect(odd.unreadable).toBe(0);
+		expect(
+			observationsOfProduct(odd.results[0] ?? first)[0]?.product.imageUrl,
+		).toBeUndefined();
+	});
 });
 
 describe.skipIf(!testAdminUrl)("ebag runs", () => {
@@ -156,5 +190,22 @@ describe.skipIf(!testAdminUrl)("ebag runs", () => {
 		expect(rows.map((r) => r.source).sort()).toEqual(["ebag", "kzp-file"]);
 		expect(rows.find((r) => r.source === "ebag")?.store).toBeNull();
 		expect(rows.find((r) => r.source === "kzp-file")?.store).not.toBeNull();
+	});
+
+	test("product.photo: an ebag run stores the photo, and the government file, which has none, keeps it", async () => {
+		const ebagChain = await chainIdBySlug(database.db, "BG", "ebag");
+		const [row] = await database.db
+			.select({ imageUrl: product.imageUrl })
+			.from(product)
+			.where(
+				and(
+					eq(product.chainId, ebagChain),
+					eq(product.code, "922399"),
+					isNull(product.supersededBy),
+				),
+			);
+		expect(row?.imageUrl).toBe(
+			"https://ebag.bg/products/images/175297/200/webp",
+		);
 	});
 });

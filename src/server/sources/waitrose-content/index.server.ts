@@ -10,9 +10,14 @@
  * myWaitrose-only offer needs the card, and Waitrose has no Loyalty card in
  * Basket, so it is left out; meal deals and multi-buys have no single-item
  * price and are left out too.
+ *
+ * The photo (product.photo) is the `medium` one of `productImageUrls`, the
+ * sizes Waitrose's own pages pick from; a missing size falls back to the
+ * next one.
  */
 import { z } from "zod";
 
+import { photoUrl } from "#/lib/photo";
 import { ParseError } from "#/server/collect/errors.server";
 import {
 	defineAdapter,
@@ -29,6 +34,19 @@ const settings = z.object({
 
 const amount = z.object({ amount: z.number() });
 
+const PHOTO_SIZES = ["medium", "large", "small", "extraLarge"] as const;
+
+/** A broken photo field drops the photo, never the prices. */
+const productImageUrls = z
+	.object({
+		small: z.string().nullish(),
+		medium: z.string().nullish(),
+		large: z.string().nullish(),
+		extraLarge: z.string().nullish(),
+	})
+	.nullish()
+	.catch(null);
+
 const product = z.object({
 	lineNumber: z.string(),
 	name: z.string(),
@@ -36,6 +54,7 @@ const product = z.object({
 	brand: z.string().nullish(),
 	id: z.string().nullish(),
 	displayPriceQualifier: z.string().nullish(),
+	productImageUrls,
 	currentSaleUnitPrice: z.object({
 		quantity: z.object({ uom: z.string().nullish() }).nullish(),
 		price: amount,
@@ -102,6 +121,11 @@ export function readWaitroseProduct(raw: unknown): Read {
 	const sizeText = perKg ? "1kg" : p.size;
 	if (sizeText) out.sizeText = sizeText;
 	if (p.brand) out.brand = p.brand;
+	const images = p.productImageUrls;
+	const photo = PHOTO_SIZES.map((size) => photoUrl(images?.[size])).find(
+		(url) => url !== null,
+	);
+	if (photo) out.imageUrl = photo;
 
 	let promo: { amount: number; validTo?: string } | null = null;
 	for (const offer of p.promotions ?? []) {

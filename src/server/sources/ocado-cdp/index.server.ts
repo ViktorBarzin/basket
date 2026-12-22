@@ -107,6 +107,8 @@ const productSchema = z.object({
 		.array(z.object({ description: z.string().nullish() }))
 		.nullish(),
 	categoryPath: z.array(z.string()).nullish(),
+	/** product.photo; an image Basket cannot read only loses the photo. */
+	image: z.object({ src: z.string() }).nullish().catch(null),
 });
 
 type OcadoProduct = z.infer<typeof productSchema>;
@@ -120,15 +122,32 @@ function pence(m: z.infer<typeof money>): number | null {
 	return pounds * 100 + fraction;
 }
 
+/**
+ * product.photo: the entry's `image.src`, the 300x300 photo the search page
+ * shows, on Ocado's own `/images-v3/` path. A relative path is read against
+ * ocado.com.
+ */
+function photoOf(image: OcadoProduct["image"]): string | undefined {
+	const src = image?.src.trim();
+	if (!src) return undefined;
+	try {
+		return new URL(src, WARM_URL).href;
+	} catch {
+		return undefined;
+	}
+}
+
 function observationsOf(p: OcadoProduct): Observation[] | null {
 	const shelf = pence(p.price);
 	if (shelf === null || shelf <= 0) return null;
 	const promo = p.promoPrice ? pence(p.promoPrice) : null;
+	const imageUrl = photoOf(p.image);
 	const product: Observation["product"] = {
 		code: p.retailerProductId,
 		name: p.name,
 		...(p.brand ? { brand: p.brand } : {}),
 		...(p.packSizeDescription ? { sizeText: p.packSizeDescription } : {}),
+		...(imageUrl ? { imageUrl } : {}),
 		raw: {
 			productId: p.productId,
 			retailerProductId: p.retailerProductId,

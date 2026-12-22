@@ -6,6 +6,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { photoUrl } from "#/lib/photo";
 import { memoryArchive } from "#/server/collect/archive.server";
 import { fixtureTransport } from "#/server/collect/fixture-transport.server";
 import {
@@ -163,6 +164,45 @@ describe("ms-plp", () => {
 			["promo", 100],
 			["shelf", 125],
 		]);
+	});
+
+	test("product.photo: ms-plp builds each Product's 320 px photo on M&S's image service from its imageUrl file name", async () => {
+		const { out } = await collect(fixtures);
+		const twoPints = out.find((o) => o.product.code === "21098314");
+		expect(twoPints?.product.imageUrl).toBe(
+			"https://assets.digitalcontent.marksandspencer.app/image/upload/w_320,q_auto,c_fill,f_auto/fc188b10deee7480e1d6593365def984.jpg",
+		);
+		expect(out).toHaveLength(36);
+		for (const o of out) {
+			expect(o.product.imageUrl).toBeDefined();
+			expect(photoUrl(o.product.imageUrl)).toBe(o.product.imageUrl ?? null);
+		}
+	});
+
+	test("product.photo: ms-plp keeps the price of a Product whose imageUrl is missing, broken or not a file name", async () => {
+		const edits: Record<string, unknown> = {
+			"21098314": undefined,
+			"21097169": 42,
+			"60131108": "../../evil.jpg",
+		};
+		const { out, skipped } = await collect(
+			page((p) => {
+				for (const item of p.productLists.ranged ?? []) {
+					if (!(item.id in edits)) continue;
+					const target = item as { imageUrl?: unknown };
+					const value = edits[item.id];
+					if (value === undefined) delete target.imageUrl;
+					else target.imageUrl = value;
+				}
+			}),
+		);
+		expect(skipped).toEqual([]);
+		expect(out).toHaveLength(36);
+		for (const code of Object.keys(edits)) {
+			const o = out.find((x) => x.product.code === code);
+			expect(o?.kind).toBe("shelf");
+			expect(o?.product.imageUrl).toBeUndefined();
+		}
 	});
 
 	test("collect.one-attempt-per-run: ms-plp pages to totalPages, at most maxPages", async () => {

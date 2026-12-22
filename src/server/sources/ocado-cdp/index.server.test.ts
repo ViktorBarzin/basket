@@ -250,6 +250,79 @@ describe("ocado-cdp parser", () => {
 		expect(observations.some((o) => o.product.code === "78914011")).toBe(false);
 	});
 
+	/**
+	 * The saved answer had its image fields removed (docs/research/2026-12-21-live-probes.md),
+	 * so these tests put back `image` in the shape the same platform's search
+	 * answer gives (morrisons-ws's fixture): `{src, description, imageId}`,
+	 * `src` an absolute 300x300 address. The two addresses are Ocado's own for
+	 * these products, as published by third-party Ocado API docs.
+	 */
+	async function withImages(
+		images: Record<string, unknown>,
+	): Promise<Observation[]> {
+		const page = JSON.parse(
+			await readFile(join(FIXTURES, "search-milk.json"), "utf8"),
+		) as { productGroups: { decoratedProducts: Record<string, unknown>[] }[] };
+		for (const group of page.productGroups)
+			for (const item of group.decoratedProducts) {
+				const id = String(item.retailerProductId);
+				if (id in images) item.image = images[id];
+			}
+		const body = new TextEncoder().encode(JSON.stringify(page));
+		const { observations, skipped } = await collectFromFixtures(
+			[milk],
+			async () => ({ status: 200, body, headers: {} }),
+		);
+		expect(skipped).toEqual([]);
+		return observations;
+	}
+
+	test("product.photo: ocado-cdp gives each Product the 300x300 photo its search entry names", async () => {
+		const yeo =
+			"https://www.ocado.com/images-v3/eafa5127-d256-497b-9609-4869092accd6/b84fb9e5-a887-484b-b054-366cf96d3923/300x300.jpg";
+		const observations = await withImages({
+			"30568011": {
+				src: yeo,
+				description: "Yeo Valley Organic Fresh Semi Skimmed Milk",
+				imageId: "b84fb9e5-a887-484b-b054-366cf96d3923",
+			},
+			"78914011": {
+				src: "/images-v3/eafa5127-d256-497b-9609-4869092accd6/5a1c151c-ad7f-4f6f-b7f6-c5a789cb3b96/300x300.jpg",
+			},
+		});
+		const photoOf = (code: string) =>
+			new Set(
+				observations
+					.filter((o) => o.product.code === code)
+					.map((o) => o.product.imageUrl),
+			);
+		expect(photoOf("30568011")).toEqual(new Set([yeo]));
+		expect(photoOf("78914011")).toEqual(
+			new Set([
+				"https://www.ocado.com/images-v3/eafa5127-d256-497b-9609-4869092accd6/5a1c151c-ad7f-4f6f-b7f6-c5a789cb3b96/300x300.jpg",
+			]),
+		);
+		// Products with no image field have no photo.
+		expect(photoOf("30567011")).toEqual(new Set([undefined]));
+		// The raw record stays small: the photo is not in it.
+		const raw = observations.find((o) => o.product.code === "30568011");
+		expect(JSON.stringify(raw?.product.raw)).not.toContain("images-v3");
+	});
+
+	test("product.photo: ocado-cdp reads a product whose image it cannot use, with no photo", async () => {
+		const observations = await withImages({
+			"30568011": { description: "no src" },
+			"78914011": "not an object",
+			"30567011": { src: "" },
+		});
+		expect(new Set(observations.map((o) => o.product.code)).size).toBe(47);
+		const touched = observations.filter((o) =>
+			["30568011", "78914011", "30567011"].includes(o.product.code),
+		);
+		expect(touched.length).toBeGreaterThanOrEqual(3);
+		expect(touched.every((o) => o.product.imageUrl === undefined)).toBe(true);
+	});
+
 	test("collect.uk-daily: ocado-cdp ends the run on an answer that is not a search page", async () => {
 		await expect(
 			collectFromFixtures([milk], async () => ({

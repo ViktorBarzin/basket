@@ -34,7 +34,11 @@ import {
 } from "#/test/database.server";
 import { noRoutes } from "#/test/fake-adapter.server";
 import type { Observation } from "../types.server";
-import { createKzpFileAdapter, kzpFile as registered } from "./index.server";
+import {
+	createKzpFileAdapter,
+	observationsOf,
+	kzpFile as registered,
+} from "./index.server";
 import { dbLedger } from "./ledger.server";
 import {
 	amountMinor,
@@ -130,6 +134,38 @@ describe("kzp-file parsing", () => {
 		expect(chains).toContain("131071587");
 		expect(categories.size).toBe(101);
 		expect(skipped).toBe(4);
+	});
+
+	test("product.photo: kzp-file gives no photo, since the government file's 7 columns hold none", async () => {
+		const zip = new Uint8Array(await readFile(samplePath));
+		const header = [
+			"Населено място",
+			"Търговски обект",
+			"Наименование на продукта",
+			"Код на продукта",
+			"Категория",
+			"Цена на дребно",
+			"Цена в промоция",
+		].join(",");
+		for (const [name, body] of Object.entries(unzipSync(zip))) {
+			const first = strFromU8(body)
+				.replace(/^\uFEFF/, "")
+				.split(/\r?\n/)[0];
+			expect(`${name}: ${first?.replaceAll('"', "").trim()}`).toBe(
+				`${name}: ${header}`,
+			);
+		}
+		let rows = 0;
+		for await (const file of readZip(zip)) {
+			if (typeof file === "string") continue;
+			for await (const row of file.rows) {
+				if (typeof row === "string") continue;
+				rows += 1;
+				for (const o of observationsOf(row, file.chain, new Map()))
+					expect(o.product.imageUrl).toBeUndefined();
+			}
+		}
+		expect(rows).toBeGreaterThan(0);
 	});
 });
 
@@ -303,6 +339,14 @@ describe.skipIf(!testAdminUrl)("kzp-file runs", () => {
 				.from(store)
 				.where(eq(store.externalKey, "гр. Берковица, ул. Александровскa 65б"));
 			expect(berkovitsa?.settlement).toBe("03928");
+		});
+
+		test("product.photo: a kzp-file run stores every Product it creates without a photo", async () => {
+			const rows = await database.db
+				.select({ imageUrl: product.imageUrl })
+				.from(product);
+			expect(rows.length).toBeGreaterThan(0);
+			expect(rows.filter((r) => r.imageUrl !== null)).toEqual([]);
 		});
 
 		test("collect.bg-government-file: a Chain is found or created by the ЕИК in the file name", async () => {

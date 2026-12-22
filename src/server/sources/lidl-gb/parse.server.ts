@@ -10,14 +10,21 @@
  * higher. The Lidl Plus price is a Card price (price.card-needs-card). Dates
  * come from `regionsPrices["1"]`, else from `storeStartDate` and
  * `storeEndDate`, as dates in `timeZone`.
+ *
+ * The photo (product.photo) is `image`, the 427 x 320 picture Lidl's own
+ * product tiles show, else the first of `imageList`. Lidl's image addresses
+ * are signed, so Basket keeps them as given.
  */
 import { z } from "zod";
 
 import { todayIn } from "#/lib/dates";
+import { photoUrl } from "#/lib/photo";
 import type { Observation } from "../types.server";
 
 const money = z.number().nullish();
 const text = z.object({ text: z.string().nullish() }).nullish();
+/** A broken photo field drops the photo, never the prices. */
+const photoText = z.string().nullish().catch(null);
 
 const priceBlock = z.object({
 	price: money,
@@ -36,6 +43,8 @@ const itemData = z.object({
 	brand: z.object({ name: z.string().nullish() }).nullish(),
 	ians: z.array(z.string()).nullish(),
 	canonicalPath: z.string().nullish(),
+	image: photoText,
+	imageList: z.array(z.unknown()).nullish().catch(null),
 	price: priceBlock.nullish(),
 	regionsPrices: z
 		.record(
@@ -176,6 +185,8 @@ function observationsOf(
 	};
 	const brand = d.brand?.name;
 	if (brand) product.brand = brand;
+	const photo = photoUrl(d.image) ?? photoUrl(d.imageList?.[0]);
+	if (photo) product.imageUrl = photo;
 	const sizeText =
 		packagingText(d.price) ??
 		packagingText(current) ??

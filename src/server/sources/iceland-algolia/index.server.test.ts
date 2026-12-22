@@ -5,6 +5,7 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { resolve } from "node:path";
 import { and, eq } from "drizzle-orm";
+import { photoUrl } from "#/lib/photo";
 import {
 	fixturesDir,
 	fixtureTransport,
@@ -204,6 +205,46 @@ describe("iceland-algolia", () => {
 				}),
 			}),
 		).rejects.toThrow();
+	});
+
+	test("product.photo: iceland-algolia asks for image_groups and gives each Product its main photo over https", async () => {
+		const sent: HttpRequest[] = [];
+		const { observations } = await collect({ sent });
+
+		const asked: unknown = JSON.parse(
+			new URL(sent[0]?.url ?? "").searchParams.get("attributesToRetrieve") ??
+				"[]",
+		);
+		expect(asked).toContain("image_groups");
+		expect(of(observations, "19492")[0]?.product.imageUrl).toBe(
+			"https://assets.iceland.co.uk/i/iceland/iceland_british_semi-skimmed_milk_2_litres_2l_19492.jpg?w=300",
+		);
+		expect(observations.length).toBeGreaterThan(0);
+		for (const o of observations) {
+			expect(o.product.imageUrl).toBeDefined();
+			expect(photoUrl(o.product.imageUrl)).toBe(o.product.imageUrl ?? null);
+		}
+	});
+
+	test("product.photo: iceland-algolia keeps the prices of a hit with no usable photo", async () => {
+		const { observations, skipped } = await collect({
+			transport: async (req, signal) => {
+				const res = await real(req, signal);
+				const body = JSON.parse(new TextDecoder().decode(res.body));
+				delete body.hits[0].image_groups;
+				body.hits[1].image_groups = [
+					{ view_type: "main", images: [{ dis_base_link: "not a link" }] },
+				];
+				body.hits[2].image_groups = "changed";
+				return { ...res, body: new TextEncoder().encode(JSON.stringify(body)) };
+			},
+		});
+		expect(skipped).toEqual([]);
+		for (const code of ["19492", "19491", "19502"]) {
+			const [first] = of(observations, code);
+			expect(first?.kind).toBe("shelf");
+			expect(first?.product.imageUrl).toBeUndefined();
+		}
 	});
 
 	test("collect.uk-daily: iceland-algolia is registered", () => {
