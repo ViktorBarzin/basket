@@ -53,7 +53,7 @@ Seeded by migration for the 11 UK Chains and the Bulgarian Chains with sources. 
 | settlement_code | text PK | EKATTE; `68134` (Sofia) seeded |
 | added_at | timestamptz | |
 
-Gov-file Prices are written only for Stores in a watched settlement (research R7). A Store added to any My stores (003) adds its settlement and queues a backfill from the archive.
+Gov-file Prices are written only for Stores in a watched settlement (research R7). A Store added to any My stores (003) adds its settlement and queues a backfill from the archive; if the job cannot be queued, the settlement is not added, so the next pick queues it. The backfill writes only while no kzp-file Run is open (both take the Source's advisory lock) and pg-boss retries it 6 times, 30 minutes apart. `chain_type_best.price_id_*` are set null when the backfill replaces a Price; the next `index.refresh` fills them.
 
 ## source
 
@@ -96,7 +96,7 @@ Gov-file Prices are written only for Stores in a watched settlement (research R7
 | stop_reason | text null | `http_403`, `egress_unavailable`, `transport_unavailable`, `archive_unavailable`, `parse_error: ...`, `budget_exhausted` (the outcome stays `ok` or `empty`), `timeout`, `network: ...`, `abandoned` |
 | archive_key | text null | bucket key of the archived file (gov ZIP, leaflet PDF) |
 
-Unique `(source_id, for_date) where coverage = 'snapshot'`, so a retried day replaces its own Run. State transitions: `running` to exactly one of the four end states. A worker that dies leaves `running`; the next run of the source marks an older `running` Run as `failed` with reason `abandoned`.
+Unique `(source_id, for_date) where coverage = 'snapshot' and outcome <> 'ok'`: a retry of a snapshot day that did not end `ok` replaces that Run, and a Run that ended `ok` is never changed, so a failed rerun of that day leaves the day's `ok` record and freshness as they were. A rerun of a day that ended `ok` adds a Run of its own. State transitions: `running` to exactly one of the four end states. A worker that dies leaves `running`; the next run of the source marks an older `running` Run as `failed` with reason `abandoned`.
 
 ## kzp_file
 

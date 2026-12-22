@@ -6,9 +6,9 @@
 import { ApiError } from "@viktorbarzin/runtime";
 import { z } from "zod";
 
+import { MAX_TILES } from "#/lib/receipt-upload";
+
 export const MAX_TILE_BYTES = 5 * 1024 * 1024;
-/** A long Receipt photographed in several photos still fits. */
-export const MAX_TILES = 40;
 
 export const TileHeaders = z.object({
 	"x-tile-position": z.coerce

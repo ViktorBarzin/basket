@@ -64,6 +64,9 @@ An agent, such as Claude in a homelab session, asks Basket "cheapest 1 L milk at
 
 - A filter matches no rows: the view says which filter emptied it.
 - A Price is stale: it is shown greyed and labelled, and left out of Price indexes, as in `fresh.stale-after-limit`.
+- A Chain's Prices are all stale: the Price index leaves the Chain out, and the grid names it with the day its Prices were last seen and a link to the Sources page.
+- A Price's unit price is far off the rest of its Product type, most often from a misread pack size: it is marked suspect and left out of views unless the Shopper shows it (explore.suspect-prices).
+- A view link names a Chain, Category, Product type, Source or Store that does not exist: the page names the key and the one it most likely meant, and never reads as "no Prices"; the API answers 400 `invalid_view`.
 - Prices in two Countries are in the same view: they are never summed or ranked together; grouping by Country is forced.
 - A Chain sells a Product type only in a size outside the size band: it does not count for that Product type.
 - A very large view (all Prices for a year): the table pages and the export streams, so neither the browser nor an agent waits on one huge answer.
@@ -89,6 +92,7 @@ An agent, such as Claude in a homelab session, asks Basket "cheapest 1 L milk at
 - **explore.product-type-page**: Each Product type MUST have a page listing its Products across Chains by unit price, with a price history chart per Chain.
 - **explore.search**: A Shopper MUST be able to search Products and Product types by name in Bulgarian or English.
 - **explore.no-cross-country-sums**: Basket MUST NOT sum, average or rank prices across Countries.
+- **explore.suspect-prices**: Basket MUST mark a Price as suspect when its unit price is more than 10 times above or below the median unit price of its Product type in its Country, MUST leave suspect Prices out of Explore views and their counts, min, median and max by default, and MUST let a Shopper show them or list only them.
 
 **Agents**
 

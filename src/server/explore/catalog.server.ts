@@ -6,6 +6,7 @@
 import { asc, eq, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 
+import { suggestKey } from "#/lib/suggest-key";
 import {
 	type CountryCode,
 	chainKey,
@@ -201,4 +202,47 @@ export async function unknownViewKeys(
 		...missing("types", view.types, types),
 		...missing("sources", view.sources, sources),
 	];
+}
+
+/** An unknown filter value and the real key it most likely meant. */
+export interface CheckedKey extends UnknownKey {
+	suggestion: string | null;
+}
+
+/**
+ * The View's unknown filter values, each with a suggestion, for the
+ * `/explore` page: a link with a typo names the typo and never reads as
+ * "no Prices" (explore.view-in-link). Store ids get no suggestion.
+ */
+export async function checkViewKeys(db: Db, view: View): Promise<CheckedKey[]> {
+	const unknown = await unknownViewKeys(db, view);
+	if (unknown.length === 0) return [];
+	const asked = new Set(unknown.map((u) => u.key));
+	const keys: Record<UnknownKey["key"], string[]> = {
+		chains: asked.has("chains")
+			? (
+					await db
+						.select({ code: chain.countryCode, slug: chain.slug })
+						.from(chain)
+				).map((c) => chainKey(c.code, c.slug))
+			: [],
+		stores: [],
+		categories: asked.has("categories")
+			? (await db.select({ slug: category.slug }).from(category)).map(
+					(r) => r.slug,
+				)
+			: [],
+		types: asked.has("types")
+			? (await db.select({ slug: productType.slug }).from(productType)).map(
+					(r) => r.slug,
+				)
+			: [],
+		sources: asked.has("sources")
+			? (await db.select({ slug: source.slug }).from(source)).map((r) => r.slug)
+			: [],
+	};
+	return unknown.map((u) => ({
+		...u,
+		suggestion: suggestKey(u.value, keys[u.key]),
+	}));
 }

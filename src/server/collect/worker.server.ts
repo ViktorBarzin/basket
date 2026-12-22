@@ -16,13 +16,14 @@ import { z } from "zod";
 
 import { todayIn } from "#/lib/dates";
 import { createClaudeClient } from "../claude/client.server";
-import { country, source } from "../db/schema.server";
+import { country, type Run, source } from "../db/schema.server";
 import type { Db } from "../db.server";
 import type { CollectRoutes } from "../env.server";
 import { queueIndexRefresh, startIndexJobs } from "../explore/refresh.server";
 import { startReceiptJobs } from "../receipts/worker.server";
 import { startKzpBackfill } from "../sources/kzp-file/backfill.server";
 import { adapterFor } from "../sources/registry.server";
+import type { SourceAdapter } from "../sources/types.server";
 import { assignChains, chainsWaiting } from "../types/assign.server";
 import {
 	ASSIGN_EXPIRE_SECONDS,
@@ -112,6 +113,55 @@ export async function queueTypesAssign(
 		await boss.send(TYPES_ASSIGN, { chainId }, { singletonKey: chainId });
 }
 
+export type CollectJobResult =
+	| { runId: string; outcome: Run["outcome"] }
+	| { skipped: "inactive" };
+
+/**
+ * One `collect.<slug>` job. The Source row is read again first: a Source
+ * turned off or retired since the worker started sends no request, and its
+ * schedule is removed, so a Chain that blocked us is not asked again.
+ */
+export async function runCollectJob(
+	{ boss, db, routes }: WorkerDeps,
+	d: Scheduled,
+	adapter: SourceAdapter,
+	data: { forDate?: string | undefined },
+	signal?: AbortSignal,
+): Promise<CollectJobResult> {
+	const [row] = await db
+		.select({ source, timeZone: country.timeZone })
+		.from(source)
+		.innerJoin(country, eq(country.code, source.countryCode))
+		.where(eq(source.slug, adapter.slug));
+	if (!row || !isActive(row.source, todayIn(row.timeZone))) {
+		await boss.unschedule(d.queue);
+		log.info("source not active: run skipped, schedule removed", {
+			source: adapter.slug,
+		});
+		return { skipped: "inactive" };
+	}
+	const finished = await runSource({
+		db,
+		adapter,
+		...(data.forDate ? { forDate: data.forDate } : {}),
+		mode: { kind: "live" },
+		routes,
+		...(signal ? { signal } : {}),
+		onNewProducts: (chainIds) => queueTypesAssign(boss, chainIds),
+	});
+	if (finished.outcome === "ok" && (d.country === "GB" || d.country === "BG"))
+		// Today only: type_best reads open Prices, so a past day would be wrong.
+		await queueIndexRefresh(boss, d.country, todayIn(d.tz));
+	log.info("source run finished", {
+		source: adapter.slug,
+		outcome: finished.outcome,
+		prices_seen: finished.pricesSeen,
+		stop_reason: finished.stopReason ?? "",
+	});
+	return { runId: finished.id, outcome: finished.outcome };
+}
+
 /** Creates the queues, sets the schedules and starts the workers. */
 export async function startJobs({
 	boss,
@@ -158,31 +208,15 @@ export async function startJobs({
 			expireInSeconds: COLLECT_EXPIRE_SECONDS,
 		});
 		await boss.schedule(d.queue, d.cron, {}, { tz: d.tz });
-		await boss.work(d.queue, { localConcurrency: 1 }, async ([job]) => {
-			const data = collectData.parse(job?.data);
-			const finished = await runSource({
-				db,
+		await boss.work(d.queue, { localConcurrency: 1 }, async ([job]) =>
+			runCollectJob(
+				{ boss, db, routes },
+				d,
 				adapter,
-				...(data.forDate ? { forDate: data.forDate } : {}),
-				mode: { kind: "live" },
-				routes,
-				...(job ? { signal: job.signal } : {}),
-				onNewProducts: (chainIds) => queueTypesAssign(boss, chainIds),
-			});
-			if (
-				finished.outcome === "ok" &&
-				(d.country === "GB" || d.country === "BG")
-			)
-				// Today only: type_best reads open Prices, so a past day would be wrong.
-				await queueIndexRefresh(boss, d.country, todayIn(d.tz));
-			log.info("source run finished", {
-				source: slug,
-				outcome: finished.outcome,
-				prices_seen: finished.pricesSeen,
-				stop_reason: finished.stopReason ?? "",
-			});
-			return { runId: finished.id, outcome: finished.outcome };
-		});
+				collectData.parse(job?.data),
+				job?.signal,
+			),
+		);
 	}
 	log.info("worker started", { schedules: desired.length });
 	return desired;

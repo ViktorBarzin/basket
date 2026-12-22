@@ -18,6 +18,7 @@ import {
 } from "#/test/database.server";
 import { buildExploreFixture, type ExploreFixture } from "#/test/explore-data";
 import type { Shopper } from "../agent/shopper.server";
+import { staleChains } from "./index.server";
 import { refreshIndex } from "./refresh.server";
 import { runView } from "./run-view.server";
 
@@ -133,6 +134,31 @@ describe.skipIf(!testAdminUrl)("the Price index", () => {
 		expect(cell(rows, "bakery", "bg-kaufland")?.totalMinor).toBe(469);
 		const gb = await index({ countries: ["GB"], categories: ["dairy-eggs"] });
 		expect(cell(gb, "dairy-eggs", "gb-sainsburys")?.typesPriced).toBe(1);
+	});
+
+	test("index.per-chain-per-category: a Chain whose Prices are all stale is left out of the grid and named with its last seen day", async () => {
+		expect(await staleChains(database.db, "GB", fixture.gbToday)).toEqual([]);
+		const aged = addDays(fixture.gbToday, -5);
+		const asda = sql`product_id in (select id from product where chain_id = ${fixture.chainIds["gb-asda"]}::uuid)`;
+		const before = (await database.db.execute(
+			sql`select id, last_seen_on::text as last_seen_on from price where ${asda} and seen_to is null`,
+		)) as unknown as Array<{ id: number; last_seen_on: string | null }>;
+		await database.db.execute(
+			sql`update price set last_seen_on = ${aged}::date where ${asda} and seen_to is null`,
+		);
+		try {
+			const grid = await index({ countries: ["GB"] });
+			expect(grid.some((r) => r.chain === "gb-asda")).toBe(false);
+			expect(await staleChains(database.db, "GB", fixture.gbToday)).toEqual([
+				{ chain: "gb-asda", chainName: "Asda", lastSeen: aged },
+			]);
+			expect(await staleChains(database.db, "BG", fixture.bgToday)).toEqual([]);
+		} finally {
+			for (const row of before)
+				await database.db.execute(
+					sql`update price set last_seen_on = ${row.last_seen_on}::date where id = ${row.id}`,
+				);
+		}
 	});
 
 	test("index.per-chain-per-category: a leaflet Price counts only when the Chain has no other kind (question 8)", async () => {

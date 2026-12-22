@@ -1,7 +1,7 @@
 /**
  * A View to SQL for `prices`, `groups` and `pivot` (research R4): one query
  * each, over one base of Price rows with their Chain, Store, Product, type,
- * Category and Source. `when: "current"` reads 001's `price_status` for
+ * Category and Source. `when: "current"` works out 001's `price_status` for
  * today in each Country (open, valid Prices, each flagged stale or fresh);
  * a date range selects every Price interval that overlaps it. Text matching
  * uses the ICU collation, since the shared cluster's C locale does not
@@ -40,6 +40,21 @@ export function escapeLike(text: string): string {
 }
 
 const staleExpr = sql`(p.seen_to is null and not coalesce(st.fresh, false))`;
+
+/** Minor units per kg, L or piece; null when the Product has no size. */
+const unitPriceExpr = sql`(case when pr.size_quantity > 0 and pr.size_unit is not null then round(
+	p.amount_minor::numeric * case when pr.size_unit = 'piece' then 1 else 1000 end
+		/ (pr.size_quantity * pr.pack_count), 2) end)`;
+
+/** The same in float8, for comparisons only: numeric division is slow on 100,000 rows. */
+const unitFloatExpr = sql`(case when pr.size_quantity > 0 and pr.size_unit is not null then
+	p.amount_minor::float8 * case when pr.size_unit = 'piece' then 1 else 1000 end
+		/ (pr.size_quantity::float8 * pr.pack_count) end)`;
+
+/** A suspect Price: over 10 times off its Product type's median (explore.suspect-prices). */
+export const SUSPECT_FACTOR = 10;
+const suspectExpr = sql`coalesce(u.unit > ${SUSPECT_FACTOR} * tm.median
+	or u.unit * ${SUSPECT_FACTOR} < tm.median, false)`;
 
 /** The filters of a View, in the order `emptiedBy` tries them (research R4). */
 export function filtersOf(view: View): Array<[FilterKey, SQL]> {
@@ -92,6 +107,9 @@ export function filtersOf(view: View): Array<[FilterKey, SQL]> {
 	}
 	if (view.stale === "exclude") out.push(["stale", sql`not ${staleExpr}`]);
 	if (view.stale === "only") out.push(["stale", staleExpr]);
+	if (view.suspect === "exclude")
+		out.push(["suspect", sql`not ${suspectExpr}`]);
+	if (view.suspect === "only") out.push(["suspect", suspectExpr]);
 	return out;
 }
 
@@ -103,18 +121,69 @@ function whereOf(filters: ReadonlyArray<[FilterKey, SQL]>): SQL {
 	);
 }
 
-/** The freshness of every open Price, as of today in its Country. */
-function statusCte(today: Today): SQL {
-	return sql`st as (
-		select ps.price_id, ps.fresh, ps.valid, ps.last_sighting
-		from price_status(${today.GB}::date, ${today.GB}::date) ps where ps.country_code = 'GB'
-		union all
-		select ps.price_id, ps.fresh, ps.valid, ps.last_sighting
-		from price_status(${today.BG}::date, ${today.BG}::date) ps where ps.country_code = 'BG'
+/** The latest ok Run day of each Source: a snapshot Source's last sighting. */
+function lastOkCte(): SQL {
+	return sql`lo as (
+		select r.source_id, max(r.for_date) as for_date
+		from run r where r.outcome = 'ok' group by r.source_id
 	)`;
 }
 
-const FROM = sql`price p
+/**
+ * The freshness of each selected Price as of today in its Source's Country,
+ * worked out per row: 001's `price_status` written inline, so a View reads
+ * the status of its own rows and not of every open Price twice
+ * (outcome.explore-fast). `st` is null for a closed Price or one first seen
+ * after today, as a left join on `price_status` would be. A test checks
+ * that both give the same flags.
+ */
+function statusJoin(today: Today): SQL {
+	const day = sql`(case src.country_code when 'GB' then ${today.GB}::date else ${today.BG}::date end)`;
+	const sighting = sql`(case when src.coverage = 'partial' then coalesce(p.last_seen_on, p.seen_from) else lo.for_date end)`;
+	return sql`left join lo on lo.source_id = p.source_id
+	left join lateral (
+		select p.id as price_id, ${sighting} as last_sighting,
+			case
+				when src.kind = 'leaflet' and p.valid_to is not null then ${day} <= p.valid_to
+				else ${sighting} is not null and ${day} - ${sighting} <= src.freshness_days
+			end as fresh,
+			(p.valid_from is null or p.valid_from <= ${day})
+				and (p.valid_to is null or ${day} <= p.valid_to) as valid
+		where p.seen_to is null and p.seen_from <= ${day}
+	) st on true`;
+}
+
+/** The filters that pick whole Product types and Countries, so they narrow `tm` too. */
+const TYPE_SCOPE: ReadonlySet<FilterKey> = new Set([
+	"countries",
+	"categories",
+	"types",
+]);
+
+/**
+ * The median unit price of each Product type per Country and unit, over its
+ * open Prices whatever the View's other filters, so a Price is suspect or
+ * not in every View (explore.suspect-prices). Types with fewer than 3 open
+ * Prices have no median and flag nothing.
+ */
+function medianCte(filters: ReadonlyArray<[FilterKey, SQL]>): SQL {
+	return sql`tm as (
+		select pr.product_type_id, c.country_code, pr.size_unit,
+			percentile_cont(0.5) within group (order by ${unitFloatExpr}) as median
+		from price p
+		join product pr on pr.id = p.product_id
+		join chain c on c.id = pr.chain_id
+		join product_type pt on pt.id = pr.product_type_id
+		join category k on k.id = pt.category_id
+		where p.seen_to is null and pr.size_quantity > 0 and pr.size_unit is not null
+			and ${whereOf(filters.filter(([key]) => TYPE_SCOPE.has(key)))}
+		group by pr.product_type_id, c.country_code, pr.size_unit
+		having count(*) >= 3
+	)`;
+}
+
+function fromOf(today: Today): SQL {
+	return sql`price p
 	join product pr on pr.id = p.product_id
 	join chain c on c.id = pr.chain_id
 	join country co on co.code = c.country_code
@@ -122,11 +191,15 @@ const FROM = sql`price p
 	left join store s on s.id = p.store_id
 	left join product_type pt on pt.id = pr.product_type_id
 	left join category k on k.id = pt.category_id
-	left join st on st.price_id = p.id`;
+	left join tm on tm.product_type_id = pr.product_type_id
+		and tm.country_code = c.country_code and tm.size_unit = pr.size_unit
+	cross join lateral (select ${unitFloatExpr} as unit) u
+	${statusJoin(today)}`;
+}
 
-/** `with st, b`: the filtered Price rows every answer reads. */
+/** `with lo, tm, b`: the filtered Price rows every answer reads. */
 function baseCte(today: Today, filters: ReadonlyArray<[FilterKey, SQL]>): SQL {
-	return sql`with ${statusCte(today)}, b as (
+	return sql`with ${lastOkCte()}, ${medianCte(filters)}, b as (
 		select p.id as price_id, c.country_code as country, co.currency,
 			lower(c.country_code) || '-' || c.slug as chain, c.name as chain_name,
 			p.store_id, s.name as store_name,
@@ -136,17 +209,37 @@ function baseCte(today: Today, filters: ReadonlyArray<[FilterKey, SQL]>): SQL {
 			pr.id as product_id, pr.name as product_name, pr.brand,
 			pr.size_quantity, pr.size_unit::text as size_unit, pr.pack_count,
 			p.kind::text as kind, p.amount_minor,
-			case when pr.size_quantity > 0 and pr.size_unit is not null then round(
-				p.amount_minor::numeric * case when pr.size_unit = 'piece' then 1 else 1000 end
-					/ (pr.size_quantity * pr.pack_count), 2) end as unit_price,
+			${unitPriceExpr} as unit_price, u.unit as unit_f,
 			case pr.size_unit when 'g' then 'kg' when 'ml' then 'L' when 'piece' then 'piece' end as unit,
 			src.slug as source, src.kind::text as source_kind, p.may_include_card,
 			p.seen_from, p.seen_to,
 			case when p.seen_to is not null then p.seen_to else st.last_sighting end as last_seen,
-			${staleExpr} as stale
-		from ${FROM}
+			${staleExpr} as stale, ${suspectExpr} as suspect
+		from ${fromOf(today)}
 		where ${whereOf(filters)}
 	)`;
+}
+
+/**
+ * The Chains of a Country whose open, valid, typed Prices are all stale on
+ * a day, with the last day any was seen: the Price index leaves them out,
+ * so the grid names them (index.per-chain-per-category).
+ */
+export function staleChainsSql(country: "GB" | "BG", day: string): SQL {
+	const today: Today = { GB: day, BG: day };
+	return sql`with ${lastOkCte()}
+		select lower(c.country_code) || '-' || c.slug as chain, c.name as chain_name,
+			max(st.last_sighting) as last_seen
+		from price p
+		join product pr on pr.id = p.product_id
+		join chain c on c.id = pr.chain_id
+		join source src on src.id = p.source_id
+		${statusJoin(today)}
+		where c.country_code = ${country} and src.country_code = ${country}
+			and pr.product_type_id is not null and st.valid
+		group by c.country_code, c.slug, c.name
+		having not bool_or(st.fresh)
+		order by c.name`;
 }
 
 /** How many Prices match the first `n` filters, for `emptiedBy`. */
@@ -154,7 +247,7 @@ export function countSql(
 	today: Today,
 	filters: ReadonlyArray<[FilterKey, SQL]>,
 ): SQL {
-	return sql`with ${statusCte(today)} select count(*)::int as n from ${FROM} where ${whereOf(filters)}`;
+	return sql`with ${lastOkCte()}, ${medianCte(filters)} select count(*)::int as n from ${fromOf(today)} where ${whereOf(filters)}`;
 }
 
 type SqlType = "numeric" | "int" | "text" | "date";
@@ -418,11 +511,15 @@ export function pricesQuery(
 	};
 }
 
+/**
+ * Over the float8 unit prices, rounded to 2 places by the caller: numeric
+ * division and sorting are slow on 100,000 rows (outcome.explore-fast).
+ */
 const STAT_SQL = {
 	count: sql`count(*)::int`,
-	min: sql`min(b.unit_price)`,
-	median: sql`percentile_cont(0.5) within group (order by b.unit_price)`,
-	max: sql`max(b.unit_price)`,
+	min: sql`min(b.unit_f)`,
+	median: sql`percentile_cont(0.5) within group (order by b.unit_f)`,
+	max: sql`max(b.unit_f)`,
 };
 
 /** `groups`: count, min, median and max unit price per group, unit last (explore.group-and-sort). */

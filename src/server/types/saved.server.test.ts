@@ -73,6 +73,31 @@ test("the shipped saved answer parses and names only seeded Product types", asyn
 	expect(unknown).toEqual([]);
 });
 
+test("price.size-band: long-life and lactose-free milk get their own Product types, apart from fresh milk", () => {
+	const gb = savedTypes.parse(savedFile).GB ?? {};
+	const fresh = new Set([
+		"semi-skimmed-milk-2-pints",
+		"skimmed-milk-2-pints",
+		"whole-milk-2-pints",
+	]);
+	const notFresh = Object.entries(gb).filter(([name]) =>
+		/\b(uht|long[ -]life|sterilised|lactofree|lactose|without lactose)\b/i.test(
+			name,
+		),
+	);
+	expect(notFresh.length).toBeGreaterThan(10);
+	expect(notFresh.filter(([, slug]) => fresh.has(slug))).toEqual([]);
+	expect(gb["EVERYDAY ESSENTIALS Semi Skimmed UHT Milk"]).toBe(
+		"long-life-semi-skimmed-milk-1l",
+	);
+	expect(gb["COWBELLE Lactose Free Semi-skimmed Milk Drink 1 Litre"]).toBe(
+		"lactose-free-semi-skimmed-milk-1l",
+	);
+	expect(gb["ASDA British Milk Semi Skimmed 2 Pints"]).toBe(
+		"semi-skimmed-milk-2-pints",
+	);
+});
+
 describe.skipIf(!testAdminUrl)("applySavedTypes", () => {
 	test("types the Products the saved answer names, marks them assigned, and leaves the rest waiting", async () => {
 		await collect(["Saved Whole Milk 2 Pints", "Saved Handwash 250ml"]);

@@ -8,7 +8,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { SQL } from "bun";
-import { and, eq } from "drizzle-orm";
+import { and, eq, max } from "drizzle-orm";
 import { z } from "zod";
 
 import { app } from "#/app.config";
@@ -65,6 +65,14 @@ async function waitFor(pred: () => boolean, timeoutMs = 5_000): Promise<void> {
 		await Bun.sleep(20);
 	}
 }
+
+/** The kzp-file Source with one Kaufland milk Price at `amount`. */
+const kzpMilk = (amount: number) =>
+	fakeAdapter(
+		"kzp-file",
+		() => yieldAll([{ ...chainPrice("k-1", amount), chainKey: "131129282" }]),
+		{ coverage: "snapshot" },
+	);
 
 describe.skipIf(!testAdminUrl)("run engine", () => {
 	test("collect.records-run: an ok Run counts Prices, changes, new Products and requests", async () => {
@@ -234,31 +242,28 @@ describe.skipIf(!testAdminUrl)("run engine", () => {
 		});
 	});
 
-	test("collect.records-run: a snapshot Source rerun for the same for_date replaces its own Run", async () => {
+	test("collect.records-run: a snapshot Source retry of a day that did not end ok replaces that Run", async () => {
 		const sourceId = await sourceIdBySlug(database.db, "kzp-file");
-		const adapter = (amount: number) =>
-			fakeAdapter(
-				"kzp-file",
-				() =>
-					yieldAll([
-						{
-							...chainPrice("k-1", amount),
-							chainKey: "131129282",
-						},
-					]),
-				{ coverage: "snapshot" },
-			);
+		const failing = fakeAdapter(
+			"kzp-file",
+			async function* () {
+				yield* [];
+				throw new ParseError("archive unreadable");
+			},
+			{ coverage: "snapshot" },
+		);
 		const first = await runSource({
 			db: database.db,
-			adapter: adapter(100),
+			adapter: failing,
 			forDate: "2026-12-05",
 			mode: fixtureMode(),
 			routes: noRoutes,
 			activeTypes: [],
 		});
+		expect(first.outcome).toBe("failed");
 		const second = await runSource({
 			db: database.db,
-			adapter: adapter(110),
+			adapter: kzpMilk(110),
 			forDate: "2026-12-05",
 			mode: fixtureMode(),
 			routes: noRoutes,
@@ -269,8 +274,62 @@ describe.skipIf(!testAdminUrl)("run engine", () => {
 			.select()
 			.from(run)
 			.where(and(eq(run.sourceId, sourceId), eq(run.forDate, "2026-12-05")));
-		expect(runs).toHaveLength(1);
-		expect(runs[0]?.outcome).toBe("ok");
+		expect(runs.map((r) => r.outcome)).toEqual(["ok"]);
+	});
+
+	test("collect.records-run: a snapshot day that ended ok keeps its ok Run when a rerun fails", async () => {
+		const sourceId = await sourceIdBySlug(database.db, "kzp-file");
+		const ok = await runSource({
+			db: database.db,
+			adapter: kzpMilk(100),
+			forDate: "2026-12-06",
+			mode: fixtureMode(),
+			routes: noRoutes,
+			activeTypes: [],
+		});
+		expect(ok.outcome).toBe("ok");
+		const rerun = await runSource({
+			db: database.db,
+			adapter: fakeAdapter(
+				"kzp-file",
+				async function* () {
+					yield* [];
+					throw new ParseError("archive unreadable");
+				},
+				{ coverage: "snapshot" },
+			),
+			forDate: "2026-12-06",
+			mode: fixtureMode(),
+			routes: noRoutes,
+			activeTypes: [],
+		});
+		expect(rerun.outcome).toBe("failed");
+		expect(rerun.id).not.toBe(ok.id);
+		const runs = await database.db
+			.select()
+			.from(run)
+			.where(and(eq(run.sourceId, sourceId), eq(run.forDate, "2026-12-06")));
+		expect(runs.find((r) => r.id === ok.id)).toMatchObject({
+			outcome: "ok",
+			pricesSeen: 1,
+		});
+		const [latestOk] = await database.db
+			.select({ forDate: max(run.forDate) })
+			.from(run)
+			.where(and(eq(run.sourceId, sourceId), eq(run.outcome, "ok")));
+		expect(latestOk?.forDate).toBe("2026-12-06");
+
+		// A second ok rerun of the same day is kept beside the first.
+		const again = await runSource({
+			db: database.db,
+			adapter: kzpMilk(100),
+			forDate: "2026-12-06",
+			mode: fixtureMode(),
+			routes: noRoutes,
+			activeTypes: [],
+		});
+		expect(again.outcome).toBe("ok");
+		expect(again.id).toBe(rerun.id);
 	});
 
 	test("collect.records-run: an older running Run is marked failed with abandoned", async () => {

@@ -12,7 +12,9 @@ import { receiptKeys } from "#/lib/query-keys";
 import { takesTiles } from "#/lib/receipt-status";
 import {
 	createReceipt,
+	MAX_TILES,
 	nextTilePosition,
+	planPositions,
 	sendInOrder,
 	submitReceipt,
 	type TileState,
@@ -120,12 +122,19 @@ function NewReceiptPage() {
 				setCutting(true);
 				const parts = await cutPhoto(file);
 				setCutting(false);
-				const planned = parts.map((blob) => {
+				const positions = planPositions(nextPosition.current, parts.length);
+				if (positions === null) {
+					setError(t("new.tooMany", { max: String(MAX_TILES) }));
+					return;
+				}
+				nextPosition.current += parts.length;
+				const planned = positions.flatMap((position, i) => {
+					const blob = parts[i];
+					if (!blob) return [];
 					const preview = URL.createObjectURL(blob);
 					previews.current.push(preview);
-					const position = nextPosition.current++;
 					blobs.current.set(position, blob);
-					return { blob, position, preview };
+					return [{ blob, position, preview }];
 				});
 				setTiles((all) => [
 					...all,
@@ -168,10 +177,18 @@ function NewReceiptPage() {
 		if (failure) setError(uploadError(failure));
 	}
 
-	/** Leaves a failed part out; the Shopper can add that photo again. */
+	/**
+	 * Leaves a failed part out; the Shopper can add that photo again. Removed
+	 * parts at the end give their positions back, so paper order holds.
+	 */
 	function removeTile(position: number) {
 		blobs.current.delete(position);
-		setTiles((all) => all.filter((tile) => tile.position !== position));
+		const left = tiles.filter((tile) => tile.position !== position);
+		nextPosition.current = Math.max(
+			existing?.next ?? 0,
+			nextTilePosition(left.map((tile) => tile.position)),
+		);
+		setTiles(left);
 	}
 
 	async function read() {

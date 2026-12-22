@@ -73,6 +73,11 @@ export const PriceRow = z
 			.describe(
 				"Not confirmed by its Source within its freshness days, as of today.",
 			),
+		suspect: z
+			.boolean()
+			.describe(
+				"Its unit price is more than 10 times above or below its Product type's median in its Country; most often a misread pack size.",
+			),
 	})
 	.describe("One Price interval.");
 export type PriceRow = z.infer<typeof PriceRow>;
@@ -243,6 +248,7 @@ const PRICE_COLUMNS: Column[] = [
 	{ key: "seenTo", label: "Seen to", type: "date" },
 	{ key: "lastSeen", label: "Last seen", type: "date" },
 	{ key: "stale", label: "Stale", type: "bool" },
+	{ key: "suspect", label: "Suspect", type: "bool" },
 ];
 
 const INDEX_COLUMNS: Column[] = [

@@ -22,6 +22,7 @@ import {
 	price,
 	product,
 	productType,
+	run,
 	source,
 	store,
 } from "#/server/db/schema.server";
@@ -365,6 +366,34 @@ describe.skipIf(!testAdminUrl)("kzp-file runs", () => {
 			});
 			expect(row?.sha256).toMatch(/^[0-9a-f]{64}$/);
 			expect(row?.loadedRunId).not.toBeNull();
+		});
+
+		test("collect.records-run: a rerun of a day that ended ok keeps that Run and marks the file loaded by the rerun", async () => {
+			const [before] = await database.db
+				.select()
+				.from(kzpFile)
+				.where(eq(kzpFile.fileDate, "2026-12-20"));
+			const again = await runSource({
+				db: database.db,
+				adapter: adapter(),
+				forDate: "2026-12-20",
+				mode: { kind: "fixtures", dir: fixtures },
+				routes: noRoutes,
+				archive,
+				activeTypes: [],
+			});
+			expect(again.outcome).toBe("ok");
+			expect(again.id).not.toBe(before?.loadedRunId);
+			const [after] = await database.db
+				.select()
+				.from(kzpFile)
+				.where(eq(kzpFile.fileDate, "2026-12-20"));
+			expect(after?.loadedRunId).toBe(again.id);
+			const [first] = await database.db
+				.select({ outcome: run.outcome })
+				.from(run)
+				.where(eq(run.id, before?.loadedRunId ?? ""));
+			expect(first?.outcome).toBe("ok");
 		});
 	});
 

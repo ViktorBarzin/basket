@@ -172,7 +172,10 @@ export const run = pgTable(
 		sourceId: uuid("source_id")
 			.notNull()
 			.references(() => source.id),
-		/** Copied from the Source, so snapshot Runs can be unique per day. */
+		/**
+		 * Copied from the Source: a snapshot Source has at most one Run per
+		 * day that did not end ok, which a retry replaces; an ok Run is kept.
+		 */
 		coverage: sourceCoverage("coverage").notNull(),
 		forDate: date("for_date", { mode: "string" }).notNull(),
 		startedAt: timestamp("started_at", { withTimezone: true, mode: "date" })
@@ -198,9 +201,9 @@ export const run = pgTable(
 		archiveKey: text("archive_key"),
 	},
 	(t) => [
-		uniqueIndex("run_snapshot_day_unique")
+		uniqueIndex("run_snapshot_day_open_unique")
 			.on(t.sourceId, t.forDate)
-			.where(sql`${t.coverage} = 'snapshot'`),
+			.where(sql`${t.coverage} = 'snapshot' and ${t.outcome} <> 'ok'`),
 		index("run_source_started_idx").on(t.sourceId, t.startedAt),
 	],
 );
@@ -439,12 +442,14 @@ export const chainTypeBest = pgTable(
 			scale: 4,
 			mode: "number",
 		}),
+		/** Set null when kzp.backfill replaces the Price; the next refresh fills it. */
 		priceIdNoCard: bigint("price_id_no_card", { mode: "number" }).references(
 			() => price.id,
+			{ onDelete: "set null" },
 		),
 		priceIdWithCard: bigint("price_id_with_card", {
 			mode: "number",
-		}).references(() => price.id),
+		}).references(() => price.id, { onDelete: "set null" }),
 		productIdNoCard: uuid("product_id_no_card").references(() => product.id),
 		productIdWithCard: uuid("product_id_with_card").references(
 			() => product.id,

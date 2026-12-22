@@ -10,16 +10,26 @@ import {
 	seededTestDatabase,
 	testAdminUrl,
 } from "#/test/database.server";
-import { noRoutes } from "#/test/fake-adapter.server";
-import { source } from "../db/schema.server";
+import {
+	chainPrice,
+	fakeAdapter,
+	noRoutes,
+	yieldAll,
+} from "#/test/fake-adapter.server";
+import { run, source } from "../db/schema.server";
 import { INDEX_REFRESH } from "../explore/refresh.server";
-import { KZP_BACKFILL } from "../sources/kzp-file/backfill.server";
+import {
+	BACKFILL_RETRY,
+	KZP_BACKFILL,
+} from "../sources/kzp-file/backfill.server";
 import { adapters } from "../sources/registry.server";
 import { COLLECT_EXPIRE_SECONDS, ensureQueue } from "./queues.server";
 import {
 	bossOptions,
+	collectQueue,
 	desiredSchedules,
 	drizzlePoolMax,
+	runCollectJob,
 	startJobs,
 	TYPES_ASSIGN,
 } from "./worker.server";
@@ -68,9 +78,10 @@ describe.skipIf(!testAdminUrl)("worker", () => {
 
 	test("collect.one-attempt-per-run: long jobs get room past pg-boss's 15-minute default, also on a queue made before", async () => {
 		expect((await boss.getQueue(TYPES_ASSIGN))?.expireInSeconds).toBe(3600);
-		expect((await boss.getQueue(KZP_BACKFILL))?.expireInSeconds).toBe(
-			COLLECT_EXPIRE_SECONDS,
-		);
+		expect(await boss.getQueue(KZP_BACKFILL)).toMatchObject({
+			expireInSeconds: COLLECT_EXPIRE_SECONDS,
+			...BACKFILL_RETRY,
+		});
 		await boss.createQueue("collect.old-queue", {
 			policy: "stately",
 			retryLimit: 0,
@@ -121,5 +132,69 @@ describe.skipIf(!testAdminUrl)("worker", () => {
 				(d) => d.queue === "collect.asda-algolia",
 			),
 		).toBeUndefined();
+	});
+
+	test("collect.one-attempt-per-run: a Source turned off after the worker started sends no request and loses its schedule", async () => {
+		const slug = "iceland-algolia";
+		const queue = collectQueue(slug);
+		await ensureQueue(boss, queue, { policy: "stately", retryLimit: 0 });
+		await boss.schedule(queue, "0 6 * * *", {}, { tz: "Europe/London" });
+		await database.db
+			.update(source)
+			.set({ enabled: false })
+			.where(eq(source.slug, slug));
+		let requests = 0;
+		const adapter = fakeAdapter(slug, async function* (ctx) {
+			requests += 1;
+			await ctx.http.request({ url: "https://iceland.test/search" });
+			yield* yieldAll([chainPrice("i-1", 100)]);
+		});
+
+		const result = await runCollectJob(
+			{ boss, db: database.db, routes: noRoutes },
+			{ queue, cron: "0 6 * * *", tz: "Europe/London", country: "GB" },
+			adapter,
+			{},
+		);
+		expect(result).toEqual({ skipped: "inactive" });
+		expect(requests).toBe(0);
+		const sourceId = (
+			await database.db
+				.select({ id: source.id })
+				.from(source)
+				.where(eq(source.slug, slug))
+		)[0]?.id;
+		expect(
+			await database.db
+				.select()
+				.from(run)
+				.where(eq(run.sourceId, sourceId ?? "")),
+		).toEqual([]);
+		expect((await boss.getSchedules()).map((s) => s.name)).not.toContain(queue);
+	});
+
+	test("collect.one-attempt-per-run: a Source retired since the worker started sends no request", async () => {
+		const slug = "ms-plp";
+		await database.db
+			.update(source)
+			.set({ retiredOn: "2026-01-01" })
+			.where(eq(source.slug, slug));
+		let requests = 0;
+		const result = await runCollectJob(
+			{ boss, db: database.db, routes: noRoutes },
+			{
+				queue: collectQueue(slug),
+				cron: "0 6 * * *",
+				tz: "Europe/London",
+				country: "GB",
+			},
+			fakeAdapter(slug, async function* () {
+				requests += 1;
+				yield* yieldAll([]);
+			}),
+			{},
+		);
+		expect(result).toEqual({ skipped: "inactive" });
+		expect(requests).toBe(0);
 	});
 });

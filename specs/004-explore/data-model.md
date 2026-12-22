@@ -106,9 +106,9 @@ Chains are named in Views, URLs, the API and CSV by `<country code in lower case
 
 The `prices` answer and the base of `groups` and `pivot`, one row per Price interval (contracts/view.md has the zod schema):
 
-`priceId, country, currency, chain, chainName, storeId, storeName, category, type, typeName, typeNameBg, productId, productName, brand, sizeLabel, kind, amountMinor, unitPriceMinor, unit, source, sourceKind, online, mayIncludeCard, needsCard, seenFrom, seenTo, lastSeen, stale`
+`priceId, country, currency, chain, chainName, storeId, storeName, category, type, typeName, typeNameBg, productId, productName, brand, sizeLabel, kind, amountMinor, unitPriceMinor, unit, source, sourceKind, online, mayIncludeCard, needsCard, seenFrom, seenTo, lastSeen, stale, suspect`
 
-`stale` is as of today, by 001's freshness rule. The page's "Seen" column shows `lastSeen` (the day the type page shows), sorted by the `lastSeen` sort key; `seenFrom` is its tooltip. `unitPriceMinor` and `unit` are null for a Product with no size.
+`stale` is as of today, by 001's freshness rule. `suspect` is true when `unitPriceMinor` is more than 10 times above or below the median unit price of the Product type's open Prices in the Country and unit (at least 3 of them); the median ignores the View's other filters, so a Price is suspect in every View or in none (explore.suspect-prices). The page's "Seen" column shows `lastSeen` (the day the type page shows), sorted by the `lastSeen` sort key; `seenFrom` is its tooltip. `unitPriceMinor` and `unit` are null for a Product with no size.
 
 ## agent_link (new, per Shopper)
 

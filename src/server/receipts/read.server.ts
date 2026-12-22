@@ -29,7 +29,7 @@ import {
 import type { Db } from "../db.server";
 import { realtime } from "../realtime.server";
 import type { JobQueue } from "../sources/kzp-file/watch.server";
-import { RECEIPT_MATCH, topicOf } from "./common.server";
+import { RECEIPT_MATCH, signedAmount, topicOf } from "./common.server";
 import {
 	afterToday,
 	countryOfCurrency,
@@ -156,7 +156,7 @@ export function linesOf(answer: ReadAnswer): {
 			name: line.name,
 			quantity: line.quantity ?? 1,
 			quantityUnit: line.unit ?? "piece",
-			amountMinor: toMinor(line.amount),
+			amountMinor: signedAmount(line.kind, toMinor(line.amount)),
 			kind: line.kind,
 			adjusts: line.adjusts,
 		});
@@ -234,6 +234,17 @@ export async function failRead(
 	});
 }
 
+async function receiptStatus(
+	db: Db,
+	receiptId: string,
+): Promise<ReceiptStatus | undefined> {
+	const [row] = await db
+		.select({ status: receipt.status })
+		.from(receipt)
+		.where(eq(receipt.id, receiptId));
+	return row?.status;
+}
+
 /** Reads one `reading` Receipt; any other status is left alone. Returns the status after. */
 export async function readReceipt(
 	deps: ReadDeps,
@@ -303,12 +314,19 @@ export async function readReceipt(
 	const local = purchaseTime(read.purchased_at, timeZone, unreadable);
 	const status: ReceiptStatus = unreadable.length > 0 ? "unreadable" : "read";
 
-	await db.transaction(async (tx) => {
+	const written = await db.transaction(async (tx) => {
+		// A read that ran past the job's expiry may find the Receipt already
+		// failed by the dead-letter job; it then writes nothing.
+		const [current] = await tx
+			.select({ status: receipt.status })
+			.from(receipt)
+			.where(eq(receipt.id, receiptId))
+			.for("update");
+		if (current?.status !== "reading") return false;
 		await tx.delete(receiptLine).where(eq(receiptLine.receiptId, receiptId));
+		// Every line first, then the links: a discount may be printed above its item.
 		const ids: string[] = [];
 		for (const line of lines) {
-			const adjustsLineId =
-				line.adjusts === null ? null : (ids[line.adjusts] ?? null);
 			const [row] = await tx
 				.insert(receiptLine)
 				.values({
@@ -319,11 +337,19 @@ export async function readReceipt(
 					quantityUnit: line.quantityUnit,
 					amountMinor: line.amountMinor,
 					kind: line.kind,
-					adjustsLineId,
 				})
 				.returning({ id: receiptLine.id });
 			if (!row) throw new Error("receipt_line insert returned no row");
 			ids.push(row.id);
+		}
+		for (const [index, line] of lines.entries()) {
+			const lineId = ids[index];
+			const target = line.adjusts === null ? undefined : ids[line.adjusts];
+			if (lineId === undefined || target === undefined) continue;
+			await tx
+				.update(receiptLine)
+				.set({ adjustsLineId: target })
+				.where(eq(receiptLine.id, lineId));
 		}
 		await tx
 			.update(receipt)
@@ -354,7 +380,9 @@ export async function readReceipt(
 			keys: [receiptKeys.all],
 			source: null,
 		});
+		return true;
 	});
+	if (!written) return (await receiptStatus(db, receiptId)) ?? "failed";
 
 	if (lines.some((l) => l.kind === "item"))
 		await deps.queue.send(

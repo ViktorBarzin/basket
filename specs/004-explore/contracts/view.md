@@ -30,6 +30,7 @@ const ViewSchema = z.object({
   when: z.union([z.literal("current"), z.object({ from: IsoDate, to: IsoDate })]).default("current"),
   day: IsoDate.optional(),                                         // index only; default today in the Country
   stale: z.enum(["include", "exclude", "only"]).default("include"), // prices, groups, pivot
+  suspect: z.enum(["exclude", "include", "only"]).default("exclude"), // prices, groups, pivot (explore.suspect-prices)
   cards: z.boolean().default(false),                               // "my cards"
   minCoverage: z.number().min(0).max(1).default(0.5),              // index only
   groupBy: z.array(Field).min(1).max(3).optional(),                // groups only

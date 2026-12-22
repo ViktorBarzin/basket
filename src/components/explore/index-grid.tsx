@@ -7,13 +7,23 @@
  * tag; a Chain under the coverage bar is greyed and not ranked. A row with
  * one Chain over the bar shows its total and says it has nothing to beat. On a phone
  * each Category is a card with its Chains ranked, so no Chain is off-screen.
+ * Under the grid, a legend says what "-" and a row with no totals mean, and
+ * a line names the Chains left out because their Prices are stale.
  */
+import { Link } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
 
 import type { PriceIndexRow } from "#/lib/explore-rows";
 import { currencyCountry, money, shortDate } from "#/lib/format";
 import type { Language, Translate } from "#/lib/i18n";
 import { cn } from "#/lib/utils";
+
+/** A Chain the index leaves out because all its Prices are stale. */
+export interface StaleChain {
+	chain: string;
+	chainName: string;
+	lastSeen: string | null;
+}
 
 interface CategoryLine {
 	slug: string;
@@ -32,6 +42,7 @@ export function IndexGrid({
 	language,
 	t,
 	onOpen,
+	staleChains = [],
 }: {
 	rows: readonly PriceIndexRow[];
 	/** The day the Shopper asked for, today in the Country. */
@@ -41,6 +52,8 @@ export function IndexGrid({
 	t: Translate;
 	/** Opens the cell's Prices; `shared` names the types its total covers. */
 	onOpen: (category: string, chain: string, shared: readonly string[]) => void;
+	/** Chains left out because their Prices are stale. */
+	staleChains?: readonly StaleChain[];
 }) {
 	const chains = [
 		...new Map(rows.map((r) => [r.chain, r.chainName])).entries(),
@@ -167,7 +180,59 @@ export function IndexGrid({
 					</tbody>
 				</table>
 			</div>
+			<IndexNotes
+				staleChains={staleChains}
+				shown={new Set(chains.map(([key]) => key))}
+				language={language}
+				t={t}
+			/>
 		</section>
+	);
+}
+
+/** What "-" and a row with no totals mean, and the Chains left out as stale. */
+function IndexNotes({
+	staleChains,
+	shown,
+	language,
+	t,
+}: {
+	staleChains: readonly StaleChain[];
+	shown: ReadonlySet<string>;
+	language: Language;
+	t: Translate;
+}) {
+	const leftOut = staleChains.filter((c) => !shown.has(c.chain));
+	return (
+		<footer className="flex flex-col gap-1 text-xs text-muted-foreground">
+			{leftOut.length > 0 ? (
+				<p data-testid="stale-chains" className="text-sm text-stale">
+					{t("explore.staleChains", {
+						chains: leftOut
+							.map((c) =>
+								c.lastSeen
+									? t("explore.staleChain", {
+											chain: c.chainName,
+											day: shortDate(c.lastSeen, language),
+										})
+									: t("explore.staleChainNever", { chain: c.chainName }),
+							)
+							.join(", "),
+					})}{" "}
+					<Link
+						to="/sources"
+						data-testid="stale-chains-sources"
+						className="font-semibold underline underline-offset-4"
+					>
+						{t("explore.seeSources")}
+					</Link>
+				</p>
+			) : null}
+			<ul data-testid="index-legend" className="flex flex-col gap-0.5">
+				<li>{t("explore.legendDash")}</li>
+				<li>{t("explore.legendShared")}</li>
+			</ul>
+		</footer>
 	);
 }
 

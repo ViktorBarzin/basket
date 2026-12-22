@@ -4,10 +4,12 @@
  * job drops that settlement's kzp-file Prices and replays every archived
  * ZIP, oldest first, so the result is the same however often it runs and
  * whether or not a daily run already loaded the settlement. Only Stores in
- * the settlement are touched.
+ * the settlement are touched. Each write holds the kzp-file Source's lock
+ * and first checks that no kzp-file Run is open; if one is, the job stops
+ * with SourceRunning and pg-boss retries it later, from the start.
  */
 import { getLogger } from "@viktorbarzin/log";
-import { and, asc, desc, eq, inArray, isNull, lte, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gt, inArray, isNull, lte, sql } from "drizzle-orm";
 import type { PgBoss } from "pg-boss";
 import { z } from "zod";
 
@@ -22,6 +24,7 @@ import {
 	COLLECT_EXPIRE_SECONDS,
 	ensureQueue,
 } from "../../collect/queues.server";
+import { lockSource } from "../../collect/run.server";
 import {
 	chain,
 	kzpFile,
@@ -38,6 +41,47 @@ import { type KzpRow, kzpSize, readZip, SOFIA } from "./parse.server";
 const log = getLogger("basket.kzp");
 
 export const KZP_BACKFILL = "kzp.backfill";
+
+/** A kzp-file Run is open, so the backfill waits for pg-boss's retry. */
+export class SourceRunning extends Error {
+	constructor(readonly runId: string) {
+		super(`kzp-file Run ${runId} is running`);
+		this.name = "SourceRunning";
+	}
+}
+
+/** Retries while a kzp-file Run may still be open: 6 times, 30 minutes apart. */
+export const BACKFILL_RETRY = { retryLimit: 6, retryDelay: 1800 } as const;
+
+/**
+ * Runs `write` in a transaction that holds the kzp-file Source's lock, once
+ * no kzp-file Run younger than its job expiry is open.
+ */
+async function whileNoRun<T>(
+	db: Db,
+	sourceId: string,
+	write: (tx: Tx) => Promise<T>,
+): Promise<T> {
+	return db.transaction(async (tx) => {
+		await lockSource(tx, sourceId);
+		const [open] = await tx
+			.select({ id: run.id })
+			.from(run)
+			.where(
+				and(
+					eq(run.sourceId, sourceId),
+					eq(run.outcome, "running"),
+					gt(
+						run.startedAt,
+						new Date(Date.now() - COLLECT_EXPIRE_SECONDS * 1000),
+					),
+				),
+			)
+			.limit(1);
+		if (open) throw new SourceRunning(open.id);
+		return write(tx);
+	});
+}
 
 export const backfillJobData = z.object({
 	settlementCode: z.string().regex(/^\d{5}$/),
@@ -187,11 +231,16 @@ export async function backfillSettlement(opts: {
 		.from(store)
 		.where(eq(store.settlementCode, settlementCode));
 
-	await db
-		.delete(price)
-		.where(
-			and(eq(price.sourceId, kzp.id), inArray(price.storeId, settlementStores)),
-		);
+	await whileNoRun(db, kzp.id, (tx) =>
+		tx
+			.delete(price)
+			.where(
+				and(
+					eq(price.sourceId, kzp.id),
+					inArray(price.storeId, settlementStores),
+				),
+			),
+	);
 
 	const result: BackfillResult = { files: [], pricesChanged: 0 };
 	const chains = new Map<string, string>();
@@ -225,7 +274,7 @@ export async function backfillSettlement(opts: {
 			forDate: file.fileDate,
 			coverage: "snapshot",
 		};
-		result.pricesChanged += await db.transaction(async (tx) => {
+		result.pricesChanged += await whileNoRun(db, kzp.id, async (tx) => {
 			const byChain = new Map<string, SettlementRow[]>();
 			for (const r of rows) {
 				const id = await chainId(tx, chains, r.eik, r.chainName);
@@ -311,7 +360,7 @@ export async function startKzpBackfill(opts: {
 	const archive = opts.archive ?? createArchive();
 	await ensureQueue(opts.boss, KZP_BACKFILL, {
 		policy: "stately",
-		retryLimit: 0,
+		...BACKFILL_RETRY,
 		expireInSeconds: COLLECT_EXPIRE_SECONDS,
 	});
 	await opts.boss.work(KZP_BACKFILL, { localConcurrency: 1 }, async ([job]) => {

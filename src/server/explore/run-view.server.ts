@@ -108,6 +108,7 @@ export function toPriceRow(raw: Raw): PriceRow {
 		seenTo: day(raw.seen_to),
 		lastSeen: day(raw.last_seen),
 		stale: Boolean(raw.stale),
+		suspect: Boolean(raw.suspect),
 	};
 }
 

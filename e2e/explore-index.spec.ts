@@ -62,6 +62,13 @@ test("index.per-chain-per-category: the grid shows Categories by Chains with one
 			.locator('[data-testid="index-row"][data-category="dairy-eggs"]')
 			.getByTestId("shared-items"),
 	).toHaveText("compared on 4 shared items");
+	// The legend says what "-" and a row with no totals mean.
+	await expect(page.getByTestId("index-legend")).toContainText(
+		"- means no total",
+	);
+	await expect(page.getByTestId("index-legend")).toContainText(
+		"at least 3 Product types",
+	);
 	expect(errors).toEqual([]);
 });
 

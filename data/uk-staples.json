@@ -36,6 +36,54 @@
 		"search_terms_bg": []
 	},
 	{
+		"slug": "long-life-semi-skimmed-milk-1l",
+		"name_en": "long-life semi-skimmed milk, 1 litre",
+		"name_bg": "трайно полуобезмаслено мляко, 1 л",
+		"unit": "ml",
+		"band_min": 500,
+		"band_max": 1500,
+		"category": "dairy-eggs",
+		"uk_staple": false,
+		"search_terms_en": ["long life semi skimmed milk", "uht semi skimmed milk"],
+		"search_terms_bg": []
+	},
+	{
+		"slug": "long-life-skimmed-milk-1l",
+		"name_en": "long-life skimmed milk, 1 litre",
+		"name_bg": "трайно обезмаслено мляко, 1 л",
+		"unit": "ml",
+		"band_min": 500,
+		"band_max": 1500,
+		"category": "dairy-eggs",
+		"uk_staple": false,
+		"search_terms_en": ["long life skimmed milk", "uht skimmed milk"],
+		"search_terms_bg": []
+	},
+	{
+		"slug": "lactose-free-semi-skimmed-milk-1l",
+		"name_en": "lactose-free semi-skimmed milk, 1 litre",
+		"name_bg": "безлактозно полуобезмаслено мляко, 1 л",
+		"unit": "ml",
+		"band_min": 500,
+		"band_max": 1500,
+		"category": "dairy-eggs",
+		"uk_staple": false,
+		"search_terms_en": ["lactose free semi skimmed milk"],
+		"search_terms_bg": []
+	},
+	{
+		"slug": "lactose-free-whole-milk-1l",
+		"name_en": "lactose-free whole milk, 1 litre",
+		"name_bg": "безлактозно пълномаслено мляко, 1 л",
+		"unit": "ml",
+		"band_min": 500,
+		"band_max": 1500,
+		"category": "dairy-eggs",
+		"uk_staple": false,
+		"search_terms_en": ["lactose free whole milk"],
+		"search_terms_bg": []
+	},
+	{
 		"slug": "oat-drink-1l",
 		"name_en": "oat drink, 1 L",
 		"name_bg": "овесена напитка, 1 л",

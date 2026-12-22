@@ -237,7 +237,7 @@ description: "Task list for Explore prices (004-explore)"
 - [ ] T080 [P] [US3] Write src/server/agent/guide.server.test.ts: `agent.guide: names every route, tool and view` (reads the registry, the MCP tool list and `information_schema.views` for schema `agent`); `agent.guide: /api/v1/guide.md answers text/markdown without a token`.
 - [ ] T081 [P] [US3] Write src/server/agent/questions.server.test.ts: for each of the 10 questions in src/test/questions.ts, `outcome.agent-matches-ui: <question>`: `runViewFn` rows, `/api/v1/query` rows and MCP `tools/call` rows are deep-equal and match the expected answer.
 - [ ] T082 [P] [US3] Write e2e/questions.spec.ts: `outcome.agent-matches-ui: <question>`: open `/explore?<question's search>` and the table's rows equal the `/api/v1/query` rows.
-- [ ] T083 [P] [US2] Write src/server/explore/speed.server.test.ts on T017's bulk set: `outcome.explore-fast: <question> answers in under 1 s` for each question; `...: changing the kinds filter of question 4 answers in under 1 s`; `...: a 100,000-Price grouped view answers in under 1 s`.
+- [x] T083 [P] [US2] Write src/server/explore/speed.server.test.ts on T017's bulk set: `outcome.explore-fast: <question> answers in under 1 s` for each question; `...: changing the kinds filter of question 4 answers in under 1 s`; `...: a 100,000-Price grouped view answers in under 1 s`.
 
 ### Implementation
 
@@ -280,6 +280,7 @@ description: "Task list for Explore prices (004-explore)"
 | explore.product-type-page | T046, T049 | T052, T053 |
 | explore.search | T045, T049 | T050, T051 |
 | explore.no-cross-country-sums | T019, T020, T021 | T022, T025 |
+| explore.suspect-prices | run-view.server.test.ts (review round 3) | prices-sql.server.ts, filter-bar.tsx, price-table.tsx |
 | agent.same-queries | T058, T060, T075 | T066, T071, T076 |
 | agent.self-describing | T019, T058, T059 | T066 to T068 |
 | agent.tools | T065, T075 | T064, T065, T072, T076, T077 |

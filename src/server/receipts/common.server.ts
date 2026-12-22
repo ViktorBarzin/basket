@@ -6,11 +6,13 @@
 import { ApiError } from "@viktorbarzin/runtime";
 import { and, eq } from "drizzle-orm";
 
-import { type Receipt, receipt } from "../db/schema.server";
+import { type LineKind, type Receipt, receipt } from "../db/schema.server";
 import type { Db, Tx } from "../db.server";
 
 export const RECEIPT_READ = "receipt.read";
 export const RECEIPT_MATCH = "receipt.match";
+/** Where pg-boss puts a `receipt.read` job that ended without its handler. */
+export const RECEIPT_READ_LOST = "receipt.read-lost";
 
 /**
  * The realtime topic of an owner key. `ownSub` keys a dev user as
@@ -18,6 +20,15 @@ export const RECEIPT_MATCH = "receipt.match";
  */
 export function topicOf(ownerSub: string): string {
 	return ownerSub.startsWith("dev:") ? ownerSub.slice(4) : ownerSub;
+}
+
+/**
+ * A discount is a saving, so it is stored below zero whatever sign was
+ * read or typed: a printed "0.30-" often comes back as 0.30
+ * (receipt.discount-lines). Items and deposits keep their sign.
+ */
+export function signedAmount(kind: LineKind, amountMinor: number): number {
+	return kind === "discount" ? -Math.abs(amountMinor) : amountMinor;
 }
 
 export function notFound(what = "Receipt"): ApiError {

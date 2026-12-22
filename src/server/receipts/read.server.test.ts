@@ -230,6 +230,45 @@ describe.skipIf(!testAdminUrl)("receipt.read", () => {
 		expect(milk?.adjustsLineId).toBeNull();
 	});
 
+	test("receipt.discount-lines: a discount printed above its item keeps its link, and a link to itself or to a discount is dropped", async () => {
+		const line = (
+			name: string,
+			amount: number,
+			kind: string,
+			adjusts: number | null,
+		) => ({ name, quantity: 1, unit: "piece", amount, kind, adjusts });
+		claude.answer = () =>
+			JSON.stringify({
+				...JSON.parse(fixture("read-tesco.json")),
+				lines: [
+					line("CLUBCARD PRICE SAVING", -0.3, "discount", 1),
+					line("TESCO SEMI SKIM MILK 4PT", 1.75, "item", null),
+					line("SELF SAVING", -0.1, "discount", 2),
+					line("DISCOUNT ON A DISCOUNT", -0.1, "discount", 0),
+				],
+			});
+		const id = await readingReceipt("reader-a");
+		await readReceipt(deps(), id);
+		const [saving, milk, self, onDiscount] = await linesOf(id);
+		expect(milk?.kind).toBe("item");
+		expect(saving?.adjustsLineId).toBe(milk?.id ?? "");
+		expect(self?.adjustsLineId).toBeNull();
+		expect(onDiscount?.adjustsLineId).toBeNull();
+	});
+
+	test("receipt.discount-lines: a discount read as a positive amount is stored as a saving, below zero", async () => {
+		const answer = JSON.parse(fixture("read-adjustments.json"));
+		const saving = answer.lines.find(
+			(l: { kind: string }) => l.kind === "discount",
+		);
+		saving.amount = Math.abs(saving.amount);
+		claude.answer = () => JSON.stringify(answer);
+		const id = await readingReceipt("reader-a");
+		await readReceipt(deps(), id);
+		const stored = (await linesOf(id)).find((l) => l.kind === "discount");
+		expect(stored?.amountMinor).toBe(-30);
+	});
+
 	test("receipt.reads-lines: a Bulgarian Receipt in EUR keeps the shop's wording and finds the Chain in BG", async () => {
 		claude.answer = () => fixture("read-kaufland-bg.json");
 		const id = await readingReceipt("reader-a");

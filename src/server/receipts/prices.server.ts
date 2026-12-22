@@ -97,9 +97,10 @@ export function observationsOf(
 		amountMinor: printed,
 	};
 	if (discounts.length === 0) return [shelf];
-	const saved = discounts.reduce((sum, d) => sum + d.amountMinor, 0);
-	const effective = perPack(line, line.amountMinor + saved, size);
-	if (effective === null || effective <= 0 || effective === printed)
+	// A discount only lowers the amount, whatever sign it was stored with.
+	const saved = discounts.reduce((sum, d) => sum + Math.abs(d.amountMinor), 0);
+	const effective = perPack(line, line.amountMinor - saved, size);
+	if (effective === null || effective <= 0 || effective >= printed)
 		return [shelf];
 	const kind: PriceKind = discounts.some((d) =>
 		isLoyaltyDiscount(d.name, ctx.loyaltyCardName),

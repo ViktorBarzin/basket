@@ -76,6 +76,18 @@ export async function submitReceipt(receiptId: string): Promise<SubmitOutcome> {
 
 export type TileState = "uploading" | "done" | "error";
 
+/** Tile positions run 0 to MAX_TILES - 1; a long Receipt in several photos still fits. */
+export const MAX_TILES = 40;
+
+/**
+ * The positions for a photo's `count` parts from `next` on, or null when
+ * they would pass MAX_TILES, so the page says so before any upload.
+ */
+export function planPositions(next: number, count: number): number[] | null {
+	if (next + count > MAX_TILES) return null;
+	return Array.from({ length: count }, (_, i) => next + i);
+}
+
 /** The position after the highest stored tile, so resuming never writes over one. */
 export function nextTilePosition(positions: readonly number[]): number {
 	return positions.reduce((next, p) => Math.max(next, p + 1), 0);

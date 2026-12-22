@@ -60,6 +60,8 @@ Phase 0 for `specs/004-explore/spec.md`. Read: the spec, `GLOSSARY.md`, the cons
 
 **Decision**: No extra copy of current Prices at first. Indexes added by 004: `product(product_type_id)`, `product_type(category_id)`, `price(product_id) where seen_to is null` (open rows), `price(seen_from, seen_to)`. A test data builder in `src/test/explore-data.ts` makes 400,000 open BG Prices and 20,000 UK Prices in the test database; the outcome.explore-fast test times the 10 set questions and a 100,000-row grouped view and requires each under 1 s. If that fails, the next step is an UNLOGGED table of today's current Prices rebuilt by `index.refresh` (no WAL on the shared cluster, rebuilt after a failover).
 
+**Built (review round 3)**: Reading `price_status` for both Countries cost every View a pass over all 420,000 open Prices, and a 100,000-Price grouped View took 1.25 s. The View SQL now works out the same flags inline for its own rows, and a test checks that they equal `price_status` on edge rows. On the in-RAM test database the 10 questions take 10 to 800 ms and the 100,000-Price grouped View about 850 ms, with the suspect median (explore.suspect-prices) included. Group statistics use float8 unit prices, rounded to 2 places. The UNLOGGED table stays the next step if production runs slower.
+
 **Rationale**: Sofia holds about 400,000 open Prices (001 research R7), the UK about 20,000. A view filtered by Country and Category or Chain reads tens of thousands, which Postgres groups in well under a second with these indexes. A second copy costs a refresh path and staleness rules; measure first.
 
 **Alternatives**: Materialise all current Prices now (WAL and complexity before a measured need). DuckDB in the pod (a second query engine and memory per pod).

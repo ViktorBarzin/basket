@@ -5,7 +5,9 @@
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { SQL } from "bun";
+import { sql } from "drizzle-orm";
 
+import { addDays } from "#/lib/dates";
 import type {
 	GroupRow,
 	PivotCell,
@@ -21,7 +23,7 @@ import {
 import { buildExploreFixture, type ExploreFixture } from "#/test/explore-data";
 import { questions } from "#/test/questions";
 import type { Shopper } from "../agent/shopper.server";
-import { unknownViewKeys } from "./catalog.server";
+import { checkViewKeys, unknownViewKeys } from "./catalog.server";
 import { ViewError } from "./errors.server";
 import { runView } from "./run-view.server";
 
@@ -313,6 +315,151 @@ describe.skipIf(!testAdminUrl)("runView", () => {
 		]);
 	});
 
+	test("explore.suspect-prices: a Price over 10 times off its Product type's median is flagged and left out of groups and pivot unless asked for", async () => {
+		const butter = { countries: ["GB" as const], types: ["butter-250g"] };
+		const byType = { groupBy: ["type" as const] };
+		const before = await groups({ show: "groups", ...butter, ...byType });
+		const cell = await run({
+			show: "pivot",
+			...butter,
+			pivot: { rows: "type", cols: "country", value: "max" },
+		});
+		// A 250 g pack read as 2.5 g: £2.10 becomes £840/kg, 100 times the median.
+		const [row] = (await database.db.execute(sql`
+			insert into product (chain_id, code, name, size_quantity, size_unit, product_type_id)
+			values (${fixture.chainIds["gb-tesco"]}::uuid, 'suspect-butter', 'Misread Butter 250g', 2.5, 'g',
+				(select id from product_type where slug = 'butter-250g'))
+			returning id`)) as unknown as Array<{ id: string }>;
+		if (!row) throw new Error("no suspect Product");
+		await database.db.execute(sql`
+			insert into price (product_id, source_id, kind, amount_minor, seen_from, last_seen_on)
+			values (${row.id}::uuid, (select id from source where slug = 'tesco-xapi'), 'shelf', 210,
+				${addDays(fixture.gbToday, -5)}::date, ${fixture.gbToday}::date)`);
+		try {
+			expect(await groups({ show: "groups", ...butter, ...byType })).toEqual(
+				before,
+			);
+			expect(
+				(
+					await run({
+						show: "pivot",
+						...butter,
+						pivot: { rows: "type", cols: "country", value: "max" },
+					})
+				).rows,
+			).toEqual(cell.rows);
+			const kept = await groups({
+				show: "groups",
+				...butter,
+				...byType,
+				suspect: "include",
+			});
+			expect(kept[0]?.count).toBe((before[0]?.count ?? 0) + 1);
+			expect(kept[0]?.maxUnit).toBe(84000);
+
+			const shown = await prices({ ...butter });
+			expect(shown.some((r) => r.productName === "Misread Butter 250g")).toBe(
+				false,
+			);
+			expect(shown.every((r) => r.suspect === false)).toBe(true);
+			const only = await prices({ countries: ["GB"], suspect: "only" });
+			expect(
+				only.map((r) => [r.productName, r.unitPriceMinor, r.suspect]),
+			).toEqual([["Misread Butter 250g", 84000, true]]);
+		} finally {
+			await database.db.execute(
+				sql`delete from price where product_id = ${row.id}::uuid`,
+			);
+			await database.db.execute(
+				sql`delete from product where id = ${row.id}::uuid`,
+			);
+		}
+	});
+
+	test("explore.filters: current Prices and their stale flag and last seen day equal 001's price_status", async () => {
+		// Edge rows: a snapshot Price last seen long ago (its Run decides), a
+		// leaflet Price kept fresh by its end date, partial Prices at and past
+		// the freshness limit (2 days), and Prices not yet seen or not yet valid.
+		const edges: Array<{
+			chain: string;
+			source: string;
+			seenFrom: number;
+			lastSeen: number | null;
+			validFrom?: number;
+			validTo?: number;
+		}> = [
+			{ chain: "bg-lidl", source: "kzp-file", seenFrom: -40, lastSeen: -30 },
+			{
+				chain: "bg-lidl",
+				source: "lidl-bg-offers",
+				seenFrom: -40,
+				lastSeen: -30,
+				validTo: 2,
+			},
+			{ chain: "gb-tesco", source: "tesco-xapi", seenFrom: -9, lastSeen: -2 },
+			{ chain: "gb-tesco", source: "tesco-xapi", seenFrom: -9, lastSeen: -3 },
+			{ chain: "gb-tesco", source: "tesco-xapi", seenFrom: -9, lastSeen: null },
+			{ chain: "gb-tesco", source: "tesco-xapi", seenFrom: 1, lastSeen: 1 },
+			{
+				chain: "gb-tesco",
+				source: "tesco-xapi",
+				seenFrom: -9,
+				lastSeen: 0,
+				validFrom: 1,
+			},
+		];
+		const added: string[] = [];
+		for (const [i, e] of edges.entries()) {
+			const day = e.chain.startsWith("gb") ? fixture.gbToday : fixture.bgToday;
+			const at = (n: number) => addDays(day, n);
+			const [row] = (await database.db.execute(sql`
+				insert into product (chain_id, code, name, size_quantity, size_unit)
+				values (${fixture.chainIds[e.chain]}::uuid, ${`edge-${i}`}, ${`Edge ${i}`}, 1000, 'g')
+				returning id`)) as unknown as Array<{ id: string }>;
+			if (!row) throw new Error("no edge Product");
+			added.push(row.id);
+			await database.db.execute(sql`
+				insert into price (product_id, store_id, source_id, kind, amount_minor,
+					seen_from, last_seen_on, valid_from, valid_to)
+				values (${row.id}::uuid, ${e.source === "kzp-file" ? fixture.stores.l1 : null}::uuid,
+					(select id from source where slug = ${e.source}), 'shelf', 100,
+					${at(e.seenFrom)}::date, ${e.lastSeen === null ? null : at(e.lastSeen)}::date,
+					${e.validFrom === undefined ? null : at(e.validFrom)}::date,
+					${e.validTo === undefined ? null : at(e.validTo)}::date)`);
+		}
+		const rows = await prices({});
+		const status = (await database.db.execute(sql`
+			select price_id::int as id, fresh, last_sighting::text as last_sighting
+			from price_status(${fixture.gbToday}::date, ${fixture.gbToday}::date) where country_code = 'GB' and valid
+			union all
+			select price_id::int, fresh, last_sighting::text
+			from price_status(${fixture.bgToday}::date, ${fixture.bgToday}::date) where country_code = 'BG' and valid
+		`)) as unknown as Array<{
+			id: number;
+			fresh: boolean;
+			last_sighting: string | null;
+		}>;
+		const byId = (a: { id: number }, b: { id: number }) => a.id - b.id;
+		expect(
+			rows
+				.map((r) => ({
+					id: r.priceId,
+					fresh: !r.stale,
+					last_sighting: r.lastSeen,
+				}))
+				.sort(byId),
+		).toEqual(status.sort(byId));
+		expect(status.some((r) => !r.fresh)).toBe(true);
+		await database.db.execute(sql`
+			delete from price where product_id in (${sql.join(
+				added.map((id) => sql`${id}::uuid`),
+				sql`, `,
+			)})`);
+		await database.db.execute(
+			sql`delete from product where code like 'edge-%'`,
+		);
+	});
+
 	test("explore.filters: prices pages by keyset and a cursor from another view answers bad_cursor", async () => {
 		const first = await run(view(7));
 		const page1 = first.rows as PriceRow[];
@@ -397,6 +544,28 @@ describe.skipIf(!testAdminUrl)("runView", () => {
 			{ key: "types", value: "no-such-type" },
 			{ key: "sources", value: "no-such-source" },
 		]);
+	});
+
+	test("explore.view-in-link: a link's unknown keys are named with the key each most likely meant", async () => {
+		const typo = ViewSchema.parse({
+			show: "prices",
+			countries: ["GB"],
+			chains: ["gb-tecso"],
+			categories: ["dairy"],
+			stores: ["00000000-0000-4000-8000-000000000000"],
+		});
+		expect(await checkViewKeys(database.db, typo)).toEqual([
+			{ key: "chains", value: "gb-tecso", suggestion: "gb-tesco" },
+			{
+				key: "stores",
+				value: "00000000-0000-4000-8000-000000000000",
+				suggestion: null,
+			},
+			{ key: "categories", value: "dairy", suggestion: "dairy-eggs" },
+		]);
+		expect(await checkViewKeys(database.db, ViewSchema.parse(view(4)))).toEqual(
+			[],
+		);
 	});
 
 	test("explore.filters: a query over the statement timeout answers view_too_large", async () => {

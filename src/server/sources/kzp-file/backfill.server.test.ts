@@ -11,19 +11,27 @@ import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
 import { memoryArchive } from "#/server/collect/archive.server";
 import { runSource } from "#/server/collect/run.server";
 import {
+	chainTypeBest,
 	price,
 	product,
+	productType,
+	run,
 	source,
 	store,
 	watchedSettlement,
 } from "#/server/db/schema.server";
+import { sourceIdBySlug } from "#/server/db/seed.server";
 import {
 	type SeededDatabase,
 	seededTestDatabase,
 	testAdminUrl,
 } from "#/test/database.server";
 import { noRoutes } from "#/test/fake-adapter.server";
-import { backfillSettlement, KZP_BACKFILL } from "./backfill.server";
+import {
+	backfillSettlement,
+	KZP_BACKFILL,
+	SourceRunning,
+} from "./backfill.server";
 import { createKzpFileAdapter } from "./index.server";
 import { dbLedger } from "./ledger.server";
 import { archiveKey } from "./parse.server";
@@ -133,6 +141,36 @@ describe.skipIf(!testAdminUrl)("kzp.backfill", () => {
 		expect(await plovdivMilk()).toEqual([]);
 	});
 
+	test("collect.bg-government-file: when kzp.backfill cannot be queued, the settlement is not watched, so the next pick queues it", async () => {
+		const VARNA = "10135";
+		const down = {
+			async send(): Promise<string | null> {
+				throw new Error("Queue kzp.backfill does not exist");
+			},
+		};
+		await expect(watchSettlement(database.db, down, VARNA)).rejects.toThrow(
+			"does not exist",
+		);
+		const rows = await database.db
+			.select()
+			.from(watchedSettlement)
+			.where(eq(watchedSettlement.settlementCode, VARNA));
+		expect(rows).toEqual([]);
+
+		const later: string[] = [];
+		const up = {
+			async send(_name: string, data: object) {
+				later.push(JSON.stringify(data));
+				return "job-id";
+			},
+		};
+		expect(await watchSettlement(database.db, up, VARNA)).toBe(true);
+		expect(later).toEqual([JSON.stringify({ settlementCode: VARNA })]);
+		await database.db
+			.delete(watchedSettlement)
+			.where(eq(watchedSettlement.settlementCode, VARNA));
+	});
+
 	test("collect.bg-government-file: kzp.backfill reads the archived ZIPs oldest first and writes that settlement's Prices only", async () => {
 		const [kzp] = await database.db
 			.select({ id: source.id })
@@ -193,3 +231,110 @@ describe.skipIf(!testAdminUrl)("kzp.backfill", () => {
 		expect(open.length).toBeGreaterThan(0);
 	});
 });
+
+describe.skipIf(!testAdminUrl)(
+	"kzp.backfill against the index and the daily run",
+	() => {
+		let database: SeededDatabase;
+		const archive = memoryArchive();
+
+		beforeAll(async () => {
+			database = await seededTestDatabase("kzp_backfill_rerun");
+			const ledger = dbLedger(database.db);
+			const body = await dayZip("1.73");
+			const archived = await archive.put(archiveKey("2026-12-20"), body);
+			await ledger.recordArchived({
+				fileDate: "2026-12-20",
+				archiveKey: archived.key,
+				bytes: archived.bytes,
+				sha256: archived.sha256,
+			});
+			await database.db
+				.insert(watchedSettlement)
+				.values({ settlementCode: PLOVDIV })
+				.onConflictDoNothing();
+			const finished = await runSource({
+				db: database.db,
+				adapter: createKzpFileAdapter({ ledger: () => ledger }),
+				forDate: "2026-12-20",
+				mode: { kind: "fixtures", dir: fixtures, forcedStatus: 404 },
+				routes: noRoutes,
+				archive,
+				activeTypes: [],
+			});
+			expect(finished.outcome).toBe("ok");
+		});
+
+		afterAll(async () => {
+			await database?.drop();
+		});
+
+		test("collect.bg-government-file: a rerun after index.refresh points at the settlement's Prices still succeeds", async () => {
+			const [row] = await database.db
+				.select({
+					priceId: price.id,
+					productId: price.productId,
+					chainId: product.chainId,
+					typeId: productType.id,
+				})
+				.from(price)
+				.innerJoin(store, eq(store.id, price.storeId))
+				.innerJoin(product, eq(product.id, price.productId))
+				.innerJoin(productType, eq(productType.slug, "fresh-milk-3-1l"))
+				.where(eq(store.settlementCode, PLOVDIV))
+				.limit(1);
+			if (!row) throw new Error("no Plovdiv Price");
+			await database.db.insert(chainTypeBest).values({
+				countryCode: "BG",
+				day: "2026-12-20",
+				chainId: row.chainId,
+				productTypeId: row.typeId,
+				bestUnitNoCard: 173,
+				priceIdNoCard: row.priceId,
+				productIdNoCard: row.productId,
+				storeCount: 1,
+			});
+
+			const result = await backfillSettlement({
+				db: database.db,
+				archive,
+				settlementCode: PLOVDIV,
+			});
+			expect(result.files).toEqual(["2026-12-20"]);
+			const [best] = await database.db
+				.select({ priceId: chainTypeBest.priceIdNoCard })
+				.from(chainTypeBest)
+				.where(eq(chainTypeBest.chainId, row.chainId));
+			expect(best?.priceId).toBeNull();
+		});
+
+		test("collect.bg-government-file: kzp.backfill waits while a kzp-file Run is writing, and changes nothing", async () => {
+			const sourceId = await sourceIdBySlug(database.db, "kzp-file");
+			const before = await database.db
+				.select({ id: price.id })
+				.from(price)
+				.innerJoin(store, eq(store.id, price.storeId))
+				.where(eq(store.settlementCode, PLOVDIV))
+				.orderBy(asc(price.id));
+			const [running] = await database.db
+				.insert(run)
+				.values({ sourceId, coverage: "snapshot", forDate: "2026-12-21" })
+				.returning({ id: run.id });
+			await expect(
+				backfillSettlement({
+					db: database.db,
+					archive,
+					settlementCode: PLOVDIV,
+				}),
+			).rejects.toBeInstanceOf(SourceRunning);
+			const after = await database.db
+				.select({ id: price.id })
+				.from(price)
+				.innerJoin(store, eq(store.id, price.storeId))
+				.where(eq(store.settlementCode, PLOVDIV))
+				.orderBy(asc(price.id));
+			expect(after).toEqual(before);
+			await database.db.delete(run).where(eq(run.id, running?.id ?? ""));
+		});
+	},
+);

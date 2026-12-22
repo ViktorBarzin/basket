@@ -23,7 +23,13 @@ import {
 } from "../db/schema.server";
 import type { Db, Tx } from "../db.server";
 import { realtime } from "../realtime.server";
-import { futureDate, notFound, ownedReceipt, topicOf } from "./common.server";
+import {
+	futureDate,
+	notFound,
+	ownedReceipt,
+	signedAmount,
+	topicOf,
+} from "./common.server";
 import { priceContext } from "./confirm.server";
 import { rewriteReceiptPrices } from "./prices.server";
 import { afterToday, localDay, receiptTimeZone } from "./store.server";
@@ -105,6 +111,9 @@ async function checked(
 	}
 	const kind = fields.kind ?? current.kind ?? "item";
 	if (fields.kind !== undefined) out.kind = fields.kind;
+	const amount = out.amountMinor ?? current.amountMinor;
+	if (amount !== undefined && signedAmount(kind, amount) !== amount)
+		out.amountMinor = signedAmount(kind, amount);
 	if (kind === "item") {
 		if (fields.adjustsLineId) throw invalid("an item line adjusts no line");
 		out.adjustsLineId = null;

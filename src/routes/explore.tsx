@@ -14,7 +14,7 @@ import { Segmented } from "#/components/explore/controls";
 import { EmptyState } from "#/components/explore/empty-state";
 import { FilterBar } from "#/components/explore/filter-bar";
 import { GroupPicker, GroupsTable } from "#/components/explore/groups-table";
-import { IndexGrid } from "#/components/explore/index-grid";
+import { IndexGrid, type StaleChain } from "#/components/explore/index-grid";
 import { PivotGrid, PivotPicker } from "#/components/explore/pivot-grid";
 import { PriceTable } from "#/components/explore/price-table";
 import { todayIn } from "#/lib/dates";
@@ -51,10 +51,14 @@ import {
 } from "#/lib/view";
 import { listCategories } from "#/server/categories.functions";
 import {
+	checkViewKeysFn,
 	getCatalog,
 	listExploreStores,
+	listStaleChains,
 	runViewFn,
 } from "#/server/explore.functions";
+
+type CheckedKey = Awaited<ReturnType<typeof checkViewKeysFn>>[number];
 
 const TIME_ZONE: Record<CountryCode, string> = {
 	GB: "Europe/London",
@@ -174,6 +178,42 @@ function ExplorePage() {
 		queryFn: () => listCategories(),
 		refetchInterval: realtimeOff,
 	});
+	// A link can name a Chain, Category or other key that does not exist.
+	// The API refuses it; the page names it, so a typo never reads as "no Prices".
+	const keysAsked = {
+		chains: view.chains,
+		stores: view.stores,
+		categories: view.categories,
+		types: view.types,
+		sources: view.sources,
+	};
+	const anyKeys = Object.values(keysAsked).some((v) => v && v.length > 0);
+	const checked = useQuery({
+		queryKey: exploreKeys.view({ checkKeys: keysAsked }),
+		queryFn: () => checkViewKeysFn({ data: view }),
+		enabled: anyKeys,
+		staleTime: 60_000,
+	});
+	const unknownKeys: CheckedKey[] = anyKeys ? (checked.data ?? []) : [];
+	const fixKey = (u: CheckedKey, to: string | null) => {
+		const kept = (view[u.key] ?? []).filter((v) => v !== u.value);
+		if (to && !kept.includes(to)) kept.push(to);
+		const next: Partial<View> = {};
+		next[u.key] = kept.length > 0 ? kept : undefined;
+		patch(next);
+	};
+	const indexDay = view.day ?? today;
+	const stale = useQuery({
+		queryKey: indexKeys.view({ staleChains: homeCountry, day: indexDay }),
+		queryFn: () =>
+			listStaleChains({ data: { country: homeCountry, day: indexDay } }),
+		enabled: view.show === "index",
+		staleTime: 300_000,
+	});
+	// Only the Chains the View asks for: a Chain filter keeps the note to them.
+	const staleChains = (stale.data ?? []).filter(
+		(c) => !view.chains || view.chains.includes(c.chain),
+	);
 	const bgInScope = !view.countries || view.countries.includes("BG");
 	const stores = useQuery({
 		queryKey: exploreKeys.stores("BG"),
@@ -336,6 +376,50 @@ function ExplorePage() {
 						{t("explore.ignored", { keys: ignored.join(", ") })}
 					</output>
 				) : null}
+				{unknownKeys.length > 0 ? (
+					<output
+						data-testid="unknown-keys"
+						className="flex flex-col gap-1.5 rounded-md border border-dashed border-promo px-3 py-2 text-sm"
+					>
+						{unknownKeys.map((u) => (
+							<span
+								key={`${u.key}:${u.value}`}
+								data-testid="unknown-key"
+								data-key={u.key}
+								data-value={u.value}
+								className="flex flex-wrap items-center gap-x-3 gap-y-1"
+							>
+								<span>
+									{t("explore.unknownKey", {
+										value: u.value,
+										what: t(`explore.what.${u.key}`),
+									})}
+									{u.suggestion
+										? ` ${t("explore.didYouMean", { suggestion: u.suggestion })}`
+										: ""}
+								</span>
+								{u.suggestion ? (
+									<button
+										type="button"
+										data-testid="use-suggestion"
+										onClick={() => fixKey(u, u.suggestion)}
+										className="font-semibold underline underline-offset-4"
+									>
+										{t("explore.useSuggestion", { suggestion: u.suggestion })}
+									</button>
+								) : null}
+								<button
+									type="button"
+									data-testid="remove-unknown"
+									onClick={() => fixKey(u, null)}
+									className="text-muted-foreground underline underline-offset-4 hover:text-foreground"
+								>
+									{t("explore.removeUnknown")}
+								</button>
+							</span>
+						))}
+					</output>
+				) : null}
 			</div>
 
 			<section
@@ -356,8 +440,16 @@ function ExplorePage() {
 					<p className="text-muted-foreground">{t("explore.loading")}</p>
 				) : data.rows.length === 0 ? (
 					<EmptyState
-						emptiedBy={data.emptiedBy}
-						noIndex={view.show === "index" && data.emptiedBy === null}
+						emptiedBy={
+							unknownKeys.some((u) => u.key === data.emptiedBy)
+								? null
+								: data.emptiedBy
+						}
+						noIndex={
+							view.show === "index" &&
+							data.emptiedBy === null &&
+							unknownKeys.length === 0
+						}
 						t={t}
 						onClear={(key) => go(clearFilter(view, key))}
 					/>
@@ -382,6 +474,7 @@ function ExplorePage() {
 							else delete next.types;
 							go(next);
 						}}
+						staleChains={staleChains}
 						onPage={(cursor) => {
 							const next: View = { ...view };
 							if (cursor) next.cursor = cursor;
@@ -480,6 +573,7 @@ function Answer({
 	onSort,
 	onOpen,
 	onPage,
+	staleChains,
 }: {
 	view: View;
 	answer: ViewAnswer;
@@ -490,6 +584,7 @@ function Answer({
 	onSort: Parameters<typeof PriceTable>[0]["onSort"];
 	onOpen: (category: string, chain: string, shared: readonly string[]) => void;
 	onPage: (cursor: string | null) => void;
+	staleChains: readonly StaleChain[];
 }) {
 	// The rows' type follows `show` (contracts/view.md "ViewAnswer").
 	switch (answer.show) {
@@ -502,6 +597,7 @@ function Answer({
 					language={language}
 					t={t}
 					onOpen={onOpen}
+					staleChains={staleChains}
 				/>
 			);
 		case "prices":

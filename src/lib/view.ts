@@ -105,6 +105,7 @@ export const FILTER_KEYS = [
 	"sourceKinds",
 	"q",
 	"stale",
+	"suspect",
 ] as const;
 export type FilterKey = (typeof FILTER_KEYS)[number];
 
@@ -200,6 +201,12 @@ export const viewShape = {
 		.default("include")
 		.describe(
 			"prices, groups, pivot: whether stale Prices (not confirmed within their Source's freshness days) are kept, left out, or the only ones shown. Every row says whether it is stale. The index never uses stale Prices.",
+		),
+	suspect: z
+		.enum(["exclude", "include", "only"])
+		.default("exclude")
+		.describe(
+			"prices, groups, pivot: whether suspect Prices are left out (the default), kept, or the only ones shown. A Price is suspect when its unit price is more than 10 times above or below the median unit price of its Product type in its Country (at least 3 open Prices), which most often means a misread pack size. Every Price row says whether it is suspect. The index does not use this key.",
 		),
 	cards: z
 		.boolean()
@@ -326,6 +333,7 @@ export const viewDefaults = {
 	show: "index",
 	when: "current",
 	stale: "include",
+	suspect: "exclude",
 	cards: false,
 	minCoverage: 0.5,
 	pageSize: 100,
@@ -416,6 +424,7 @@ export function normaliseView(view: View): View {
 		show: view.show,
 		when: view.when,
 		stale: view.stale,
+		suspect: view.suspect,
 		cards: view.cards,
 		minCoverage: view.minCoverage,
 		pageSize: view.pageSize,
@@ -446,6 +455,7 @@ export function normaliseView(view: View): View {
 	if (view.show === "index") {
 		out.when = "current";
 		out.stale = "include";
+		out.suspect = "exclude";
 		if (view.day) out.day = view.day;
 	} else {
 		out.cards = false;

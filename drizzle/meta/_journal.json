@@ -71,6 +71,13 @@
       "when": 1797912846868,
       "tag": "0009_product_source_size",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797914915726,
+      "tag": "0010_run_retry_keeps_ok",
+      "breakpoints": true
     }
   ]
 }

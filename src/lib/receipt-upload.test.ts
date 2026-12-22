@@ -6,7 +6,9 @@
 import { describe, expect, test } from "bun:test";
 
 import {
+	MAX_TILES,
 	nextTilePosition,
+	planPositions,
 	sendInOrder,
 	type TileState,
 } from "./receipt-upload";
@@ -16,6 +18,21 @@ describe("nextTilePosition", () => {
 		expect(nextTilePosition([])).toBe(0);
 		expect(nextTilePosition([0, 1, 2])).toBe(3);
 		expect(nextTilePosition([0, 1, 3])).toBe(4);
+	});
+});
+
+describe("planPositions", () => {
+	test("receipt.photo-upload: a photo's parts take the next positions while they fit under MAX_TILES", () => {
+		expect(planPositions(0, 3)).toEqual([0, 1, 2]);
+		expect(planPositions(MAX_TILES - 2, 2)).toEqual([
+			MAX_TILES - 2,
+			MAX_TILES - 1,
+		]);
+	});
+
+	test("receipt.photo-upload: a photo whose parts would pass MAX_TILES is refused before any upload", () => {
+		expect(planPositions(MAX_TILES - 2, 3)).toBeNull();
+		expect(planPositions(MAX_TILES, 1)).toBeNull();
 	});
 });
 

@@ -6,7 +6,7 @@ Phase 0 for `specs/001-prices/spec.md`. Sources read: the spec, `GLOSSARY.md`, A
 
 **Decision**: One TanStack Start app on Bun (the template), plus one pg-boss worker process from the same image (`entrypoints/worker.js`), on the infra path through `modules/kubernetes/tanstack_app` at `basket.viktorbarzin.me`, `signup_mode = "request"`. Collection is scheduled with pg-boss schedules inside the worker, not with Kubernetes CronJobs. The worker pod carries a second container, the **fetch sidecar** (R3), reachable only on `127.0.0.1:8081`.
 
-**Rationale**: The template and the stack guide fix the app shape. `stacks/real-estate-crawler/wrongmove-jobs.tf` is the closest precedent (pg-boss worker, scrape runs, a Garage bucket, Prometheus alerts on run outcome); Basket copies it. pg-boss schedules keep every source's timing in the app's database next to its `enabled` flag, so turning one source off is a row change, not an infra apply. The worker is always on anyway (receipt reading in 002), so a sidecar adds no new always-on pod and needs no Service or NetworkPolicy.
+**Rationale**: The template and the stack guide fix the app shape. `stacks/real-estate-crawler/wrongmove-jobs.tf` is the closest precedent (pg-boss worker, scrape runs, a Garage bucket, Prometheus alerts on run outcome); Basket copies it. pg-boss schedules keep every source's timing in the app's database next to its `enabled` flag, so turning one source off is a row change, not an infra apply. Each `collect.<slug>` job reads the Source row again before its first request; a Source turned off or retired since the worker started sends nothing and loses its schedule. Turning it back on needs a worker restart, which schedules it again. The worker is always on anyway (receipt reading in 002), so a sidecar adds no new always-on pod and needs no Service or NetworkPolicy.
 
 **Alternatives**: One CronJob per source, as Wrongmove does: visible in Terraform and suspendable per source, but each needs its own connection share and an infra apply to change. A separate fetch Deployment with a Service: same code, one more object and a NetworkPolicy for nothing.
 
@@ -167,7 +167,7 @@ Lidl is one Chain in each Country, with two Sources in each.
 
 **Decision**:
 - Seed the 101 КЗП categories as Product types with Bulgarian and English names, a unit (`g`, `ml` or `piece`) and a size band taken from the category name ("Прясно мляко от 2% до 3,6% 1 л" becomes 900 to 1,100 ml). The seed is a committed JSON file written by hand from the КЗП list.
-- Seed about 60 UK staple types ("semi-skimmed milk, 2 pints": 0.5 to 2.5 L, among them) with English search terms.
+- Seed about 60 UK staple types ("semi-skimmed milk, 2 pints": 0.5 to 2.5 L, among them) with English search terms. Long-life (UHT, sterilised) and lactose-free milk are types of their own, 0.5 to 1.5 L and not staples, so fresh milk is never compared with them.
 - Every new Product goes through one pg-boss job, `types.assign`, which batches up to 100 unassigned Products of one Chain into one call to claude-agent-service (R10, model `haiku`). The answer, per Product: an existing type id or a new type (names, unit, band), the brand, the size and the pack count. A gov-file Product sends its category's type as fixed and asks only for brand and size.
 - A Shopper's move sets `type_source = 'shopper'`; the job never writes a Product whose type came from a Shopper (type.correction-sticks).
 - **Active UK types**: types with a UK Purchase or Due list entry in the last 90 days, plus the UK staples. UK sources search only these.

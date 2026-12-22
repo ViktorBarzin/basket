@@ -139,44 +139,64 @@ function endingFor(err: unknown, pricesSeen: number): Ending {
 	return failed(`error: ${message(err)}`);
 }
 
-/** Marks older `running` Runs of the Source abandoned and opens this one. */
+/**
+ * Holds the Source's lock until the transaction ends. A Run takes it to
+ * start, and `kzp.backfill` for each of its writes, so a backfill never
+ * writes while a Run of the same Source is open (it checks for one under
+ * the lock).
+ */
+export async function lockSource(tx: Tx, sourceId: string): Promise<void> {
+	await tx.execute(
+		sql`select pg_advisory_xact_lock(hashtextextended(${`source:${sourceId}`}, 0))`,
+	);
+}
+
+/**
+ * Marks older `running` Runs of the Source abandoned and opens this one. A
+ * snapshot Source keeps one Run per day that did not end ok, which a retry
+ * replaces; a Run that ended ok is never touched, so a failed rerun of that
+ * day cannot hide that the day was collected.
+ */
 async function startRun(db: Db, src: Source, forDate: string): Promise<string> {
-	await db
-		.update(run)
-		.set({
-			outcome: "failed",
-			stopReason: "abandoned",
-			finishedAt: new Date(),
-		})
-		.where(and(eq(run.sourceId, src.id), eq(run.outcome, "running")));
-	const fresh = {
-		outcome: "running" as const,
-		startedAt: new Date(),
-		finishedAt: null,
-		pricesSeen: 0,
-		pricesChanged: 0,
-		productsNew: 0,
-		itemsSkipped: 0,
-		requestsByStatus: {},
-		stopStatus: null,
-		stopReason: null,
-		archiveKey: null,
-	};
-	const insert = db
-		.insert(run)
-		.values({ sourceId: src.id, coverage: src.coverage, forDate, ...fresh });
-	const [row] =
-		src.coverage === "snapshot"
-			? await insert
-					.onConflictDoUpdate({
-						target: [run.sourceId, run.forDate],
-						targetWhere: sql`${run.coverage} = 'snapshot'`,
-						set: fresh,
-					})
-					.returning({ id: run.id })
-			: await insert.returning({ id: run.id });
-	if (!row) throw new Error("run insert returned no row");
-	return row.id;
+	return db.transaction(async (tx) => {
+		await lockSource(tx, src.id);
+		await tx
+			.update(run)
+			.set({
+				outcome: "failed",
+				stopReason: "abandoned",
+				finishedAt: new Date(),
+			})
+			.where(and(eq(run.sourceId, src.id), eq(run.outcome, "running")));
+		const fresh = {
+			outcome: "running" as const,
+			startedAt: new Date(),
+			finishedAt: null,
+			pricesSeen: 0,
+			pricesChanged: 0,
+			productsNew: 0,
+			itemsSkipped: 0,
+			requestsByStatus: {},
+			stopStatus: null,
+			stopReason: null,
+			archiveKey: null,
+		};
+		const insert = tx
+			.insert(run)
+			.values({ sourceId: src.id, coverage: src.coverage, forDate, ...fresh });
+		const [row] =
+			src.coverage === "snapshot"
+				? await insert
+						.onConflictDoUpdate({
+							target: [run.sourceId, run.forDate],
+							targetWhere: sql`${run.coverage} = 'snapshot' and ${run.outcome} <> 'ok'`,
+							set: fresh,
+						})
+						.returning({ id: run.id })
+				: await insert.returning({ id: run.id });
+		if (!row) throw new Error("run insert returned no row");
+		return row.id;
+	});
 }
 
 /** Resolves Observations to Products and Stores and writes their Prices. */

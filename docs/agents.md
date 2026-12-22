@@ -57,7 +57,8 @@ Every question is a **View**: filters, a grouping, a pivot and a sort. The brows
 | `q` | Text in a Product, brand or Product type name, in Bulgarian or English. |
 | `when` | `"current"` (today's Prices) or `{"from": "YYYY-MM-DD", "to": "YYYY-MM-DD"}` (Price intervals that overlap those days). |
 | `stale` | `include`, `exclude` or `only`. Each row says whether it is stale. The index never uses stale Prices. |
-| `day`, `cards`, `minCoverage` | Index only: the day, whether to use the Shopper's Card prices, and the coverage a Chain needs to be ranked (default 0.5). A Category ranks only when at least 2 Chains share 3 or more Product types. A Chain alone over the bar gets its total with `rank: null` and no `cheapest`. |
+| `suspect` | `exclude` (default), `include` or `only`. A Price is suspect when its unit price is more than 10 times above or below the median unit price of its Product type in its Country (a type needs at least 3 open Prices for a median). Most often the pack size was misread. Each Price row says whether it is suspect. `{"show":"prices","suspect":"only"}` lists them for correction. The index does not use this key. |
+| `day`, `cards`, `minCoverage` | Index only: the day, whether to use the Shopper's Card prices, and the coverage a Chain needs to be ranked (default 0.5). A Category ranks only when at least 2 Chains share 3 or more Product types. A Chain alone over the bar gets its total with `rank: null` and no `cheapest`, but only when it prices 3 or more of the Category's Product types; with fewer, no Chain in that Category gets a total. The index leaves out a Chain whose Prices are all stale. |
 | `groupBy`, `pivot` | For `groups` and `pivot`. The unit (kg, L or piece) is always the last group key. |
 | `sort`, `pageSize`, `cursor` | Up to 4 sort keys, 1 to 500 rows a page, and the `nextCursor` of the last page. |
 

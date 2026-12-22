@@ -100,6 +100,7 @@ export function FilterBar({
 					view.q,
 					view.when !== "current",
 					view.stale !== "include",
+					view.suspect !== "exclude",
 				]),
 	].filter(Boolean).length;
 	const hasFilters = set > 0;
@@ -223,6 +224,24 @@ export function FilterBar({
 								onChange={(stale) => onChange({ stale })}
 							/>
 						</Popover>
+						<Popover
+							testId="filter-suspect"
+							active={view.suspect !== "exclude"}
+							label={`${t("explore.filter.suspect")}: ${t(`explore.suspect.${view.suspect}`)}`}
+						>
+							<p className="mb-2 max-w-64 text-xs text-muted-foreground">
+								{t("explore.suspectHelp")}
+							</p>
+							<Segmented
+								label={t("explore.filter.suspect")}
+								value={view.suspect}
+								options={(["exclude", "include", "only"] as const).map((s) => ({
+									value: s,
+									label: t(`explore.suspect.${s}`),
+								}))}
+								onChange={(suspect) => onChange({ suspect })}
+							/>
+						</Popover>
 						<SearchText
 							q={view.q ?? ""}
 							t={t}
@@ -247,6 +266,7 @@ export function FilterBar({
 								q: undefined,
 								when: "current",
 								stale: "include",
+								suspect: "exclude",
 							})
 						}
 						className="px-2 text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"

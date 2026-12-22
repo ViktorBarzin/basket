@@ -8,7 +8,7 @@
  *
  * Unit prices in the comments are minor units per kg, L or piece.
  */
-import { eq } from "drizzle-orm";
+import { eq, type SQL, sql } from "drizzle-orm";
 
 import { addDays, todayIn } from "#/lib/dates";
 import {
@@ -850,4 +850,98 @@ export async function typeIdBySlug(db: Db, slug: string): Promise<string> {
 		.where(eq(productType.slug, slug));
 	if (!row) throw new Error(`no Product type ${slug}`);
 	return row.id;
+}
+
+export interface BulkCounts {
+	bg: number;
+	gb: number;
+}
+
+/**
+ * The R5 bulk set (specs/004-explore tasks T017 b): about 400,000 open
+ * Sofia gov-file Prices (every bulk Product in each of 200 Stores per
+ * Chain) and about 20,000 open UK online Prices, written with
+ * `generate_series` in a few statements. Amounts are spread so groups,
+ * medians and the index have work to do; about 1 in 5 UK Prices is a
+ * Promo. Run it after `buildExploreFixture`, which writes the gov file's
+ * ok Run, so the bulk BG Prices are fresh.
+ */
+export async function buildBulkPrices(
+	db: Db,
+	now: Date = new Date(),
+): Promise<BulkCounts> {
+	const gbToday = todayIn("Europe/London", now);
+	const bgToday = todayIn("Europe/Sofia", now);
+	const STORES_PER_CHAIN = 200;
+	const BG_PRODUCTS_PER_CHAIN = 400;
+	const GB_PRODUCTS_PER_CHAIN = 2000;
+
+	await db.execute(sql`
+		insert into store (chain_id, name, city, settlement_code, external_key)
+		select c.id, c.name || ' bulk ' || g, 'Sofia', '68134', 'bulk-' || g
+		from chain c cross join generate_series(1, ${STORES_PER_CHAIN}) g
+		where c.country_code = 'BG' and c.slug <> 'ebag'`);
+
+	// Each bulk Product gets a Product type in turn and a size inside its band.
+	const products = (country: "GB" | "BG", perChain: number, chains: SQL) => sql`
+		with t as (
+			select id, unit, (band_min + band_max) / 2 as size,
+				row_number() over (order by slug) - 1 as i, count(*) over () as n
+			from product_type
+			where ${country === "GB" ? sql`uk_staple` : sql`kzp_category is not null`}
+		)
+		insert into product (chain_id, code, name, brand, size_quantity, size_unit,
+			pack_count, product_type_id, type_source)
+		select c.id, 'bulk-' || g, c.name || ' bulk product ' || g,
+			'Brand ' || (g % 40), t.size, t.unit, 1, t.id, 'rule'
+		from chain c
+		cross join generate_series(1, ${perChain}) g
+		join t on t.i = g % t.n
+		where c.country_code = ${country} and ${chains}`;
+	await db.execute(
+		products("BG", BG_PRODUCTS_PER_CHAIN, sql`c.slug <> 'ebag'`),
+	);
+	await db.execute(
+		products(
+			"GB",
+			GB_PRODUCTS_PER_CHAIN,
+			sql`c.id in (select chain_id from source where country_code = 'GB'
+				and chain_id is not null and kind = 'online')`,
+		),
+	);
+
+	const count = async (insert: SQL): Promise<number> => {
+		const [row] = (await db.execute(
+			sql`with ins as (${insert} returning 1) select count(*)::int as n from ins`,
+		)) as unknown as Array<{ n: number }>;
+		return Number(row?.n ?? 0);
+	};
+	const bg = await count(sql`
+		insert into price (product_id, store_id, source_id, kind, amount_minor,
+			seen_from, last_seen_on)
+		select pr.id, s.id, (select id from source where slug = 'kzp-file'), 'shelf',
+			80 + (abs(hashtext(pr.code || s.external_key)) % 900),
+			${addDays(bgToday, -20)}::date, ${bgToday}::date
+		from product pr
+		join chain c on c.id = pr.chain_id and c.country_code = 'BG'
+		join store s on s.chain_id = c.id and s.external_key like 'bulk-%'
+		where pr.code like 'bulk-%'`);
+
+	const gb = await count(sql`
+		insert into price (product_id, store_id, source_id, kind, amount_minor,
+			seen_from, last_seen_on)
+		select pr.id, null, src.id,
+			(case when abs(hashtext(pr.code)) % 5 = 0 then 'promo' else 'shelf' end)::price_kind,
+			60 + (abs(hashtext(pr.code || c.slug)) % 700),
+			${addDays(gbToday, -20)}::date, ${gbToday}::date
+		from product pr
+		join chain c on c.id = pr.chain_id and c.country_code = 'GB'
+		join lateral (
+			select id from source
+			where source.chain_id = c.id and source.kind = 'online'
+			order by slug limit 1
+		) src on true
+		where pr.code like 'bulk-%'`);
+	await db.execute(sql`analyze`);
+	return { bg, gb };
 }

@@ -82,7 +82,7 @@ PK `(receipt_id, position)`.
 | name | text | the shop's wording |
 | quantity | numeric | `> 0`; weight in kg when `quantity_unit = 'kg'` |
 | quantity_unit | enum `piece`, `kg` | |
-| amount_minor | int | as printed; negative for discounts |
+| amount_minor | int | as printed; always negative for discounts, whatever sign was read or typed |
 | kind | enum `item`, `discount`, `deposit` | |
 | adjusts_line_id | uuid FK receipt_line null | discount and deposit lines only |
 | product_id | uuid FK product null | match.line-to-product |

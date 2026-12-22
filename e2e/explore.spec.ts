@@ -7,11 +7,14 @@ import { addUser, call, collectErrors, signedInPage } from "./fixtures";
 
 const SHOPPER = `explore-shopper-${Date.now()}@example.com`;
 const OTHER = `explore-other-${Date.now()}@example.com`;
+/** Chooses Bulgarian, which is kept in their settings, so has its own Shopper. */
+const BG_SHOPPER = `explore-bg-${Date.now()}@example.com`;
 
 test.beforeAll(async () => {
 	await call("/seed-explore");
 	await addUser(SHOPPER, [app.usersGroup]);
 	await addUser(OTHER, [app.usersGroup]);
+	await addUser(BG_SHOPPER, [app.usersGroup]);
 });
 
 /** The path of an /explore link for a View. */
@@ -270,6 +273,25 @@ test("explore.view-in-link: a link with a bad key still opens and says what it l
 	await expect(page.getByTestId("ignored-keys")).toContainText("colour");
 });
 
+test("explore.view-in-link: a link with a Category that does not exist names it and offers the one it meant", async ({
+	browser,
+}) => {
+	const page = await signedInPage(
+		browser,
+		SHOPPER,
+		"/explore?show=prices&countries=%5B%22GB%22%5D&categories=%5B%22dairy%22%5D",
+	);
+	const note = page.getByTestId("unknown-key");
+	await expect(note).toContainText(
+		"dairy is not a Category. Did you mean dairy-eggs?",
+	);
+	await expect(page.getByTestId("emptied-by")).toHaveCount(0);
+	await note.getByTestId("use-suggestion").click();
+	await expect(page).toHaveURL(/categories=%5B%22dairy-eggs%22%5D/);
+	await expect(page.getByTestId("explore-row").first()).toBeVisible();
+	await expect(page.getByTestId("unknown-keys")).toHaveCount(0);
+});
+
 test("agent.same-queries: Use from an agent shows the same View as an API call", async ({
 	browser,
 }) => {
@@ -304,15 +326,10 @@ test("agent.same-queries: Use from an agent shows the same View as an API call",
 
 test("explore.filters: in Bulgarian, Product types, kinds and units read in Bulgarian", async ({
 	browser,
-	baseURL,
 }) => {
-	const page = await signedInPage(browser, SHOPPER, "/");
-	await page
-		.context()
-		.addCookies([
-			{ name: "basket-lang", value: "bg", url: baseURL ?? page.url() },
-		]);
-	await page.goto(
+	const page = await signedInPage(
+		browser,
+		BG_SHOPPER,
 		explorePath({
 			show: "prices",
 			countries: ["BG"],
@@ -320,6 +337,12 @@ test("explore.filters: in Bulgarian, Product types, kinds and units read in Bulg
 			kinds: ["shelf"],
 		}),
 	);
+	const saved = page.waitForResponse(
+		(r) => r.url().includes("/_serverFn/") && r.request().method() === "POST",
+	);
+	await page.getByRole("button", { name: "Български" }).click();
+	expect((await saved).status()).toBe(200);
+	await page.reload();
 	const row = page.getByTestId("explore-row").first();
 	await expect(row).toContainText("Прясно мляко от 2 % до 3.6 % 1 л");
 	await expect(row).toContainText("Редовна цена");

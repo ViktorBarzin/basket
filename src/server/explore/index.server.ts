@@ -11,7 +11,8 @@ import { type SQL, sql } from "drizzle-orm";
 import type { PriceIndexRow } from "#/lib/explore-rows";
 import { priceIndex, referenceQuantity } from "#/lib/price-index";
 import type { CountryCode, FilterKey, View } from "#/lib/view";
-import type { Tx } from "../db.server";
+import type { Db, Tx } from "../db.server";
+import { staleChainsSql } from "./prices-sql.server";
 
 interface InputRow {
 	chain: string;
@@ -183,4 +184,32 @@ export async function indexRows(
 					? "categories"
 					: "chains";
 	return { rows, total: rows.length, emptiedBy };
+}
+
+/** A Chain the index leaves out because all its Prices are stale. */
+export interface StaleChain {
+	chain: string;
+	chainName: string;
+	/** The last day any of its Prices was seen; null when never. */
+	lastSeen: string | null;
+}
+
+/** The Chains of a Country whose Prices are all stale on the day. */
+export async function staleChains(
+	db: Db | Tx,
+	country: CountryCode,
+	day: string,
+): Promise<StaleChain[]> {
+	const rows = (await db.execute(
+		staleChainsSql(country, day),
+	)) as unknown as Array<{
+		chain: string;
+		chain_name: string;
+		last_seen: string | Date | null;
+	}>;
+	return rows.map((r) => ({
+		chain: r.chain,
+		chainName: r.chain_name,
+		lastSeen: r.last_seen === null ? null : isoDay(r.last_seen),
+	}));
 }

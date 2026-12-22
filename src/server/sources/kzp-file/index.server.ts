@@ -163,7 +163,7 @@ export function createKzpFileAdapter(
 					throw new ParseError(`zip ${ctx.forDate}: ${err.message}`);
 				throw err;
 			}
-			await ledger.markLoaded(ctx.forDate);
+			await ledger.markLoaded(ctx.forDate, ctx.runId);
 		},
 		fixtureKey(req: HttpRequest) {
 			const path = new URL(req.url).pathname;

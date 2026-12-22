@@ -116,6 +116,9 @@ export function clearFilter(view: View, key: FilterKey): View {
 		case "stale":
 			next.stale = "include";
 			return next;
+		case "suspect":
+			next.suspect = "exclude";
+			return next;
 		case "countries":
 			delete next.countries;
 			// The index needs one Country; without one the Prices table shows.

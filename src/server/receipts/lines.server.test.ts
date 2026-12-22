@@ -174,6 +174,29 @@ describe.skipIf(!testAdminUrl)("Receipt lines", () => {
 		).rejects.toMatchObject({ status: 400 });
 	});
 
+	test("receipt.discount-lines: a discount added or typed as a positive amount is saved below zero, and so is an item turned into a discount", async () => {
+		const r = await receiptWithLines("lines-a");
+		const added = await addLine(database.db, "lines-a", r.receiptId, {
+			name: "CLUBCARD PRICE SAVING",
+			quantity: 1,
+			amountMinor: 30,
+			kind: "discount",
+			adjustsLineId: r.lineIds[0] ?? null,
+		});
+		await updateLine(database.db, "lines-a", r.lineIds[1] ?? "", {
+			kind: "discount",
+			adjustsLineId: r.lineIds[0] ?? null,
+		});
+		const saved = await lines(r.receiptId);
+		expect(saved.find((l) => l.id === added)?.amountMinor).toBe(-30);
+		expect(saved[1]?.amountMinor).toBe(-120);
+		await updateLine(database.db, "lines-a", r.lineIds[1] ?? "", {
+			kind: "deposit",
+			amountMinor: 20,
+		});
+		expect((await lines(r.receiptId))[1]?.amountMinor).toBe(20);
+	});
+
 	test("match.shopper-corrects: changing a line's Product or Product type sets match_source shopper, and choosing a Product clears the direct product_type_id", async () => {
 		const r = await receiptWithLines("lines-a");
 		await updateLine(database.db, "lines-a", r.lineIds[0] ?? "", {
@@ -326,6 +349,49 @@ describe.skipIf(!testAdminUrl)(
 				.where(eq(price.id, line?.priceId ?? -1));
 			expect(linked?.kind).toBe("shelf");
 			expect(linked?.seenTo).toBeNull();
+		});
+
+		test("receipt.discount-lines: a discount stored or typed as a positive amount still makes a Card price below the Shelf price", async () => {
+			const at = await makeStore(database.db, {
+				chainId: tesco,
+				name: "Tesco Positive",
+			});
+			const r = await makeReceipt(database.db, {
+				ownerSub: "prices-f",
+				chainId: tesco,
+				storeId: at,
+				purchasedAt: noon("2026-12-20"),
+				lines: [
+					{
+						name: "TESCO SEMI SKIM MILK 4PT",
+						amountMinor: 175,
+						productId: tescoMilk,
+					},
+					{
+						name: "CLUBCARD PRICE SAVING",
+						amountMinor: 30,
+						kind: "discount",
+						adjusts: 0,
+					},
+				],
+			});
+			await confirmReceipt(database.db, "prices-f", r.receiptId);
+			expect(await openReceiptPrices(at)).toEqual(
+				[
+					[tescoMilk, "card", 145],
+					[tescoMilk, "shelf", 175],
+				].sort(),
+			);
+			await updateLine(database.db, "prices-f", r.lineIds[1] ?? "", {
+				amountMinor: 40,
+			});
+			expect((await lines(r.receiptId))[1]?.amountMinor).toBe(-40);
+			expect(await openReceiptPrices(at)).toEqual(
+				[
+					[tescoMilk, "card", 135],
+					[tescoMilk, "shelf", 175],
+				].sort(),
+			);
 		});
 
 		test("match.receipt-price: changing an item line to a deposit closes its receipt Prices", async () => {

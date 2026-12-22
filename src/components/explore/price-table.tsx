@@ -185,7 +185,8 @@ function RowLabels({
 	idPrefix?: string;
 }) {
 	const id = (name: string) => `${idPrefix}${name}`;
-	if (!row.online && !row.stale && !row.mayIncludeCard) return null;
+	if (!row.online && !row.stale && !row.mayIncludeCard && !row.suspect)
+		return null;
 	return (
 		<span className="mt-1 flex flex-wrap gap-1">
 			{row.online ? (
@@ -202,6 +203,13 @@ function RowLabels({
 				<Label testId={id("label-card")} tone="card">
 					{t("label.mayNeedCard")}
 				</Label>
+			) : null}
+			{row.suspect ? (
+				<span title={t("explore.suspectHelp")}>
+					<Label testId={id("label-suspect")} tone="stale">
+						{t("explore.suspectLabel")}
+					</Label>
+				</span>
 			) : null}
 		</span>
 	);

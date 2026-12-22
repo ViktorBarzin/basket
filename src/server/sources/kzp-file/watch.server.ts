@@ -3,7 +3,11 @@
  * Prices are written only for Stores in a watched settlement (research R7).
  * 003's My stores calls this when a Shopper picks a Store; a settlement seen
  * for the first time queues `kzp.backfill`, which replays the archived ZIPs.
+ * When the job cannot be queued, the settlement is not watched either, so
+ * the next pick tries again instead of leaving it with no history.
  */
+import { eq } from "drizzle-orm";
+
 import { watchedSettlement } from "../../db/schema.server";
 import type { Db } from "../../db.server";
 import { KZP_BACKFILL } from "./backfill.server";
@@ -31,10 +35,17 @@ export async function watchSettlement(
 		.onConflictDoNothing()
 		.returning({ settlementCode: watchedSettlement.settlementCode });
 	if (added.length === 0) return false;
-	await queue.send(
-		KZP_BACKFILL,
-		{ settlementCode },
-		{ singletonKey: settlementCode },
-	);
+	try {
+		await queue.send(
+			KZP_BACKFILL,
+			{ settlementCode },
+			{ singletonKey: settlementCode },
+		);
+	} catch (err) {
+		await db
+			.delete(watchedSettlement)
+			.where(eq(watchedSettlement.settlementCode, settlementCode));
+		throw err;
+	}
 	return true;
 }
