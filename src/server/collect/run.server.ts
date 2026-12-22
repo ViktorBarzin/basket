@@ -332,6 +332,7 @@ class Writer {
 							chainId,
 							code,
 							...fields,
+							...(size ? { sourceSize: size } : {}),
 							productTypeId: o.typeHint?.productTypeId ?? null,
 							typeSource: o.typeHint?.fixed ? "rule" : null,
 							firstSeenRunId: this.interval.runId,
@@ -344,16 +345,12 @@ class Writer {
 					continue;
 				}
 				const ownSource = (origin.get(code) ?? this.src.id) === this.src.id;
-				if (
-					ownSource &&
-					size &&
-					row.sizeQuantity !== null &&
-					row.sizeUnit !== null &&
-					!sameSize(size, row)
-				) {
+				const before = sourceSizeOf(row);
+				if (ownSource && size && before && !sameSize(size, before)) {
 					const id = await supersedeProduct(tx, this.interval, row, {
 						...fields,
 						brand: fields.brand ?? row.brand,
+						sourceSize: size,
 					});
 					productIds.set(`${chainId}|${code}`, id);
 					this.productsNew += 1;
@@ -362,7 +359,10 @@ class Writer {
 				}
 				productIds.set(`${chainId}|${code}`, row.id);
 				const hinted = typeFromHint(o, row);
+				const newSourceSize =
+					ownSource && size && !(before && sameSize(size, before));
 				const changed =
+					newSourceSize ||
 					(ownSource &&
 						(row.name !== fields.name ||
 							JSON.stringify(row.raw) !== JSON.stringify(fields.raw))) ||
@@ -374,6 +374,7 @@ class Writer {
 						.update(product)
 						.set({
 							...(ownSource ? { name: fields.name, raw: fields.raw } : {}),
+							...(newSourceSize ? { sourceSize: size } : {}),
 							...(hinted ?? {}),
 							...(row.ean === null && fields.ean !== null
 								? { ean: fields.ean }
@@ -443,18 +444,26 @@ function sizeOfObservation(o: Observation): Size | null {
 	);
 }
 
-function sameSize(
-	size: Size,
-	row: {
-		sizeQuantity: number | null;
-		sizeUnit: string | null;
-		packCount: number;
-	},
-): boolean {
+function sameSize(a: Size, b: Size): boolean {
 	return (
-		row.sizeUnit === size.unit &&
-		Number(row.sizeQuantity) * row.packCount === size.quantity * size.packCount
+		a.unit === b.unit && a.quantity * a.packCount === b.quantity * b.packCount
 	);
+}
+
+/**
+ * The size the origin Source gave last time. A row stored before
+ * `source_size` existed falls back to its `size_*` only while no Claude
+ * answer can have rewritten them.
+ */
+function sourceSizeOf(row: typeof product.$inferSelect): Size | null {
+	if (row.sourceSize) return row.sourceSize;
+	if (row.typeAssignedAt !== null || row.typeSource === "shopper") return null;
+	if (row.sizeQuantity === null || row.sizeUnit === null) return null;
+	return {
+		quantity: Number(row.sizeQuantity),
+		unit: row.sizeUnit,
+		packCount: row.packCount,
+	};
 }
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;

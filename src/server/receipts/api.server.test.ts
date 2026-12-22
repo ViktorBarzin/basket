@@ -280,6 +280,55 @@ describe.skipIf(!ready)("/api/receipts", () => {
 		expect((await get(`/api/receipts/${id}/tiles/0`, a)).status).toBe(200);
 	});
 
+	test("receipt.photo-upload: an agent's bearer token gets 403 session_required on every /api/receipts route", async () => {
+		const agent = mock.addUser({
+			username: "receipts-agent",
+			groups: [app.agentsGroup],
+		});
+		const token = await mock.mintAccessToken({
+			sub: agent.uid,
+			preferred_username: agent.username,
+			groups: agent.groups,
+		});
+		const id = await newReceipt(a);
+		await putTile(a, id, 0, jpeg(10));
+		const auth = { authorization: `Bearer ${token}` };
+		const calls: [string, string, RequestInit][] = [
+			["POST", "/api/receipts", {}],
+			[
+				"POST",
+				`/api/receipts/${id}/tiles`,
+				{
+					body: jpeg(11),
+					headers: {
+						...auth,
+						"content-type": "image/jpeg",
+						"x-tile-position": "1",
+					},
+				},
+			],
+			["GET", `/api/receipts/${id}/tiles/0`, {}],
+			["POST", `/api/receipts/${id}/submit`, {}],
+		];
+		for (const [method, path, init] of calls) {
+			const res = await fetch(`${server.origin}${path}`, {
+				method,
+				redirect: "manual",
+				headers: auth,
+				...init,
+			});
+			expect([path, res.status]).toEqual([path, 403]);
+			const body = (await res.json()) as { error: { code: string } };
+			expect(body.error.code).toBe("session_required");
+		}
+		const [row] = await database.db
+			.select({ n: receipt.id })
+			.from(receipt)
+			.where(eq(receipt.ownerSub, agent.uid));
+		expect(row).toBeUndefined();
+		expect(await statusOf(id)).toBe("uploading");
+	});
+
 	test("a call without a session answers 401, and one without the CSRF origin answers 403", async () => {
 		const anonymous = await fetch(`${server.origin}/api/receipts`, {
 			method: "POST",

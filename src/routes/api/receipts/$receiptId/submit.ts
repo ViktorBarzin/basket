@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { ownSub } from "#/server/agent/shopper.server";
+import { sessionSub } from "#/server/agent/shopper.server";
 import { appAuth } from "#/server/auth.server";
 import { pool } from "#/server/db.server";
 import { webJobs } from "#/server/jobs.server";
@@ -17,12 +17,13 @@ export const Route = createFileRoute("/api/receipts/$receiptId/submit")({
 		handlers: {
 			POST: ({ request, params }) =>
 				appAuth.handleApi(request, async (user) => {
+					const owner = sessionSub(user);
 					const parsed = ReceiptParams.safeParse(params);
 					if (!parsed.success) throw notFound();
 					const result = await submitReceipt(
 						pool.getDb(),
 						webJobs,
-						ownSub(user),
+						owner,
 						parsed.data.receiptId,
 					);
 					if (result.status === "same_photo")

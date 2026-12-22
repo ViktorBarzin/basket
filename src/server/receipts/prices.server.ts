@@ -32,6 +32,8 @@ export interface PriceContext {
 	countryCode: string;
 	/** The purchase day in the Country's time zone. */
 	day: string;
+	/** The Country's time zone, such as Europe/London. */
+	timeZone: string;
 	/** The Chain's Loyalty card name, such as Clubcard. */
 	loyaltyCardName: string | null;
 }

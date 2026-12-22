@@ -6,6 +6,7 @@ import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 
 import {
@@ -14,6 +15,7 @@ import {
 	testAdminUrl,
 } from "#/test/database.server";
 import { chainPrice, fakeAdapter, noRoutes } from "#/test/fake-adapter.server";
+import { product, productType } from "../db/schema.server";
 import { parseCliArgs, runCli, UsageError } from "./cli.server";
 
 describe("parseCliArgs", () => {
@@ -109,6 +111,59 @@ describe.skipIf(!testAdminUrl)("runCli", () => {
 			outcome: "ok",
 			pricesSeen: 1,
 		});
+	});
+
+	test("--all --fixtures then applies the saved types.assign answer and prints how many it typed", async () => {
+		await mkdir(join(root, "waitrose-content", "fixtures"), {
+			recursive: true,
+		});
+		const waitrose = fakeAdapter("waitrose-content", async function* () {
+			yield chainPrice("cli-saved-1", 140, { name: "CLI Whole Milk 2 Pints" });
+			yield chainPrice("cli-saved-2", 90, { name: "CLI Handwash" });
+		});
+		const lines: string[] = [];
+		await runCli(
+			{ sources: "all", fixtures: true, date: "2026-12-20" },
+			{
+				db: database.db,
+				routes: noRoutes,
+				adapters: [waitrose],
+				fixturesRoot: root,
+				savedTypes: { GB: { "CLI Whole Milk 2 Pints": "whole-milk-2-pints" } },
+				print: (l) => lines.push(l),
+			},
+		);
+		expect(JSON.parse(lines.at(-1) ?? "{}")).toEqual({ savedTypes: 1 });
+		const rows = await database.db
+			.select({ name: product.name, slug: productType.slug })
+			.from(product)
+			.leftJoin(productType, eq(productType.id, product.productTypeId))
+			.where(inArray(product.code, ["cli-saved-1", "cli-saved-2"]));
+		expect(Object.fromEntries(rows.map((r) => [r.name, r.slug]))).toEqual({
+			"CLI Whole Milk 2 Pints": "whole-milk-2-pints",
+			"CLI Handwash": null,
+		});
+	});
+
+	test("one --source with --fixtures applies no saved answer", async () => {
+		const lines: string[] = [];
+		await runCli(
+			{ sources: ["asda-algolia"], fixtures: true, date: "2026-12-21" },
+			{
+				db: database.db,
+				routes: noRoutes,
+				adapters: [asda],
+				fixturesRoot: root,
+				savedTypes: { GB: { "Product cli-1 1L": "whole-milk-2-pints" } },
+				print: (l) => lines.push(l),
+			},
+		);
+		expect(lines).toHaveLength(1);
+		const [row] = await database.db
+			.select({ typeId: product.productTypeId })
+			.from(product)
+			.where(eq(product.code, "cli-1"));
+		expect(row?.typeId).toBeNull();
 	});
 
 	test("collect.one-attempt-per-run: --fixture-status 403 sends one request, ends blocked and reports it", async () => {

@@ -382,6 +382,28 @@ describe.skipIf(!ready)("agent HTTP routes", () => {
 		expect(bad.status).toBe(400);
 	});
 
+	test("agent.self-describing: an unknown Chain key answers 400 invalid_view naming the key and the catalog", async () => {
+		const res = await api("/api/v1/query", {
+			token: loneToken,
+			body: { show: "prices", countries: ["GB"], chains: ["gb-nosuch"] },
+		});
+		expect(res.status).toBe(400);
+		const body = (await res.json()) as {
+			error: { code: string; message: string; details: { path: string }[] };
+		};
+		expect(body.error.code).toBe("invalid_view");
+		expect(body.error.message).toContain("gb-nosuch");
+		expect(body.error.message).toContain("GET /api/v1/catalog");
+		expect(body.error.details.map((d) => d.path)).toEqual(["chains"]);
+		const shape = await api("/api/v1/query", {
+			token: loneToken,
+			body: { show: "prices", chains: ["tesco"] },
+		});
+		expect(shape.status).toBe(400);
+		const shapeBody = (await shape.json()) as { error: { message: string } };
+		expect(shapeBody.error.message).toContain("GET /api/v1/catalog");
+	});
+
 	test("explore.view-in-link: a pasted /explore link answers the same rows as its View", async () => {
 		const view = {
 			show: "groups",

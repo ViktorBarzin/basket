@@ -72,6 +72,7 @@ const Case = z.object({
 				id: z.string(),
 				savingMinor: z.number().int(),
 				onlyPrices: z.array(z.string()),
+				onlyPricesMinor: z.number().int(),
 			})
 			.nullable(),
 		unpriced: z.array(
@@ -185,6 +186,7 @@ function expectedOf(c: Case): Split {
 					storeId: e.skipped.id,
 					savingMinor: e.skipped.savingMinor,
 					onlyPrices: e.skipped.onlyPrices,
+					onlyPricesMinor: e.skipped.onlyPricesMinor,
 				}
 			: null,
 		unpriced: e.unpriced.map((u) => ({

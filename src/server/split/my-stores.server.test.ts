@@ -142,6 +142,44 @@ describe.skipIf(!testAdminUrl)("My stores", () => {
 		).rejects.toMatchObject({ status: 404 });
 	});
 
+	test("stores.pick-per-country: adding a UK Store with the same Chain, name and address reuses the shared Store", async () => {
+		const first = await addUkStore(database.db, "ms-dup-a", {
+			chainId: chains.B,
+			name: "Aldi Bethnal Green",
+			address: "London",
+		});
+		const again = await addUkStore(database.db, "ms-dup-a", {
+			chainId: chains.B,
+			name: "  aldi   bethnal GREEN ",
+			address: "london",
+		});
+		const other = await addUkStore(database.db, "ms-dup-b", {
+			chainId: chains.B,
+			name: "Aldi Bethnal Green",
+			address: "London ",
+		});
+		expect(again.id).toBe(first.id);
+		expect(other.id).toBe(first.id);
+		const rows = await database.db
+			.select()
+			.from(store)
+			.where(eq(store.chainId, chains.B));
+		expect(
+			rows.filter((r) => r.name.toLowerCase() === "aldi bethnal green"),
+		).toHaveLength(1);
+		const mine = await listMyStores(database.db, "ms-dup-a", "GB");
+		expect(mine.stores.map((s) => s.id)).toEqual([first.id]);
+		const theirs = await listMyStores(database.db, "ms-dup-b", "GB");
+		expect(theirs.stores.map((s) => s.id)).toEqual([first.id]);
+		// Another address is another Store.
+		const elsewhere = await addUkStore(database.db, "ms-dup-a", {
+			chainId: chains.B,
+			name: "Aldi Bethnal Green",
+			address: "2 Cambridge Heath Road",
+		});
+		expect(elsewhere.id).not.toBe(first.id);
+	});
+
 	test("stores.pick-per-country: searchStores filters by Chain, settlement and text", async () => {
 		const byChain = await searchStores(database.db, {
 			country: "GB",

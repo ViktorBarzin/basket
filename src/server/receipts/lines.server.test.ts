@@ -388,4 +388,22 @@ describe.skipIf(!testAdminUrl)("the purchase time the Shopper types", () => {
 			}),
 		).rejects.toMatchObject({ status: 400 });
 	});
+
+	test("receipt.shopper-confirms: a date later than today in the Receipt's Country is refused, typed or as an instant", async () => {
+		const { receiptId } = await makeReceipt(database.db, {
+			ownerSub: "dates-a",
+			chainId: tesco,
+		});
+		await expect(
+			updateReceiptDetails(database.db, "dates-a", receiptId, {
+				purchasedLocal: "2099-12-20T12:00",
+			}),
+		).rejects.toMatchObject({ status: 400, code: "future_date" });
+		await expect(
+			updateReceiptDetails(database.db, "dates-a", receiptId, {
+				purchasedAt: new Date("2099-12-20T12:00:00Z"),
+			}),
+		).rejects.toMatchObject({ status: 400, code: "future_date" });
+		expect(await storedAt(receiptId)).toBeNull();
+	});
 });

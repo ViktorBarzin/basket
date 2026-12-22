@@ -222,7 +222,14 @@ export async function supersedeProduct(
 	old: typeof product.$inferSelect,
 	next: Pick<
 		typeof product.$inferInsert,
-		"name" | "brand" | "sizeQuantity" | "sizeUnit" | "packCount" | "ean" | "raw"
+		| "name"
+		| "brand"
+		| "sizeQuantity"
+		| "sizeUnit"
+		| "packCount"
+		| "sourceSize"
+		| "ean"
+		| "raw"
 	>,
 ): Promise<string> {
 	// Out of the unique (chain_id, code) index first, then the new row.

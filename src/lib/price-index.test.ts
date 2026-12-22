@@ -132,6 +132,72 @@ describe("priceIndex", () => {
 		expect(cells.every((c) => c.shared.length === 0)).toBe(true);
 	});
 
+	test("index.like-for-like: a Chain alone above minCoverage gets its total and no cheapest mark", () => {
+		const lone = [
+			...DAIRY.filter((r) => r.chain === "gb-a"),
+			row("gb-d", "milk", 95),
+		];
+		const cells = priceIndex(lone, OFF);
+		const a = cell(cells, "gb-a");
+		expect(a.ranked).toBe(true);
+		expect(a.totalMinor).toBe(
+			Math.round(150 + 280 + 400 + 150 + 25 * REF.eggs),
+		);
+		expect(a.sharedTypes).toBe(5);
+		expect(a.rank).toBeNull();
+		expect(a.cheapest).toBe(false);
+		expect(a.vsCheapestPct).toBeNull();
+		expect(cells.some((c) => c.cheapest)).toBe(false);
+		expect(cell(cells, "gb-d").ranked).toBe(false);
+	});
+
+	test("index.like-for-like: a weak Chain that cuts the shared types under 3 is dropped, so the others still rank", () => {
+		// Each Chain prices 3 of the 4 types. gb-a and gb-b share milk,
+		// butter and cheese; gb-c shares only milk and butter with them.
+		const cut = [
+			row("gb-a", "milk", 100),
+			row("gb-a", "butter", 800),
+			row("gb-a", "cheese", 1000),
+			row("gb-b", "milk", 90),
+			row("gb-b", "butter", 850),
+			row("gb-b", "cheese", 950),
+			row("gb-c", "milk", 80),
+			row("gb-c", "butter", 700),
+			row("gb-c", "yogurt", 300),
+		];
+		const cells = priceIndex(cut, OFF);
+		expect(cell(cells, "gb-c").typesPriced).toBe(3);
+		expect(cell(cells, "gb-a").typesPriced).toBe(3);
+		// The tie on coverage goes to the Chain whose removal keeps the most
+		// shared types.
+		expect(cell(cells, "gb-c").ranked).toBe(false);
+		expect(cell(cells, "gb-a").ranked).toBe(true);
+		expect(cell(cells, "gb-b").ranked).toBe(true);
+		expect(cell(cells, "gb-a").shared).toEqual(["butter", "cheese", "milk"]);
+		// 150 + 280 + 400 = 830; 135 + 297.5 + 380 = 812.5
+		expect(cell(cells, "gb-b").cheapest).toBe(true);
+		expect(cell(cells, "gb-a").rank).toBe(2);
+	});
+
+	test("index.like-for-like: the lowest-coverage Chain is the one dropped", () => {
+		// GB dairy as seen live: Aldi and M&S price 3 of 4, Asda 2 of 4.
+		const gb = [
+			row("gb-aldi", "milk", 100),
+			row("gb-aldi", "butter", 800),
+			row("gb-aldi", "cheese", 1000),
+			row("gb-ms", "milk", 120),
+			row("gb-ms", "butter", 900),
+			row("gb-ms", "cheese", 1100),
+			row("gb-asda", "milk", 95),
+			row("gb-asda", "yogurt", 300),
+		];
+		const cells = priceIndex(gb, OFF);
+		expect(cell(cells, "gb-asda").ranked).toBe(false);
+		expect(cell(cells, "gb-aldi").cheapest).toBe(true);
+		expect(cell(cells, "gb-ms").rank).toBe(2);
+		expect(cell(cells, "gb-ms").sharedTypes).toBe(3);
+	});
+
 	test("index.like-for-like: tied totals share a rank", () => {
 		const tied = [
 			...DAIRY.filter((r) => r.chain === "gb-a"),

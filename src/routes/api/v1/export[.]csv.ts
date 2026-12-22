@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { readQuery } from "@viktorbarzin/runtime";
 
-import { agentApi, parseView } from "#/server/agent/api.server";
+import { agentApi, parseKnownView } from "#/server/agent/api.server";
 import { ExportQuery } from "#/server/agent/registry.server";
 import { ViewError } from "#/server/explore/errors.server";
 import { exportCsv, exportFilename } from "#/server/explore/export.server";
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/api/v1/export.csv")({
 					} catch {
 						throw new ViewError(400, "invalid_view", "view: invalid JSON");
 					}
-					const view = parseView(raw);
+					const view = await parseKnownView(db, raw);
 					const stream = await exportCsv(db, shopper, view);
 					const country =
 						view.countries?.length === 1 ? view.countries[0] : "GB";

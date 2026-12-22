@@ -22,10 +22,12 @@ import {
 import { receipt, receiptLine, store } from "../db/schema.server";
 import { RECEIPT_MATCH } from "./common.server";
 import {
+	afterToday,
 	countryOfCurrency,
 	findChain,
 	listChains,
 	preselect,
+	realLocalTime,
 	setReceiptStore,
 	storeCandidates,
 } from "./store.server";
@@ -221,5 +223,31 @@ describe.skipIf(!testAdminUrl)("listChains", () => {
 			countryCode: "GB",
 		});
 		expect(chains.some((c) => c.countryCode === "BG")).toBe(true);
+	});
+});
+
+describe("Receipt dates", () => {
+	test("receipt.reads-lines: a printed time is kept only when it is a real date and time", () => {
+		expect(realLocalTime("2026-12-20T18:42")).toBe("2026-12-20T18:42");
+		expect(realLocalTime(" 2026-12-20 18:42:05 ")).toBe("2026-12-20T18:42:05");
+		expect(realLocalTime("2026-12-20")).toBe("2026-12-20");
+		expect(realLocalTime("2028-02-29T00:00")).toBe("2028-02-29T00:00");
+		for (const bad of [
+			"2026-02-30T12:00",
+			"2026-12-20T25:61",
+			"2026-12-20T23:60",
+			"2026-13-40",
+			"20/12/26",
+			"",
+		])
+			expect(realLocalTime(bad)).toBeNull();
+	});
+
+	test("receipt.shopper-confirms: a day after today in the Country is in the future, today is not", () => {
+		// 23:30 in London on 31 December is already 1 January in Sofia.
+		const now = new Date("2026-12-31T23:30:00Z");
+		expect(afterToday("2026-12-31", "Europe/London", now)).toBe(false);
+		expect(afterToday("2027-01-01", "Europe/London", now)).toBe(true);
+		expect(afterToday("2027-01-01", "Europe/Sofia", now)).toBe(false);
 	});
 });

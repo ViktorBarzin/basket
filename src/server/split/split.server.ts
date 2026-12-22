@@ -3,9 +3,10 @@
  * reads My stores in the list's Country, the Shopper's Loyalty cards, N,
  * the Minimum saving and Pinned brands, loads the offer rows in one query,
  * and runs the pure `offers()` and `split()`. It writes nothing, so agents
- * read it through `splitForCountry` (004 agent.tools). `buildSplit` is what
- * the page opens: it also keeps the Trip's latest Split as its snapshot
- * (for outcome.saving-real) and tracks `split.opened` (outcome.split-used).
+ * read it through `splitForCountry` (004 agent.tools) and the page through
+ * `splitForTrip`. `openSplit` runs once per page opening: it keeps the
+ * Trip's latest Split as its snapshot (for outcome.saving-real) and tracks
+ * `split.opened` (outcome.split-used).
  */
 import { ApiError } from "@viktorbarzin/runtime";
 import {
@@ -167,15 +168,12 @@ export async function splitForCountry(
 	return computeSplit(db, ownerSub, list, opts);
 }
 
-/**
- * The Split of the Shopper's open Trip, as the page opens it: computed,
- * kept as the Trip's snapshot (one row per Trip, replaced), and tracked.
- */
-export async function buildSplit(
+/** The Split of the Shopper's open Trip, read without writing anything (`getSplit`). */
+export async function splitForTrip(
 	db: Db,
 	ownerSub: string,
 	tripId: string,
-	opts: { now?: Date; track?: (event: TrackParams) => void } = {},
+	opts: { now?: Date } = {},
 ): Promise<SplitView> {
 	const notFound = () => new ApiError(404, "not_found", "no such open Trip");
 	if (!/^[0-9a-f-]{36}$/i.test(tripId)) throw notFound();
@@ -195,10 +193,25 @@ export async function buildSplit(
 		...(opts.now ? { now: opts.now } : {}),
 	});
 	if (list.trip?.id !== owned.id) throw notFound();
-	const view = await computeSplit(db, ownerSub, list, opts);
+	return computeSplit(db, ownerSub, list, opts);
+}
+
+/**
+ * One opening of the Split page (`openSplit`, sent once when the page
+ * mounts): keeps the Trip's latest Split as its snapshot (one row per Trip,
+ * replaced) and tracks `split.opened`. Refetches read through
+ * `splitForTrip`, so they neither write nor count as openings.
+ */
+export async function openSplit(
+	db: Db,
+	ownerSub: string,
+	tripId: string,
+	opts: { now?: Date; track?: (event: TrackParams) => void } = {},
+): Promise<SplitView> {
+	const view = await splitForTrip(db, ownerSub, tripId, opts);
 	await db
 		.insert(splitSnapshot)
-		.values({ tripId: owned.id, result: view.split })
+		.values({ tripId, result: view.split })
 		.onConflictDoUpdate({
 			target: splitSnapshot.tripId,
 			set: { result: view.split, computedAt: new Date() },
@@ -207,7 +220,7 @@ export async function buildSplit(
 		event: "split.opened",
 		userId: ownerSub,
 		properties: {
-			trip_id: owned.id,
+			trip_id: tripId,
 			country: view.country,
 			stores: view.split.stores.length,
 			saving_minor: view.split.savingMinor,

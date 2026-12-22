@@ -1,7 +1,9 @@
 /**
  * The Split and Pinned brands for the signed-in Shopper (specs/003-split
- * contracts/ui.md). `getSplit` computes the open Trip's Split, keeps it as
- * the Trip's snapshot and tracks `split.opened`; it publishes nothing.
+ * contracts/ui.md). `getSplit` reads the open Trip's Split and writes
+ * nothing, so refetches are free. `openSplit`, sent once when the page
+ * opens, keeps the Trip's snapshot and tracks `split.opened`. Neither
+ * publishes.
  */
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
@@ -13,13 +15,23 @@ import {
 	setPinnedBrand as pin,
 	listPinnedBrands as pins,
 } from "./split/pins.server";
-import { buildSplit } from "./split/split.server";
+import { openSplit as open, splitForTrip } from "./split/split.server";
 
 export const getSplit = createServerFn({ method: "GET" })
 	.validator(z.object({ tripId: z.uuid() }))
 	.handler(async ({ data }) => {
 		const shopper = await sessionShopper();
-		return withStatus(() => buildSplit(pool.getDb(), shopper.sub, data.tripId));
+		return withStatus(() =>
+			splitForTrip(pool.getDb(), shopper.sub, data.tripId),
+		);
+	});
+
+export const openSplit = createServerFn({ method: "POST" })
+	.validator(z.object({ tripId: z.uuid() }))
+	.handler(async ({ data }) => {
+		const shopper = await sessionShopper();
+		await withStatus(() => open(pool.getDb(), shopper.sub, data.tripId));
+		return { opened: true };
 	});
 
 export const listPinnedBrands = createServerFn({ method: "GET" }).handler(

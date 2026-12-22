@@ -40,8 +40,12 @@ test("index.per-chain-per-category: the grid shows Categories by Chains with one
 		const ranked = await row
 			.locator('[data-testid="index-cell"][data-ranked="true"]')
 			.count();
+		// A Chain alone over the coverage bar has nothing to beat: no badge.
 		await expect(row.getByTestId("cheapest-badge")).toHaveCount(
-			ranked > 0 ? 1 : 0,
+			ranked > 1 ? 1 : 0,
+		);
+		await expect(row.getByTestId("only-chain")).toHaveCount(
+			ranked === 1 ? 1 : 0,
 		);
 	}
 	// The fixture day's hand-worked answer (question 1): Aldi for dairy.

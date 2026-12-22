@@ -82,6 +82,14 @@ describe("OpenAPI description", () => {
 		expect(new Set(ids).size).toBe(ids.length);
 	});
 
+	test("agent.self-describing: due and split describe their answer and the link they need", () => {
+		for (const path of ["/api/v1/due", "/api/v1/split"]) {
+			const op = paths[path]?.get;
+			expect(typeof op?.description).toBe("string");
+			expect(String(op?.description)).toContain("agent_not_linked");
+		}
+	});
+
 	test("agent.self-describing: every $ref resolves inside the document", () => {
 		const all = refs(doc);
 		expect(all.length).toBeGreaterThan(0);
@@ -122,6 +130,12 @@ describe("agent guide", () => {
 		].map((m) => m[1]);
 		expect(views.length).toBe(10);
 		for (const v of views) expect(guide).toContain(`\`${v}\``);
+	});
+
+	test("agent.guide: the guide treats due and split as built, with an example each", () => {
+		expect(guide).not.toContain("not_available_yet");
+		expect(guide).toContain("/api/v1/due?country=GB");
+		expect(guide).toContain("/api/v1/split?country=GB");
 	});
 
 	test("agent.guide: the worked View parses, and its /explore link is the same View", () => {

@@ -36,6 +36,7 @@ export interface IndexCell {
 	typesPriced: number;
 	/** ...out of the Category's types any Chain prices. */
 	typesInCategory: number;
+	/** Its total counts in the comparison; rank stays null when it is the only such Chain. */
 	ranked: boolean;
 	/** The types every ranked Chain prices; the same for each Chain of the Category. */
 	sharedTypes: number;
@@ -45,7 +46,7 @@ export interface IndexCell {
 	totalMinor: number | null;
 	/** Percent above the cheapest, one decimal; 0 for the cheapest. */
 	vsCheapestPct: number | null;
-	/** 1 = cheapest; ties share a rank. */
+	/** 1 = cheapest; ties share a rank. Null with fewer than 2 ranked Chains. */
 	rank: number | null;
 	cheapest: boolean;
 	/** A Card or card-folded Promo price is in the total. */
@@ -82,6 +83,43 @@ function countedValue(row: TypeBest, opts: IndexOptions): Value | null {
 	return null;
 }
 
+/**
+ * The ranked Chains and their shared types (R2 steps 4 and 5). While the
+ * shared types are fewer than MIN_SHARED_TYPES, the lowest-coverage Chain
+ * drops out, so one weak Chain cannot unrank the rest. Among Chains tied on
+ * coverage, the one whose removal keeps the most shared types goes, then the
+ * last by key.
+ */
+function sharedSet(
+	eligible: readonly string[],
+	types: readonly string[],
+	coverage: (chain: string) => number,
+	prices: (chain: string, type: string) => boolean,
+): { rankable: string[]; shared: string[] } {
+	const sharedBy = (chains: readonly string[]) =>
+		types.filter((t) => chains.every((c) => prices(c, t)));
+	let rankable = [...eligible];
+	let shared = sharedBy(rankable);
+	while (shared.length < MIN_SHARED_TYPES && rankable.length > 1) {
+		const low = Math.min(...rankable.map(coverage));
+		const options = rankable
+			.filter((c) => coverage(c) === low)
+			.map((drop) => {
+				const rest = rankable.filter((c) => c !== drop);
+				return { drop, rest, shared: sharedBy(rest) };
+			})
+			.sort(
+				(a, b) =>
+					b.shared.length - a.shared.length || b.drop.localeCompare(a.drop),
+			);
+		const best = options[0];
+		if (!best) break;
+		rankable = best.rest;
+		shared = best.shared;
+	}
+	return { rankable, shared };
+}
+
 export function priceIndex(
 	rows: readonly TypeBest[],
 	opts: IndexOptions,
@@ -114,17 +152,20 @@ export function priceIndex(
 		const typesInCategory = typesOf.get(category)?.size ?? 0;
 		const inScope = [...shown].filter((c) => chains.has(c));
 		const coverage = (chain: string) => chains.get(chain)?.size ?? 0;
-		const rankable = inScope.filter(
+		const eligible = inScope.filter(
 			(c) =>
 				typesInCategory > 0 &&
 				coverage(c) / typesInCategory >= opts.minCoverage,
 		);
-		let shared: string[] = [...(typesOf.get(category) ?? [])];
-		for (const chain of rankable) {
-			const types = chains.get(chain);
-			shared = shared.filter((t) => types?.has(t));
-		}
+		const { rankable, shared } = sharedSet(
+			eligible,
+			[...(typesOf.get(category) ?? [])],
+			coverage,
+			(chain, type) => chains.get(chain)?.has(type) ?? false,
+		);
 		const canRank = rankable.length > 0 && shared.length >= MIN_SHARED_TYPES;
+		/** One Chain has nothing to be compared with: a total, no rank. */
+		const alone = rankable.length < 2;
 		const sharedSorted = [...shared].sort();
 		const totals = new Map<string, { total: number; usesCard: boolean }>();
 		if (canRank)
@@ -145,7 +186,7 @@ export function priceIndex(
 		const cheapestTotal = sorted[0] ?? null;
 		for (const chain of inScope) {
 			const t = totals.get(chain);
-			const rank = t ? sorted.indexOf(t.total) + 1 : null;
+			const rank = t && !alone ? sorted.indexOf(t.total) + 1 : null;
 			cells.push({
 				category,
 				chain,
@@ -156,11 +197,11 @@ export function priceIndex(
 				shared: canRank ? sharedSorted : [],
 				totalMinor: t?.total ?? null,
 				vsCheapestPct:
-					t && cheapestTotal !== null && cheapestTotal > 0
-						? Math.round((t.total / cheapestTotal - 1) * 1000) / 10
-						: t
-							? 0
-							: null,
+					!t || alone
+						? null
+						: cheapestTotal !== null && cheapestTotal > 0
+							? Math.round((t.total / cheapestTotal - 1) * 1000) / 10
+							: 0,
 				rank,
 				cheapest: rank === 1,
 				usesCardPrices: t?.usesCard ?? false,

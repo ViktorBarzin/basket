@@ -25,7 +25,7 @@ import {
 import { splitSnapshot } from "../db/schema.server";
 import { setSplitSettings } from "./my-stores.server";
 import { setPinnedBrand } from "./pins.server";
-import { buildSplit, splitForCountry } from "./split.server";
+import { openSplit, splitForCountry, splitForTrip } from "./split.server";
 
 let database: SeededDatabase;
 
@@ -58,15 +58,13 @@ const case01 = JSON.parse(
 
 const noTrack = () => {};
 
-describe.skipIf(!testAdminUrl)("buildSplit", () => {
+describe.skipIf(!testAdminUrl)("the Split of a Trip", () => {
 	test("split.at-most-n: a seeded 15-item London Trip with 3 of My stores matches case 01", async () => {
 		const seed = await seedSplit(database.db, {
 			ownerSub: "split-01",
 			myStores: ["A", "B", "C"],
 		});
-		const view = await buildSplit(database.db, "split-01", seed.tripId, {
-			track: noTrack,
-		});
+		const view = await splitForTrip(database.db, "split-01", seed.tripId);
 		const letterOf = new Map([
 			[seed.stores.A, "A"],
 			[seed.stores.B, "B"],
@@ -119,9 +117,7 @@ describe.skipIf(!testAdminUrl)("buildSplit", () => {
 			myStores: ["A", "B"],
 			sofia: true,
 		});
-		const view = await buildSplit(database.db, "split-sofia", seed.tripId, {
-			track: noTrack,
-		});
+		const view = await splitForTrip(database.db, "split-sofia", seed.tripId);
 		expect(view.myStores.map((s) => s.id)).toEqual([
 			seed.stores.A,
 			seed.stores.B,
@@ -135,9 +131,7 @@ describe.skipIf(!testAdminUrl)("buildSplit", () => {
 			ownerSub: "split-defaults",
 			myStores: ["A", "B", "C"],
 		});
-		const view = await buildSplit(database.db, "split-defaults", seed.tripId, {
-			track: noTrack,
-		});
+		const view = await splitForTrip(database.db, "split-defaults", seed.tripId);
 		expect(view.split.maxStores).toBe(2);
 		expect(view.split.minSavingMinor).toBe(500);
 		expect(view.currency).toBe("GBP");
@@ -149,9 +143,7 @@ describe.skipIf(!testAdminUrl)("buildSplit", () => {
 			myStores: ["A", "B", "C"],
 			clubcard: true,
 		});
-		const view = await buildSplit(database.db, "split-card", seed.tripId, {
-			track: noTrack,
-		});
+		const view = await splitForTrip(database.db, "split-card", seed.tripId);
 		// With the Clubcard, Tesco pays 330 for t09: 1985 + 868 = 2853.
 		expect(view.split.totalMinor).toBe(2853);
 		expect(view.split.cheapestSingle?.totalMinor).toBe(3385);
@@ -170,9 +162,7 @@ describe.skipIf(!testAdminUrl)("buildSplit", () => {
 			country: "GB",
 			minSavingMinor: 0,
 		});
-		const one = await buildSplit(database.db, "split-card", seed.tripId, {
-			track: noTrack,
-		});
+		const one = await splitForTrip(database.db, "split-card", seed.tripId);
 		expect(one.split.maxStores).toBe(1);
 		expect(one.split.minSavingMinor).toBe(0);
 		expect(one.split.stores).toHaveLength(1);
@@ -184,11 +174,11 @@ describe.skipIf(!testAdminUrl)("buildSplit", () => {
 			ownerSub: "split-snap",
 			myStores: ["A", "B"],
 		});
-		await buildSplit(database.db, "split-snap", seed.tripId, {
+		await openSplit(database.db, "split-snap", seed.tripId, {
 			track: noTrack,
 		});
 		await setSplitSettings(database.db, "split-snap", { maxStores: 1 });
-		const second = await buildSplit(database.db, "split-snap", seed.tripId, {
+		const second = await openSplit(database.db, "split-snap", seed.tripId, {
 			track: noTrack,
 		});
 		const rows = await database.db
@@ -206,7 +196,10 @@ describe.skipIf(!testAdminUrl)("buildSplit", () => {
 			myStores: ["A"],
 		});
 		await expect(
-			buildSplit(database.db, "split-intruder", seed.tripId, {
+			splitForTrip(database.db, "split-intruder", seed.tripId),
+		).rejects.toMatchObject({ status: 404 });
+		await expect(
+			openSplit(database.db, "split-intruder", seed.tripId, {
 				track: noTrack,
 			}),
 		).rejects.toMatchObject({ status: 404 });
@@ -218,10 +211,10 @@ describe.skipIf(!testAdminUrl)("buildSplit", () => {
 			myStores: ["A", "B", "C"],
 		});
 		const events: TrackParams[] = [];
-		await buildSplit(database.db, "split-track", seed.tripId, {
+		await openSplit(database.db, "split-track", seed.tripId, {
 			track: (e) => events.push(e),
 		});
-		await buildSplit(database.db, "split-track", seed.tripId, {
+		await openSplit(database.db, "split-track", seed.tripId, {
 			track: (e) => events.push(e),
 		});
 		expect(events).toHaveLength(2);
@@ -235,6 +228,27 @@ describe.skipIf(!testAdminUrl)("buildSplit", () => {
 				saving_minor: 532,
 			},
 		});
+	});
+
+	test("outcome.split-used: reading the Split, as getSplit does on every refetch, writes no snapshot and tracks nothing", async () => {
+		const seed = await seedSplit(database.db, {
+			ownerSub: "split-read",
+			myStores: ["A", "B", "C"],
+		});
+		const sent: TrackParams[] = [];
+		const spy = (e: TrackParams) => sent.push(e);
+		for (let i = 0; i < 3; i += 1) {
+			const view = await splitForTrip(database.db, "split-read", seed.tripId);
+			expect(view.split.totalMinor).toBe(2873);
+		}
+		const rows = await database.db
+			.select()
+			.from(splitSnapshot)
+			.where(eq(splitSnapshot.tripId, seed.tripId));
+		expect(rows).toHaveLength(0);
+		expect(sent).toHaveLength(0);
+		await openSplit(database.db, "split-read", seed.tripId, { track: spy });
+		expect(sent).toHaveLength(1);
 	});
 
 	test("agent.tools: splitForCountry computes the Split and writes no snapshot", async () => {
@@ -262,11 +276,7 @@ describe.skipIf(!testAdminUrl)("buildSplit", () => {
 		});
 		const coffeeId = seed.typeIds[COFFEE_TYPE] ?? "";
 		const coffeeAt = async () =>
-			(
-				await buildSplit(database.db, "split-pin", seed.tripId, {
-					track: noTrack,
-				})
-			).split;
+			(await splitForTrip(database.db, "split-pin", seed.tripId)).split;
 		// Any brand: Alcafe at Aldi, 219.
 		const any = await coffeeAt();
 		const anyItem = any.stores
@@ -303,13 +313,11 @@ describe.skipIf(!testAdminUrl)("buildSplit", () => {
 		).toBe(false);
 	});
 
-	test("outcome.split-instant: buildSplit of a 40-item Trip over 20 Stores with N 5 answers in under 2 s", async () => {
+	test("outcome.split-instant: splitForTrip of a 40-item Trip over 20 Stores with N 5 answers in under 2 s", async () => {
 		const { tripId } = await seedSplitLoad(database.db, "split-load");
 		await setSplitSettings(database.db, "split-load", { maxStores: 5 });
 		const started = performance.now();
-		const view = await buildSplit(database.db, "split-load", tripId, {
-			track: noTrack,
-		});
+		const view = await splitForTrip(database.db, "split-load", tripId);
 		const ms = performance.now() - started;
 		expect(view.myStores).toHaveLength(20);
 		expect(view.types).toHaveLength(40);

@@ -64,7 +64,7 @@ PK `(owner_sub, product_type_id)`.
 | computed_at | timestamptz | |
 | result | jsonb | the `Split` value below |
 
-PK `trip_id`; each opening replaces it.
+PK `trip_id`; each opening (`openSplit`) replaces it. `getSplit` reads without writing it.
 
 ## Split (computed value, `src/lib/split.ts`)
 
@@ -79,7 +79,7 @@ type Split = {
   totalMinor: number;
   cheapestSingle: { storeId: string; totalMinor: number; itemsCompared: number } | null;
   savingMinor: number | null;            // null with one Store in the Country
-  skipped: { storeId: string; savingMinor: number; onlyPrices: string[] } | null;
+  skipped: { storeId: string; savingMinor: number; onlyPrices: string[]; onlyPricesMinor: number } | null; // onlyPrices: items only that Store prices; onlyPricesMinor: their cost there
   unpriced: { productTypeId: string; reason: "no_fresh_price" | "pinned_brand_not_sold" | "no_size" | "only_at_skipped_store" | "only_at_unused_store"; storeId?: string }[];
 };
 type SplitItem = { // `sizeLabel` such as "2,272 ml" or "4 x 250 g"; `costMinor` is the pack price times `quantity`

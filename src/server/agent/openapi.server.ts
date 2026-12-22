@@ -126,6 +126,7 @@ function operation(entry: RouteEntry): Json {
 	return {
 		operationId: entry.operationId,
 		summary: entry.summary,
+		...(entry.description ? { description: entry.description } : {}),
 		...(entry.auth === "none" ? { security: [] } : {}),
 		parameters: parameters(entry),
 		...(entry.body

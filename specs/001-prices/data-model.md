@@ -138,6 +138,7 @@ One row per archived ZIP; outcome.bg-file-every-day is checked against this tabl
 | size_quantity | numeric null | in `size_unit`, per pack |
 | size_unit | enum `g`, `ml`, `piece` null | null: no unit price, excluded from comparison |
 | pack_count | int | default 1 |
+| source_size | jsonb null | `{quantity, unit, packCount}` the origin Source's own text gave at its last run; a size change means this changed, since `size_*` may hold `types.assign`'s better reading |
 | ean | text null | when the source gives one (T Market) |
 | product_type_id | uuid FK product_type null | null until assigned |
 | type_source | enum `rule`, `claude`, `shopper` null | `shopper` is never overwritten automatically |

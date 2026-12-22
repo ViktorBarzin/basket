@@ -66,11 +66,17 @@ export type SortKey = z.infer<typeof SortKey>;
 
 export const Slug = z
 	.string()
-	.regex(/^[a-z0-9-]{1,60}$/)
+	.regex(/^[a-z0-9-]{1,60}$/, {
+		error:
+			"not a slug: lower-case letters, digits and dashes, such as dairy-eggs. GET /api/v1/catalog lists the valid keys",
+	})
 	.describe("A lower-case slug, such as dairy-eggs.");
 export const ChainKey = z
 	.string()
-	.regex(/^(gb|bg)-[a-z0-9-]{1,60}$/)
+	.regex(/^(gb|bg)-[a-z0-9-]{1,60}$/, {
+		error:
+			"not a Chain key such as gb-tesco. GET /api/v1/catalog lists the valid keys",
+	})
 	.describe(
 		"A Chain key: the Country code in lower case, a dash and the Chain slug, such as gb-tesco.",
 	);
@@ -243,7 +249,7 @@ export const viewShape = {
 		.describe("Rows per page, 1 to 500."),
 	cursor: z
 		.string()
-		.max(200)
+		.max(2000)
 		.optional()
 		.describe("nextCursor of the previous page of the same View."),
 };

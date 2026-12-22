@@ -4,7 +4,8 @@
  * the Chain's total for the Category's shared Product types at a typical
  * size, "+8%" against the cheapest and its coverage; the row says how many
  * shared items the totals compare. The cheapest cell wears the yellow shelf
- * tag; a Chain under the coverage bar is greyed and not ranked. On a phone
+ * tag; a Chain under the coverage bar is greyed and not ranked. A row with
+ * one Chain over the bar shows its total and says it has nothing to beat. On a phone
  * each Category is a card with its Chains ranked, so no Chain is off-screen.
  */
 import type { CSSProperties } from "react";
@@ -18,7 +19,8 @@ interface CategoryLine {
 	slug: string;
 	name: string;
 	cells: Map<string, PriceIndexRow>;
-	ranked: boolean;
+	/** How many Chains the row ranks; one alone has a total and no rank. */
+	ranked: number;
 	/** The shared Product types the ranked totals cover. */
 	shared: number;
 }
@@ -52,7 +54,7 @@ export function IndexGrid({
 				slug: r.category,
 				name: categoryName(r.category, r.categoryName),
 				cells: new Map(),
-				ranked: false,
+				ranked: 0,
 				shared: 0,
 			};
 			bySlug.set(r.category, line);
@@ -60,7 +62,7 @@ export function IndexGrid({
 		}
 		line.cells.set(r.chain, r);
 		if (r.ranked) {
-			line.ranked = true;
+			line.ranked += 1;
 			line.shared = r.sharedTypes;
 		}
 	}
@@ -170,7 +172,16 @@ export function IndexGrid({
 }
 
 function SharedNote({ line, t }: { line: CategoryLine; t: Translate }) {
-	return line.ranked ? (
+	if (line.ranked === 1)
+		return (
+			<span
+				data-testid="only-chain"
+				className="block text-[11px] font-normal text-muted-foreground"
+			>
+				{t("explore.onlyChain", { n: String(line.shared) })}
+			</span>
+		);
+	return line.ranked > 1 ? (
 		<span
 			data-testid="shared-items"
 			className="figures block text-[11px] font-normal text-muted-foreground"

@@ -459,6 +459,98 @@ describe.skipIf(!testAdminUrl)("run engine", () => {
 		});
 	});
 
+	test("price.history-kept: a size types.assign wrote is not a size change, so the next run supersedes nothing", async () => {
+		const brioche = () =>
+			fakeAdapter("morrisons-ws", () =>
+				yieldAll([
+					chainPrice("brioche-1", 150, { name: "Brioche 8 Pack 280g" }),
+				]),
+			);
+		const first = await runSource({
+			db: database.db,
+			adapter: brioche(),
+			forDate: "2026-11-10",
+			mode: fixtureMode(),
+			routes: noRoutes,
+			activeTypes: [],
+		});
+		expect(first.productsNew).toBe(1);
+		const chainId = await chainIdBySlug(database.db, "GB", "morrisons");
+		const mine = and(
+			eq(product.chainId, chainId),
+			eq(product.code, "brioche-1"),
+		);
+		// What types.assign writes: Claude reads 8 items of 35 g.
+		await database.db
+			.update(product)
+			.set({
+				sizeQuantity: 35,
+				sizeUnit: "g",
+				packCount: 8,
+				typeSource: "claude",
+				typeAssignedAt: new Date(),
+			})
+			.where(mine);
+		const again = await runSource({
+			db: database.db,
+			adapter: brioche(),
+			forDate: "2026-11-11",
+			mode: fixtureMode(),
+			routes: noRoutes,
+			activeTypes: [],
+		});
+		expect(again.productsNew).toBe(0);
+		const rows = await database.db.select().from(product).where(mine);
+		expect(rows).toHaveLength(1);
+		expect(rows[0]).toMatchObject({
+			supersededBy: null,
+			sizeQuantity: 35,
+			sizeUnit: "g",
+			packCount: 8,
+			typeSource: "claude",
+		});
+		expect(rows[0]?.typeAssignedAt).toBeInstanceOf(Date);
+	});
+
+	test("price.history-kept: after types.assign wrote a size, a new size from the Source still supersedes", async () => {
+		const milk = (name: string) =>
+			fakeAdapter("morrisons-ws", () =>
+				yieldAll([chainPrice("milk-sz", 120, { name })]),
+			);
+		await runSource({
+			db: database.db,
+			adapter: milk("Whole Milk 1L"),
+			forDate: "2026-11-10",
+			mode: fixtureMode(),
+			routes: noRoutes,
+			activeTypes: [],
+		});
+		const chainId = await chainIdBySlug(database.db, "GB", "morrisons");
+		const mine = and(eq(product.chainId, chainId), eq(product.code, "milk-sz"));
+		await database.db
+			.update(product)
+			.set({
+				sizeQuantity: 1000,
+				sizeUnit: "ml",
+				packCount: 1,
+				typeAssignedAt: new Date(),
+			})
+			.where(mine);
+		const changed = await runSource({
+			db: database.db,
+			adapter: milk("Whole Milk 900ml"),
+			forDate: "2026-11-11",
+			mode: fixtureMode(),
+			routes: noRoutes,
+			activeTypes: [],
+		});
+		expect(changed.productsNew).toBe(1);
+		const rows = await database.db.select().from(product).where(mine);
+		expect(rows).toHaveLength(2);
+		const current = rows.find((r) => r.supersededBy === null);
+		expect(current).toMatchObject({ sizeQuantity: 900, sizeUnit: "ml" });
+	});
+
 	test("type.seeded-from-government-list: a fixed hint types a Product first seen without one, never a Shopper's", async () => {
 		const [milk] = await database.db
 			.select({ id: productType.id })

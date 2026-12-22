@@ -26,8 +26,9 @@ import {
 } from "../db/schema.server";
 import type { Db, Tx } from "../db.server";
 import { realtime } from "../realtime.server";
-import { ownedReceipt, topicOf } from "./common.server";
+import { futureDate, ownedReceipt, topicOf } from "./common.server";
 import { type PriceContext, writeReceiptPrices } from "./prices.server";
+import { afterToday } from "./store.server";
 
 export type ConfirmResult =
 	| { status: "confirmed" }
@@ -68,6 +69,7 @@ export async function priceContext(
 			storeId: store.id,
 			countryCode: chain.countryCode,
 			loyaltyCardName: chain.loyaltyCardName,
+			timeZone: country.timeZone,
 			day: sql<string>`to_char(${r.purchasedAt.toISOString()}::timestamptz at time zone ${country.timeZone}, 'YYYY-MM-DD')`,
 		})
 		.from(store)
@@ -99,6 +101,8 @@ async function attempt(
 			throw new ApiError(400, "date_required", "set the Receipt's date first");
 		const ctx = await priceContext(tx, r);
 		if (!ctx) throw new Error(`no Country for Store ${r.storeId}`);
+		// A misread year would close today's shared Prices and the Trip.
+		if (afterToday(ctx.day, ctx.timeZone)) throw futureDate();
 		const lines = await tx
 			.select({
 				line: receiptLine,

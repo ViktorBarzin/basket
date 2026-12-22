@@ -51,13 +51,13 @@ Every question is a **View**: filters, a grouping, a pivot and a sort. The brows
 |---|---|
 | `show` | `index` (Price index per Category and Chain), `prices` (one row per Price), `groups` (count, min, median, max unit price per group), `pivot` (two fields as rows and columns) |
 | `countries` | `GB`, `BG` or both. `index` needs exactly one. With both, `country` becomes the first group and sort key. |
-| `chains`, `stores`, `categories`, `types`, `brands`, `sources` | Keys from the catalog. |
+| `chains`, `stores`, `categories`, `types`, `brands`, `sources` | Keys from the catalog. A key that names nothing answers 400 `invalid_view`, never an empty answer. |
 | `kinds` | `shelf`, `promo`, `card`. |
 | `sourceKinds` | `in_store`, `online`, `leaflet`, `receipt`. |
 | `q` | Text in a Product, brand or Product type name, in Bulgarian or English. |
 | `when` | `"current"` (today's Prices) or `{"from": "YYYY-MM-DD", "to": "YYYY-MM-DD"}` (Price intervals that overlap those days). |
 | `stale` | `include`, `exclude` or `only`. Each row says whether it is stale. The index never uses stale Prices. |
-| `day`, `cards`, `minCoverage` | Index only: the day, whether to use the Shopper's Card prices, and the coverage a Chain needs to be ranked (default 0.5). |
+| `day`, `cards`, `minCoverage` | Index only: the day, whether to use the Shopper's Card prices, and the coverage a Chain needs to be ranked (default 0.5). A Category ranks only when at least 2 Chains share 3 or more Product types. A Chain alone over the bar gets its total with `rank: null` and no `cheapest`. |
 | `groupBy`, `pivot` | For `groups` and `pivot`. The unit (kg, L or piece) is always the last group key. |
 | `sort`, `pageSize`, `cursor` | Up to 4 sort keys, 1 to 500 rows a page, and the `nextCursor` of the last page. |
 
@@ -97,8 +97,19 @@ curl -s https://basket.viktorbarzin.me/api/v1/query -H "authorization: Bearer $T
 - `GET /api/v1/export.csv`: any View as a CSV file. `curl -s -G .../api/v1/export.csv --data-urlencode 'view={"show":"prices","countries":["GB"],"types":["butter-250g"]}' -H "authorization: Bearer $TOKEN"`
 - `GET /api/v1/types/{slug}`: one Product type across Chains, with 90 days of price history. `curl -s ".../api/v1/types/semi-skimmed-milk-2-pints?country=GB" -H "authorization: Bearer $TOKEN"`
 - `GET /api/v1/sources`: every price Source and its status. `curl -s ".../api/v1/sources?country=BG" -H "authorization: Bearer $TOKEN"`
-- `GET /api/v1/due`: the linked Shopper's Due list. It answers 501 `not_available_yet` until the receipts part of Basket is built.
-- `GET /api/v1/split`: the linked Shopper's Split. It answers 501 `not_available_yet` until the split part of Basket is built.
+- `GET /api/v1/due`: the linked Shopper's Due list for a Country: each Product type they need by the open Trip's date, how many packs, and why (`rhythm` or `added`). Without `country`, it uses the Country of their latest Receipt. It needs a linked token (section 3). `curl -s "https://basket.viktorbarzin.me/api/v1/due?country=GB" -H "authorization: Bearer $TOKEN"`
+- `GET /api/v1/split`: the linked Shopper's Split of that Due list across My stores: each Store's items and total, the Split total, the cheapest single Store, the Saving, and the items no Store prices. Basket works it out on each call and saves nothing. It needs a linked token. `curl -s "https://basket.viktorbarzin.me/api/v1/split?country=GB" -H "authorization: Bearer $TOKEN"`
+
+Part of an answer from `/api/v1/split`, with ids cut short. Money is in minor units:
+
+```json
+{"country":"GB","currency":"GBP","split":{"maxStores":2,"totalMinor":1840,
+ "stores":[{"storeId":"3f2a…","name":"Aldi Peckham","totalMinor":1120,
+   "items":[{"productTypeId":"9c1e…","productName":"Cravendale Semi Skimmed Milk","sizeLabel":"2,000 ml",
+     "quantity":1,"kind":"shelf","costMinor":195,"online":false,"mayIncludeCard":false}]}],
+ "cheapestSingle":{"storeId":"3f2a…","totalMinor":2010,"itemsCompared":9},"savingMinor":170,
+ "unpriced":[{"productTypeId":"77d0…","reason":"no_fresh_price"}]}}
+```
 
 ## 7. MCP
 
@@ -126,8 +137,8 @@ Every tool is read only and answers `structuredContent` plus the same JSON as te
 | `search_products` | `{"q": "мляко", "country": "BG"}` |
 | `query_prices` | `{"show": "prices", "countries": ["GB"], "chains": ["gb-tesco"], "categories": ["drinks"], "kinds": ["card"]}` |
 | `get_price_index` | `{"countries": ["BG"], "categories": ["bakery"]}` |
-| `get_due_list` | `{"country": "GB"}`: needs a linked token; `not_available_yet` for now. |
-| `get_split` | `{"country": "GB"}`: needs a linked token; `not_available_yet` for now. |
+| `get_due_list` | `{"country": "GB"}`: the Due list, as `GET /api/v1/due`. Needs a linked token. |
+| `get_split` | `{"country": "GB"}`: the Split, as `GET /api/v1/split`. Needs a linked token. |
 
 ## 8. SQL views
 
@@ -160,7 +171,7 @@ Errors use one envelope: `{"error": {"code": "...", "message": "..."}}`.
 
 | HTTP | Code | When |
 |---|---|---|
-| 400 | `invalid_view` | The View did not parse. `details` lists each problem with its path. |
+| 400 | `invalid_view` | The View did not parse, or a filter names a Chain, Category, Product type, Source or Store that does not exist. `details` lists each problem with its path. |
 | 400 | `invalid_link` | `{link}` is not an `/explore` link of this Basket. |
 | 400 | `bad_cursor` | The cursor belongs to another View. |
 | 400 | `link_code_invalid` | The link code is wrong, used or expired. |
@@ -169,4 +180,3 @@ Errors use one envelope: `{"error": {"code": "...", "message": "..."}}`.
 | 409 | `agent_not_linked` | A per-Shopper route with an unlinked token. `steps` says how to link. |
 | 422 | `view_too_large` | The View took over 5 seconds. Narrow it. |
 | 422 | `validation_error` | A query parameter did not parse. |
-| 501 | `not_available_yet` | That part of Basket is not built yet. |

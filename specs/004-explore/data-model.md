@@ -84,12 +84,12 @@ type PriceIndexRow = {
   category: string; categoryName: string;        // slug, Shopper's language
   chain: string; chainName: string;              // chain key, such as "gb-tesco"
   typesPriced: number; typesInCategory: number;  // coverage: "12 of 15"
-  ranked: boolean;                               // coverage >= minCoverage and >= 3 shared types
+  ranked: boolean;                               // coverage >= minCoverage and >= 3 shared types; totalMinor is set
   sharedTypes: number;                           // same for every Chain of the Category
   shared: string[];                              // those types' slugs, sorted; the Index's drill-down filters Prices to them
   totalMinor: number | null;                     // sum over shared types, rounded once; null when not ranked
   vsCheapestPct: number | null;                  // 0 for the cheapest
-  rank: number | null;                           // 1 = cheapest
+  rank: number | null;                           // 1 = cheapest; null unless 2 or more Chains are ranked
   cheapest: boolean;
   usesCardPrices: boolean;                       // a Card or card-folded Promo price is in the total
   currency: "GBP" | "EUR";

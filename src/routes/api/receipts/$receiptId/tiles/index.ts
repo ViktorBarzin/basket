@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ApiError, keepRequestOpen } from "@viktorbarzin/runtime";
 
-import { ownSub } from "#/server/agent/shopper.server";
+import { sessionSub } from "#/server/agent/shopper.server";
 import { appAuth } from "#/server/auth.server";
 import { bucket } from "#/server/bucket.server";
 import { pool } from "#/server/db.server";
@@ -18,6 +18,7 @@ export const Route = createFileRoute("/api/receipts/$receiptId/tiles/")({
 		handlers: {
 			POST: ({ request, params }) =>
 				appAuth.handleApi(request, async (user) => {
+					const owner = sessionSub(user);
 					const parsed = ReceiptParams.safeParse(params);
 					if (!parsed.success) throw notFound();
 					const tile = readTileHeaders(request);
@@ -32,7 +33,7 @@ export const Route = createFileRoute("/api/receipts/$receiptId/tiles/")({
 					const stored = await putTile(
 						pool.getDb(),
 						files,
-						ownSub(user),
+						owner,
 						parsed.data.receiptId,
 						tile,
 						request.body,

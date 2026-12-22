@@ -85,6 +85,44 @@ export function localMinute(at: Date, timeZone: string): string {
 	return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
 }
 
+/** The day `at` falls on in `timeZone`, as `YYYY-MM-DD`. */
+export function localDay(at: Date, timeZone: string): string {
+	return localMinute(at, timeZone).slice(0, 10);
+}
+
+/** `day` (`YYYY-MM-DD`) comes after today in `timeZone`: no Receipt is dated so. */
+export function afterToday(
+	day: string,
+	timeZone: string,
+	now: Date = new Date(),
+): boolean {
+	return day > localDay(now, timeZone);
+}
+
+const LOCAL_TIME = /^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?$/;
+
+/**
+ * A printed local time as `YYYY-MM-DD[THH:mm[:ss]]`, or null when it is not
+ * a real date and time, such as 30 February or 25:61.
+ */
+export function realLocalTime(value: string): string | null {
+	const m = LOCAL_TIME.exec(value.trim());
+	if (!m?.[1]) return null;
+	const day = m[1];
+	const midnight = new Date(`${day}T00:00:00Z`);
+	if (
+		Number.isNaN(midnight.getTime()) ||
+		!midnight.toISOString().startsWith(day)
+	)
+		return null;
+	if (m[2] === undefined || m[3] === undefined) return day;
+	const [hour, minute, second] = [m[2], m[3], m[4] ?? "00"].map(Number);
+	if (hour === undefined || minute === undefined || second === undefined)
+		return null;
+	if (hour > 23 || minute > 59 || second > 59) return null;
+	return `${day}T${m[2]}:${m[3]}${m[4] === undefined ? "" : `:${m[4]}`}`;
+}
+
 /** The Chain a read name means, within one Country when it is known. */
 export async function findChain(
 	db: Db | Tx,

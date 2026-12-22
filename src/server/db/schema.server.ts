@@ -311,6 +311,16 @@ export const product = pgTable(
 		/** Null: no unit price, left out of comparisons. */
 		sizeUnit: sizeUnit("size_unit"),
 		packCount: integer("pack_count").notNull().default(1),
+		/**
+		 * The size the origin Source's text gave at its last run. The run
+		 * engine supersedes the Product only when this changes: `size_*` may
+		 * hold a better reading from `types.assign`.
+		 */
+		sourceSize: jsonb("source_size").$type<{
+			quantity: number;
+			unit: "g" | "ml" | "piece";
+			packCount: number;
+		}>(),
 		ean: text("ean"),
 		productTypeId: uuid("product_type_id").references(() => productType.id),
 		/** `shopper` is never overwritten automatically. */

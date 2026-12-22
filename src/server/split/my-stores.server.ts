@@ -333,14 +333,28 @@ export async function removeMyStore(
 	});
 }
 
-/** A UK Store a Shopper types in (UK Stores come from Shoppers), then added to My stores. */
+/** Trims and folds runs of spaces, as Shoppers type a Store's name and address. */
+function tidy(text: string): string {
+	return text.trim().replace(/\s+/g, " ");
+}
+
+/** The same fold in SQL, lower-cased, to find a Store typed in before. */
+function folded(column: typeof store.name | typeof store.address) {
+	return sql`lower(btrim(regexp_replace(${column}, '[[:space:]]+', ' ', 'g')))`;
+}
+
+/**
+ * A UK Store a Shopper types in (UK Stores come from Shoppers), then added
+ * to My stores. A Store of the same Chain with the same name and address,
+ * ignoring case and spaces, is reused, so the shared list has no twins.
+ */
 export async function addUkStore(
 	db: Db,
 	ownerSub: string,
 	input: { chainId: string; name: string; address: string },
 ): Promise<StoreOption> {
-	const name = input.name.trim();
-	const address = input.address.trim();
+	const name = tidy(input.name);
+	const address = tidy(input.address);
 	if (!name || !address)
 		throw new ApiError(
 			400,
@@ -358,16 +372,34 @@ export async function addUkStore(
 			.where(eq(chain.id, input.chainId));
 		if (!owner || owner.countryCode !== "GB")
 			throw new ApiError(404, "not_found", "no such UK Chain");
-		const [row] = await tx
-			.insert(store)
-			.values({
-				chainId: owner.id,
-				name,
-				address,
-				city: "London",
-				addedBySub: ownerSub,
-			})
-			.returning();
+		// Two Shoppers adding the same Store at once make one row.
+		await tx.execute(
+			sql`select pg_advisory_xact_lock(hashtextextended(${`basket.store:${owner.id}:${name.toLowerCase()}`}, 0))`,
+		);
+		const [known] = await tx
+			.select()
+			.from(store)
+			.where(
+				and(
+					eq(store.chainId, owner.id),
+					eq(folded(store.name), name.toLowerCase()),
+					eq(folded(store.address), address.toLowerCase()),
+				),
+			)
+			.orderBy(asc(store.createdAt), asc(store.id))
+			.limit(1);
+		const [row] = known
+			? [known]
+			: await tx
+					.insert(store)
+					.values({
+						chainId: owner.id,
+						name,
+						address,
+						city: "London",
+						addedBySub: ownerSub,
+					})
+					.returning();
 		if (!row) throw new Error("store insert returned no row");
 		await addInTx(tx, ownerSub, { id: row.id, countryCode: "GB" });
 		return toOption({

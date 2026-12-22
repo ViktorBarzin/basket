@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { ownSub } from "#/server/agent/shopper.server";
+import { sessionSub } from "#/server/agent/shopper.server";
 import { appAuth } from "#/server/auth.server";
 import { pool } from "#/server/db.server";
 import { createReceipt } from "#/server/receipts/tiles.server";
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/api/receipts/")({
 		handlers: {
 			POST: ({ request }) =>
 				appAuth.handleApi(request, async (user) =>
-					Response.json(await createReceipt(pool.getDb(), ownSub(user)), {
+					Response.json(await createReceipt(pool.getDb(), sessionSub(user)), {
 						status: 201,
 					}),
 				),

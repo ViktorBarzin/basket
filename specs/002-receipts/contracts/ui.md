@@ -25,7 +25,7 @@ Test ids: `receipt-lines`, `receipt-line`, `total-difference`, `unreadable-part`
 | `/api/receipts/$receiptId/submit` | POST | none | `202`; queues `receipt.read`; 409 `same_photo` with `{receiptId}` when the tile hashes equal those of an earlier Receipt that was submitted and not `failed` |
 | `/api/receipts/$receiptId/tiles/$position` | GET | | the JPEG, streamed; 404 unless the caller owns it |
 
-All use `appAuth.handleApi`, so the CSRF check covers browser calls. Zod schemas in `src/server/receipts/api.server.ts`.
+All use `appAuth.handleApi`, so the CSRF check covers browser calls. They take a signed-in Shopper's session only: an agent's bearer token gets 403 `session_required` (research R9). Zod schemas in `src/server/receipts/api.server.ts`.
 
 ## Server functions (`src/server/receipts.functions.ts`, `due.functions.ts`)
 

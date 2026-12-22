@@ -36,7 +36,7 @@ const ViewSchema = z.object({
   pivot: z.object({ rows: Field, cols: Field, value: z.enum(["min", "median", "max", "count"]).default("min") }).optional(),
   sort: z.array(z.object({ by: SortKey, dir: z.enum(["asc", "desc"]) })).max(3).optional(),
   pageSize: z.number().int().min(1).max(500).default(100),
-  cursor: z.string().max(200).optional(),
+  cursor: z.string().max(2000).optional(), // a prices cursor holds the last row's sort values
 });
 ```
 
@@ -82,7 +82,7 @@ Row zod schemas live in `src/lib/explore-rows.ts`; the CSV columns are those sch
 
 | HTTP | code | When |
 |---|---|---|
-| 400 | `invalid_view` | strict parse or refinement failed; `details` holds the zod issues |
+| 400 | `invalid_view` | strict parse or refinement failed; `details` holds the zod issues. Over the API and MCP, also a filter key that names no Chain, Store, Category, Product type or Source; the message names the keys and `GET /api/v1/catalog` |
 | 400 | `invalid_link` | `{link}` is not an `/explore` URL of this app |
 | 400 | `bad_cursor` | the cursor does not belong to this view |
 | 422 | `view_too_large` | the 5 s statement timeout hit; narrow the view |

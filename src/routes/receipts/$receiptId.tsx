@@ -244,11 +244,7 @@ function Failed({ receipt }: { receipt: ReceiptView }) {
 			<h2 className="font-display text-xl font-bold uppercase">
 				{t("receipt.failedTitle")}
 			</h2>
-			{receipt.readError ? (
-				<p className="font-figures text-xs break-words text-muted-foreground">
-					{receipt.readError}
-				</p>
-			) : null}
+			<p className="text-sm text-muted-foreground">{t("receipt.failedLead")}</p>
 			<Button
 				className="self-start"
 				disabled={again.isPending}

@@ -76,6 +76,8 @@ A Shopper buys things that no source prices, such as bakery bread from one Store
 ### Edge Cases
 
 - The photo is blurred or cut off: Basket says which part it could not read and asks for a new photo, instead of guessing lines.
+- The date on the photo reads as a day that does not exist, or as a day after today: Basket leaves the date empty, names it as unreadable, and the Shopper types it. Basket refuses a typed date after today, and does not confirm a Receipt dated after today.
+- Basket cannot reach its reader, or cannot use the answer: the Shopper sees a plain message and a "Read again" button, never the technical error.
 - A line is a discount or deposit, not an item (for example "Clubcard saving" or a bottle deposit): it changes the amount of the item it belongs to and is not a Purchase on its own.
 - A line is a loose item sold by weight: quantity is the weight, and the unit price is per kg.
 - A Receipt is from a Store Basket does not know yet: the Shopper picks or adds the Store before the Receipt is saved.

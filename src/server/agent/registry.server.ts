@@ -22,6 +22,8 @@ export interface RouteEntry {
 	/** The MCP tool's name where the route has one. */
 	operationId: string;
 	summary: string;
+	/** Longer notes for the OpenAPI operation: what an empty answer means, errors. */
+	description?: string;
 	auth: Auth;
 	query?: z.ZodObject;
 	params?: z.ZodObject;
@@ -366,6 +368,8 @@ export const registry: readonly RouteEntry[] = [
 		operationId: "get_due_list",
 		summary:
 			"The linked Shopper's Due list for a Country: the Product types their Rhythm says they need by the open Trip's date, in the usual size, with their hand edits. Absent country: the Country of their latest Receipt. Needs a linked token.",
+		description:
+			"items holds one entry per Product type: quantity in packs, nextDue, reason (rhythm or added) and compared (true when a Source prices it). trip is null when the Shopper has no open Trip, and date is then today. lastPaid gives the last price paid when no Source prices the type. Read only: it makes no Trip. An unlinked token answers 409 agent_not_linked with steps; a session works too.",
 		auth: "linked",
 		query: CountryQuery,
 		output: DueListAnswer,
@@ -377,6 +381,8 @@ export const registry: readonly RouteEntry[] = [
 		operationId: "get_split",
 		summary:
 			"The linked Shopper's Split of the Due list for a Country: each item at one of My stores, at most N Stores, the totals, the cheapest single Store, the Saving, the Store the Minimum saving kept out and the items no Store prices. Computed on each call and not saved. Absent country: the Country of their latest Receipt. Needs a linked token.",
+		description:
+			"split.stores lists each Store used with its items and total; split.totalMinor is the Split total and split.savingMinor what it saves against split.cheapestSingle, over the same items. split.unpriced names the items no Store prices, with a reason. It uses only My stores, and at most maxStores of them. Read only: it makes no Trip and keeps no snapshot. An unlinked token answers 409 agent_not_linked with steps; a session works too.",
 		auth: "linked",
 		query: CountryQuery,
 		output: SplitAnswer,

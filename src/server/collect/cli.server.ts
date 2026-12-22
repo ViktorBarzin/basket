@@ -2,7 +2,9 @@
  * `bun run collect`: one run of one Source by hand, or of every registered
  * Source against its fixtures (`--all --fixtures`, which `bun run
  * seed:fixtures` uses to fill a local database for reviewing pages). Prints
- * each finished Run as one JSON line.
+ * each finished Run as one JSON line. `--all --fixtures` then types the
+ * Products named in the saved `types.assign` answer
+ * (src/server/types/fixtures/saved-types.json) and prints how many.
  *
  *   --source <slug>          the Source to run
  *   --all                    every registered adapter (needs --fixtures)
@@ -26,6 +28,12 @@ import type { Db } from "../db.server";
 import type { CollectRoutes } from "../env.server";
 import { adapters as registered } from "../sources/registry.server";
 import type { SourceAdapter } from "../sources/types.server";
+import savedFile from "../types/fixtures/saved-types.json";
+import {
+	applySavedTypes,
+	type SavedTypes,
+	savedTypes,
+} from "../types/saved.server";
 import { memoryArchive } from "./archive.server";
 import { fixtureClaude } from "./fixture-claude.server";
 import { fixturesDir } from "./fixture-transport.server";
@@ -107,6 +115,7 @@ export async function runCli(
 		routes: CollectRoutes;
 		adapters?: readonly SourceAdapter[];
 		fixturesRoot?: string;
+		savedTypes?: SavedTypes;
 		print?: (line: string) => void;
 	},
 ): Promise<{ runs: Run[]; exitCode: number }> {
@@ -150,6 +159,13 @@ export async function runCli(
 		});
 		runs.push(finished);
 		print(JSON.stringify({ source: adapter.slug, ...finished }));
+	}
+	if (opts.sources === "all" && opts.fixtures) {
+		const typed = await applySavedTypes(
+			deps.db,
+			deps.savedTypes ?? savedTypes.parse(savedFile),
+		);
+		print(JSON.stringify({ savedTypes: typed }));
 	}
 	const bad = runs.some(
 		(r) => r.outcome === "blocked" || r.outcome === "failed",

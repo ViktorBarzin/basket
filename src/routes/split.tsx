@@ -1,6 +1,6 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import type { CSSProperties } from "react";
+import { type CSSProperties, useEffect, useRef } from "react";
 
 import { app } from "#/app.config";
 import { AppShell } from "#/components/app-shell";
@@ -11,7 +11,7 @@ import { memberAccess } from "#/lib/page-access";
 import { dueKeys, splitKeys } from "#/lib/query-keys";
 import { cn } from "#/lib/utils";
 import { getDueList } from "#/server/due.functions";
-import { getSplit } from "#/server/split.functions";
+import { getSplit, openSplit } from "#/server/split.functions";
 
 interface SplitSearch {
 	country?: CountryCode;
@@ -81,6 +81,15 @@ function SplitPage() {
 	});
 	const country = due.data?.country ?? search.country ?? "GB";
 	const data = view.data;
+	// One opening per Trip per visit (outcome.split-used); refetches only read.
+	const opened = useRef(new Set<string>());
+	useEffect(() => {
+		if (!tripId || opened.current.has(tripId)) return;
+		opened.current.add(tripId);
+		openSplit({ data: { tripId } }).catch(() => {
+			// The page still shows the Split; a lost opening only skips a count.
+		});
+	}, [tripId]);
 
 	return (
 		<AppShell status={status}>
@@ -201,10 +210,15 @@ function SplitBody({ view }: { view: SplitView }) {
 					data-store={s.skipped.storeId}
 					className="rounded-lg border-2 border-dashed border-foreground/40 bg-paper px-3.5 py-3 text-sm"
 				>
-					{t("split.skipped", {
+					{skippedText(s.skipped, {
 						store: storeName(s.skipped.storeId),
-						amount: amount(s.skipped.savingMinor),
+						names: (id) => {
+							const ty = typeOf(id);
+							return ty ? typeName(ty, language) : id;
+						},
+						amount,
 						min: amount(s.minSavingMinor),
+						t,
 					})}
 				</p>
 			) : null}
@@ -258,6 +272,38 @@ function SplitBody({ view }: { view: SplitView }) {
 				</section>
 			) : null}
 		</>
+	);
+}
+
+/**
+ * The Store the Minimum saving kept out: what it would save, and the items
+ * only it prices with their cost there (split.reports-skipped-saving,
+ * split.reports-skipped-items). A Store that only adds items saves nothing.
+ */
+function skippedText(
+	skipped: NonNullable<SplitResult["skipped"]>,
+	at: {
+		store: string;
+		names: (productTypeId: string) => string;
+		amount: (minor: number) => string;
+		min: string;
+		t: Translate;
+	},
+): string {
+	const vars = {
+		store: at.store,
+		amount: at.amount(skipped.savingMinor),
+		min: at.min,
+	};
+	if (skipped.onlyPrices.length === 0) return at.t("split.skipped", vars);
+	const items = {
+		...vars,
+		names: skipped.onlyPrices.map(at.names).join(", "),
+		cost: at.amount(skipped.onlyPricesMinor),
+	};
+	return at.t(
+		skipped.savingMinor > 0 ? "split.skippedItems" : "split.skippedItemsOnly",
+		items,
 	);
 }
 

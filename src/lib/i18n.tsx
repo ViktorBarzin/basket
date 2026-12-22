@@ -155,6 +155,7 @@ const en = {
 	"explore.indexEmptyWhy":
 		"No Product here has a Product type with a fresh Price yet. The index starts once Products are sorted into Product types.",
 	"explore.sharedItems": "compared on {n} shared items",
+	"explore.onlyChain": "only one Chain has enough data, so no rank ({n} items)",
 	"explore.scrollMore": "Scroll sideways for more Chains",
 	"explore.mixedTypes":
 		"These cells mix different Product types, so no lowest price is marked. Put Product type in the rows to compare like for like.",
@@ -218,6 +219,7 @@ const en = {
 	"explore.col.min": "Min",
 	"explore.col.median": "Median",
 	"explore.col.max": "Max",
+	"explore.sortBy": "Sort by",
 	"explore.allChains": "Chain-wide",
 	"explore.field.country": "Country",
 	"explore.field.brand": "Brand",
@@ -295,6 +297,8 @@ const en = {
 	"receipt.uploadingLead": "The photo is not sent yet.",
 	"receipt.continueUpload": "Add photos",
 	"receipt.failedTitle": "Basket could not read this Receipt",
+	"receipt.failedLead":
+		"Its reader did not answer, or gave an answer Basket could not use. Try Read again in a few minutes. If it fails again, take a new photo.",
 	"receipt.readAgain": "Read again",
 	"receipt.unreadableTitle": "Part of the photo could not be read",
 	"receipt.unreadableLead":
@@ -435,6 +439,10 @@ const en = {
 		"Only one of My stores is in this Country, so there is no Saving to show.",
 	"split.skipped":
 		"{store} would save {amount} more. That is under your Minimum saving of {min}, so the Split leaves it out.",
+	"split.skippedItems":
+		"{store} is the only Store that prices {names}, for {cost} there. It would save {amount} on the rest, under your Minimum saving of {min}, so the Split leaves it out.",
+	"split.skippedItemsOnly":
+		"{store} is the only Store that prices {names}, for {cost} there. It saves nothing on the rest, and your Minimum saving is {min}, so the Split leaves it out. Lower the Minimum saving to add it.",
 	"split.unpriced": "Not priced",
 	"split.unpricedLead": "Left out of every total.",
 	"split.reason.no_fresh_price": "No fresh price at My stores",
@@ -591,6 +599,8 @@ const bg: Record<MessageKey, string> = {
 	"explore.indexEmptyWhy":
 		"Още няма продукт с вид продукт и актуална цена. Индексът започва, щом продуктите са разпределени по видове.",
 	"explore.sharedItems": "сравнени по {n} общи продукта",
+	"explore.onlyChain":
+		"само една верига има достатъчно данни, затова няма класиране ({n} продукта)",
 	"explore.scrollMore": "Плъзнете настрани за още вериги",
 	"explore.mixedTypes":
 		"Тези клетки смесват различни видове продукти, затова не е отбелязана най-ниска цена. Сложете вид продукт в редовете, за да сравните еднакви неща.",
@@ -654,6 +664,7 @@ const bg: Record<MessageKey, string> = {
 	"explore.col.min": "Мин.",
 	"explore.col.median": "Медиана",
 	"explore.col.max": "Макс.",
+	"explore.sortBy": "Подреди по",
 	"explore.allChains": "За цялата верига",
 	"explore.field.country": "Държава",
 	"explore.field.brand": "Марка",
@@ -731,6 +742,8 @@ const bg: Record<MessageKey, string> = {
 	"receipt.uploadingLead": "Снимката още не е изпратена.",
 	"receipt.continueUpload": "Добави снимки",
 	"receipt.failedTitle": "Basket не успя да прочете бележката",
+	"receipt.failedLead":
+		"Четецът не отговори или върна отговор, който Basket не може да използва. Опитайте „Прочети отново“ след няколко минути. Ако пак не стане, направете нова снимка.",
 	"receipt.readAgain": "Прочети отново",
 	"receipt.unreadableTitle": "Част от снимката не се чете",
 	"receipt.unreadableLead":
@@ -874,6 +887,10 @@ const bg: Record<MessageKey, string> = {
 		"В тази държава имате само един магазин, затова няма спестена сума за показване.",
 	"split.skipped":
 		"{store} би спестил още {amount}. Това е под минималната ви спестена сума {min}, затова не е включен.",
+	"split.skippedItems":
+		"{store} е единственият магазин с цена за {names}, общо {cost} там. На останалото би спестил {amount}, под минималната ви спестена сума {min}, затова не е включен.",
+	"split.skippedItemsOnly":
+		"{store} е единственият магазин с цена за {names}, общо {cost} там. На останалото не спестява нищо, а минималната ви спестена сума е {min}, затова не е включен. Намалете я, за да го добавите.",
 	"split.unpriced": "Без цена",
 	"split.unpricedLead": "Не влизат в никоя обща сума.",
 	"split.reason.no_fresh_price": "Няма актуална цена в Моите магазини",

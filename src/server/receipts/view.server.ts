@@ -76,7 +76,6 @@ export interface ReceiptView {
 		name: string | null;
 		address: string | null;
 	} | null;
-	readError: string | null;
 	createdAt: string;
 	readAt: string | null;
 	confirmedAt: string | null;
@@ -195,7 +194,6 @@ export async function getReceiptView(
 		duplicateOf: r.duplicateOf,
 		unreadable: r.unreadable,
 		readStore: r.readStore,
-		readError: r.readError,
 		createdAt: r.createdAt.toISOString(),
 		readAt: iso(r.readAt),
 		confirmedAt: iso(r.confirmedAt),

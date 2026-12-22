@@ -3,7 +3,7 @@
  * filter takes, so a cold agent fills filters without guessing
  * (agent.self-describing).
  */
-import { asc, eq, sql } from "drizzle-orm";
+import { asc, eq, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import {
@@ -13,9 +13,17 @@ import {
 	PRICE_KINDS,
 	SORT_KEYS_BY_SHOW,
 	SOURCE_KINDS,
+	type View,
 } from "#/lib/view";
 import { listSourceStatuses } from "../collect/status.server";
-import { category, chain, country, productType } from "../db/schema.server";
+import {
+	category,
+	chain,
+	country,
+	productType,
+	source,
+	store,
+} from "../db/schema.server";
 import type { Db } from "../db.server";
 
 export const Catalog = z.object({
@@ -116,4 +124,81 @@ export async function getCatalog(
 			Object.entries(SORT_KEYS_BY_SHOW).map(([k, v]) => [k, [...v]]),
 		),
 	};
+}
+
+/** A filter value that names nothing in the database. */
+export interface UnknownKey {
+	key: "chains" | "stores" | "categories" | "types" | "sources";
+	value: string;
+}
+
+/**
+ * The View's filter values that name no Chain, Store, Category, Product type
+ * or Source, in filter order, so an agent's typo is an error and never reads
+ * as "no Prices" (agent.self-describing).
+ */
+export async function unknownViewKeys(
+	db: Db,
+	view: View,
+): Promise<UnknownKey[]> {
+	const missing = (
+		key: UnknownKey["key"],
+		asked: readonly string[] | undefined,
+		found: readonly string[],
+	): UnknownKey[] =>
+		(asked ?? [])
+			.filter((value) => !found.includes(value))
+			.map((value) => ({ key, value }));
+	const chains = view.chains?.length
+		? (
+				await db
+					.select({ code: chain.countryCode, slug: chain.slug })
+					.from(chain)
+					.where(
+						inArray(
+							chain.slug,
+							view.chains.map((k) => k.slice(k.indexOf("-") + 1)),
+						),
+					)
+			).map((c) => chainKey(c.code, c.slug))
+		: [];
+	const stores = view.stores?.length
+		? (
+				await db
+					.select({ id: store.id })
+					.from(store)
+					.where(inArray(store.id, view.stores))
+			).map((r) => r.id)
+		: [];
+	const categories = view.categories?.length
+		? (
+				await db
+					.select({ slug: category.slug })
+					.from(category)
+					.where(inArray(category.slug, view.categories))
+			).map((r) => r.slug)
+		: [];
+	const types = view.types?.length
+		? (
+				await db
+					.select({ slug: productType.slug })
+					.from(productType)
+					.where(inArray(productType.slug, view.types))
+			).map((r) => r.slug)
+		: [];
+	const sources = view.sources?.length
+		? (
+				await db
+					.select({ slug: source.slug })
+					.from(source)
+					.where(inArray(source.slug, view.sources))
+			).map((r) => r.slug)
+		: [];
+	return [
+		...missing("chains", view.chains, chains),
+		...missing("stores", view.stores, stores),
+		...missing("categories", view.categories, categories),
+		...missing("types", view.types, types),
+		...missing("sources", view.sources, sources),
+	];
 }

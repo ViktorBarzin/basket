@@ -18,7 +18,7 @@ import { ViewError } from "../explore/errors.server";
 import { runView } from "../explore/run-view.server";
 import { SearchAnswer, searchCatalog } from "../explore/search.server";
 import { splitForCountry } from "../split/split.server";
-import { parseView, requireOwnData } from "./api.server";
+import { parseKnownView, requireOwnData } from "./api.server";
 import {
 	CountryQuery,
 	DueListAnswer,
@@ -138,7 +138,10 @@ export function buildMcpServer(db: Db, shopper: Shopper): McpServer {
 			outputSchema: ViewAnswer,
 			annotations: READ_ONLY,
 		},
-		(input) => attempt(() => runView(db, shopper, parseView(input))),
+		(input) =>
+			attempt(async () =>
+				runView(db, shopper, await parseKnownView(db, input)),
+			),
 	);
 	server.registerTool(
 		"get_price_index",
@@ -151,8 +154,12 @@ export function buildMcpServer(db: Db, shopper: Shopper): McpServer {
 			annotations: READ_ONLY,
 		},
 		(input) =>
-			attempt(() =>
-				runView(db, shopper, parseView({ ...input, show: "index" })),
+			attempt(async () =>
+				runView(
+					db,
+					shopper,
+					await parseKnownView(db, { ...input, show: "index" }),
+				),
 			),
 	);
 	server.registerTool(

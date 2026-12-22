@@ -4,6 +4,7 @@ import {
 	agentApi,
 	parseView,
 	readBody,
+	requireKnownKeys,
 	viewFromLink,
 } from "#/server/agent/api.server";
 import { runView } from "#/server/explore/run-view.server";
@@ -26,7 +27,9 @@ export const Route = createFileRoute("/api/v1/query")({
 						typeof body.link === "string"
 							? viewFromLink(body.link, request)
 							: parseView(body);
-					return Response.json(await runView(db, shopper, view));
+					return Response.json(
+						await runView(db, shopper, await requireKnownKeys(db, view)),
+					);
 				}),
 		},
 	},

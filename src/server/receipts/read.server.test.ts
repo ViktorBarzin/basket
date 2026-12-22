@@ -35,6 +35,7 @@ import { receipt, receiptLine, receiptTile } from "../db/schema.server";
 import { RECEIPT_MATCH } from "./common.server";
 import { READ_MODEL, readReceipt } from "./read.server";
 import { tileKey } from "./tiles.server";
+import { getReceiptView } from "./view.server";
 
 let database: SeededDatabase;
 let s3: FakeS3;
@@ -266,6 +267,57 @@ describe.skipIf(!testAdminUrl)("receipt.read", () => {
 		const bad = await readingReceipt("reader-a");
 		expect(await readReceipt(deps(), bad)).toBe("failed");
 		expect((await receiptRow(bad)).readError).toContain("503");
+	});
+
+	test("receipt.unreadable-said: a purchased_at that is not a real date and time is left empty and named, and the rest of the Receipt is read", async () => {
+		for (const printed of ["2026-02-30T12:00", "2026-12-20T25:61"]) {
+			claude.answer = () =>
+				JSON.stringify({
+					...JSON.parse(fixture("read-tesco.json")),
+					purchased_at: printed,
+				});
+			const id = await readingReceipt("reader-a");
+			expect(await readReceipt(deps(), id)).toBe("unreadable");
+			const row = await receiptRow(id);
+			expect(row.purchasedAt).toBeNull();
+			expect(row.totalMinor).toBe(435);
+			expect(row.unreadable).toContainEqual({
+				where: "purchase date",
+				reason: `"${printed}" is not a real date and time`,
+			});
+			expect((await linesOf(id)).length).toBeGreaterThan(0);
+		}
+	});
+
+	test("receipt.unreadable-said: a purchased_at later than today in the Country is left empty and named", async () => {
+		claude.answer = () =>
+			JSON.stringify({
+				...JSON.parse(fixture("read-tesco.json")),
+				purchased_at: "2099-12-20T18:42",
+			});
+		const id = await readingReceipt("reader-a");
+		expect(await readReceipt(deps(), id)).toBe("unreadable");
+		const row = await receiptRow(id);
+		expect(row.purchasedAt).toBeNull();
+		expect(row.unreadable).toContainEqual({
+			where: "purchase date",
+			reason: '"2099-12-20T18:42" is later than today',
+		});
+	});
+
+	test("receipt.unreadable-said: a failed read shows the Shopper no service name or status code", async () => {
+		claude.answer = () =>
+			new Response("Something went wrong!", { status: 500 });
+		const id = await readingReceipt("reader-view");
+		expect(await readReceipt(deps(), id)).toBe("failed");
+		// The detail stays on the row and in the logs for whoever fixes it.
+		expect((await receiptRow(id)).readError).toContain("500");
+		const view = await getReceiptView(database.db, "reader-view", id);
+		expect(view.status).toBe("failed");
+		const shown = JSON.stringify(view);
+		expect(shown).not.toContain("answered 500");
+		expect(shown).not.toContain("claude-agent-service");
+		expect(shown).not.toContain("Something went wrong");
 	});
 
 	test("a Receipt not in reading is left alone", async () => {

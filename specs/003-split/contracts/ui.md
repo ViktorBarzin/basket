@@ -7,7 +7,7 @@ Query keys: `storeKeys`, `splitKeys`, `pinKeys` (`src/lib/query-keys.ts`). `spli
 | Route | Shows | Requirements |
 |---|---|---|
 | `/stores` | per Country: My stores with remove; pick a Store (BG: settlement, Chain, Store; UK: Chain, known Stores, or add one); Loyalty cards as toggles; N; Minimum saving | stores.pick-per-country, stores.loyalty-cards, split.max-stores-setting, split.min-saving-setting |
-| `/split` | for the open Trip of the Due list's Country: each Store with its items (product, size, quantity, kind, cost, "online", "may need a card") and total; Split total; cheapest single Store and its total; Saving; the skipped Store and what it would save; unpriced items with reasons | split.shows-saving, split.shows-sources, split.unpriced-listed, split.reports-skipped-saving |
+| `/split` | for the open Trip of the Due list's Country: each Store with its items (product, size, quantity, kind, cost, "online", "may need a card") and total; Split total; cheapest single Store and its total; Saving; the skipped Store, what it would save, and the items only it prices with their cost there; unpriced items with reasons | split.shows-saving, split.shows-sources, split.unpriced-listed, split.reports-skipped-saving, split.reports-skipped-items |
 | `/due` (002) | a pin toggle per item, with the brand picker | split.pinned-brand |
 
 Test ids: `split-store`, `split-item`, `split-total`, `cheapest-single`, `saving`, `skipped-store`, `unpriced-item`, `my-store`, `loyalty-card`. Also: `split-store-total`, `saving-amount`, `no-saving` (one Store in the Country), `items-compared` ("on k of n items"), `split-no-stores`, `label-online`, `label-may-need-card`; on `/stores` `my-store-remove`, `store-option`, `pick-settlement`, `pick-chain`, `pick-search`, `new-store-*`, `max-stores`, `min-saving`; on `/due` `pin-toggle`, `pinned-brand`, `pin-brand`.
@@ -26,7 +26,8 @@ Test ids: `split-store`, `split-item`, `split-total`, `cheapest-single`, `saving
 | `setPinnedBrand` | `{productTypeId, brand: string \| null}` | the pin; null removes it |
 | `brandsForType` | `{productTypeId, country}` | brands seen for the type |
 | `listPinnedBrands` | none | the Shopper's pins |
-| `getSplit` | `{tripId}` | `SplitView` (data-model.md); stores the snapshot, emits `split.opened` |
+| `getSplit` (GET) | `{tripId}` | `SplitView` (data-model.md); writes nothing, so refetches are free |
+| `openSplit` (POST) | `{tripId}` | `{opened: true}`; sent once when `/split` opens a Trip: stores the snapshot, emits `split.opened` |
 
 ## Agents (004 agent.tools)
 

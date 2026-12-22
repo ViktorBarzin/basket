@@ -21,13 +21,13 @@ A Promo price with `may_include_card` (Bulgarian gov file) counts as a Promo pri
 2. **Next size** (while `|current| < N`): among all sets `T` of `|current| + 1` Stores with `C(T) ⊇ C(current)`, take the one with the largest `saving = total(current, C(current)) - total(T, C(current))`; ties go to the larger `C(T)`, then the lower total.
 3. If `saving >= Minimum saving`, `current = T` and repeat; else stop and report `T`'s added Store and `saving` as the skipped saving (split.min-saving-gate, split.reports-skipped-saving).
 4. Assign each item in `C(current)` to its cheapest Store in `current`; on a tie, to the Store that already has the most items, then the Store first in My stores (split.fewer-stores-on-tie). A Store left with no items is dropped, so the Split uses fewer Stores.
-5. Items outside `C(current)` are listed apart with their reason and left out of every total (split.unpriced-listed). An item that only a skipped Store prices names that Store in its reason.
+5. Items outside `C(current)` are listed apart with their reason and left out of every total (split.unpriced-listed). An item that only a skipped Store prices names that Store in its reason, and the skipped report lists those items with their cost there (`onlyPrices`, `onlyPricesMinor`; split.reports-skipped-items).
 
 Found in the build: a step is taken only when it gains something, a saving above 0 or a newly priced item; a set that only ties gives no step and no skipped report, so a Store that would only take tied items stays out (case 12). When the best larger set does not hold every Store of `current`, the skipped Store is the added Store that takes the most items. Within one size, equal sets keep the first in My stores order. A random search over 400,000 small lists found no case where a chosen Store ends with no items, so the drop in step 4 is a safeguard.
 
 My stores is capped at 20 per Country and N at 5, so the search is at most C(20,5) = 15,504 sets of 40 items, well inside 2 s in Bun (outcome.split-instant).
 
-**Rationale**: The search is exact for each size (split.lowest-total), and the gate applies to every added Store, including one that would only price an extra item: the spec says a Store is added "only when doing so lowers the total by at least the Minimum saving", and adding a Store for one item is the extra trip the setting exists to avoid. The hand-worked test lists (outcome.split-is-optimal) follow these steps.
+**Rationale**: The search is exact for each size (split.lowest-total), and the gate applies to every added Store, including one that would only price an extra item: the spec says a Store is added "only when doing so lowers the total by at least the Minimum saving", and adding a Store for one item is the extra trip the setting exists to avoid. So the Shopper can still choose that trip, the skipped report names the extra items and their cost apart from the saving, which is 0 when the Store only adds items; a report of "would save 0.00" alone read as if the item were lost for nothing (review, round 2). The hand-worked test lists (outcome.split-is-optimal) follow these steps.
 
 **Alternatives**: Integer programming (exact, but a solver dependency for at most 15,504 sets); greedy store-by-store addition (misses the best pair when the best single Store is not in it).
 
@@ -39,7 +39,7 @@ My stores is capped at 20 per Country and N at 5, so the search is at most C(20,
 
 ## R4. Where the Split runs
 
-**Decision**: On request, in the web pod, through server function `getSplit({tripId})`: one SQL query loads every candidate Price for the Trip's types and Stores, then `split()` (pure TypeScript, `src/lib/split.ts`) runs. The result is stored as the Trip's latest `split_snapshot`, so outcome.saving-real can compare it with the Receipts of that Trip later. A product event `split.opened` (telemetry package) records each opening for outcome.split-used.
+**Decision**: On request, in the web pod, through server function `getSplit({tripId})`: one SQL query loads every candidate Price for the Trip's types and Stores, then `split()` (pure TypeScript, `src/lib/split.ts`) runs. `getSplit` is a GET and writes nothing, because the page refetches it on focus, on every Due list or pin write, on resync and on each poll. Once per page opening, the page sends `openSplit({tripId})`, a POST that stores the result as the Trip's latest `split_snapshot`, so outcome.saving-real can compare it with the Receipts of that Trip later, and sends the product event `split.opened` (telemetry package) for outcome.split-used.
 
 **Rationale**: Fast enough without a job; a snapshot is the only way to know later what Saving was shown.
 

@@ -46,7 +46,12 @@ fixtures and prints the Run; without `--fixtures` it sends live requests, so
 run one Source at a time and read its Run before the next. `bun run worker`
 starts the pg-boss schedules. Both need `bun run build` first. A fixtures
 run makes no Claude call: an adapter that asks Claude gets its saved answer
-in `fixtures/claude-<model>.json`.
+in `fixtures/claude-<model>.json`. After the runs, `seed:fixtures` gives the
+Products their Product types from a saved `types.assign` answer,
+`src/server/types/fixtures/saved-types.json`, so the type pages and the UK
+and Bulgarian Price index have rows. A Product that file does not name waits
+for `types.assign` in `bun run worker`, which calls Claude. When a new
+fixture adds Products, add their names to that file.
 
 The fetch sidecar in `fetcher/` (Python, curl_cffi) sends the requests that
 need Chrome's TLS fingerprint. Its tests:

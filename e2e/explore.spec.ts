@@ -349,3 +349,27 @@ test("explore.filters: on a phone the filters fold away and each Price is a card
 	await page.getByTestId("filters-toggle").click();
 	await expect(page.getByTestId("filter-chains")).toBeVisible();
 });
+
+test("explore.group-and-sort: on a phone each group is a card with its sort figure on screen", async ({
+	browser,
+}) => {
+	const page = await signedInPage(
+		browser,
+		SHOPPER,
+		explorePath({ show: "groups", countries: ["GB"], groupBy: ["chain"] }),
+	);
+	await page.setViewportSize({ width: 390, height: 844 });
+	await expect(page.getByTestId("explore-table")).toBeHidden();
+	const card = page.getByTestId("group-card").first();
+	await expect(card).toBeInViewport();
+	const box = await card.boundingBox();
+	expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(390);
+	await expect(card).toContainText(/Min/);
+	await expect(card).toContainText(/Median/);
+	await expect(card).toContainText(/Max/);
+	await page
+		.getByTestId("group-card-sort")
+		.getByRole("button", { name: "Max" })
+		.click();
+	await expect(page).toHaveURL(/max/);
+});

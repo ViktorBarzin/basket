@@ -10,7 +10,9 @@
  * items, taking the set that saves the most on those items. A set is taken
  * only when its saving reaches the Minimum saving (split.min-saving-gate);
  * otherwise the Split says what it would have saved
- * (split.reports-skipped-saving).
+ * (split.reports-skipped-saving), and which items only it would price and
+ * what they cost there (split.reports-skipped-items). The saving is over
+ * the items the Split already prices, so extra items alone never pass.
  */
 
 export type SplitCountry = "GB" | "BG";
@@ -81,8 +83,10 @@ export interface Split {
 	skipped: {
 		storeId: string;
 		savingMinor: number;
-		/** Items only that set of Stores prices. */
+		/** Items only that set of Stores prices (split.reports-skipped-items). */
 		onlyPrices: string[];
+		/** What `onlyPrices` would cost there; apart from `savingMinor`. */
+		onlyPricesMinor: number;
 	} | null;
 	unpriced: {
 		productTypeId: string;
@@ -305,6 +309,7 @@ export function split(input: SplitInput): Split {
 			storeId: stores[addedStore]?.storeId ?? "",
 			savingMinor: pick.saving,
 			onlyPrices: extra.map((i) => items[i] ?? ""),
+			onlyPricesMinor: sumOver(pick.best, extra),
 		};
 		break;
 	}

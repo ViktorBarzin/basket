@@ -23,10 +23,10 @@ import {
 } from "../db/schema.server";
 import type { Db, Tx } from "../db.server";
 import { realtime } from "../realtime.server";
-import { notFound, ownedReceipt, topicOf } from "./common.server";
+import { futureDate, notFound, ownedReceipt, topicOf } from "./common.server";
 import { priceContext } from "./confirm.server";
 import { rewriteReceiptPrices } from "./prices.server";
-import { receiptTimeZone } from "./store.server";
+import { afterToday, localDay, receiptTimeZone } from "./store.server";
 
 /** A time as typed on the page: `YYYY-MM-DDTHH:mm`, read in the Receipt's Country. */
 const LOCAL_MINUTE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
@@ -301,7 +301,17 @@ export async function updateReceiptDetails(
 				`the date and total of a ${r.status} Receipt cannot change`,
 			);
 		const timeZone =
-			fields.purchasedLocal !== undefined ? await receiptTimeZone(tx, r) : null;
+			fields.purchasedLocal !== undefined || fields.purchasedAt
+				? await receiptTimeZone(tx, r)
+				: null;
+		if (
+			timeZone &&
+			((fields.purchasedLocal !== undefined &&
+				afterToday(fields.purchasedLocal.slice(0, 10), timeZone)) ||
+				(fields.purchasedAt &&
+					afterToday(localDay(fields.purchasedAt, timeZone), timeZone)))
+		)
+			throw futureDate();
 		await tx
 			.update(receipt)
 			.set({

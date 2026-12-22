@@ -108,11 +108,14 @@ export function createSourceHttp(opts: SourceHttpOptions): CountingSourceHttp {
 	};
 }
 
+/** Lower-case names; repeated Set-Cookie values joined with ", " as the sidecar does. */
 function headersOf(headers: Headers): Record<string, string> {
 	const out: Record<string, string> = {};
 	headers.forEach((value, key) => {
 		out[key] = value;
 	});
+	const cookies = headers.getSetCookie();
+	if (cookies.length > 0) out["set-cookie"] = cookies.join(", ");
 	return out;
 }
 

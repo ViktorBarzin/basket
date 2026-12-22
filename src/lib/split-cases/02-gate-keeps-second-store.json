@@ -52,7 +52,8 @@
 		"skipped": {
 			"id": "B",
 			"savingMinor": 320,
-			"onlyPrices": []
+			"onlyPrices": [],
+			"onlyPricesMinor": 0
 		},
 		"unpriced": []
 	}

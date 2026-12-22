@@ -31,9 +31,11 @@ import { realtime } from "../realtime.server";
 import type { JobQueue } from "../sources/kzp-file/watch.server";
 import { RECEIPT_MATCH, topicOf } from "./common.server";
 import {
+	afterToday,
 	countryOfCurrency,
 	findChain,
 	preselect,
+	realLocalTime,
 	storeCandidates,
 } from "./store.server";
 
@@ -83,7 +85,36 @@ Rules:
 - purchased_at is the printed local date and time, as YYYY-MM-DDTHH:MM.
 - currency is the ISO code: GBP for the UK, EUR for Bulgaria.`;
 
-const LOCAL_TIME = /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?)?$/;
+/**
+ * The printed purchase time to save, or null. A time that is not a real
+ * date and time, or a day after today in the Receipt's Country, is named
+ * in `unreadable` instead: the Shopper types the date, and a misread year
+ * never closes the shared Prices of today.
+ */
+function purchaseTime(
+	printed: string | null,
+	timeZone: string | null,
+	unreadable: { where: string; reason: string }[],
+): string | null {
+	const text = printed?.trim();
+	if (!text) return null;
+	const local = realLocalTime(text);
+	if (local === null) {
+		unreadable.push({
+			where: "purchase date",
+			reason: `"${text}" is not a real date and time`,
+		});
+		return null;
+	}
+	if (timeZone && afterToday(local.slice(0, 10), timeZone)) {
+		unreadable.push({
+			where: "purchase date",
+			reason: `"${text}" is later than today`,
+		});
+		return null;
+	}
+	return local;
+}
 
 export function toMinor(amount: number): number {
 	return Math.round(amount * 100);
@@ -173,12 +204,17 @@ export interface ReadDeps {
 	queue: JobQueue;
 }
 
-/** Ends a read that cannot go on: the Shopper sees why and can submit again. */
+/**
+ * Ends a read that cannot go on, and the Shopper can submit again. The
+ * technical detail stays in `read_error` and the log; the Shopper sees a
+ * plain message instead (receipt.failedLead).
+ */
 export async function failRead(
 	db: Db,
 	receiptId: string,
 	error: string,
 ): Promise<void> {
+	log.warning("receipt read gave up", { receipt_id: receiptId, error });
 	await db.transaction(async (tx) => {
 		const [row] = await tx
 			.update(receipt)
@@ -264,10 +300,7 @@ export async function readReceipt(
 		home?.timeZone ??
 		(chainFound?.countryCode === "BG" ? "Europe/Sofia" : null) ??
 		(chainFound ? "Europe/London" : null);
-	const local =
-		read.purchased_at && LOCAL_TIME.test(read.purchased_at.trim())
-			? read.purchased_at.trim().replace(" ", "T")
-			: null;
+	const local = purchaseTime(read.purchased_at, timeZone, unreadable);
 	const status: ReceiptStatus = unreadable.length > 0 ? "unreadable" : "read";
 
 	await db.transaction(async (tx) => {

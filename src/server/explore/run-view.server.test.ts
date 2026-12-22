@@ -21,6 +21,7 @@ import {
 import { buildExploreFixture, type ExploreFixture } from "#/test/explore-data";
 import { questions } from "#/test/questions";
 import type { Shopper } from "../agent/shopper.server";
+import { unknownViewKeys } from "./catalog.server";
 import { ViewError } from "./errors.server";
 import { runView } from "./run-view.server";
 
@@ -341,6 +342,61 @@ describe.skipIf(!testAdminUrl)("runView", () => {
 			(e: unknown) => e,
 		);
 		expect((junk as ViewError).code).toBe("bad_cursor");
+	});
+
+	test("explore.filters: a BG prices View sorted by store and product pages to the same rows as one page", async () => {
+		const bg: ViewInput = {
+			show: "prices",
+			countries: ["BG"],
+			sort: [
+				{ by: "store", dir: "asc" },
+				{ by: "product", dir: "asc" },
+			],
+		};
+		const whole = await prices({ ...bg, pageSize: 500 });
+		expect(whole.length).toBeGreaterThan(3);
+		const paged: PriceRow[] = [];
+		let cursor: string | null = null;
+		do {
+			const page: ViewAnswer = await run({
+				...bg,
+				pageSize: 3,
+				...(cursor ? { cursor } : {}),
+			});
+			paged.push(...(page.rows as PriceRow[]));
+			cursor = page.nextCursor;
+		} while (cursor);
+		expect(paged).toEqual(whole);
+	});
+
+	test("agent.self-describing: filter keys that name no Chain, Category, Product type, Source or Store are listed", async () => {
+		const known = ViewSchema.parse({
+			show: "prices",
+			chains: ["gb-tesco"],
+			categories: ["dairy-eggs"],
+			types: ["butter-250g"],
+			stores: [fixture.stores.k1],
+		});
+		expect(await unknownViewKeys(database.db, known)).toEqual([]);
+		for (const question of q())
+			expect(
+				await unknownViewKeys(database.db, ViewSchema.parse(question.view)),
+			).toEqual([]);
+		const typo = ViewSchema.parse({
+			show: "prices",
+			chains: ["gb-tesco", "gb-nosuch"],
+			categories: ["dairy"],
+			types: ["butter-250g", "no-such-type"],
+			sources: ["no-such-source"],
+			stores: ["00000000-0000-4000-8000-000000000000"],
+		});
+		expect(await unknownViewKeys(database.db, typo)).toEqual([
+			{ key: "chains", value: "gb-nosuch" },
+			{ key: "stores", value: "00000000-0000-4000-8000-000000000000" },
+			{ key: "categories", value: "dairy" },
+			{ key: "types", value: "no-such-type" },
+			{ key: "sources", value: "no-such-source" },
+		]);
 	});
 
 	test("explore.filters: a query over the statement timeout answers view_too_large", async () => {

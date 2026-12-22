@@ -40,6 +40,12 @@ beforeAll(() => {
 			if (url.pathname === "/slow") await Bun.sleep(500);
 			if (url.pathname === "/cookie")
 				return new Response(req.headers.get("cookie") ?? "");
+			if (url.pathname === "/two-cookies") {
+				const headers = new Headers();
+				headers.append("set-cookie", "a=1; Path=/");
+				headers.append("set-cookie", "b=2; Path=/");
+				return new Response("ok", { headers });
+			}
 			return new Response(`answer ${status}`, { status });
 		},
 	});
@@ -151,6 +157,12 @@ describe("SourceHttp", () => {
 			cookies: { MS_FOOD_STORE: "919" },
 		});
 		expect(new TextDecoder().decode(res.body)).toBe("MS_FOOD_STORE=919");
+	});
+
+	test("a direct answer keeps every Set-Cookie header, joined as the sidecar joins them", async () => {
+		const http = client();
+		const res = await http.request({ url: at("/two-cookies") });
+		expect(res.headers["set-cookie"]).toBe("a=1; Path=/, b=2; Path=/");
 	});
 });
 

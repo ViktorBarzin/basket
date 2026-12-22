@@ -1,7 +1,7 @@
 {
-	"title": "a Store that prices one extra item but saves under the Minimum saving stays out",
-	"ids": ["split.min-saving-gate"],
-	"working": "Tesco prices x and y (100 + 200 = 300), Aldi prices x and z (50 + 300 = 350): same count, Tesco is lower. The pair adds z and saves 100 - 50 = 50 on x and y; 50 < 500, so Aldi stays out and z is unpriced as only_at_skipped_store.",
+	"title": "a Store that prices one extra item but saves under the Minimum saving stays out, and the Split says what that item costs there",
+	"ids": ["split.reports-skipped-items", "split.min-saving-gate"],
+	"working": "Tesco prices x and y (100 + 200 = 300), Aldi prices x and z (50 + 300 = 350): same count, Tesco is lower. The pair adds z and saves 100 - 50 = 50 on x and y; 50 < 500, so Aldi stays out and z is unpriced as only_at_skipped_store. The skipped report names z and its cost at Aldi, 300.",
 	"settings": {
 		"country": "GB",
 		"tripDate": "2026-12-22",
@@ -57,7 +57,8 @@
 		"skipped": {
 			"id": "B",
 			"savingMinor": 50,
-			"onlyPrices": ["z"]
+			"onlyPrices": ["z"],
+			"onlyPricesMinor": 300
 		},
 		"unpriced": [
 			{

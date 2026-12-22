@@ -25,6 +25,7 @@ A Shopper in London has picked Tesco, Aldi and Sainsbury's near home. Before a s
 1. **Given** a list and 3 of My stores, with N = 2, **When** the Shopper opens the Split, **Then** each item has one Store, at most 2 Stores are used, and the total is the lowest possible under those rules.
 2. **Given** the Split, **When** the Shopper views it, **Then** they see the total per Store, the Split total, the cheapest single Store and its total, and the Saving.
 3. **Given** adding a second Store would save 3.20 GBP and the Minimum saving is 5 GBP, **When** Basket builds the Split, **Then** it uses one Store and says that a second Store would save 3.20 GBP.
+4. **Given** only Tesco of My stores prices mature cheddar, the Split uses one Aldi Store, and adding Tesco saves less than the Minimum saving on the other items, **When** Basket builds the Split, **Then** it says that Tesco would price 1 more item and what that item costs there, and lists the cheddar as unpriced, only at Tesco.
 
 ---
 
@@ -63,6 +64,7 @@ A Shopper who only drinks one brand of coffee pins it, so the Split never swaps 
 - Two Stores offer the same lowest price: the item goes to a Store already in the Split, so fewer Stores are used.
 - A Store would only take items that another Store in the Split prices the same: it is left out, and the Split uses fewer Stores.
 - An item is priced only at a Store of My stores that the Split does not use: it is listed as unpriced, naming that Store.
+- A Store that the Minimum saving keeps out is the only one that prices some items: the Split names how many items it would add and what they cost there, apart from what it would save on the rest. The Shopper can lower the Minimum saving to let it in.
 - Only one of My stores exists in that Country: the Split is that Store, and no Saving is shown.
 - A Price is an Online price: it can be used, and the item shows the label "online".
 - A Promo price ends before the Trip date: it is not used for that Trip.
@@ -84,8 +86,9 @@ A Shopper who only drinks one brand of coffee pins it, so the Split never swaps 
 - **split.only-my-stores**: A Split MUST use only My stores in the Country of the Trip.
 - **split.at-most-n**: A Split MUST use at most N Stores.
 - **split.lowest-total**: Within those limits, a Split MUST give the lowest total for the items it can price.
-- **split.min-saving-gate**: A Split MUST add a further Store only when doing so lowers the total by at least the Minimum saving.
+- **split.min-saving-gate**: A Split MUST add a further Store only when doing so lowers the total by at least the Minimum saving. The total compared is over the items the Split already prices, so a Store that only prices extra items does not pass the gate on those items.
 - **split.reports-skipped-saving**: When the Minimum saving keeps a Store out, the Split MUST say how much that Store would have saved.
+- **split.reports-skipped-items**: When the Minimum saving keeps out a Store that would price items no Store in the Split prices, the Split MUST say how many items that Store would add and what they cost there, apart from the saving.
 - **split.any-brand-default**: Without a Pinned brand, each item MUST be priced by the cheapest Product of its Product type at each Store, by unit price within the size band.
 - **split.pinned-brand**: With a Pinned brand, an item MUST be priced only from Products of that brand.
 - **split.card-price-if-held**: A Card price MUST be used only when the Shopper holds that Chain's Loyalty card.

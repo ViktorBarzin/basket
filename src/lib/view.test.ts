@@ -132,6 +132,17 @@ describe("ViewSchema", () => {
 		expect(view.sort).toEqual([{ by: "unitPrice", dir: "asc" }]);
 	});
 
+	test("agent.self-describing: a malformed Chain key or slug says where the valid keys are", () => {
+		const chain = ViewSchema.safeParse({ show: "prices", chains: ["tesco"] });
+		expect(chain.success).toBe(false);
+		expect(chain.error?.issues[0]?.message).toContain("GET /api/v1/catalog");
+		const slug = ViewSchema.safeParse({
+			show: "prices",
+			categories: ["Dairy"],
+		});
+		expect(slug.error?.issues[0]?.message).toContain("GET /api/v1/catalog");
+	});
+
 	test("agent.self-describing: z.toJSONSchema describes ViewSchema with every field's description", () => {
 		const schema = z.toJSONSchema(ViewSchema, { io: "input" }) as {
 			properties: Record<string, { description?: string }>;

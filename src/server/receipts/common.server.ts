@@ -24,6 +24,15 @@ export function notFound(what = "Receipt"): ApiError {
 	return new ApiError(404, "not_found", `no such ${what}`);
 }
 
+/** No Receipt is dated after today in its Country. */
+export function futureDate(): ApiError {
+	return new ApiError(
+		400,
+		"future_date",
+		"the purchase date cannot be later than today",
+	);
+}
+
 /** The Shopper's own Receipt, or a 404 for anyone else's (and for none). */
 export async function ownedReceipt(
 	db: Db | Tx,

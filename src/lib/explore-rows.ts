@@ -133,7 +133,9 @@ export const PriceIndexRow = z
 		typesInCategory: z.number().int(),
 		ranked: z
 			.boolean()
-			.describe("Coverage at least minCoverage and at least 3 shared types."),
+			.describe(
+				"Coverage at least minCoverage and at least 3 shared types, so totalMinor is set. With one such Chain in the Category, rank is null and nothing is cheapest.",
+			),
 		sharedTypes: z.number().int(),
 		shared: z
 			.array(z.string())
@@ -148,7 +150,13 @@ export const PriceIndexRow = z
 				"Sum over the shared types of best unit price times the type's reference quantity (its size band midpoint), so a typical size of each.",
 			),
 		vsCheapestPct: z.number().nullable(),
-		rank: z.number().int().nullable(),
+		rank: z
+			.number()
+			.int()
+			.nullable()
+			.describe(
+				"1 = cheapest; ties share a rank. Null unless at least 2 Chains are ranked.",
+			),
 		cheapest: z.boolean(),
 		usesCardPrices: z.boolean(),
 		currency: Currency,

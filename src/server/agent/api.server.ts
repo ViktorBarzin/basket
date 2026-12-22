@@ -11,6 +11,7 @@ import { type View, ViewSchema } from "#/lib/view";
 import { appAuth } from "../auth.server";
 import type { Db } from "../db.server";
 import { pool } from "../db.server";
+import { type UnknownKey, unknownViewKeys } from "../explore/catalog.server";
 import {
 	invalidView,
 	ViewError,
@@ -65,6 +66,38 @@ export function parseView(input: unknown): View {
 	const parsed = ViewSchema.safeParse(input);
 	if (!parsed.success) throw invalidView(parsed.error);
 	return parsed.data;
+}
+
+const WHERE_KEYS: Record<UnknownKey["key"], string> = {
+	chains: "GET /api/v1/catalog lists Chain keys",
+	stores: "the agent.stores SQL view lists Store ids",
+	categories: "GET /api/v1/catalog lists Category slugs",
+	types: "GET /api/v1/search finds Product type slugs",
+	sources: "GET /api/v1/catalog lists Source slugs",
+};
+
+/**
+ * The strict parse plus a check that every Chain, Store, Category, Product
+ * type and Source in the filters exists: 400 invalid_view naming the unknown
+ * ones and GET /api/v1/catalog, so a typo never reads as "no Prices".
+ */
+export async function parseKnownView(db: Db, input: unknown): Promise<View> {
+	return requireKnownKeys(db, parseView(input));
+}
+
+export async function requireKnownKeys(db: Db, view: View): Promise<View> {
+	const unknown = await unknownViewKeys(db, view);
+	if (unknown.length === 0) return view;
+	const details = unknown.map((u) => ({
+		path: u.key,
+		message: `unknown ${u.value}; ${WHERE_KEYS[u.key]}`,
+	}));
+	throw new ViewError(
+		400,
+		"invalid_view",
+		`unknown keys: ${unknown.map((u) => `${u.key} ${u.value}`).join(", ")}. GET /api/v1/catalog (MCP get_catalog) lists the valid keys.`,
+		{ details },
+	);
 }
 
 /**

@@ -430,6 +430,63 @@ describe.skipIf(!testAdminUrl)("confirmReceipt", () => {
 		expect(closed?.doneAt).not.toBeNull();
 	});
 
+	test("receipt.shopper-confirms: confirm refuses a Receipt dated later than today, and leaves the shared Price and the Trip alone", async () => {
+		const milk = await makeReceipt(database.db, {
+			ownerSub: "confirm-f1",
+			storeId,
+			purchasedAt: noon(DAY),
+			lines: [
+				{
+					name: "TESCO SEMI SKIM MILK 4PT",
+					amountMinor: 177,
+					productId: tescoMilk,
+				},
+			],
+		});
+		await confirmReceipt(database.db, "confirm-f1", milk.receiptId);
+		const openPrices = () =>
+			database.db
+				.select()
+				.from(price)
+				.where(
+					and(
+						eq(price.productId, tescoMilk),
+						eq(price.storeId, storeId),
+						eq(price.sourceId, receiptsGb),
+						isNull(price.seenTo),
+					),
+				);
+		const before = await openPrices();
+		expect(before.length).toBeGreaterThan(0);
+		const [open] = await database.db
+			.insert(trip)
+			.values({ ownerSub: "confirm-f2", countryCode: "GB", tripDate: DAY })
+			.returning();
+		const future = await makeReceipt(database.db, {
+			ownerSub: "confirm-f2",
+			storeId,
+			purchasedAt: noon("2099-12-20"),
+			lines: [
+				{
+					name: "TESCO SEMI SKIM MILK 4PT",
+					amountMinor: 199,
+					productId: tescoMilk,
+				},
+			],
+		});
+		await expect(
+			confirmReceipt(database.db, "confirm-f2", future.receiptId),
+		).rejects.toMatchObject({ status: 400, code: "future_date" });
+		expect((await receiptRow(future.receiptId)).status).toBe("read");
+		expect(await openPrices()).toEqual(before);
+		const [still] = await database.db
+			.select()
+			.from(trip)
+			.where(eq(trip.id, open?.id ?? ""));
+		expect(still?.status).toBe("open");
+		expect(await purchasesOf("confirm-f2")).toEqual([]);
+	});
+
 	test("receipt Prices publish priceKeys to everyone, and the Receipt publishes receiptKeys and dueKeys to the owner's sub", async () => {
 		const store4 = await makeStore(database.db, {
 			chainId: tesco,

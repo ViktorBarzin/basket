@@ -150,6 +150,7 @@ async function productIds(
 				sizeQuantity: size?.quantity ?? null,
 				sizeUnit: size?.unit ?? null,
 				packCount: size?.packCount ?? 1,
+				...(size ? { sourceSize: size } : {}),
 				raw: { code, name: r.name, category: r.category },
 				productTypeId: typeId,
 				typeSource: typeId ? "rule" : null,
