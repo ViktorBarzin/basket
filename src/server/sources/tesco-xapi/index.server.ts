@@ -11,7 +11,9 @@
  * no single-item price and are left out.
  *
  * The photo (product.photo) is `defaultImageUrl`, the 225 px image
- * tesco.com shows in its own search results.
+ * tesco.com shows in its own search results. Tesco's image CDN answers a
+ * real Chrome with the photo and a headless browser with 403, so the e2e
+ * browser sees placeholders (docs/research/2026-12-21-live-probes.md).
  */
 import { z } from "zod";
 

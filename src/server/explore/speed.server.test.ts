@@ -5,6 +5,8 @@
  * about 100,000 Prices must answer in under 1 s. The index reads what
  * `index.refresh` computed, as it does in production. Each View runs once
  * to warm the cache, as the page's earlier answer does, then is timed.
+ * Every bulk Product has a photo, so the Product type photos
+ * (explore.photos) are part of each timed answer.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { sql } from "drizzle-orm";
@@ -24,6 +26,8 @@ import {
 } from "#/test/explore-data";
 import { type Question, questions } from "#/test/questions";
 import type { Shopper } from "../agent/shopper.server";
+import { typePhotos } from "../prices/photos.server";
+import { searchTypes } from "../prices/types.server";
 import { refreshIndex } from "./refresh.server";
 import { runView } from "./run-view.server";
 
@@ -101,13 +105,16 @@ describe.skipIf(!testAdminUrl)("Explore speed on the bulk set", () => {
 		expect(ms).toBeLessThan(LIMIT_MS);
 	});
 
-	test("outcome.explore-fast: a 100,000-Price grouped view answers in under 1 s", async () => {
-		// The first 25 gov-file Product types hold about 100,000 bulk Prices.
-		const types = (
+	// The first 25 gov-file Product types hold about 100,000 bulk Prices.
+	const bulkTypes = async (limit = 25) =>
+		(
 			(await database.db.execute(sql`
 				select slug from product_type where kzp_category is not null
-				order by slug limit 25`)) as unknown as Array<{ slug: string }>
+				order by slug limit ${limit}`)) as unknown as Array<{ slug: string }>
 		).map((r) => r.slug);
+
+	test("outcome.explore-fast: a 100,000-Price grouped view answers in under 1 s", async () => {
+		const types = await bulkTypes();
 		const view: ViewInput = {
 			show: "groups",
 			countries: ["BG"],
@@ -122,5 +129,41 @@ describe.skipIf(!testAdminUrl)("Explore speed on the bulk set", () => {
 		expect(prices).toBeGreaterThanOrEqual(90_000);
 		expect(prices).toBeLessThanOrEqual(110_000);
 		expect(ms).toBeLessThan(LIMIT_MS);
+	});
+
+	test("explore.photos: the 100,000-Price view grouped by Product type shows each type's photo in under 1 s", async () => {
+		const { ms, answer } = await timed({
+			show: "groups",
+			countries: ["BG"],
+			types: await bulkTypes(),
+			groupBy: ["type"],
+			pageSize: 500,
+		});
+		const rows = answer.rows as GroupRow[];
+		expect(rows.length).toBe(25);
+		for (const row of rows) expect(row.imageUrl).toStartWith("https://");
+		expect(ms).toBeLessThan(LIMIT_MS);
+	});
+
+	test("explore.photos: the photos of 50 Product types are found in under 100 ms", async () => {
+		const slugs = await bulkTypes(50);
+		const ask = () =>
+			typePhotos(database.db, { country: "BG", slugs, day: fixture.bgToday });
+		await ask();
+		const start = performance.now();
+		const photos = await ask();
+		const ms = performance.now() - start;
+		expect(photos.length).toBe(50);
+		expect(ms).toBeLessThan(100);
+	});
+
+	test("explore.photos: the type picker answers a keystroke, photos included, in under 100 ms", async () => {
+		const ask = () => searchTypes(database.db, { country: "BG", q: "" });
+		await ask();
+		const start = performance.now();
+		const types = await ask();
+		const ms = performance.now() - start;
+		expect(types.some((t) => t.imageUrl?.startsWith("https://"))).toBe(true);
+		expect(ms).toBeLessThan(100);
 	});
 });

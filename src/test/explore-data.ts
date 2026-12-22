@@ -863,8 +863,10 @@ export interface BulkCounts {
  * Chain) and about 20,000 open UK online Prices, written with
  * `generate_series` in a few statements. Amounts are spread so groups,
  * medians and the index have work to do; about 1 in 5 UK Prices is a
- * Promo. Run it after `buildExploreFixture`, which writes the gov file's
- * ok Run, so the bulk BG Prices are fresh.
+ * Promo. Every bulk Product has a photo address, so the Product type
+ * photos (explore.photos) are timed on real work. Run it after
+ * `buildExploreFixture`, which writes the gov file's ok Run, so the bulk
+ * BG Prices are fresh.
  */
 export async function buildBulkPrices(
 	db: Db,
@@ -891,9 +893,10 @@ export async function buildBulkPrices(
 			where ${country === "GB" ? sql`uk_staple` : sql`kzp_category is not null`}
 		)
 		insert into product (chain_id, code, name, brand, size_quantity, size_unit,
-			pack_count, product_type_id, type_source)
+			pack_count, product_type_id, type_source, image_url)
 		select c.id, 'bulk-' || g, c.name || ' bulk product ' || g,
-			'Brand ' || (g % 40), t.size, t.unit, 1, t.id, 'rule'
+			'Brand ' || (g % 40), t.size, t.unit, 1, t.id, 'rule',
+			'https://cdn.test/' || c.slug || '/bulk-' || g || '.jpg'
 		from chain c
 		cross join generate_series(1, ${perChain}) g
 		join t on t.i = g % t.n

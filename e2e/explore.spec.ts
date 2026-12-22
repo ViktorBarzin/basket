@@ -373,6 +373,36 @@ test("explore.filters: on a phone the filters fold away and each Price is a card
 	await expect(page.getByTestId("filter-chains")).toBeVisible();
 });
 
+test("explore.photos: on a phone each group card shows its photo and keeps every figure inside the card", async ({
+	browser,
+}) => {
+	for (const groupBy of [["type"], ["product"]] as const) {
+		const page = await signedInPage(
+			browser,
+			SHOPPER,
+			explorePath({ show: "groups", countries: ["GB"], groupBy: [...groupBy] }),
+		);
+		await page.setViewportSize({ width: 390, height: 844 });
+		const cards = page.getByTestId("group-card");
+		await expect(cards.first()).toBeVisible();
+		await expect(
+			cards
+				.first()
+				.locator(
+					'[data-testid="product-photo"], [data-testid="photo-placeholder"]',
+				),
+		).toHaveCount(1);
+		const overflow = await page.evaluate(() => ({
+			page: document.documentElement.scrollWidth,
+			figures: [
+				...document.querySelectorAll('[data-testid="group-card"] dd'),
+			].filter((dd) => dd.scrollWidth > dd.clientWidth).length,
+		}));
+		expect(overflow).toEqual({ page: 390, figures: 0 });
+		await page.close();
+	}
+});
+
 test("explore.group-and-sort: on a phone each group is a card with its sort figure on screen", async ({
 	browser,
 }) => {

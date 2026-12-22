@@ -29,6 +29,7 @@ import {
 } from "../db/schema.server";
 import type { Db } from "../db.server";
 import { type DueList, getDueList } from "../due/list.server";
+import { productPhotos } from "../prices/photos.server";
 import { heldChainIds, splitSettings } from "./my-stores.server";
 import { loadOfferRows, offers } from "./offers.server";
 
@@ -48,6 +49,11 @@ export interface SplitView {
 	/** My stores in the Country, in the order they were added. */
 	myStores: Array<{ id: string; name: string; chain: string }>;
 	split: Split;
+	/**
+	 * product.photo: the photo of each Product the Split buys, by Product
+	 * id. A Product with no photo is left out.
+	 */
+	productPhotos: Record<string, string>;
 }
 
 /** A Store's name as the Split shows it: with its Chain unless the name has it. */
@@ -136,6 +142,19 @@ export async function computeSplit(
 		heldChains: new Set(held),
 		pins: new Map(pins.map((p) => [p.productTypeId, p.brand])),
 	});
+	const result = split({
+		country: list.country,
+		tripDate: list.date,
+		maxStores: settings.maxStores,
+		minSavingMinor: settings.minSavingMinor,
+		stores: stores.map((s) => ({ storeId: s.id, name: s.name })),
+		items: typeIds,
+		offers: found.offers,
+		noOffers: found.noOffers,
+	});
+	const photos = await productPhotos(db, [
+		...new Set(result.stores.flatMap((st) => st.items.map((i) => i.productId))),
+	]);
 	return {
 		trip: list.trip,
 		country: list.country,
@@ -148,16 +167,8 @@ export async function computeSplit(
 			imageUrl: i.type.imageUrl,
 		})),
 		myStores: stores.map((s) => ({ id: s.id, name: s.name, chain: s.chain })),
-		split: split({
-			country: list.country,
-			tripDate: list.date,
-			maxStores: settings.maxStores,
-			minSavingMinor: settings.minSavingMinor,
-			stores: stores.map((s) => ({ storeId: s.id, name: s.name })),
-			items: typeIds,
-			offers: found.offers,
-			noOffers: found.noOffers,
-		}),
+		split: result,
+		productPhotos: Object.fromEntries(photos),
 	};
 }
 

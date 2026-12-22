@@ -150,7 +150,7 @@ One row per archived ZIP; outcome.bg-file-every-day is checked against this tabl
 
 Unique `(chain_id, code)` where `superseded_by is null`. Two codes of the same Chain may share a type (edge case "same Product under two codes"). A size change creates a new Product row and points the old one at it, so the old Prices keep their unit price.
 
-**Product type photo** (explore.photos) is computed, not stored: in one Country, the photo of the type's cheapest fresh Product by unit price, in band first; when no fresh Product has a photo, any of the type's Products there with one (`typePhotos`, `src/server/prices/photos.server.ts`).
+**Product type photo** (explore.photos) is computed, not stored: in one Country, the photo of the type's cheapest fresh Product. It reads the index `index.refresh` writes (`chain_type_best`, its latest day up to today): the cheapest Chain's best Product that has a photo. A type the index gives no photo for falls back to its Products with a photo: the cheapest fresh one by unit price, in band first, then any of them (`typePhotos`, `src/server/prices/photos.server.ts`). Reading the index keeps the lookup from ranking every Price in Bulgaria on each call (outcome.explore-fast).
 
 ## type_correction
 

@@ -235,7 +235,7 @@ function SplitBody({ view }: { view: SplitView }) {
 							const ty = typeOf(id);
 							return ty ? typeName(ty, language) : "";
 						}}
-						photo={(id) => typeOf(id)?.imageUrl ?? null}
+						photo={(productId) => view.productPhotos[productId] ?? null}
 					/>
 				))}
 			</div>
@@ -432,8 +432,8 @@ function StoreSlip({
 	store: SplitResult["stores"][number];
 	country: CountryCode;
 	name: (productTypeId: string) => string;
-	/** explore.photos: the Product type's photo. */
-	photo: (productTypeId: string) => string | null;
+	/** product.photo: the photo of the Product this Store's line buys. */
+	photo: (productId: string) => string | null;
 }) {
 	const { language, t } = useLanguage();
 	return (
@@ -469,7 +469,7 @@ function StoreSlip({
 						className="flex items-start gap-3 border-b border-dotted py-2 last:border-b-0"
 					>
 						<ProductPhoto
-							src={photo(item.productTypeId)}
+							src={photo(item.productId)}
 							label={name(item.productTypeId) || item.productName}
 							size="sm"
 						/>

@@ -1,7 +1,8 @@
 /**
  * The Product type's photo (explore.photos) against a real Postgres
  * (TEST_DATABASE_URL), with Products and Prices written straight into the
- * tables.
+ * tables. The last test writes the day's index; the others run before it,
+ * on the fallback that reads the Prices.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 
@@ -12,6 +13,7 @@ import {
 } from "#/test/database.server";
 import { price, product, productType } from "../db/schema.server";
 import { chainIdBySlug, sourceIdBySlug } from "../db/seed.server";
+import { refreshIndex } from "../explore/refresh.server";
 import { typePhotos } from "./photos.server";
 
 let database: SeededDatabase;
@@ -181,5 +183,39 @@ describe.skipIf(!testAdminUrl)("typePhotos", () => {
 		expect(rows).toEqual([
 			{ id: type.id, slug: type.slug, imageUrl: "https://cdn.test/slug.jpg" },
 		]);
+	});
+
+	test("explore.photos: with the day's index written, a type shows the photo of the cheapest Chain's best Product that has one", async () => {
+		const type = await newType();
+		// Asda's best is the cheapest, but it has no photo.
+		await newProduct({
+			typeId: type.id,
+			imageUrl: null,
+			chain: "asda",
+			price: 50,
+		});
+		await newProduct({
+			typeId: type.id,
+			imageUrl: "https://cdn.test/index-dear.jpg",
+			chain: "sainsburys",
+			price: 200,
+		});
+		await newProduct({
+			typeId: type.id,
+			imageUrl: "https://cdn.test/index-cheap.jpg",
+			price: 90,
+		});
+		await refreshIndex(database.db, "GB", TODAY);
+		expect(await photoOf(type.id)).toBe("https://cdn.test/index-cheap.jpg");
+		// A type the index has no photo for still finds one.
+		const unindexed = await newType();
+		await newProduct({
+			typeId: unindexed.id,
+			imageUrl: "https://cdn.test/after-index.jpg",
+			price: 100,
+		});
+		expect(await photoOf(unindexed.id)).toBe(
+			"https://cdn.test/after-index.jpg",
+		);
 	});
 });

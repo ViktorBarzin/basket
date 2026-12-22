@@ -9,7 +9,7 @@ import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { TrackParams } from "@viktorbarzin/telemetry/server";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import {
 	type SeededDatabase,
 	seededTestDatabase,
@@ -266,6 +266,30 @@ describe.skipIf(!testAdminUrl)("the Split of a Trip", () => {
 			.from(splitSnapshot)
 			.where(eq(splitSnapshot.tripId, seed.tripId));
 		expect(rows).toHaveLength(0);
+	});
+
+	test("product.photo: each Split item shows its own Product's photo, not its Product type's", async () => {
+		const seed = await seedSplit(database.db, {
+			ownerSub: "split-photos",
+			myStores: ["A", "B", "C"],
+		});
+		await database.db.execute(sql`
+			update product set image_url = 'https://cdn.test/split/' || id
+			where image_url is null`);
+		const view = await splitForTrip(database.db, "split-photos", seed.tripId);
+		const items = view.split.stores.flatMap((st) => st.items);
+		expect(items.length).toBeGreaterThan(0);
+		for (const item of items)
+			expect(view.productPhotos[item.productId]).toBe(
+				`https://cdn.test/split/${item.productId}`,
+			);
+		// A Product with no photo shows the placeholder, never its type's photo.
+		const [first] = items;
+		if (!first) throw new Error("no Split item");
+		await database.db.execute(sql`
+			update product set image_url = null where id = ${first.productId}`);
+		const again = await splitForTrip(database.db, "split-photos", seed.tripId);
+		expect(again.productPhotos[first.productId]).toBeUndefined();
 	});
 
 	test("split.pinned-brand: getSplit lists a pinned item that no Store sells as unpriced with pinned_brand_not_sold", async () => {

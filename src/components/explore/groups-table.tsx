@@ -288,47 +288,51 @@ function GroupCards({
 					<li
 						key={JSON.stringify(r.key)}
 						data-testid="group-card"
-						className="flex gap-3 rounded-lg border-2 border-foreground/80 bg-paper p-3"
+						className="flex flex-col gap-1 rounded-lg border-2 border-foreground/80 bg-paper p-3"
 					>
-						{pictured ? (
-							<ProductPhoto
-								src={r.imageUrl}
-								label={keyLabel(r, pictured, language, t)}
-							/>
-						) : null}
-						<div className="min-w-0 flex-1">
-							<div className="flex items-baseline justify-between gap-3">
-								<span className="font-display font-bold uppercase">
-									{fields[0] ? keyLabel(r, fields[0], language, t) : null}
-								</span>
-								<span
-									data-testid="group-card-lead"
-									className="figures text-lg font-bold whitespace-nowrap"
-								>
-									{perUnit(r[lead], r.unit, r.currency, language)}
-								</span>
-							</div>
-							{fields.length > 1 ? (
-								<span className="block text-sm">
-									{fields
-										.slice(1)
-										.map((f) => keyLabel(r, f, language, t))
-										.join(" · ")}
-								</span>
+						{/* The photo sits in the title row, so the figures below keep the card's full width. */}
+						<div className="flex items-center gap-3">
+							{pictured ? (
+								<ProductPhoto
+									src={r.imageUrl}
+									label={keyLabel(r, pictured, language, t)}
+								/>
 							) : null}
-							<dl className="mt-1 grid grid-cols-4 gap-1 text-xs">
-								{STATS.map((s) => (
-									<div key={s.key} className="flex flex-col">
-										<dt className="text-muted-foreground">{t(s.label)}</dt>
-										<dd className="figures whitespace-nowrap">
-											{s.key === "count"
-												? r.count
-												: perUnit(r[s.key], r.unit, r.currency, language)}
-										</dd>
-									</div>
-								))}
-							</dl>
+							<div className="min-w-0 flex-1">
+								<div className="flex items-baseline justify-between gap-3">
+									<span className="min-w-0 font-display font-bold break-words uppercase">
+										{fields[0] ? keyLabel(r, fields[0], language, t) : null}
+									</span>
+									<span
+										data-testid="group-card-lead"
+										className="figures text-lg font-bold whitespace-nowrap"
+									>
+										{perUnit(r[lead], r.unit, r.currency, language)}
+									</span>
+								</div>
+								{fields.length > 1 ? (
+									<span className="block text-sm">
+										{fields
+											.slice(1)
+											.map((f) => keyLabel(r, f, language, t))
+											.join(" · ")}
+									</span>
+								) : null}
+							</div>
 						</div>
+						<dl className="grid grid-cols-4 gap-1 text-xs">
+							{STATS.map((s) => (
+								<div key={s.key} className="flex min-w-0 flex-col">
+									<dt className="text-muted-foreground">{t(s.label)}</dt>
+									{/* A long figure such as "£12.99 / piece" wraps after its amount. */}
+									<dd className="figures break-words">
+										{s.key === "count"
+											? r.count
+											: perUnit(r[s.key], r.unit, r.currency, language)}
+									</dd>
+								</div>
+							))}
+						</dl>
 					</li>
 				))}
 			</ul>

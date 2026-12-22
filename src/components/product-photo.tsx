@@ -35,10 +35,13 @@ export function ProductPhoto({
 	const px = SIZES[size];
 
 	// An image that failed before hydration fired its error event with no
-	// listener: catch it from the element's state instead.
+	// listener: catch it from the element's state instead. A lazy image the
+	// browser has not started to load yet has no currentSrc; some browsers
+	// still call it complete, so it must not count as failed.
 	useEffect(() => {
 		const el = img.current;
-		if (url && el?.complete && el.naturalWidth === 0) setFailedUrl(url);
+		if (url && el?.complete && el.currentSrc !== "" && el.naturalWidth === 0)
+			setFailedUrl(url);
 	}, [url]);
 
 	const frame = cn(
