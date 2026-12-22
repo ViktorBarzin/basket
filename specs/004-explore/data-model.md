@@ -6,6 +6,7 @@ Adds the tables, columns, functions and views below. Country, Chain, Store, Sour
 category 1─* product_type (001) ─* product (001) ─* price (001)
 category_move *─1 product_type
 chain_type_best *─1 chain (001), *─1 product_type (001)      derived, per Country and day
+product_type_photo *─1 product_type (001), *─1 product (001)  derived, per Country and day
 agent_link (agent sub ─1 Shopper sub)
 agent_link_code (Shopper sub, hashed code)
 schema agent: read-only views over shared tables
@@ -73,6 +74,17 @@ Eligible: the Price is chosen by 001's comparison pick from `current_price(day, 
 | computed_at | timestamptz | |
 
 PK `(country_code, day, chain_id, product_type_id)`. Written only by `index.refresh`: delete the Country and day, then insert from `type_best(country, day, null)`, in one transaction. Never edited by hand. Size: about 25 Chains by a few hundred types per Country per day, a few million rows a year.
+
+## product_type_photo (new, derived, shared)
+
+| Field | Type | Rules |
+|---|---|---|
+| country_code | text FK country | |
+| day | date | in the Country's time zone |
+| product_type_id | uuid FK product_type | |
+| product_id | uuid FK product | the Product whose photo the type shows (explore.photos) |
+
+PK `(country_code, day, product_type_id)`. Written only by `index.refresh`, in the same transaction as `chain_type_best`: delete the Country and day, then insert one row per type that has a Product with a photo in the Country. The pick: a Product with a fresh Price (`current_price(day, day)`) first, then a size inside the band, then the lowest unit price (a price anyone pays before a Card price), then the Product id; with no fresh one, any Product of the type with a photo. A read takes the latest day up to the asked day and joins `product.image_url`, so it never ranks Prices. Only a type with no row there, such as one whose first photo came after the refresh, is ranked on the read, the same way, over its own Products. Size: a few hundred rows per Country per day.
 
 ## Price index (computed, not stored)
 

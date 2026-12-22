@@ -3,15 +3,14 @@
  * Product in the Country. Products are never ranked across Countries
  * (explore.no-cross-country-sums).
  *
- * Ranking every current Price of a type on each call reads hundreds of
- * thousands of Prices in Bulgaria, so the cheapest comes from the index
- * `index.refresh` writes (`chain_type_best`, its latest day up to `day`):
- * the cheapest Chain's best Product that has a photo. A type the index
- * gives no photo for falls back to its Products that have one: the
- * cheapest fresh one by unit price, preferring sizes inside the band, then
- * any of them. Only those Products' Prices are read.
+ * Ranking a type's Prices reads hundreds of thousands of Prices in
+ * Bulgaria, where one Product has a Price in each of hundreds of Stores. So
+ * `index.refresh` ranks every type once per Country and day
+ * (`typePhotoInsert`), and a read is one lookup in `product_type_photo`.
+ * Only a type the latest refresh has no row for, such as one whose first
+ * photo came after it, is ranked on the read, over its own Products.
  */
-import { sql } from "drizzle-orm";
+import { type SQL, sql } from "drizzle-orm";
 
 import { todayIn } from "#/lib/dates";
 import { seedCountries } from "../db/seed-data.server";
@@ -30,8 +29,67 @@ const arrayOf = (values: readonly string[], type: "text" | "uuid") =>
 	)}]::${sql.raw(type)}[]`;
 
 /**
+ * One row per type (`product_type_id`, `product_id`, `image_url`): its
+ * Product with a photo that has a fresh Price and the lowest unit price,
+ * preferring sizes inside the band and a price anyone pays over a Card
+ * price; with no fresh one, any Product of the type with a photo. `types`
+ * limits it to those type ids; null ranks every type of the Country.
+ */
+function rankedPhotos(
+	country: "GB" | "BG",
+	day: string,
+	types: SQL | null,
+): SQL {
+	return sql`
+		with candidate as (
+			select pr.id, pr.product_type_id, pr.image_url, pr.size_quantity,
+				pr.size_unit, pr.pack_count, pt.unit, pt.band_min, pt.band_max
+			from product pr
+			join chain c on c.id = pr.chain_id
+			join product_type pt on pt.id = pr.product_type_id
+			where c.country_code = ${country}
+				and pr.image_url is not null
+				and pr.superseded_by is null
+				${types === null ? sql`` : sql`and pr.product_type_id in (${types})`}
+		),
+		best as (
+			select cp.product_id,
+				coalesce(
+					min(cp.amount_minor) filter (where cp.kind <> 'card'),
+					min(cp.amount_minor)
+				) as amount
+			from current_price(${day}::date, ${day}::date) cp
+			where cp.product_id = any(array(select id from candidate))
+				and cp.country_code = ${country}
+			group by cp.product_id
+		)
+		select distinct on (k.product_type_id)
+			k.product_type_id, k.id as product_id, k.image_url
+		from candidate k
+		left join best on best.product_id = k.id
+		order by k.product_type_id,
+			(best.product_id is not null) desc,
+			(k.size_unit = k.unit
+				and k.size_quantity * k.pack_count between k.band_min and k.band_max) desc nulls last,
+			case when k.size_quantity > 0 and k.size_unit is not null then
+				best.amount::float8 * case when k.size_unit = 'piece' then 1 else 1000 end
+					/ (k.size_quantity::float8 * k.pack_count)
+			end asc nulls last,
+			k.id`;
+}
+
+/** The insert `index.refresh` runs after it clears the Country and day. */
+export function typePhotoInsert(country: "GB" | "BG", day: string): SQL {
+	return sql`
+		insert into product_type_photo (country_code, day, product_type_id, product_id)
+		select ${country}, ${day}::date, r.product_type_id, r.product_id
+		from (${rankedPhotos(country, day, null)}) r`;
+}
+
+/**
  * The photo of each type named by `ids` or `slugs` that has one; a type
- * with no photo is left out. `day` defaults to today in the Country.
+ * with no photo is left out. `day` defaults to today in the Country; the
+ * latest refresh up to it is read.
  */
 export async function typePhotos(
 	db: Db | Tx,
@@ -50,68 +108,31 @@ export async function typePhotos(
 	const day = opts.day ?? todayIn(tz);
 	const rows = (await db.execute(sql`
 		with t as (
-			select pt.id, pt.slug, pt.unit, pt.band_min, pt.band_max
+			select pt.id, pt.slug
 			from product_type pt
 			where pt.id = any(${arrayOf(ids, "uuid")})
 				or pt.slug = any(${arrayOf(slugs, "text")})
 		),
 		indexed as (
-			select distinct on (b.product_type_id) b.product_type_id as id, pr.image_url
-			from chain_type_best b
-			cross join lateral (values
-				(b.product_id_no_card, b.best_unit_no_card, 0),
-				(b.product_id_with_card, b.best_unit_with_card, 1)
-			) v(product_id, unit_price, card)
-			join product pr on pr.id = v.product_id
-			where b.country_code = ${opts.country}
-				and b.day = (
-					select max(day) from chain_type_best
+			select p.product_type_id as id, pr.image_url
+			from product_type_photo p
+			join product pr on pr.id = p.product_id
+			where p.country_code = ${opts.country}
+				and p.day = (
+					select max(day) from product_type_photo
 					where country_code = ${opts.country} and day <= ${day}::date)
-				and b.product_type_id in (select id from t)
+				and p.product_type_id in (select id from t)
 				and pr.image_url is not null
-				and pr.superseded_by is null
-			order by b.product_type_id, v.unit_price, v.card, pr.id
 		),
-		candidate as (
-			select t.id as type_id, t.unit, t.band_min, t.band_max, pr.id,
-				pr.image_url, pr.size_quantity, pr.size_unit, pr.pack_count
-			from t
-			join product pr on pr.product_type_id = t.id
-			join chain c on c.id = pr.chain_id
-			where t.id not in (select id from indexed)
-				and pr.image_url is not null
-				and pr.superseded_by is null
-				and c.country_code = ${opts.country}
-		),
-		best as (
-			select cp.product_id,
-				coalesce(
-					min(cp.amount_minor) filter (where cp.kind <> 'card'),
-					min(cp.amount_minor)
-				) as amount
-			from current_price(${day}::date, ${day}::date) cp
-			where cp.product_id = any(array(select id from candidate))
-				and cp.country_code = ${opts.country}
-			group by cp.product_id
-		),
-		fallback as (
-			select distinct on (k.type_id) k.type_id as id, k.image_url
-			from candidate k
-			left join best on best.product_id = k.id
-			order by k.type_id,
-				(best.product_id is not null) desc,
-				(k.size_unit = k.unit
-					and k.size_quantity * k.pack_count between k.band_min and k.band_max) desc nulls last,
-				case when k.size_quantity > 0 and k.size_unit is not null then
-					best.amount::float8 * case when k.size_unit = 'piece' then 1 else 1000 end
-						/ (k.size_quantity::float8 * k.pack_count)
-				end asc nulls last,
-				k.id
-		)
+		fallback as (${rankedPhotos(
+			opts.country,
+			day,
+			sql`select id from t where id not in (select id from indexed)`,
+		)})
 		select t.id, t.slug, coalesce(i.image_url, f.image_url) as image_url
 		from t
 		left join indexed i on i.id = t.id
-		left join fallback f on f.id = t.id
+		left join fallback f on f.product_type_id = t.id
 		where coalesce(i.image_url, f.image_url) is not null`)) as unknown as Array<{
 		id: string;
 		slug: string;

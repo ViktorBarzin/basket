@@ -1,8 +1,9 @@
 /**
  * The Product type's photo (explore.photos) against a real Postgres
  * (TEST_DATABASE_URL), with Products and Prices written straight into the
- * tables. The last test writes the day's index; the others run before it,
- * on the fallback that reads the Prices.
+ * tables. `index.refresh` ranks each type's Products and keeps the pick,
+ * so each test writes the day's index before it reads, as a Run does; the
+ * last reads a type the index has no row for.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 
@@ -92,10 +93,17 @@ async function newProduct(opts: {
 	return row;
 }
 
+const writeIndex = async () => {
+	await refreshIndex(database.db, "GB", TODAY);
+	await refreshIndex(database.db, "BG", TODAY);
+};
+
 const photoOf = async (
 	typeId: string,
 	country: "GB" | "BG" = "GB",
+	opts: { index: boolean } = { index: true },
 ): Promise<string | null> => {
+	if (opts.index) await writeIndex();
 	const rows = await typePhotos(database.db, {
 		country,
 		ids: [typeId],
@@ -175,6 +183,7 @@ describe.skipIf(!testAdminUrl)("typePhotos", () => {
 			imageUrl: "https://cdn.test/slug.jpg",
 			price: 100,
 		});
+		await writeIndex();
 		const rows = await typePhotos(database.db, {
 			country: "GB",
 			slugs: [type.slug],
@@ -185,9 +194,9 @@ describe.skipIf(!testAdminUrl)("typePhotos", () => {
 		]);
 	});
 
-	test("explore.photos: with the day's index written, a type shows the photo of the cheapest Chain's best Product that has one", async () => {
+	test("explore.photos: the cheapest fresh Product with a photo wins even when no Chain's best Product has one", async () => {
 		const type = await newType();
-		// Asda's best is the cheapest, but it has no photo.
+		// Asda's best is the cheapest of all, but it has no photo.
 		await newProduct({
 			typeId: type.id,
 			imageUrl: null,
@@ -196,26 +205,34 @@ describe.skipIf(!testAdminUrl)("typePhotos", () => {
 		});
 		await newProduct({
 			typeId: type.id,
-			imageUrl: "https://cdn.test/index-dear.jpg",
-			chain: "sainsburys",
+			imageUrl: "https://cdn.test/asda-second.jpg",
+			chain: "asda",
+			price: 60,
+		});
+		await newProduct({
+			typeId: type.id,
+			imageUrl: "https://cdn.test/tesco-best.jpg",
+			price: 90,
+		});
+		expect(await photoOf(type.id)).toBe("https://cdn.test/asda-second.jpg");
+	});
+
+	test("explore.photos: a type the day's index has no row for is ranked on the read, over its own Products", async () => {
+		await writeIndex();
+		const type = await newType();
+		await newProduct({
+			typeId: type.id,
+			imageUrl: "https://cdn.test/after-index-dear.jpg",
 			price: 200,
 		});
 		await newProduct({
 			typeId: type.id,
-			imageUrl: "https://cdn.test/index-cheap.jpg",
-			price: 90,
-		});
-		await refreshIndex(database.db, "GB", TODAY);
-		expect(await photoOf(type.id)).toBe("https://cdn.test/index-cheap.jpg");
-		// A type the index has no photo for still finds one.
-		const unindexed = await newType();
-		await newProduct({
-			typeId: unindexed.id,
-			imageUrl: "https://cdn.test/after-index.jpg",
+			imageUrl: "https://cdn.test/after-index-cheap.jpg",
 			price: 100,
 		});
-		expect(await photoOf(unindexed.id)).toBe(
-			"https://cdn.test/after-index.jpg",
+		expect(await photoOf(type.id, "GB", { index: false })).toBe(
+			"https://cdn.test/after-index-cheap.jpg",
 		);
+		expect(await photoOf(type.id, "BG", { index: false })).toBeNull();
 	});
 });

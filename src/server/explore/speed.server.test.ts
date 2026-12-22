@@ -5,8 +5,9 @@
  * about 100,000 Prices must answer in under 1 s. The index reads what
  * `index.refresh` computed, as it does in production. Each View runs once
  * to warm the cache, as the page's earlier answer does, then is timed.
- * Every bulk Product has a photo, so the Product type photos
- * (explore.photos) are part of each timed answer.
+ * The Product type photos (explore.photos) are part of each timed answer.
+ * In Sofia no Chain's best Product has a photo, as with the gov file, so
+ * each type's photo comes from a dearer Product.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { sql } from "drizzle-orm";

@@ -1,6 +1,7 @@
 /**
  * `index.refresh` (research R3): rebuilds `chain_type_best` for one Country
- * and day from `type_best`, in one transaction, and tells every open tab.
+ * and day from `type_best`, and `product_type_photo` (explore.photos), in
+ * one transaction, and tells every open tab.
  * Queued when a Run ends `ok` and by a 00:30 schedule in each Country's time
  * zone, since a new day can make Prices stale with no new Run. A Category
  * move needs no refresh: the grid reads each type's Category when it reads.
@@ -13,9 +14,10 @@ import { z } from "zod";
 import { app } from "#/app.config";
 import { todayIn } from "#/lib/dates";
 import { indexKeys } from "#/lib/query-keys";
-import { chainTypeBest } from "../db/schema.server";
+import { chainTypeBest, productTypePhoto } from "../db/schema.server";
 import { seedCountries } from "../db/seed-data.server";
 import type { Db } from "../db.server";
+import { typePhotoInsert } from "../prices/photos.server";
 import { realtime } from "../realtime.server";
 
 export const INDEX_REFRESH = "index.refresh";
@@ -52,6 +54,15 @@ export async function refreshIndex(
 				t.product_id_no_card, t.product_id_with_card, t.store_count
 			from type_best(${country}, ${day}::date, null) t
 			returning 1`)) as unknown as unknown[];
+		await tx
+			.delete(productTypePhoto)
+			.where(
+				and(
+					eq(productTypePhoto.countryCode, country),
+					eq(productTypePhoto.day, day),
+				),
+			);
+		await tx.execute(typePhotoInsert(country, day));
 		await realtime.publishInTx(tx, null, {
 			type: "invalidate",
 			keys: [indexKeys.all],

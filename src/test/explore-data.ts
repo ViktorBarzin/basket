@@ -863,8 +863,10 @@ export interface BulkCounts {
  * Chain) and about 20,000 open UK online Prices, written with
  * `generate_series` in a few statements. Amounts are spread so groups,
  * medians and the index have work to do; about 1 in 5 UK Prices is a
- * Promo. Every bulk Product has a photo address, so the Product type
- * photos (explore.photos) are timed on real work. Run it after
+ * Promo. Every UK bulk Product has a photo address. In Sofia, as with the
+ * gov file, about half have none, and those are the cheapest in each Chain,
+ * so no Chain's best Product has a photo and the Product type photos
+ * (explore.photos) are timed on their hardest case. Run it after
  * `buildExploreFixture`, which writes the gov file's ok Run, so the bulk
  * BG Prices are fresh.
  */
@@ -896,7 +898,8 @@ export async function buildBulkPrices(
 			pack_count, product_type_id, type_source, image_url)
 		select c.id, 'bulk-' || g, c.name || ' bulk product ' || g,
 			'Brand ' || (g % 40), t.size, t.unit, 1, t.id, 'rule',
-			'https://cdn.test/' || c.slug || '/bulk-' || g || '.jpg'
+			case when ${country === "GB" ? sql`true` : sql`(g / t.n) % 2 = 1`}
+				then 'https://cdn.test/' || c.slug || '/bulk-' || g || '.jpg' end
 		from chain c
 		cross join generate_series(1, ${perChain}) g
 		join t on t.i = g % t.n
@@ -923,7 +926,9 @@ export async function buildBulkPrices(
 		insert into price (product_id, store_id, source_id, kind, amount_minor,
 			seen_from, last_seen_on)
 		select pr.id, s.id, (select id from source where slug = 'kzp-file'), 'shelf',
-			80 + (abs(hashtext(pr.code || s.external_key)) % 900),
+			case when pr.image_url is null
+				then 80 + (abs(hashtext(pr.code || s.external_key)) % 420)
+				else 520 + (abs(hashtext(pr.code || s.external_key)) % 460) end,
 			${addDays(bgToday, -20)}::date, ${bgToday}::date
 		from product pr
 		join chain c on c.id = pr.chain_id and c.country_code = 'BG'

@@ -476,6 +476,29 @@ export const chainTypeBest = pgTable(
 	],
 );
 
+/**
+ * Each Product type's photo (explore.photos) per Country and day: the
+ * Product whose photo the type shows. Written only by `index.refresh`, so
+ * a read never ranks Prices.
+ */
+export const productTypePhoto = pgTable(
+	"product_type_photo",
+	{
+		countryCode: text("country_code")
+			.notNull()
+			.references(() => country.code),
+		/** In the Country's time zone. */
+		day: date("day", { mode: "string" }).notNull(),
+		productTypeId: uuid("product_type_id")
+			.notNull()
+			.references(() => productType.id),
+		productId: uuid("product_id")
+			.notNull()
+			.references(() => product.id),
+	},
+	(t) => [primaryKey({ columns: [t.countryCode, t.day, t.productTypeId] })],
+);
+
 /** An agent's service account acting for one Shopper (agent.token-required). Per Shopper. */
 export const agentLink = pgTable(
 	"agent_link",
