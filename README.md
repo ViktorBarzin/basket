@@ -9,8 +9,15 @@ the behaviour in [specs/](specs/) and the evidence in
 
 It runs on the default app stack (ADR-0001 in app-kit): TanStack Start on Bun,
 Drizzle on the shared Postgres, Authentik sign-in through app-side OIDC,
-realtime over LISTEN/NOTIFY and SSE. The code is still the template's example
-of a list of items until the specs are built.
+realtime over LISTEN/NOTIFY and SSE. It runs on the homelab cluster at
+https://basket.viktorbarzin.me (invite-only), with a pg-boss worker that
+collects Prices and a small Python sidecar (`fetcher/`) for chains that check
+Chrome's network fingerprint. Agents use `/api/v1`, the MCP endpoint at
+`/api/mcp` and the guide in [docs/agents.md](docs/agents.md). Infra:
+`stacks/basket` and `docs/architecture/basket.md` in the infra repo.
+
+Run `bun run seed:fixtures` against a local database to load saved chain
+answers, so the pages have Prices to show.
 
 ## On Cloud
 
