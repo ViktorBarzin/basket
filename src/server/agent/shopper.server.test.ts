@@ -22,7 +22,9 @@ import {
 	createLinkCode,
 	listLinks,
 	redeemLinkCode,
+	resolveSessionShopper,
 	resolveShopper,
+	sessionSub,
 	unlink,
 } from "./shopper.server";
 
@@ -84,6 +86,32 @@ describe.skipIf(!testAdminUrl)("Shopper resolution and agent links", () => {
 		expect(who.linked).toBe(false);
 		expect(who.ownData).toBe(false);
 		expect(who.sub).toBe("bot-a");
+	});
+
+	test("agent.token-required: a server function refuses a token with 403, linked or not", async () => {
+		const { code } = await createLinkCode(database.db, "carla");
+		await redeemLinkCode(
+			database.db,
+			{ sub: "bot-session", username: "bot-session-bot" },
+			code,
+		);
+		for (const who of [token("bot-session"), token("bot-unlinked")]) {
+			const refused = await resolveSessionShopper(database.db, who).then(
+				() => null,
+				(err: unknown) => err,
+			);
+			expect(refused).toMatchObject({ status: 403, code: "session_required" });
+		}
+		expect(
+			(await resolveSessionShopper(database.db, session("carla"))).sub,
+		).toBe("carla");
+	});
+
+	test("agent.token-required: a session-only /api route refuses a token with 403", () => {
+		expect(sessionSub(session("anna"))).toBe("anna");
+		expect(() => sessionSub(token("bot-a"))).toThrow(
+			expect.objectContaining({ status: 403, code: "session_required" }),
+		);
 	});
 
 	test("agent.token-required: a code links a token to the Shopper who made it, once", async () => {

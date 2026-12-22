@@ -26,6 +26,19 @@ export class ClaudeError extends Error {
 	}
 }
 
+/**
+ * The service answered, but not with what was asked: no JSON, no content,
+ * or JSON that does not match the schema. The same request may well work
+ * with other input, so a batch caller may split it; a plain ClaudeError
+ * (unreachable, non-200, timeout) is a fault of the service.
+ */
+export class ClaudeAnswerError extends ClaudeError {
+	constructor(message: string) {
+		super(message);
+		this.name = "ClaudeAnswerError";
+	}
+}
+
 export interface CompleteJson<T> {
 	model: "haiku" | "sonnet" | "opus";
 	/** States the JSON shape of the answer. */
@@ -73,7 +86,7 @@ export function firstJsonValue(text: string): unknown {
 			}
 		}
 	}
-	throw new ClaudeError("answer holds no JSON value");
+	throw new ClaudeAnswerError("answer holds no JSON value");
 }
 
 interface ChatAnswer {
@@ -91,7 +104,7 @@ function contentOf(answer: ChatAnswer): string {
 					: "",
 			)
 			.join("");
-	throw new ClaudeError("answer has no choices[0].message.content");
+	throw new ClaudeAnswerError("answer has no choices[0].message.content");
 }
 
 export function createClaudeClient(
@@ -138,7 +151,7 @@ export function createClaudeClient(
 			const answer = (await res.json()) as ChatAnswer;
 			const parsed = call.schema.safeParse(firstJsonValue(contentOf(answer)));
 			if (!parsed.success)
-				throw new ClaudeError(
+				throw new ClaudeAnswerError(
 					`answer does not match the schema: ${parsed.error.message}`,
 				);
 			return parsed.data;

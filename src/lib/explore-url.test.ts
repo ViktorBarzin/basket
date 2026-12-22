@@ -7,6 +7,7 @@ import {
 	exploreHref,
 	exportHref,
 	fullViewKeys,
+	likeForLike,
 	onlyViewKeys,
 	sortBy,
 	switchShow,
@@ -114,6 +115,24 @@ describe("changing a View", () => {
 		expect(pivot.pivot?.rows).not.toBe(pivot.pivot?.cols);
 		// A sort key Groups has and Pivot lacks is dropped.
 		expect(pivot.sort).toBeUndefined();
+	});
+
+	test("explore.pivot: the default Pivot compares one Product type across Chains", () => {
+		const pivot = switchShow(question4, "pivot", "GB");
+		expect(pivot.pivot).toEqual({ rows: "type", cols: "chain", value: "min" });
+	});
+
+	test("explore.pivot: a lowest unit price is a fair comparison only within one Product type", () => {
+		// Rows of Product types (or Products): each row is one item across Chains.
+		expect(likeForLike(["type"], question4)).toBe(true);
+		expect(likeForLike(["country", "product"], question4)).toBe(true);
+		// A Category or Chain row mixes yoghurt with cheddar.
+		expect(likeForLike(["category"], question4)).toBe(false);
+		expect(likeForLike(["chain"], question4)).toBe(false);
+		// One Product type in the filter: every cell holds that type.
+		expect(
+			likeForLike(["chain"], { ...question4, types: ["butter-250g"] }),
+		).toBe(true);
 	});
 
 	test("index.per-chain-per-category: switching to Index keeps exactly one Country", () => {

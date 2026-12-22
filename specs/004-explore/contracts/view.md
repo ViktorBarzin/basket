@@ -40,7 +40,7 @@ const ViewSchema = z.object({
 });
 ```
 
-`Slug` is `^[a-z0-9-]{1,60}$`; `ChainKey` is `^(gb|bg)-[a-z0-9-]{1,60}$`; `IsoDate` is `YYYY-MM-DD`. `SortKey` is a Field, or `unitPrice`, `amount`, `seenFrom`, `count`, `min`, `median`, `max`, `total`, `rank`. Each key has a `.describe()` text; those texts are the field descriptions in OpenAPI and MCP.
+`Slug` is `^[a-z0-9-]{1,60}$`; `ChainKey` is `^(gb|bg)-[a-z0-9-]{1,60}$`; `IsoDate` is `YYYY-MM-DD`. `SortKey` is a Field, or `unitPrice`, `amount`, `seenFrom`, `lastSeen`, `count`, `min`, `median`, `max`, `total`, `rank`. Each key has a `.describe()` text; those texts are the field descriptions in OpenAPI and MCP.
 
 Refinements (strict parse answers 400 `invalid_view` with the zod issue path):
 - `show: "groups"` needs `groupBy`; `show: "pivot"` needs `pivot` with `rows` different from `cols`.
@@ -73,8 +73,8 @@ type ViewAnswer = {
 
 - `PriceIndexRow`: data-model.md, "Price index".
 - `PriceRow`: data-model.md, "Explore Price row".
-- `GroupRow`: `{ key: Record<Field | "unit", string | null>, label: Record<…, string>, count, minUnit, medianUnit, maxUnit, unit, currency }`.
-- `PivotCell`: `{ row: Record<Field, string>, col: string, rowLabel, colLabel, value: number | null, count, unit: string | null, mixedUnits: boolean, currency }`.
+- `GroupRow`: `{ key: Record<Field | "unit", string | null>, label: Record<…, string>, labelBg: Record<…, string>, count, minUnit, medianUnit, maxUnit, unit, currency }`.
+- `PivotCell`: `{ row: Record<Field, string>, col: string, rowLabel, rowLabelBg, colLabel, colLabelBg, value: number | null, count, unit: string | null, mixedUnits: boolean, currency }`.
 
 Row zod schemas live in `src/lib/explore-rows.ts`; the CSV columns are those schemas' keys in order (research R7).
 

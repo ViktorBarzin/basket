@@ -474,13 +474,6 @@ function Review({
 	);
 }
 
-function localInput(iso: string | null): string {
-	if (!iso) return "";
-	const d = new Date(iso);
-	const pad = (n: number) => String(n).padStart(2, "0");
-	return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-}
-
 /** The date and total, editable before confirm when the read missed them. */
 function Details({
 	receipt,
@@ -498,17 +491,15 @@ function Details({
 	function save(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
 		const form = new FormData(event.currentTarget);
-		const when = String(form.get("purchasedAt") ?? "");
+		// The time printed on the paper; the server reads it in the Receipt's Country.
+		const when = String(form.get("purchasedAt") ?? "").slice(0, 16);
 		const total = parseMinor(String(form.get("total") ?? ""));
-		const date = when ? new Date(when) : null;
 		write.mutate(
 			() =>
 				updateReceiptDetails({
 					data: {
 						receiptId: receipt.id,
-						...(date && !Number.isNaN(date.getTime())
-							? { purchasedAt: date.toISOString() }
-							: {}),
+						...(when ? { purchasedLocal: when } : {}),
 						...(total !== null && total >= 0 ? { totalMinor: total } : {}),
 					},
 				}),
@@ -544,7 +535,7 @@ function Details({
 					type="datetime-local"
 					name="purchasedAt"
 					data-testid="receipt-date"
-					defaultValue={localInput(receipt.purchasedAt)}
+					defaultValue={receipt.purchasedLocal ?? ""}
 					className={cn(
 						"figures h-11 w-full min-w-0 rounded-md border-2 bg-background px-2 text-sm text-foreground focus:border-foreground focus:outline-none",
 						receipt.purchasedAt ? "border-foreground/20" : "border-promo",

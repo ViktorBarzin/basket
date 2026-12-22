@@ -357,6 +357,7 @@ function ExplorePage() {
 				) : data.rows.length === 0 ? (
 					<EmptyState
 						emptiedBy={data.emptiedBy}
+						noIndex={view.show === "index" && data.emptiedBy === null}
 						t={t}
 						onClear={(key) => go(clearFilter(view, key))}
 					/>
@@ -369,13 +370,18 @@ function ExplorePage() {
 						t={t}
 						categoryName={categoryName}
 						onSort={(by) => go(sortBy(view, by))}
-						onOpen={(category, chain) =>
-							go({
+						onOpen={(category, chain, shared) => {
+							// The Product types the cell's total covers, so the Prices
+							// listed are the ones behind it.
+							const next: View = {
 								...switchShow(view, "prices", homeCountry),
 								categories: [category],
 								chains: [chain],
-							})
-						}
+							};
+							if (shared.length > 0) next.types = [...shared];
+							else delete next.types;
+							go(next);
+						}}
 						onPage={(cursor) => {
 							const next: View = { ...view };
 							if (cursor) next.cursor = cursor;
@@ -482,7 +488,7 @@ function Answer({
 	t: ReturnType<typeof useLanguage>["t"];
 	categoryName: (slug: string, fallback?: string) => string;
 	onSort: Parameters<typeof PriceTable>[0]["onSort"];
-	onOpen: (category: string, chain: string) => void;
+	onOpen: (category: string, chain: string, shared: readonly string[]) => void;
 	onPage: (cursor: string | null) => void;
 }) {
 	// The rows' type follows `show` (contracts/view.md "ViewAnswer").

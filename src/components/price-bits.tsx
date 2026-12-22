@@ -18,6 +18,27 @@ export function kindLabel(
 	return kind === "promo" ? t("price.promo") : t("price.shelf");
 }
 
+/** Why a row is stale; the same shape as the comparison's `staleReason`. */
+export type StaleReasonShape =
+	| { kind: "not_seen"; days: number }
+	| { kind: "no_good_run"; days: number }
+	| { kind: "offer_ended" };
+
+/** fresh.stale-after-limit: one line on why this Price is not used as current. */
+export function staleReasonText(
+	reason: StaleReasonShape,
+	t: Translate,
+): string {
+	switch (reason.kind) {
+		case "not_seen":
+			return t("stale.notSeen", { days: String(reason.days) });
+		case "no_good_run":
+			return t("stale.noGoodRun", { days: String(reason.days) });
+		case "offer_ended":
+			return t("stale.offerEnded");
+	}
+}
+
 const KIND_STYLE: Record<PriceKindName, string> = {
 	shelf: "border-foreground/25 text-foreground",
 	promo: "border-promo bg-promo text-white",

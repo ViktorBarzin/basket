@@ -46,6 +46,18 @@ export interface ComparisonPrice {
 	mayIncludeCard: boolean;
 }
 
+/**
+ * Why a row is stale (fresh.stale-after-limit), as `price_status` decides:
+ * a partial Source tracks each Price's own last sighting, so a Source that
+ * runs fine can still have stopped seeing one Product; a snapshot Source
+ * goes stale as a whole when it has no good run; a leaflet offer ends on
+ * its end date.
+ */
+export type StaleReason =
+	| { kind: "not_seen"; days: number }
+	| { kind: "no_good_run"; days: number }
+	| { kind: "offer_ended" };
+
 export interface ComparisonRow extends ComparisonPrice {
 	chain: {
 		id: string;
@@ -67,6 +79,8 @@ export interface ComparisonRow extends ComparisonPrice {
 	/** In-store: from the gov file or a Receipt. */
 	inStore: boolean;
 	stale: boolean;
+	/** Null for a fresh row. */
+	staleReason: StaleReason | null;
 	/** A Card price, which needs the Chain's Loyalty card. */
 	needsCard: boolean;
 	/** The same Product's fresh Card price, when it has one. */
@@ -108,6 +122,8 @@ interface CandidateRow {
 	last_sighting: string | Date | null;
 	fresh: boolean;
 	source_slug: string;
+	source_coverage: "partial" | "snapshot";
+	freshness_days: number;
 	chain_id: string;
 	chain_slug: string;
 	chain_name: string;
@@ -128,6 +144,15 @@ function isoDate(value: string | Date | null): string | null {
 
 const IN_STORE: ReadonlySet<SourceKind> = new Set(["in_store", "receipt"]);
 const KIND_ORDER: Record<PriceKind, number> = { shelf: 0, promo: 1, card: 2 };
+
+function staleReason(c: CandidateRow): StaleReason {
+	if (c.source_kind === "leaflet" && c.valid_to !== null)
+		return { kind: "offer_ended" };
+	const days = Number(c.freshness_days);
+	return c.source_coverage === "partial"
+		? { kind: "not_seen", days }
+		: { kind: "no_good_run", days };
+}
 
 export async function getTypeComparison(
 	db: Db | Tx,
@@ -151,7 +176,8 @@ export async function getTypeComparison(
 		select ps.price_id, ps.product_id, ps.store_id, ps.kind, ps.amount_minor,
 			ps.may_include_card, ps.valid_from, ps.valid_to, ps.source_kind,
 			ps.last_sighting, ps.fresh,
-			s.slug as source_slug, c.id as chain_id, c.slug as chain_slug,
+			s.slug as source_slug, s.coverage as source_coverage,
+			s.freshness_days, c.id as chain_id, c.slug as chain_slug,
 			c.name as chain_name, c.loyalty_card_name, st.name as store_name,
 			p.code, p.name, p.brand, p.size_quantity, p.size_unit, p.pack_count
 		from price_status(${date}::date, ${date}::date) ps
@@ -258,6 +284,7 @@ export async function getTypeComparison(
 			online: pick.source_kind === "online",
 			inStore: IN_STORE.has(pick.source_kind),
 			stale: !pick.fresh,
+			staleReason: pick.fresh ? null : staleReason(pick),
 			needsCard: pick.kind === "card",
 			card: card ? toPrice(card, size) : null,
 			best: false,

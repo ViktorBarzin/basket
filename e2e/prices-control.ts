@@ -18,6 +18,8 @@ const { price, product, productType, run, source, store } = schema;
 export interface PriceFixture {
 	ukMilkTypeId: string;
 	bgMilkTypeId: string;
+	/** "flavoured milk drink, 1 L", where products.flavoured belongs. */
+	flavouredTypeId: string;
 	sofiaStoreId: string;
 	products: Record<string, string>;
 }
@@ -305,7 +307,53 @@ export async function seedPrices(client: SQL): Promise<PriceFixture> {
 		lastSeenOn: bgToday,
 	});
 
-	seeded = { ukMilkTypeId, bgMilkTypeId, sofiaStoreId: sofia.id, products };
+	// type.shopper-corrects: a flavoured milk filed under semi-skimmed milk,
+	// and the type it belongs in. An unpriced Ocado Product puts that type on
+	// the GB list, so the type search finds it.
+	const [flavouredType] = await db
+		.insert(productType)
+		.values({
+			slug: "e2e-flavoured-milk-drink-1-l",
+			nameEn: "flavoured milk drink, 1 L",
+			nameBg: "ароматизирана млечна напитка, 1 л",
+			unit: "ml",
+			bandMin: 750,
+			bandMax: 1250,
+			origin: "seed",
+		})
+		.returning({ id: productType.id });
+	if (!flavouredType) throw new Error("no flavoured type");
+	const flavoured = await addProduct(
+		"flavoured",
+		"GB",
+		"asda",
+		"Yazoo Strawberry Milk Drink 1L",
+		1000,
+		ukMilkTypeId,
+	);
+	await addPrice({
+		productId: flavoured,
+		sourceSlug: "asda-algolia",
+		amountMinor: 180,
+		seenFrom: gbFrom,
+		lastSeenOn: gbToday,
+	});
+	await addProduct(
+		"ocado-flavoured",
+		"GB",
+		"ocado",
+		"Frijj Chocolate Milkshake 1L",
+		1000,
+		flavouredType.id,
+	);
+
+	seeded = {
+		ukMilkTypeId,
+		bgMilkTypeId,
+		flavouredTypeId: flavouredType.id,
+		sofiaStoreId: sofia.id,
+		products,
+	};
 	return seeded;
 }
 

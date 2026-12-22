@@ -4,15 +4,23 @@
  * Store the Shopper adds.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { eq } from "drizzle-orm";
+import { asc, eq } from "drizzle-orm";
 
 import {
 	type SeededDatabase,
 	seededTestDatabase,
 	testAdminUrl,
 } from "#/test/database.server";
-import { chainId, makeReceipt, makeStore } from "#/test/receipts-data.server";
-import { receipt, store } from "../db/schema.server";
+import {
+	chainId,
+	makeProduct,
+	makeReceipt,
+	makeStore,
+	noon,
+	typeId,
+} from "#/test/receipts-data.server";
+import { receipt, receiptLine, store } from "../db/schema.server";
+import { RECEIPT_MATCH } from "./common.server";
 import {
 	countryOfCurrency,
 	findChain,
@@ -25,6 +33,13 @@ import {
 let database: SeededDatabase;
 let tesco: string;
 let whitechapel: string;
+const sent: { name: string; data: object }[] = [];
+const queue = {
+	send: async (name: string, data: object) => {
+		sent.push({ name, data });
+		return "job";
+	},
+};
 
 beforeAll(async () => {
 	if (!testAdminUrl) return;
@@ -86,7 +101,7 @@ describe.skipIf(!testAdminUrl)("Receipt Store", () => {
 		const { receiptId } = await makeReceipt(database.db, {
 			ownerSub: "store-a",
 		});
-		await setReceiptStore(database.db, "store-a", receiptId, {
+		await setReceiptStore(database.db, queue, "store-a", receiptId, {
 			newStore: {
 				chainId: tesco,
 				name: "Tesco Express Bow",
@@ -108,13 +123,92 @@ describe.skipIf(!testAdminUrl)("Receipt Store", () => {
 			ownerSub: "store-a",
 		});
 		await expect(
-			setReceiptStore(database.db, "store-b", receiptId, {
+			setReceiptStore(database.db, queue, "store-b", receiptId, {
 				storeId: whitechapel,
 			}),
 		).rejects.toMatchObject({ status: 404 });
-		await setReceiptStore(database.db, "store-a", receiptId, {
+		await setReceiptStore(database.db, queue, "store-a", receiptId, {
 			storeId: whitechapel,
 		});
+	});
+
+	test("match.line-to-product: a Store of another Chain clears the old Chain's Products, keeps each line's Product type, and queues receipt.match again", async () => {
+		const milkType = await typeId(database.db, "semi-skimmed-milk-2-pints");
+		const breadType = await typeId(database.db, "white-bread-800g");
+		const tescoMilk = await makeProduct(database.db, {
+			chainId: tesco,
+			code: "tesco-milk-chain",
+			name: "Tesco Semi Skimmed Milk 4 Pints",
+			typeId: milkType,
+		});
+		const tescoBread = await makeProduct(database.db, {
+			chainId: tesco,
+			code: "tesco-bread-chain",
+			name: "Tesco White Bread 800g",
+			typeId: breadType,
+		});
+		const sainsburys = await chainId(database.db, "GB", "sainsburys");
+		const holborn = await makeStore(database.db, {
+			chainId: sainsburys,
+			name: "Sainsbury's Holborn",
+		});
+		const { receiptId, lineIds } = await makeReceipt(database.db, {
+			ownerSub: "store-a",
+			chainId: tesco,
+			purchasedAt: noon("2026-12-20"),
+			lines: [
+				{ name: "SEMI SKIM MILK", amountMinor: 175, productId: tescoMilk },
+				{ name: "WHITE LOAF", amountMinor: 120, productId: tescoBread },
+			],
+		});
+		// The Shopper picked the loaf's Product by hand.
+		await database.db
+			.update(receiptLine)
+			.set({ matchSource: "shopper" })
+			.where(eq(receiptLine.id, lineIds[1] ?? ""));
+		sent.length = 0;
+		await setReceiptStore(database.db, queue, "store-a", receiptId, {
+			storeId: holborn,
+		});
+		const rows = await database.db
+			.select()
+			.from(receiptLine)
+			.where(eq(receiptLine.receiptId, receiptId))
+			.orderBy(asc(receiptLine.position));
+		expect(
+			rows.map((l) => [l.productId, l.productTypeId, l.matchSource]),
+		).toEqual([
+			[null, milkType, "none"],
+			[null, breadType, "shopper"],
+		]);
+		expect(sent).toEqual([{ name: RECEIPT_MATCH, data: { receiptId } }]);
+	});
+
+	test("match.line-to-product: a Store of the same Chain keeps the matched Products and queues nothing", async () => {
+		const milkType = await typeId(database.db, "semi-skimmed-milk-2-pints");
+		const tescoMilk = await makeProduct(database.db, {
+			chainId: tesco,
+			code: "tesco-milk-same",
+			name: "Tesco Semi Skimmed Milk 2 Pints",
+			typeId: milkType,
+		});
+		const { receiptId } = await makeReceipt(database.db, {
+			ownerSub: "store-a",
+			chainId: tesco,
+			lines: [
+				{ name: "SEMI SKIM MILK", amountMinor: 95, productId: tescoMilk },
+			],
+		});
+		sent.length = 0;
+		await setReceiptStore(database.db, queue, "store-a", receiptId, {
+			storeId: whitechapel,
+		});
+		const [line] = await database.db
+			.select()
+			.from(receiptLine)
+			.where(eq(receiptLine.receiptId, receiptId));
+		expect(line?.productId).toBe(tescoMilk);
+		expect(sent).toEqual([]);
 	});
 });
 

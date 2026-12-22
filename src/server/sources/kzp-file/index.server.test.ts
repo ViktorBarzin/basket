@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { and, eq, inArray, isNull } from "drizzle-orm";
 import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
-
+import type { Size } from "#/lib/units";
 import {
 	memoryArchive,
 	type RunArchive,
@@ -38,6 +38,7 @@ import { dbLedger } from "./ledger.server";
 import {
 	amountMinor,
 	chainOfFile,
+	kzpSize,
 	linkedDates,
 	readRow,
 	readZip,
@@ -85,6 +86,30 @@ describe("kzp-file parsing", () => {
 		expect(readRow(["68134", "K", "Мляко", "1", "--", "1.73", ""])).toBeTypeOf(
 			"string",
 		);
+	});
+
+	test("price.unit-price: a loose item sold by the kg is 1 kg, whatever sack or tin size the name gives", () => {
+		const kg: Size = { quantity: 1000, unit: "g", packCount: 1 };
+		expect(kzpSize("МУРГАШ ИЗВАРА КГ/ 5КГ ПЛИК")).toEqual(kg);
+		expect(kzpSize("БЕЛ  КРАВЕ СИРЕНЕ БЕЛИИСА / 8КГ/ БСС")).toEqual(kg);
+		expect(kzpSize("БЕЛ КРЕНВИРШИ ЛЕКИ /2Х2,5КГ")).toEqual(kg);
+		expect(kzpSize("Домати на клонка кг")).toEqual(kg);
+		expect(kzpSize("Кашкавал от кр. мляко РАФТИС,нас.кг")).toEqual(kg);
+		expect(kzpSize("Мис Милк Кашкавал Ръчен 300гр вак. на кг")).toEqual(kg);
+		expect(kzpSize("КАРТОФИ БЪЛГАРИЯ /КГ/")).toEqual(kg);
+		// A pack size stays the pack size.
+		expect(kzpSize("СОЛ 1 КГ МОРСКА  КРИСТАЛНА ПРОМАР")).toEqual(kg);
+		expect(kzpSize("Картофи 5 кг")).toEqual({
+			quantity: 5000,
+			unit: "g",
+			packCount: 1,
+		});
+		expect(kzpSize("Брашно МЕЛКО тип 500 1кг")).toEqual(kg);
+		expect(kzpSize("ВАКСИГРИП ТЕТРА ШПР АМП 15МКГ 0.5МЛ")).toEqual({
+			quantity: 0.5,
+			unit: "ml",
+			packCount: 1,
+		});
 	});
 
 	test("collect.bg-government-file: the sample ZIP reads every Chain's rows, categories 1 to 101", async () => {
@@ -194,6 +219,30 @@ describe.skipIf(!testAdminUrl)("kzp-file runs", () => {
 				archiveKey: "kzp/2026-12-20.zip",
 			});
 			expect(finished.itemsSkipped).toBe(4);
+		});
+
+		test("price.unit-price: a loose Billa item priced per kg is loaded as 1 kg, not its sack size", async () => {
+			const rows = await database.db
+				.select({
+					name: product.name,
+					sizeQuantity: product.sizeQuantity,
+					sizeUnit: product.sizeUnit,
+					packCount: product.packCount,
+				})
+				.from(product)
+				.where(
+					inArray(product.name, [
+						"МУРГАШ ИЗВАРА КГ/ 5КГ ПЛИК",
+						"БЕЛ  КРАВЕ СИРЕНЕ БЕЛИИСА / 8КГ/ БСС",
+					]),
+				);
+			expect(rows).toHaveLength(2);
+			for (const row of rows)
+				expect(row).toMatchObject({
+					sizeQuantity: 1000,
+					sizeUnit: "g",
+					packCount: 1,
+				});
 		});
 
 		test("collect.bg-government-file: a Sofia Store gets its Shelf price and its Promo price with may_include_card", async () => {

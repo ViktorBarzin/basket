@@ -8,7 +8,7 @@
  * inside its write transaction, and new Products go to `types.assign`.
  */
 import { getLogger } from "@viktorbarzin/log";
-import { and, eq, inArray, isNull, sql } from "drizzle-orm";
+import { and, eq, inArray, isNull, max, sql } from "drizzle-orm";
 import { ZodError } from "zod";
 
 import { addDays, todayIn } from "#/lib/dates";
@@ -487,12 +487,17 @@ export async function runSource(opts: RunSourceOptions): Promise<Run> {
 	const forDate =
 		opts.forDate ??
 		addDays(todayIn(home?.timeZone ?? "UTC"), -(adapter.lagDays ?? 0));
+	const [latestOk] = await db
+		.select({ forDate: max(run.forDate) })
+		.from(run)
+		.where(and(eq(run.sourceId, src.id), eq(run.outcome, "ok")));
 	const runId = await startRun(db, src, forDate);
 	const interval: IntervalRun = {
 		sourceId: src.id,
 		runId,
 		forDate,
 		coverage: src.coverage,
+		latestOkForDate: latestOk?.forDate ?? null,
 	};
 	const watched = new Set(
 		(await db.select().from(watchedSettlement)).map((w) => w.settlementCode),

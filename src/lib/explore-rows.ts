@@ -40,6 +40,10 @@ export const PriceRow = z
 		category: z.string().nullable().describe("Category slug."),
 		type: z.string().nullable().describe("Product type slug."),
 		typeName: z.string().nullable(),
+		typeNameBg: z
+			.string()
+			.nullable()
+			.describe("The Product type's name in Bulgarian."),
 		productId: z.string(),
 		productName: z.string(),
 		brand: z.string().nullable(),
@@ -82,6 +86,9 @@ export const GroupRow = z
 	.object({
 		key: FieldValues,
 		label: FieldLabels,
+		labelBg: FieldLabels.describe(
+			"The labels in Bulgarian: Category and Product type names differ.",
+		),
 		count: z.number().int(),
 		minUnit: z.number().nullable(),
 		medianUnit: z.number().nullable(),
@@ -97,7 +104,9 @@ export const PivotCell = z
 		row: FieldValues,
 		col: z.string().nullable(),
 		rowLabel: z.string(),
+		rowLabelBg: z.string().describe("rowLabel in Bulgarian."),
 		colLabel: z.string(),
+		colLabelBg: z.string().describe("colLabel in Bulgarian."),
 		value: z
 			.number()
 			.nullable()
@@ -126,12 +135,17 @@ export const PriceIndexRow = z
 			.boolean()
 			.describe("Coverage at least minCoverage and at least 3 shared types."),
 		sharedTypes: z.number().int(),
+		shared: z
+			.array(z.string())
+			.describe(
+				"The shared Product type slugs the total covers; empty when the Category has no ranking.",
+			),
 		totalMinor: z
 			.number()
 			.int()
 			.nullable()
 			.describe(
-				"Sum over the shared types of unit price times reference quantity.",
+				"Sum over the shared types of best unit price times the type's reference quantity (its size band midpoint), so a typical size of each.",
 			),
 		vsCheapestPct: z.number().nullable(),
 		rank: z.number().int().nullable(),

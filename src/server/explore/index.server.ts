@@ -134,6 +134,7 @@ export async function indexRows(
 		typesInCategory: c.typesInCategory,
 		ranked: c.ranked,
 		sharedTypes: c.sharedTypes,
+		shared: c.shared,
 		totalMinor: c.totalMinor,
 		vsCheapestPct: c.vsCheapestPct,
 		rank: c.rank,
@@ -168,13 +169,16 @@ export async function indexRows(
 	};
 	rows.sort(compare);
 
+	// With no input and no Stores, the Country has no index yet (no Product
+	// has a Product type, or no fresh Prices): no filter removed anything,
+	// and the Index needs its one Country, so none is named.
 	let emptiedBy: FilterKey | null = null;
 	if (rows.length === 0)
 		emptiedBy =
 			input.length === 0
 				? view.stores
 					? "stores"
-					: "countries"
+					: null
 				: inCategories.length === 0
 					? "categories"
 					: "chains";

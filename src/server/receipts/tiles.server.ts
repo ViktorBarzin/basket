@@ -6,7 +6,7 @@
  * (receipt.keeps-photo), readable only by its Shopper.
  */
 import { ApiError } from "@viktorbarzin/runtime";
-import { and, asc, eq, ne, sql } from "drizzle-orm";
+import { and, asc, eq, ne, notInArray, sql } from "drizzle-orm";
 
 import { receiptKeys } from "#/lib/query-keys";
 import { nextStatus, takesTiles } from "#/lib/receipt-status";
@@ -143,7 +143,9 @@ export type SubmitResult =
 /**
  * Ends the upload and queues `receipt.read`. Tiles whose hashes equal an
  * earlier Receipt's, in the same order, are that Receipt again: no Claude
- * call, and the page links to it (research R4).
+ * call, and the page links to it (research R4). Only a Receipt that was
+ * submitted and not `failed` counts: one left `uploading` or `failed` was
+ * never read, so linking to it would leave the photo unread.
  */
 export async function submitReceipt(
 	db: Db,
@@ -171,7 +173,13 @@ export async function submitReceipt(
 		.select({ receiptId: receiptTile.receiptId })
 		.from(receiptTile)
 		.innerJoin(receipt, eq(receipt.id, receiptTile.receiptId))
-		.where(and(eq(receipt.ownerSub, ownerSub), ne(receipt.id, receiptId)))
+		.where(
+			and(
+				eq(receipt.ownerSub, ownerSub),
+				ne(receipt.id, receiptId),
+				notInArray(receipt.status, ["uploading", "failed"]),
+			),
+		)
 		.groupBy(receiptTile.receiptId)
 		.having(sql`${hashList} = ${hashes}`)
 		.limit(1);

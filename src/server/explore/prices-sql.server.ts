@@ -130,8 +130,9 @@ function baseCte(today: Today, filters: ReadonlyArray<[FilterKey, SQL]>): SQL {
 		select p.id as price_id, c.country_code as country, co.currency,
 			lower(c.country_code) || '-' || c.slug as chain, c.name as chain_name,
 			p.store_id, s.name as store_name,
-			k.slug as category, k.name_en as category_name, k.sort_order as category_order,
-			pt.slug as type, pt.name_en as type_name,
+			k.slug as category, k.name_en as category_name, k.name_bg as category_name_bg,
+			k.sort_order as category_order,
+			pt.slug as type, pt.name_en as type_name, pt.name_bg as type_name_bg,
 			pr.id as product_id, pr.name as product_name, pr.brand,
 			pr.size_quantity, pr.size_unit::text as size_unit, pr.pack_count,
 			p.kind::text as kind, p.amount_minor,
@@ -163,28 +164,64 @@ interface SortExpr {
 	type: SqlType;
 }
 
-/** A Field's group key and label, over the base `b`. */
-export const FIELD_SQL: Record<Field, { key: SQL; label: SQL }> = {
-	country: { key: sql`b.country`, label: sql`min(b.country)` },
-	chain: { key: sql`b.chain`, label: sql`min(b.chain_name)` },
-	store: {
-		key: sql`b.store_id::text`,
-		label: sql`coalesce(min(b.store_name), 'Chain-wide')`,
-	},
-	category: {
-		key: sql`b.category`,
-		label: sql`coalesce(min(b.category_name), 'No Category')`,
-	},
-	type: {
-		key: sql`b.type`,
-		label: sql`coalesce(min(b.type_name), 'No Product type')`,
-	},
-	product: { key: sql`b.product_id::text`, label: sql`min(b.product_name)` },
-	brand: { key: sql`b.brand`, label: sql`coalesce(min(b.brand), 'No brand')` },
-	kind: { key: sql`b.kind`, label: sql`min(b.kind)` },
-	source: { key: sql`b.source`, label: sql`min(b.source)` },
-	sourceKind: { key: sql`b.source_kind`, label: sql`min(b.source_kind)` },
-};
+/**
+ * A Field's group key and label over the base `b`, with the label in
+ * Bulgarian. Only Categories and Product types have their own Bulgarian
+ * names; the page words the rest (kinds, Chain-wide) from the key.
+ */
+export const FIELD_SQL: Record<Field, { key: SQL; label: SQL; labelBg: SQL }> =
+	{
+		country: {
+			key: sql`b.country`,
+			label: sql`min(b.country)`,
+			labelBg: sql`min(b.country)`,
+		},
+		chain: {
+			key: sql`b.chain`,
+			label: sql`min(b.chain_name)`,
+			labelBg: sql`min(b.chain_name)`,
+		},
+		store: {
+			key: sql`b.store_id::text`,
+			label: sql`coalesce(min(b.store_name), 'Chain-wide')`,
+			labelBg: sql`coalesce(min(b.store_name), 'За цялата верига')`,
+		},
+		category: {
+			key: sql`b.category`,
+			label: sql`coalesce(min(b.category_name), 'No Category')`,
+			labelBg: sql`coalesce(min(b.category_name_bg), 'Без категория')`,
+		},
+		type: {
+			key: sql`b.type`,
+			label: sql`coalesce(min(b.type_name), 'No Product type')`,
+			labelBg: sql`coalesce(min(b.type_name_bg), 'Без вид продукт')`,
+		},
+		product: {
+			key: sql`b.product_id::text`,
+			label: sql`min(b.product_name)`,
+			labelBg: sql`min(b.product_name)`,
+		},
+		brand: {
+			key: sql`b.brand`,
+			label: sql`coalesce(min(b.brand), 'No brand')`,
+			labelBg: sql`coalesce(min(b.brand), 'Без марка')`,
+		},
+		kind: {
+			key: sql`b.kind`,
+			label: sql`min(b.kind)`,
+			labelBg: sql`min(b.kind)`,
+		},
+		source: {
+			key: sql`b.source`,
+			label: sql`min(b.source)`,
+			labelBg: sql`min(b.source)`,
+		},
+		sourceKind: {
+			key: sql`b.source_kind`,
+			label: sql`min(b.source_kind)`,
+			labelBg: sql`min(b.source_kind)`,
+		},
+	};
 
 /** A Price row's sort expression; nulls sort last with numbers, first with text. */
 function priceSort(by: SortItem["by"], dir: SortItem["dir"]): SortExpr {
@@ -204,6 +241,8 @@ function priceSort(by: SortItem["by"], dir: SortItem["dir"]): SortExpr {
 			return num("amount_minor");
 		case "seenFrom":
 			return { expr: sql`b.seen_from`, type: "date" };
+		case "lastSeen":
+			return { expr: sql`coalesce(b.last_seen, b.seen_from)`, type: "date" };
 		case "category":
 			return num("category_order");
 		case "country":
@@ -392,9 +431,10 @@ export function groupsQuery(view: View, today: Today): SQL {
 	const keys = fields.map(
 		(f, i) => sql`${FIELD_SQL[f].key} as ${sql.raw(`g${i}`)}`,
 	);
-	const labels = fields.map(
-		(f, i) => sql`${FIELD_SQL[f].label} as ${sql.raw(`l${i}`)}`,
-	);
+	const labels = fields.flatMap((f, i) => [
+		sql`${FIELD_SQL[f].label} as ${sql.raw(`l${i}`)}`,
+		sql`${FIELD_SQL[f].labelBg} as ${sql.raw(`lb${i}`)}`,
+	]);
 	const sortExpr = (by: SortItem["by"]): SQL => {
 		if (by === "count" || by === "min" || by === "median" || by === "max")
 			return STAT_SQL[by];
@@ -450,9 +490,10 @@ export function pivotQuery(view: View, today: Today): SQL {
 	const rowKeys = rows.map(
 		(f, i) => sql`${FIELD_SQL[f].key} as ${sql.raw(`r${i}`)}`,
 	);
-	const rowLabels = rows.map(
-		(f, i) => sql`${FIELD_SQL[f].label} as ${sql.raw(`rl${i}`)}`,
-	);
+	const rowLabels = rows.flatMap((f, i) => [
+		sql`${FIELD_SQL[f].label} as ${sql.raw(`rl${i}`)}`,
+		sql`${FIELD_SQL[f].labelBg} as ${sql.raw(`rlb${i}`)}`,
+	]);
 	const col = FIELD_SQL[pivot.cols];
 	const sortExpr = (by: SortItem["by"]): SQL => {
 		if (by === "value") return STAT_SQL[pivot.value];
@@ -475,7 +516,7 @@ export function pivotQuery(view: View, today: Today): SQL {
 	];
 	return sql`${baseCte(today, filtersOf(view))}
 		select ${sql.join([...rowKeys, ...rowLabels], sql`, `)},
-			${col.key} as c, ${col.label} as cl,
+			${col.key} as c, ${col.label} as cl, ${col.labelBg} as clb,
 			${STAT_SQL.count} as count, count(distinct b.unit)::int as units,
 			min(b.unit) as unit, min(b.currency) as currency,
 			${STAT_SQL[pivot.value]} as value

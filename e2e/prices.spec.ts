@@ -242,6 +242,10 @@ test("fresh.stale-after-limit: with a Source's last ok Run moved 3 days back, it
 	await expect(stale).toHaveCount(1);
 	await expect(stale).toContainText("Waitrose");
 	await expect(stale.getByTestId("label-stale")).toHaveText("stale");
+	// waitrose-content is a partial Source: it may run fine and still stop seeing a Product.
+	await expect(stale.getByTestId("stale-reason")).toHaveText(
+		"Not seen by its source for more than 2 days.",
+	);
 
 	await page.getByRole("link", { name: "Sources" }).click();
 	await expect(

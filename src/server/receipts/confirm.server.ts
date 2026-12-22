@@ -103,6 +103,7 @@ async function attempt(
 			.select({
 				line: receiptLine,
 				productTypeId: product.productTypeId,
+				productChainId: product.chainId,
 			})
 			.from(receiptLine)
 			.leftJoin(product, eq(product.id, receiptLine.productId))
@@ -124,6 +125,16 @@ async function attempt(
 			.from(store)
 			.innerJoin(chain, eq(chain.id, store.chainId))
 			.where(eq(store.id, r.storeId));
+		// A receipt Price says the Store's Chain sells the Product.
+		const foreign = lines.filter(
+			(l) => l.productChainId !== null && l.productChainId !== chainRow?.id,
+		);
+		if (foreign.length > 0)
+			throw new ApiError(
+				400,
+				"product_of_other_chain",
+				`${foreign.length} line${foreign.length === 1 ? " is" : "s are"} matched to a Product of another Chain than the Store's`,
+			);
 		const fingerprint = fingerprintOf({ ...r, chainId: chainRow?.id ?? null });
 		const [earlier] = await tx
 			.select({ id: receipt.id })

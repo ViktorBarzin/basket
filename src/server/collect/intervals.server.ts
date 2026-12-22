@@ -4,9 +4,11 @@
  * changes or a Product, Store and kind is new; an unchanged amount moves
  * nothing but `last_seen_on` (partial Sources). A changed amount closes the
  * open row the day before and opens a new one. A snapshot Source closes the
- * rows of everything missing from a complete day.
+ * rows of everything missing from a complete day. A run for a day before
+ * an open row's last sighting leaves that row alone, so an old file or a
+ * `--date` in the past never replaces today's Price.
  */
-import { and, eq, inArray, isNull, sql } from "drizzle-orm";
+import { and, eq, inArray, isNull, lte, sql } from "drizzle-orm";
 
 import { addDays } from "#/lib/dates";
 import { type PriceKind, price, product } from "../db/schema.server";
@@ -28,6 +30,20 @@ export interface IntervalRun {
 	runId: string | null;
 	forDate: string;
 	coverage: "snapshot" | "partial";
+	/**
+	 * Snapshot Sources: the `for_date` of the Source's latest ok Run before
+	 * this one, its last sighting of every open row. Null or absent: none.
+	 */
+	latestOkForDate?: string | null;
+}
+
+/** A snapshot run for a day before the Source's latest ok Run. */
+export function isBehind(run: IntervalRun): boolean {
+	return (
+		run.coverage === "snapshot" &&
+		run.latestOkForDate != null &&
+		run.latestOkForDate > run.forDate
+	);
 }
 
 const CHUNK = 1000;
@@ -79,6 +95,7 @@ export async function applyPrices(
 	}
 
 	const previousDay = addDays(run.forDate, -1);
+	const behind = isBehind(run);
 	const inserts: (typeof price.$inferInsert)[] = [];
 	const toClose: number[] = [];
 	const sighted: number[] = [];
@@ -94,7 +111,17 @@ export async function applyPrices(
 		};
 		if (
 			row &&
-			(row.amountMinor === o.amountMinor || row.seenFrom >= run.forDate)
+			(behind ||
+				row.seenFrom > run.forDate ||
+				(row.lastSeenOn !== null && row.lastSeenOn > run.forDate))
+		) {
+			// A look at an earlier day than the row's last sighting: it stays.
+			seen.add(row.id);
+			continue;
+		}
+		if (
+			row &&
+			(row.amountMinor === o.amountMinor || row.seenFrom === run.forDate)
 		) {
 			// Same amount, or a second look on the row's first day: keep the row.
 			seen.add(row.id);
@@ -124,6 +151,8 @@ export async function applyPrices(
 			kind: o.kind,
 			...fresh,
 			seenFrom: run.forDate,
+			// A newer complete day did not list it, so it held that one day only.
+			...(behind ? { seenTo: run.forDate } : {}),
 			lastSeenOn: run.coverage === "partial" ? run.forDate : null,
 			runId: run.runId,
 		});
@@ -151,17 +180,26 @@ export async function applyPrices(
 
 /**
  * Snapshot Sources, after a complete day: closes every open row of the
- * Source that the run did not see, the day before `forDate`.
+ * Source that the run did not see, the day before `forDate`. A run behind
+ * the Source's latest ok Run closes nothing, since a newer day listed those
+ * rows; a row first seen after `forDate` is never closed by it.
  */
 export async function closeMissing(
 	tx: Tx,
 	run: IntervalRun,
 	seen: ReadonlySet<number>,
 ): Promise<number> {
+	if (isBehind(run)) return 0;
 	const rows = await tx
 		.select({ id: price.id })
 		.from(price)
-		.where(and(eq(price.sourceId, run.sourceId), isNull(price.seenTo)));
+		.where(
+			and(
+				eq(price.sourceId, run.sourceId),
+				isNull(price.seenTo),
+				lte(price.seenFrom, run.forDate),
+			),
+		);
 	const missing = rows.map((r) => r.id).filter((id) => !seen.has(id));
 	const previousDay = addDays(run.forDate, -1);
 	for (const ids of chunks(missing))

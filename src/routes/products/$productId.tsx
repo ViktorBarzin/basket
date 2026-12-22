@@ -1,14 +1,32 @@
-import { queryOptions, useQuery } from "@tanstack/react-query";
+import {
+	queryOptions,
+	useMutation,
+	useQuery,
+	useQueryClient,
+} from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { type FormEvent, useState } from "react";
 
 import { app } from "#/app.config";
 import { AppShell } from "#/components/app-shell";
 import { KindChip, kindLabel } from "#/components/price-bits";
-import { asCountry, money, shortDate, sizeText, unitPrice } from "#/lib/format";
-import { typeName, useLanguage } from "#/lib/i18n";
+import {
+	asCountry,
+	type CountryCode,
+	money,
+	shortDate,
+	sizeText,
+	unitPrice,
+} from "#/lib/format";
+import { type Translate, typeName, useLanguage } from "#/lib/i18n";
 import { memberAccess } from "#/lib/page-access";
-import { priceKeys } from "#/lib/query-keys";
-import { getProduct } from "#/server/prices.functions";
+import { priceKeys, typeKeys } from "#/lib/query-keys";
+import type { SizeUnit } from "#/lib/units";
+import {
+	getProduct,
+	moveProductType,
+	searchTypes,
+} from "#/server/prices.functions";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -21,7 +39,8 @@ function productQuery(productId: string) {
 
 /**
  * One Product: name, code, Chain, size, Product type and its price history
- * (price.history-kept), newest first.
+ * (price.history-kept), newest first, and "Move to another type"
+ * (type.shopper-corrects).
  */
 export const Route = createFileRoute("/products/$productId")({
 	loader: async ({ context, params, location }) => {
@@ -113,6 +132,13 @@ function ProductPage() {
 							) : null}
 						</dd>
 					</dl>
+					<MoveType
+						productId={data.product.id}
+						currentTypeId={data.type?.id ?? null}
+						country={asCountry(data.chain.country)}
+						realtime={status.realtime}
+						t={t}
+					/>
 					<section className="flex flex-col gap-2">
 						<h2 className="font-display text-lg font-bold tracking-wide uppercase">
 							{t("product.history")}
@@ -172,5 +198,186 @@ function ProductPage() {
 				</>
 			)}
 		</AppShell>
+	);
+}
+
+const UNITS: readonly SizeUnit[] = ["g", "ml", "piece"];
+
+type MoveInput =
+	| { productId: string; toTypeId: string }
+	| {
+			productId: string;
+			newType: {
+				nameEn: string;
+				nameBg: string;
+				unit: SizeUnit;
+				bandMin: number;
+				bandMax: number;
+			};
+	  };
+
+/**
+ * type.shopper-corrects: find a Product type and move the Product there, or
+ * make a new type for it. The move is for every Shopper, so the server
+ * publishes it to every open tab.
+ */
+function MoveType({
+	productId,
+	currentTypeId,
+	country,
+	realtime,
+	t,
+}: {
+	productId: string;
+	currentTypeId: string | null;
+	country: CountryCode;
+	realtime: boolean;
+	t: Translate;
+}) {
+	const { language } = useLanguage();
+	const queryClient = useQueryClient();
+	const [q, setQ] = useState("");
+	const query = q.trim();
+	const types = useQuery({
+		queryKey: typeKeys.search(country, query),
+		queryFn: () => searchTypes({ data: { country, q: query } }),
+		enabled: query.length >= 2,
+		refetchInterval: realtime ? false : app.pollMs,
+	});
+	const move = useMutation({
+		mutationFn: (input: MoveInput) => moveProductType({ data: input }),
+		onSuccess: () => setQ(""),
+		onSettled: () =>
+			Promise.all([
+				queryClient.invalidateQueries({ queryKey: priceKeys.all }),
+				queryClient.invalidateQueries({ queryKey: typeKeys.all }),
+			]),
+	});
+	const options = (types.data ?? []).filter((o) => o.id !== currentTypeId);
+
+	const createType = (event: FormEvent<HTMLFormElement>) => {
+		event.preventDefault();
+		const form = new FormData(event.currentTarget);
+		const unit = UNITS.find((u) => u === form.get("unit")) ?? "g";
+		move.mutate({
+			productId,
+			newType: {
+				nameEn: String(form.get("nameEn") ?? ""),
+				nameBg: String(form.get("nameBg") ?? ""),
+				unit,
+				bandMin: Number(form.get("bandMin")),
+				bandMax: Number(form.get("bandMax")),
+			},
+		});
+	};
+
+	const field =
+		"h-10 rounded-md border-2 border-foreground/70 bg-background px-2 text-sm";
+	return (
+		<section
+			data-testid="move-type"
+			className="flex flex-col gap-2 rounded-lg border bg-paper p-4"
+		>
+			<h2 className="font-display text-lg font-bold tracking-wide uppercase">
+				{t("move.title")}
+			</h2>
+			<p className="text-sm text-muted-foreground">{t("move.lead")}</p>
+			{move.isError ? (
+				<p role="alert" className="text-sm text-destructive">
+					{move.error.message}
+				</p>
+			) : null}
+			<label className="flex flex-col gap-1 text-sm">
+				<span className="font-medium">{t("move.search")}</span>
+				<input
+					type="search"
+					value={q}
+					onChange={(e) => setQ(e.target.value)}
+					className={field}
+				/>
+			</label>
+			{query.length >= 2 && types.isSuccess && options.length === 0 ? (
+				<p className="text-sm text-muted-foreground">{t("move.none")}</p>
+			) : null}
+			{query.length >= 2 && options.length > 0 ? (
+				<ul className="flex flex-col divide-y divide-dashed rounded-md border">
+					{options.slice(0, 8).map((o) => (
+						<li
+							key={o.id}
+							data-testid="move-type-option"
+							className="flex items-center justify-between gap-3 px-3 py-2 text-sm"
+						>
+							<span>{typeName(o, language)}</span>
+							<button
+								type="button"
+								disabled={move.isPending}
+								onClick={() => move.mutate({ productId, toTypeId: o.id })}
+								className="rounded-md border-2 border-foreground px-2.5 py-1 font-medium hover:bg-foreground hover:text-background disabled:opacity-50"
+							>
+								{t("move.here")}
+							</button>
+						</li>
+					))}
+				</ul>
+			) : null}
+			<details className="text-sm">
+				<summary className="cursor-pointer text-muted-foreground">
+					{t("move.new")}
+				</summary>
+				<form
+					data-testid="move-type-new"
+					onSubmit={createType}
+					className="mt-2 grid gap-2 sm:grid-cols-2"
+				>
+					<label className="flex flex-col gap-1">
+						{t("move.nameEn")}
+						<input name="nameEn" required maxLength={120} className={field} />
+					</label>
+					<label className="flex flex-col gap-1">
+						{t("move.nameBg")}
+						<input name="nameBg" required maxLength={120} className={field} />
+					</label>
+					<label className="flex flex-col gap-1">
+						{t("move.unit")}
+						<select name="unit" className={field} defaultValue="g">
+							<option value="g">{t("move.unitG")}</option>
+							<option value="ml">{t("move.unitMl")}</option>
+							<option value="piece">{t("move.unitPiece")}</option>
+						</select>
+					</label>
+					<div className="grid grid-cols-2 gap-2">
+						<label className="flex flex-col gap-1">
+							{t("move.bandMin")}
+							<input
+								name="bandMin"
+								type="number"
+								min="0.001"
+								step="any"
+								required
+								className={field}
+							/>
+						</label>
+						<label className="flex flex-col gap-1">
+							{t("move.bandMax")}
+							<input
+								name="bandMax"
+								type="number"
+								min="0.001"
+								step="any"
+								required
+								className={field}
+							/>
+						</label>
+					</div>
+					<button
+						type="submit"
+						disabled={move.isPending}
+						className="self-start rounded-md border-2 border-foreground px-3 py-1.5 font-medium hover:bg-foreground hover:text-background disabled:opacity-50"
+					>
+						{t("move.create")}
+					</button>
+				</form>
+			</details>
+		</section>
 	);
 }

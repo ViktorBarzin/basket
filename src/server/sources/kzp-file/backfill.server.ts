@@ -7,18 +7,21 @@
  * the settlement are touched.
  */
 import { getLogger } from "@viktorbarzin/log";
-import { and, asc, desc, eq, inArray, isNull, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull, lte, sql } from "drizzle-orm";
 import type { PgBoss } from "pg-boss";
 import { z } from "zod";
 
 import { addDays } from "#/lib/dates";
-import { parseSize } from "#/lib/units";
 import { createArchive, type RunArchive } from "../../collect/archive.server";
 import {
 	applyPrices,
 	type IntervalRun,
 	type PriceObservation,
 } from "../../collect/intervals.server";
+import {
+	COLLECT_EXPIRE_SECONDS,
+	ensureQueue,
+} from "../../collect/queues.server";
 import {
 	chain,
 	kzpFile,
@@ -30,7 +33,7 @@ import {
 } from "../../db/schema.server";
 import type { Db, Tx } from "../../db.server";
 import { dbLedger, KZP_SLUG } from "./ledger.server";
-import { type KzpRow, readZip, SOFIA } from "./parse.server";
+import { type KzpRow, kzpSize, readZip, SOFIA } from "./parse.server";
 
 const log = getLogger("basket.kzp");
 
@@ -136,7 +139,7 @@ async function productIds(
 	}
 	for (const [code, r] of byCode) {
 		if (ids.has(code)) continue;
-		const size = parseSize(r.name);
+		const size = kzpSize(r.name);
 		const typeId = typeIds.get(r.category) ?? null;
 		const [created] = await tx
 			.insert(product)
@@ -265,7 +268,8 @@ export async function backfillSettlement(opts: {
 			}
 			const seen = new Set<number>();
 			const changed = await applyPrices(tx, interval, observations, seen);
-			// A snapshot: what the day did not list at these Stores closes.
+			// A snapshot: what the day did not list at these Stores closes,
+			// except rows first seen on a later day.
 			const open = await tx
 				.select({ id: price.id })
 				.from(price)
@@ -274,6 +278,7 @@ export async function backfillSettlement(opts: {
 						eq(price.sourceId, kzp.id),
 						isNull(price.seenTo),
 						inArray(price.storeId, settlementStores),
+						lte(price.seenFrom, file.fileDate),
 					),
 				);
 			const missing = open.map((o) => o.id).filter((id) => !seen.has(id));
@@ -303,9 +308,10 @@ export async function startKzpBackfill(opts: {
 	archive?: RunArchive;
 }): Promise<void> {
 	const archive = opts.archive ?? createArchive();
-	await opts.boss.createQueue(KZP_BACKFILL, {
+	await ensureQueue(opts.boss, KZP_BACKFILL, {
 		policy: "stately",
 		retryLimit: 0,
+		expireInSeconds: COLLECT_EXPIRE_SECONDS,
 	});
 	await opts.boss.work(KZP_BACKFILL, { localConcurrency: 1 }, async ([job]) => {
 		const data = backfillJobData.parse(job?.data);

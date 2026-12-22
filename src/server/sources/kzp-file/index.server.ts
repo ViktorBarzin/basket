@@ -24,6 +24,7 @@ import {
 	archiveKey,
 	type KzpFileChain,
 	type KzpRow,
+	kzpSizeText,
 	linkedDates,
 	OPENDATA_URL,
 	readZip,
@@ -55,10 +56,12 @@ export function observationsOf(
 	typeIds: ReadonlyMap<number, string>,
 ): Observation[] {
 	const typeId = typeIds.get(row.category);
+	const sizeText = kzpSizeText(row.name);
 	const base = {
 		product: {
 			code: row.code,
 			name: row.name,
+			...(sizeText ? { sizeText } : {}),
 			raw: { code: row.code, name: row.name, category: row.category },
 		},
 		storeKey: row.storeKey,

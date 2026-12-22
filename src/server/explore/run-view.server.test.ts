@@ -146,6 +146,36 @@ describe.skipIf(!testAdminUrl)("runView", () => {
 		]);
 	});
 
+	test("explore.filters: rows, groups and pivot cells carry the Bulgarian Product type name", async () => {
+		const MILK_BG = "Прясно мляко от 2 % до 3.6 % 1 л";
+		const milk = await prices({ types: ["fresh-milk-3-1l"] });
+		expect(milk.length).toBeGreaterThan(0);
+		expect(milk.every((r) => r.typeNameBg === MILK_BG)).toBe(true);
+		expect(milk.every((r) => r.typeName === "fresh milk 3%, 1 L")).toBe(true);
+
+		const byType = await groups({
+			show: "groups",
+			countries: ["BG"],
+			types: ["fresh-milk-3-1l"],
+			groupBy: ["type", "category"],
+		});
+		expect(byType[0]?.label.type).toBe("fresh milk 3%, 1 L");
+		expect(byType[0]?.labelBg.type).toBe(MILK_BG);
+		expect(byType[0]?.labelBg.category).toBe("Мляко и яйца");
+
+		const cells = (
+			await run({
+				show: "pivot",
+				countries: ["BG"],
+				types: ["fresh-milk-3-1l"],
+				pivot: { rows: "chain", cols: "type", value: "min" },
+			})
+		).rows as PivotCell[];
+		expect(cells.length).toBeGreaterThan(0);
+		expect(cells.every((c) => c.colLabelBg === MILK_BG)).toBe(true);
+		expect(cells.every((c) => c.rowLabelBg === c.rowLabel)).toBe(true);
+	});
+
 	test("explore.group-and-sort: every column sorts both ways", async () => {
 		const keys = [
 			"country",
@@ -161,6 +191,7 @@ describe.skipIf(!testAdminUrl)("runView", () => {
 			"unitPrice",
 			"amount",
 			"seenFrom",
+			"lastSeen",
 		] as const;
 		for (const by of keys)
 			for (const dir of ["asc", "desc"] as const) {
@@ -175,6 +206,13 @@ describe.skipIf(!testAdminUrl)("runView", () => {
 						dir === "asc" ? a - b : b - a,
 					);
 					expect(amounts).toEqual(sorted);
+				}
+				if (by === "lastSeen") {
+					const seen = rows.map((r) => r.lastSeen ?? r.seenFrom);
+					const sorted = [...seen].sort((a, b) =>
+						dir === "asc" ? a.localeCompare(b) : b.localeCompare(a),
+					);
+					expect(seen).toEqual(sorted);
 				}
 			}
 		const desc = await groups({

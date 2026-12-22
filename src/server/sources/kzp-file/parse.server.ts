@@ -9,6 +9,8 @@ import { Readable } from "node:stream";
 import { parse } from "csv-parse";
 import { unzipSync } from "fflate";
 
+import { parseSize, type Size } from "#/lib/units";
+
 /** Sofia (EKATTE 68134). */
 export const SOFIA = "68134";
 
@@ -98,6 +100,27 @@ export function readRow(record: readonly string[]): KzpRow | string {
 		shelfMinor,
 		promoMinor,
 	};
+}
+
+/**
+ * The name sells the item loose, by the kg: a bare "кг" with no number
+ * before it ("Домати кг", "нас.кг", "ИЗВАРА КГ/"), or a kg figure after
+ * "/", which names the sack or tin the shop weighs from ("СИРЕНЕ / 8КГ/",
+ * "/2Х2,5КГ"). The file's price is then per kg.
+ */
+const LOOSE_KG =
+	/(?<![\p{L}\d])(?<!\d[.,]?\s*)(?:кг|kg)(?!\p{L})|\/\s*~?\s*(?:\d+\s*[xх×]\s*)?\d+(?:[.,]\d+)?\s*(?:кг|kg)(?!\p{L})/iu;
+
+const ONE_KG: Size = { quantity: 1000, unit: "g", packCount: 1 };
+
+/** A КЗП row's size: 1 kg for an item sold by the kg, else the size its name gives. */
+export function kzpSize(name: string): Size | null {
+	return LOOSE_KG.test(name) ? ONE_KG : parseSize(name);
+}
+
+/** The size text an Observation carries for a loose item, so the run engine reads 1 kg. */
+export function kzpSizeText(name: string): string | undefined {
+	return LOOSE_KG.test(name) ? "1 кг" : undefined;
 }
 
 /** The CSV names in a ZIP, without unpacking any of them. */

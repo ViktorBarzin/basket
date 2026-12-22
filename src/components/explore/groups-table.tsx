@@ -1,11 +1,14 @@
 /**
  * The Groups tab (explore.group-and-sort): up to 3 group fields, and per
  * group the count and the min, median and max unit price. The unit is
- * always the last key, so kg and L never share a row.
+ * always the last key, so kg and L never share a row. Labels follow the
+ * Shopper's language. Without Product type in the groups, a group's unit
+ * prices mix different items, and a note says so.
  */
 
+import { fieldValueLabel } from "#/lib/explore-labels";
 import type { GroupRow } from "#/lib/explore-rows";
-import { activeSort } from "#/lib/explore-url";
+import { activeSort, likeForLike } from "#/lib/explore-url";
 import { perUnit } from "#/lib/format";
 import type { Language, Translate } from "#/lib/i18n";
 import { cn } from "#/lib/utils";
@@ -94,68 +97,87 @@ export function GroupsTable({
 	const fields = view.groupBy ?? [];
 	const sort = activeSort(view);
 	return (
-		<div className="overflow-x-auto rounded-lg border-2 border-foreground/80 bg-paper">
-			<table
-				data-testid="explore-table"
-				className="w-full border-collapse text-sm"
-			>
-				<thead>
-					<tr>
-						{fields.map((f) => (
-							<SortHeader
-								key={f}
-								label={fieldLabel(f, t)}
-								active={sort?.by === f ? sort.dir : null}
-								onSort={() => onSort(f)}
-							/>
-						))}
-						{STATS.map((s) => (
-							<SortHeader
-								key={s.key}
-								label={t(s.label)}
-								align="right"
-								active={sort?.by === s.sort ? sort.dir : null}
-								onSort={() => onSort(s.sort)}
-							/>
-						))}
-					</tr>
-				</thead>
-				<tbody>
-					{rows.map((r) => (
-						<tr
-							key={JSON.stringify(r.key)}
-							data-testid="group-row"
-							className="border-b border-dashed last:border-b-0 hover:bg-muted/50"
-						>
-							{fields.map((f, i) => (
-								<td
+		<>
+			{likeForLike(fields, view) ? null : (
+				<p
+					data-testid="mixed-types-note"
+					className="text-xs text-muted-foreground"
+				>
+					{t("explore.groupsMixedTypes")}
+				</p>
+			)}
+			<div className="overflow-x-auto rounded-lg border-2 border-foreground/80 bg-paper">
+				<table
+					data-testid="explore-table"
+					className="w-full border-collapse text-sm"
+				>
+					<thead>
+						<tr>
+							{fields.map((f) => (
+								<SortHeader
 									key={f}
-									data-field={f}
-									className={cn(
-										"px-2.5 py-2",
-										i === 0 && "font-display font-bold uppercase",
-									)}
-								>
-									{r.label[f] ?? r.key[f] ?? "-"}
-								</td>
+									label={fieldLabel(f, t)}
+									active={sort?.by === f ? sort.dir : null}
+									onSort={() => onSort(f)}
+								/>
 							))}
-							<td className="figures px-2.5 py-2 text-right">{r.count}</td>
-							{(["minUnit", "medianUnit", "maxUnit"] as const).map((k) => (
-								<td
-									key={k}
-									data-testid={`group-${k}`}
-									className={cn(
-										"figures px-2.5 py-2 text-right whitespace-nowrap",
-										k === "minUnit" && "font-bold",
-									)}
-								>
-									{perUnit(r[k], r.unit, r.currency, language)}
-								</td>
+							{STATS.map((s) => (
+								<SortHeader
+									key={s.key}
+									label={t(s.label)}
+									align="right"
+									active={sort?.by === s.sort ? sort.dir : null}
+									onSort={() => onSort(s.sort)}
+								/>
 							))}
 						</tr>
-					))}
-				</tbody>
-			</table>
-		</div>
+					</thead>
+					<tbody>
+						{rows.map((r) => (
+							<tr
+								key={JSON.stringify(r.key)}
+								data-testid="group-row"
+								className="border-b border-dashed last:border-b-0 hover:bg-muted/50"
+							>
+								{fields.map((f, i) => (
+									<td
+										key={f}
+										data-field={f}
+										className={cn(
+											"px-2.5 py-2",
+											i === 0 && "font-display font-bold uppercase",
+										)}
+									>
+										{fieldValueLabel(
+											f,
+											r.key[f] ?? null,
+											{
+												label: r.label[f] ?? r.key[f] ?? "-",
+												labelBg: r.labelBg[f] ?? r.label[f] ?? r.key[f] ?? "-",
+											},
+											language,
+											t,
+										)}
+									</td>
+								))}
+								<td className="figures px-2.5 py-2 text-right">{r.count}</td>
+								{(["minUnit", "medianUnit", "maxUnit"] as const).map((k) => (
+									<td
+										key={k}
+										data-testid={`group-${k}`}
+										className={cn(
+											"figures px-2.5 py-2 text-right whitespace-nowrap",
+											k === "minUnit" && "font-bold",
+										)}
+									>
+										{perUnit(r[k], r.unit, r.currency, language)}
+									</td>
+								))}
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</>
 	);
 }

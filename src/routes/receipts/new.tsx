@@ -12,7 +12,10 @@ import { receiptKeys } from "#/lib/query-keys";
 import { takesTiles } from "#/lib/receipt-status";
 import {
 	createReceipt,
+	nextTilePosition,
+	sendInOrder,
 	submitReceipt,
+	type TileState,
 	UploadError,
 	uploadTile,
 } from "#/lib/receipt-upload";
@@ -24,8 +27,6 @@ interface NewSearch {
 	receipt?: string;
 }
 
-type TileState = "uploading" | "done" | "error";
-
 interface Tile {
 	position: number;
 	preview: string;
@@ -35,8 +36,9 @@ interface Tile {
 /**
  * Take or choose photos of one Receipt (receipt.photo-upload, research R1).
  * Each photo is cut into tiles in the browser and each tile is uploaded in
- * paper order with its progress; "Read" queues the read. Photos of a
- * Receipt already sent link to it (receipt.no-duplicates).
+ * paper order with its progress; "Read" queues the read. A failed part can
+ * be sent again or removed. Photos of a Receipt already sent link to it
+ * (receipt.no-duplicates).
  */
 export const Route = createFileRoute("/receipts/new")({
 	validateSearch: (search: Record<string, unknown>): NewSearch =>
@@ -54,7 +56,11 @@ export const Route = createFileRoute("/receipts/new")({
 			status,
 			existing:
 				existing && takesTiles(existing.status)
-					? { id: existing.id, tiles: existing.tiles.length }
+					? {
+							id: existing.id,
+							tiles: existing.tiles.length,
+							next: nextTilePosition(existing.tiles.map((t) => t.position)),
+						}
 					: null,
 		};
 	},
@@ -67,7 +73,9 @@ function NewReceiptPage() {
 	const navigate = useNavigate();
 	const queryClient = useQueryClient();
 	const receiptId = useRef<string | null>(existing?.id ?? null);
-	const nextPosition = useRef(existing?.tiles ?? 0);
+	const nextPosition = useRef(existing?.next ?? 0);
+	/** Each part's JPEG until it is stored, so a failed part can be sent again. */
+	const blobs = useRef(new Map<number, Blob>());
 	const [tiles, setTiles] = useState<Tile[]>([]);
 	const [cutting, setCutting] = useState(false);
 	const [sending, setSending] = useState(false);
@@ -82,12 +90,22 @@ function NewReceiptPage() {
 		[],
 	);
 
-	const mark = (position: number, state: TileState) =>
+	const mark = (position: number, state: TileState) => {
+		if (state === "done") blobs.current.delete(position);
 		setTiles((all) =>
 			all.map((tile) =>
 				tile.position === position ? { ...tile, state } : tile,
 			),
 		);
+	};
+
+	function uploadError(err: unknown): string {
+		return err instanceof UploadError && err.status === 413
+			? t("new.tooBig")
+			: t("new.failed", {
+					message: err instanceof Error ? err.message : String(err),
+				});
+	}
 
 	async function addPhotos(event: ChangeEvent<HTMLInputElement>) {
 		const files = Array.from(event.target.files ?? []);
@@ -105,7 +123,9 @@ function NewReceiptPage() {
 				const planned = parts.map((blob) => {
 					const preview = URL.createObjectURL(blob);
 					previews.current.push(preview);
-					return { blob, position: nextPosition.current++, preview };
+					const position = nextPosition.current++;
+					blobs.current.set(position, blob);
+					return { blob, position, preview };
 				});
 				setTiles((all) => [
 					...all,
@@ -115,27 +135,43 @@ function NewReceiptPage() {
 						state: "uploading" as const,
 					})),
 				]);
-				for (const part of planned) {
-					try {
-						await uploadTile(id, part.position, part.blob);
-						mark(part.position, "done");
-					} catch (err) {
-						mark(part.position, "error");
-						throw err;
-					}
-				}
+				const failure = await sendInOrder(
+					planned,
+					(part) => uploadTile(id, part.position, part.blob),
+					mark,
+				);
+				if (failure) throw failure;
 			}
 		} catch (err) {
-			setError(
-				err instanceof UploadError && err.status === 413
-					? t("new.tooBig")
-					: t("new.failed", {
-							message: err instanceof Error ? err.message : String(err),
-						}),
-			);
+			setError(uploadError(err));
 		} finally {
 			setCutting(false);
 		}
+	}
+
+	async function retryFailed() {
+		const id = receiptId.current;
+		if (!id) return;
+		const parts = tiles.flatMap((tile) => {
+			const blob = blobs.current.get(tile.position);
+			return tile.state === "error" && blob
+				? [{ position: tile.position, blob }]
+				: [];
+		});
+		setError(null);
+		for (const part of parts) mark(part.position, "uploading");
+		const failure = await sendInOrder(
+			parts,
+			(part) => uploadTile(id, part.position, part.blob),
+			mark,
+		);
+		if (failure) setError(uploadError(failure));
+	}
+
+	/** Leaves a failed part out; the Shopper can add that photo again. */
+	function removeTile(position: number) {
+		blobs.current.delete(position);
+		setTiles((all) => all.filter((tile) => tile.position !== position));
 	}
 
 	async function read() {
@@ -215,6 +251,18 @@ function NewReceiptPage() {
 				</p>
 			) : null}
 
+			{failed && !uploading ? (
+				<Button
+					variant="outline"
+					data-testid="retry-tiles"
+					className="self-start"
+					disabled={cutting || sending}
+					onClick={() => void retryFailed()}
+				>
+					{t("new.retry")}
+				</Button>
+			) : null}
+
 			{samePhoto ? (
 				<div
 					role="alert"
@@ -279,6 +327,16 @@ function NewReceiptPage() {
 										tile.state === "error" && "outline-2 outline-destructive",
 									)}
 								/>
+								{tile.state === "error" && !uploading ? (
+									<button
+										type="button"
+										data-testid="remove-tile"
+										onClick={() => removeTile(tile.position)}
+										className="absolute top-2 right-2 rounded-md border-2 border-foreground bg-background px-2 py-1 text-xs font-semibold hover:bg-muted"
+									>
+										{t("new.removeTile")}
+									</button>
+								) : null}
 							</li>
 						))}
 					</ol>

@@ -7,6 +7,7 @@ import { defaultStringifySearch } from "@tanstack/react-router";
 
 import {
 	type CountryCode,
+	type Field,
 	type FilterKey,
 	normaliseView,
 	type Show,
@@ -135,6 +136,20 @@ export function sortBy(view: View, by: SortKey): View {
 	return next;
 }
 
+/**
+ * Whether unit prices side by side along these fields compare one item:
+ * each row holds one Product type (or Product), or the filter names just
+ * one type. A Category's or a Chain's lowest unit price mixes Product types
+ * (yoghurt against cheddar), so the page marks no lowest there.
+ */
+export function likeForLike(fields: readonly Field[], view: View): boolean {
+	return (
+		fields.includes("type") ||
+		fields.includes("product") ||
+		view.types?.length === 1
+	);
+}
+
 /** The first sort key that is not the forced Country key, for header arrows. */
 export function activeSort(view: View): SortItem | undefined {
 	return view.sort?.find((s) => s.by !== "country");
@@ -154,8 +169,9 @@ export function switchShow(
 	if (show === "index" && next.countries?.length !== 1)
 		next.countries = [next.countries?.[0] ?? fallbackCountry];
 	if (show === "groups" && !next.groupBy) next.groupBy = ["chain"];
+	// Product types as rows: each row compares one item across Chains.
 	if (show === "pivot" && !next.pivot)
-		next.pivot = { rows: "category", cols: "chain", value: "min" };
+		next.pivot = { rows: "type", cols: "chain", value: "min" };
 	const allowed: readonly string[] = SORT_KEYS_BY_SHOW[show];
 	const sort = next.sort?.filter((s) => allowed.includes(s.by));
 	if (sort && sort.length > 0) next.sort = sort;

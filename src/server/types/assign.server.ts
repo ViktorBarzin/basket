@@ -3,20 +3,33 @@
  * R9): each new Product gets one Product type, a brand and a size, from one
  * Claude call per batch of at most 100 Products of one Chain
  * (type.assigned-once). Claude may add a type (type.new-type-allowed). A
- * gov-file Product keeps its category's type, which Claude must return
- * unchanged. A Product whose type came from a Shopper is never sent and
- * never written (type.correction-sticks).
+ * gov-file Product keeps its category's type, whatever Claude answers. A
+ * Product whose type came from a Shopper is never sent and never written
+ * (type.correction-sticks).
+ *
+ * One bad answer never blocks a Chain: what a batch answers well is
+ * written, the Products it misses are asked again, and an answer
+ * that breaks the schema splits the batch in halves until the bad Product
+ * is alone. A Product that still gets no good answer is given up: marked
+ * assigned with the type it had (its fixed type, or none), so the next
+ * batch moves on; a Shopper can still move it (type.shopper-corrects).
  */
-import { and, asc, eq, isNull, ne, or, sql } from "drizzle-orm";
+import { getLogger } from "@viktorbarzin/log";
+import { and, asc, eq, inArray, isNull, ne, or, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { priceKeys, typeKeys } from "#/lib/query-keys";
-import type { ClaudeClient } from "../claude/client.server";
+import { ClaudeAnswerError, type ClaudeClient } from "../claude/client.server";
 import { chain, product, productType } from "../db/schema.server";
 import type { Db, Tx } from "../db.server";
 import { realtime } from "../realtime.server";
 
+const log = getLogger("basket.types");
+
 export const ASSIGN_BATCH = 100;
+
+/** Claude calls one batch may take while it narrows down bad answers. */
+export const CALLS_PER_BATCH = 16;
 
 const unit = z.enum(["g", "ml", "piece"]);
 
@@ -47,8 +60,12 @@ export type AssignAnswer = z.infer<typeof assignAnswer>;
 
 export type NewType = z.infer<typeof newType>;
 
-/** Adds a Product type Claude proposed, with a slug of its own; returns its id. */
-export async function insertNewType(tx: Tx, t: NewType): Promise<string> {
+/** Adds a Product type Claude (or a Shopper) proposed, with a slug of its own; returns its id. */
+export async function insertNewType(
+	tx: Tx,
+	t: NewType,
+	origin: "claude" | "shopper" = "claude",
+): Promise<string> {
 	const base = slugify(t.name_en);
 	const taken = await tx
 		.select({ slug: productType.slug })
@@ -68,7 +85,7 @@ export async function insertNewType(tx: Tx, t: NewType): Promise<string> {
 			bandMax: Math.max(t.band_min, t.band_max),
 			searchTermsEn: t.search_terms_en,
 			searchTermsBg: t.search_terms_bg,
-			origin: "claude",
+			origin,
 		})
 		.returning({ id: productType.id });
 	if (!row) throw new Error("product_type insert returned no row");
@@ -104,8 +121,19 @@ function slugify(text: string): string {
 	);
 }
 
+interface Waiting {
+	id: string;
+	name: string;
+	productTypeId: string | null;
+	typeSource: "rule" | "claude" | "shopper" | null;
+}
+
 /** Products of the Chain still waiting for a type, brand and size. */
-async function waiting(db: Db, chainId: string, limit: number) {
+async function waiting(
+	db: Db,
+	chainId: string,
+	limit: number,
+): Promise<Waiting[]> {
 	return db
 		.select({
 			id: product.id,
@@ -126,16 +154,39 @@ async function waiting(db: Db, chainId: string, limit: number) {
 		.limit(limit);
 }
 
+const notShopper = or(
+	isNull(product.typeSource),
+	ne(product.typeSource, "shopper"),
+);
+
+type Answered = AssignAnswer["products"][number];
+
+function halves<T>(items: readonly T[]): T[][] {
+	const mid = Math.ceil(items.length / 2);
+	return [items.slice(0, mid), items.slice(mid)];
+}
+
 /**
  * Assigns up to `maxBatches` batches of the Chain's waiting Products.
- * A batch whose answer names an unknown id, misses a Product or changes a
- * fixed type fails as a whole and throws.
+ * Throws on a fault of the service (unreachable, non-200, timeout), leaving
+ * the batch's unanswered Products waiting, or when a batch passes
+ * CALLS_PER_BATCH calls.
  */
 export async function assignTypes(
 	db: Db,
 	claude: ClaudeClient,
-	opts: { chainId: string; maxBatches?: number; batchSize?: number },
-): Promise<{ batches: number; assigned: number; newTypes: number }> {
+	opts: {
+		chainId: string;
+		maxBatches?: number;
+		batchSize?: number;
+		signal?: AbortSignal;
+	},
+): Promise<{
+	batches: number;
+	assigned: number;
+	newTypes: number;
+	givenUp: number;
+}> {
 	const [owner] = await db
 		.select()
 		.from(chain)
@@ -146,107 +197,192 @@ export async function assignTypes(
 	let batches = 0;
 	let assigned = 0;
 	let created = 0;
+	let givenUp = 0;
 
 	while (batches < (opts.maxBatches ?? 10)) {
 		const batch = await waiting(db, opts.chainId, batchSize);
 		if (batch.length === 0) break;
+		batches += 1;
 		const types = await db
 			.select()
 			.from(productType)
 			.orderBy(asc(productType.slug));
 		const typeIds = new Set(types.map((t) => t.id));
-		const answer = await claude.completeJson({
-			model: "haiku",
-			system: SYSTEM,
-			user: JSON.stringify({
-				chain: owner.name,
-				country: owner.countryCode,
-				language,
-				types: types.map((t) => ({
-					id: t.id,
-					name: language === "bg" ? t.nameBg : t.nameEn,
-					unit: t.unit,
-					band: [Number(t.bandMin), Number(t.bandMax)],
-				})),
-				products: batch.map((p) => ({
-					id: p.id,
-					name: p.name,
-					fixed_type_id: p.typeSource === "rule" ? p.productTypeId : null,
-				})),
-			}),
-			schema: assignAnswer,
-		});
-		batches += 1;
+		let calls = 0;
 
-		const byId = new Map(answer.products.map((a) => [a.id, a]));
-		const sent = new Set(batch.map((p) => p.id));
-		for (const a of answer.products)
-			if (!sent.has(a.id))
-				throw new AssignError(`answer names unknown Product ${a.id}`);
-		for (const p of batch) {
-			const a = byId.get(p.id);
-			if (!a) throw new AssignError(`answer misses Product ${p.id}`);
-			const fixed = p.typeSource === "rule" ? p.productTypeId : null;
-			if (fixed !== null && a.type_id !== fixed)
-				throw new AssignError(`Product ${p.id} must keep its fixed type`);
-			if (a.type_id !== null && !typeIds.has(a.type_id))
-				throw new AssignError(`answer names unknown Product type ${a.type_id}`);
-			if (a.type_id === null && a.new_type === null)
+		/** One Claude call for `products`; null when the answer breaks the schema. */
+		const ask = async (products: Waiting[]): Promise<AssignAnswer | null> => {
+			if (calls >= CALLS_PER_BATCH)
 				throw new AssignError(
-					`Product ${p.id} has neither a type nor a new type`,
+					`batch passed ${CALLS_PER_BATCH} Claude calls for Chain ${owner.slug}`,
 				);
-		}
-
-		await db.transaction(async (tx) => {
-			const madeByName = new Map<string, string>();
-			for (const p of batch) {
-				const a = byId.get(p.id);
-				if (!a) continue;
-				let typeId = a.type_id;
-				if (typeId === null && a.new_type) {
-					const t = a.new_type;
-					const nameKey = t.name_en.toLowerCase();
-					typeId = madeByName.get(nameKey) ?? null;
-					if (typeId === null) {
-						typeId = await insertNewType(tx, t);
-						madeByName.set(nameKey, typeId);
-						created += 1;
-					}
+			calls += 1;
+			try {
+				return await claude.completeJson({
+					model: "haiku",
+					system: SYSTEM,
+					user: JSON.stringify({
+						chain: owner.name,
+						country: owner.countryCode,
+						language,
+						types: types.map((t) => ({
+							id: t.id,
+							name: language === "bg" ? t.nameBg : t.nameEn,
+							unit: t.unit,
+							band: [Number(t.bandMin), Number(t.bandMax)],
+						})),
+						products: products.map((p) => ({
+							id: p.id,
+							name: p.name,
+							fixed_type_id: p.typeSource === "rule" ? p.productTypeId : null,
+						})),
+					}),
+					schema: assignAnswer,
+					...(opts.signal ? { signal: opts.signal } : {}),
+				});
+			} catch (err) {
+				if (err instanceof ClaudeAnswerError) {
+					log.warning("types.assign answer broke the schema", {
+						chain: owner.slug,
+						products: products.length,
+						error: err.message,
+					});
+					return null;
 				}
-				const size =
-					a.size_quantity !== null && a.size_unit !== null
-						? {
-								sizeQuantity: a.size_quantity,
-								sizeUnit: a.size_unit,
-								packCount: a.pack_count ?? 1,
-							}
-						: {};
-				const written = await tx
-					.update(product)
-					.set({
-						productTypeId: typeId,
-						typeSource: p.typeSource === "rule" ? "rule" : "claude",
-						typeAssignedAt: new Date(),
-						...(a.brand ? { brand: a.brand } : {}),
-						...size,
-					})
-					.where(
-						and(
-							eq(product.id, p.id),
-							or(isNull(product.typeSource), ne(product.typeSource, "shopper")),
-						),
-					)
-					.returning({ id: product.id });
-				assigned += written.length;
+				throw err;
 			}
-			await realtime.publishInTx(tx, null, {
-				type: "invalidate",
-				keys: [typeKeys.all, priceKeys.all],
-				source: null,
+		};
+
+		/** Writes the good answers; returns the Products left without one. */
+		const write = async (
+			products: Waiting[],
+			answer: AssignAnswer,
+		): Promise<Waiting[]> => {
+			const byId = new Map(answer.products.map((a) => [a.id, a]));
+			const good: [Waiting, Answered][] = [];
+			const pending: Waiting[] = [];
+			for (const p of products) {
+				const a = byId.get(p.id);
+				const fixed = p.typeSource === "rule" ? p.productTypeId : null;
+				// A fixed type needs no answer about the type; any answer will do.
+				if (a && fixed !== null) good.push([p, a]);
+				else if (
+					a &&
+					(a.type_id === null ? a.new_type !== null : typeIds.has(a.type_id))
+				)
+					good.push([p, a]);
+				else pending.push(p);
+			}
+			if (good.length === 0) return pending;
+			await db.transaction(async (tx) => {
+				const madeByName = new Map<string, string>();
+				for (const [p, a] of good) {
+					const fixed = p.typeSource === "rule" ? p.productTypeId : null;
+					let typeId = fixed ?? a.type_id;
+					if (typeId === null && a.new_type) {
+						const t = a.new_type;
+						const nameKey = t.name_en.toLowerCase();
+						typeId = madeByName.get(nameKey) ?? null;
+						if (typeId === null) {
+							typeId = await insertNewType(tx, t);
+							madeByName.set(nameKey, typeId);
+							created += 1;
+						}
+					}
+					// Claude read the item as another type: keep only the fixed type.
+					const trusted = fixed === null || a.type_id === fixed;
+					const size =
+						trusted && a.size_quantity !== null && a.size_unit !== null
+							? {
+									sizeQuantity: a.size_quantity,
+									sizeUnit: a.size_unit,
+									packCount: a.pack_count ?? 1,
+								}
+							: {};
+					const written = await tx
+						.update(product)
+						.set({
+							productTypeId: typeId,
+							typeSource: fixed !== null ? "rule" : "claude",
+							typeAssignedAt: new Date(),
+							...(trusted && a.brand ? { brand: a.brand } : {}),
+							...size,
+						})
+						.where(and(eq(product.id, p.id), notShopper))
+						.returning({ id: product.id });
+					assigned += written.length;
+				}
+				await realtime.publishInTx(tx, null, {
+					type: "invalidate",
+					keys: [typeKeys.all, priceKeys.all],
+					source: null,
+				});
 			});
-		});
+			return pending;
+		};
+
+		/** Gives up on Products no answer fitted: they keep the type they had. */
+		const giveUp = async (products: Waiting[]): Promise<void> => {
+			const ids = products.map((p) => p.id);
+			const marked = await db
+				.update(product)
+				.set({ typeAssignedAt: new Date() })
+				.where(and(inArray(product.id, ids), notShopper))
+				.returning({ id: product.id });
+			givenUp += marked.length;
+			log.warning("types.assign gave up on Products", {
+				chain: owner.slug,
+				product_ids: ids.join(","),
+			});
+		};
+
+		// Each step asks for fewer Products than the one before, so it ends.
+		const resolve = async (products: Waiting[]): Promise<void> => {
+			const answer = await ask(products);
+			const pending = answer ? await write(products, answer) : products;
+			if (pending.length === 0) return;
+			if (products.length === 1) return giveUp(pending);
+			if (pending.length < products.length) return resolve(pending);
+			for (const half of halves(pending)) await resolve(half);
+		};
+
+		await resolve(batch);
 	}
-	return { batches, assigned, newTypes: created };
+	return { batches, assigned, newTypes: created, givenUp };
+}
+
+/**
+ * The 30-minute sweep and a queued job: each Chain in turn. One Chain's
+ * failure is logged and the next Chain still runs; the failures are thrown
+ * together at the end, so the job shows failed.
+ */
+export async function assignChains(
+	db: Db,
+	claude: ClaudeClient,
+	chainIds: readonly string[],
+	signal?: AbortSignal,
+): Promise<void> {
+	const failures: unknown[] = [];
+	for (const chainId of chainIds) {
+		if (signal?.aborted) break;
+		try {
+			await assignTypes(db, claude, {
+				chainId,
+				...(signal ? { signal } : {}),
+			});
+		} catch (err) {
+			failures.push(err);
+			log.warning("types.assign failed for a Chain", {
+				chain_id: chainId,
+				error: err instanceof Error ? err.message : String(err),
+			});
+		}
+	}
+	if (failures.length > 0)
+		throw new AggregateError(
+			failures,
+			`types.assign failed for ${failures.length} of ${chainIds.length} Chains`,
+		);
 }
 
 /** Chains with Products waiting for `types.assign`. */

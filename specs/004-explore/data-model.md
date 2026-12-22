@@ -86,6 +86,7 @@ type PriceIndexRow = {
   typesPriced: number; typesInCategory: number;  // coverage: "12 of 15"
   ranked: boolean;                               // coverage >= minCoverage and >= 3 shared types
   sharedTypes: number;                           // same for every Chain of the Category
+  shared: string[];                              // those types' slugs, sorted; the Index's drill-down filters Prices to them
   totalMinor: number | null;                     // sum over shared types, rounded once; null when not ranked
   vsCheapestPct: number | null;                  // 0 for the cheapest
   rank: number | null;                           // 1 = cheapest
@@ -105,9 +106,9 @@ Chains are named in Views, URLs, the API and CSV by `<country code in lower case
 
 The `prices` answer and the base of `groups` and `pivot`, one row per Price interval (contracts/view.md has the zod schema):
 
-`priceId, country, currency, chain, chainName, storeId, storeName, category, type, typeName, productId, productName, brand, sizeLabel, kind, amountMinor, unitPriceMinor, unit, source, sourceKind, online, mayIncludeCard, needsCard, seenFrom, seenTo, lastSeen, stale`
+`priceId, country, currency, chain, chainName, storeId, storeName, category, type, typeName, typeNameBg, productId, productName, brand, sizeLabel, kind, amountMinor, unitPriceMinor, unit, source, sourceKind, online, mayIncludeCard, needsCard, seenFrom, seenTo, lastSeen, stale`
 
-`stale` is as of today, by 001's freshness rule. `unitPriceMinor` and `unit` are null for a Product with no size.
+`stale` is as of today, by 001's freshness rule. The page's "Seen" column shows `lastSeen` (the day the type page shows), sorted by the `lastSeen` sort key; `seenFrom` is its tooltip. `unitPriceMinor` and `unit` are null for a Product with no size.
 
 ## agent_link (new, per Shopper)
 

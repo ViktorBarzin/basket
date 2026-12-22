@@ -19,7 +19,12 @@ import {
 import type { Db } from "../db.server";
 import { ownedReceipt } from "./common.server";
 import { type Candidate, candidatesByLine } from "./match.server";
-import { type StoreCandidate, storeCandidates } from "./store.server";
+import {
+	localMinute,
+	receiptTimeZone,
+	type StoreCandidate,
+	storeCandidates,
+} from "./store.server";
 
 export interface TypeRef {
 	id: string;
@@ -59,6 +64,8 @@ export interface ReceiptView {
 	} | null;
 	countryCode: string | null;
 	purchasedAt: string | null;
+	/** The purchase time as `YYYY-MM-DDTHH:mm` in the Receipt's Country, for the date field. */
+	purchasedLocal: string | null;
 	totalMinor: number | null;
 	currency: string | null;
 	receiptNumber: string | null;
@@ -179,6 +186,9 @@ export async function getReceiptView(
 		store: storeRow ?? null,
 		countryCode: r.countryCode,
 		purchasedAt: iso(r.purchasedAt),
+		purchasedLocal: r.purchasedAt
+			? localMinute(r.purchasedAt, await receiptTimeZone(db, r))
+			: null,
 		totalMinor: r.totalMinor,
 		currency: r.currency,
 		receiptNumber: r.receiptNumber,

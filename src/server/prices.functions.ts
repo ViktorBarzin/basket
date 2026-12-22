@@ -9,6 +9,7 @@ import { ApiError } from "@viktorbarzin/runtime";
 import { z } from "zod";
 
 import { isIsoDate } from "#/lib/dates";
+import { sessionShopper, withStatus } from "./agent/session.server";
 import { requireMember } from "./auth.server";
 import { listSourceStatuses } from "./collect/status.server";
 import { pool } from "./db.server";
@@ -16,8 +17,24 @@ import { getProductDetail } from "./prices/product.server";
 import { getTypeComparison as comparisonIn } from "./prices/query.server";
 import { listWatchedStores } from "./prices/stores.server";
 import { searchTypes as searchTypesIn } from "./prices/types.server";
+import { moveProductType as moveIn } from "./types/move.server";
 
 const countryInput = z.enum(["GB", "BG"]);
+
+const newTypeInput = z
+	.object({
+		nameEn: z.string().trim().min(1).max(120),
+		nameBg: z.string().trim().min(1).max(120),
+		unit: z.enum(["g", "ml", "piece"]),
+		bandMin: z.number().positive().max(1_000_000),
+		bandMax: z.number().positive().max(1_000_000),
+	})
+	.refine((t) => t.bandMin <= t.bandMax, "bandMin is at most bandMax");
+
+const moveInput = z.union([
+	z.object({ productId: z.uuid(), toTypeId: z.uuid() }),
+	z.object({ productId: z.uuid(), newType: newTypeInput }),
+]);
 
 /**
  * The signed-in member, or a 401 or 403. Start sends an error a function
@@ -80,6 +97,28 @@ export const getProduct = createServerFn({ method: "GET" })
 	.handler(async ({ data }) => {
 		await member();
 		return getProductDetail(pool.getDb(), data.productId);
+	});
+
+/**
+ * type.shopper-corrects: moves a Product to another Product type, or to a
+ * new one, for everyone. A 404 for an unknown Product, a 400 for an
+ * unknown type, a 409 when it already has that type.
+ */
+export const moveProductType = createServerFn({ method: "POST" })
+	.validator(moveInput)
+	.handler(async ({ data }) => {
+		// A signed-in browser only: an agent's token reads and changes nothing.
+		const shopper = await sessionShopper();
+		return withStatus(() =>
+			moveIn(pool.getDb(), {
+				productId: data.productId,
+				to:
+					"toTypeId" in data
+						? { typeId: data.toTypeId }
+						: { newType: data.newType },
+				shopperSub: shopper.sub,
+			}),
+		);
 	});
 
 /** Every Source with its status, last good run and last stop reason. */

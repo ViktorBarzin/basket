@@ -1,9 +1,11 @@
 /**
  * The Price index grid (index.per-chain-per-category, index.like-for-like,
  * index.cards-toggle): Categories as rows, Chains as columns. Each cell is
- * the Chain's total for the Category's shared Product types, "+8%" against
- * the cheapest and its coverage. The cheapest cell wears the yellow shelf
- * tag; a Chain under the coverage bar is greyed and not ranked.
+ * the Chain's total for the Category's shared Product types at a typical
+ * size, "+8%" against the cheapest and its coverage; the row says how many
+ * shared items the totals compare. The cheapest cell wears the yellow shelf
+ * tag; a Chain under the coverage bar is greyed and not ranked. On a phone
+ * each Category is a card with its Chains ranked, so no Chain is off-screen.
  */
 import type { CSSProperties } from "react";
 
@@ -17,6 +19,8 @@ interface CategoryLine {
 	name: string;
 	cells: Map<string, PriceIndexRow>;
 	ranked: boolean;
+	/** The shared Product types the ranked totals cover. */
+	shared: number;
 }
 
 export function IndexGrid({
@@ -33,7 +37,8 @@ export function IndexGrid({
 	categoryName: (slug: string, fallback: string) => string;
 	language: Language;
 	t: Translate;
-	onOpen: (category: string, chain: string) => void;
+	/** Opens the cell's Prices; `shared` names the types its total covers. */
+	onOpen: (category: string, chain: string, shared: readonly string[]) => void;
 }) {
 	const chains = [
 		...new Map(rows.map((r) => [r.chain, r.chainName])).entries(),
@@ -48,12 +53,16 @@ export function IndexGrid({
 				name: categoryName(r.category, r.categoryName),
 				cells: new Map(),
 				ranked: false,
+				shared: 0,
 			};
 			bySlug.set(r.category, line);
 			lines.push(line);
 		}
 		line.cells.set(r.chain, r);
-		if (r.ranked) line.ranked = true;
+		if (r.ranked) {
+			line.ranked = true;
+			line.shared = r.sharedTypes;
+		}
 	}
 	const day = rows[0]?.day;
 
@@ -72,7 +81,22 @@ export function IndexGrid({
 					</p>
 				) : null}
 			</div>
-			<div className="overflow-x-auto rounded-lg border-2 border-foreground/80 bg-paper shadow-[4px_4px_0_var(--foreground)]">
+			<IndexCards
+				lines={lines}
+				chains={chains}
+				language={language}
+				t={t}
+				onOpen={onOpen}
+			/>
+			{chains.length > 3 ? (
+				<p
+					aria-hidden="true"
+					className="hidden text-right text-xs text-muted-foreground sm:block lg:hidden"
+				>
+					{t("explore.scrollMore")} &rarr;
+				</p>
+			) : null}
+			<div className="hidden overflow-x-auto rounded-lg border-2 border-foreground/80 bg-paper shadow-[4px_4px_0_var(--foreground)] sm:block">
 				<table
 					data-testid="index-grid"
 					className="w-full border-collapse text-sm"
@@ -113,14 +137,7 @@ export function IndexGrid({
 									<span className="block font-display text-base leading-tight font-bold">
 										{line.name}
 									</span>
-									{line.ranked ? null : (
-										<span
-											data-testid="too-few"
-											className="block text-[11px] font-normal text-muted-foreground"
-										>
-											{t("explore.tooFew")}
-										</span>
-									)}
+									<SharedNote line={line} t={t} />
 								</th>
 								{chains.map(([key, name]) => {
 									const cell = line.cells.get(key);
@@ -133,7 +150,7 @@ export function IndexGrid({
 													categoryName={line.name}
 													language={language}
 													t={t}
-													onOpen={() => onOpen(line.slug, key)}
+													onOpen={() => onOpen(line.slug, key, cell.shared)}
 												/>
 											) : (
 												<span className="block text-center text-muted-foreground/60">
@@ -149,6 +166,135 @@ export function IndexGrid({
 				</table>
 			</div>
 		</section>
+	);
+}
+
+function SharedNote({ line, t }: { line: CategoryLine; t: Translate }) {
+	return line.ranked ? (
+		<span
+			data-testid="shared-items"
+			className="figures block text-[11px] font-normal text-muted-foreground"
+		>
+			{t("explore.sharedItems", { n: String(line.shared) })}
+		</span>
+	) : (
+		<span
+			data-testid="too-few"
+			className="block text-[11px] font-normal text-muted-foreground"
+		>
+			{t("explore.tooFew")}
+		</span>
+	);
+}
+
+/** One card per Category with its Chains ranked: the phone layout. */
+function IndexCards({
+	lines,
+	chains,
+	language,
+	t,
+	onOpen,
+}: {
+	lines: readonly CategoryLine[];
+	chains: ReadonlyArray<[string, string]>;
+	language: Language;
+	t: Translate;
+	onOpen: (category: string, chain: string, shared: readonly string[]) => void;
+}) {
+	const order = (r: PriceIndexRow) => r.rank ?? Number.POSITIVE_INFINITY;
+	return (
+		<ol data-testid="index-cards" className="flex flex-col gap-3 sm:hidden">
+			{lines.map((line) => {
+				const cells = chains
+					.map(([key]) => line.cells.get(key))
+					.filter((c): c is PriceIndexRow => c !== undefined)
+					.sort(
+						(a, b) =>
+							order(a) - order(b) || a.chainName.localeCompare(b.chainName),
+					);
+				return (
+					<li
+						key={line.slug}
+						data-testid="index-card"
+						data-category={line.slug}
+						className="rounded-lg border-2 border-foreground/80 bg-paper p-3"
+					>
+						<h3 className="font-display text-base leading-tight font-bold">
+							{line.name}
+						</h3>
+						<SharedNote line={line} t={t} />
+						<ul className="mt-2 flex flex-col gap-1">
+							{cells.map((cell) => (
+								<li key={cell.chain}>
+									<IndexCardRow
+										cell={cell}
+										language={language}
+										t={t}
+										onOpen={() => onOpen(line.slug, cell.chain, cell.shared)}
+									/>
+								</li>
+							))}
+						</ul>
+					</li>
+				);
+			})}
+		</ol>
+	);
+}
+
+function IndexCardRow({
+	cell,
+	language,
+	t,
+	onOpen,
+}: {
+	cell: PriceIndexRow;
+	language: Language;
+	t: Translate;
+	onOpen: () => void;
+}) {
+	const coverage = {
+		n: String(cell.typesPriced),
+		m: String(cell.typesInCategory),
+	};
+	return (
+		<button
+			type="button"
+			data-chain={cell.chain}
+			data-cheapest={cell.cheapest}
+			onClick={onOpen}
+			className={cn(
+				"flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-sm",
+				cell.cheapest
+					? "bg-tag font-bold text-tag-foreground"
+					: cell.ranked
+						? "hover:bg-muted"
+						: "text-stale opacity-70",
+			)}
+		>
+			<span className="font-display font-bold uppercase">
+				{cell.chainName}
+				{cell.cheapest ? (
+					<span className="ml-1.5 rounded-sm bg-foreground px-1 py-px text-[10px] tracking-wider text-background">
+						{t("explore.cheapest")}
+					</span>
+				) : null}
+			</span>
+			<span className="figures flex items-baseline gap-2 text-right">
+				{cell.ranked && cell.totalMinor !== null ? (
+					<>
+						{cell.vsCheapestPct ? (
+							<span className="text-xs">
+								+{Math.round(cell.vsCheapestPct)}%
+							</span>
+						) : null}
+						{money(cell.totalMinor, currencyCountry(cell.currency), language)}
+					</>
+				) : (
+					<span className="text-xs">{t("explore.covers", coverage)}</span>
+				)}
+			</span>
+		</button>
 	);
 }
 
@@ -230,9 +376,7 @@ function IndexCell({
 					cell.cheapest ? "opacity-80" : "text-muted-foreground",
 				)}
 			>
-				{cell.ranked
-					? t("explore.coverage", coverage)
-					: t("explore.covers", coverage)}
+				{t("explore.covers", coverage)}
 			</span>
 		</button>
 	);

@@ -156,6 +156,58 @@ describe.skipIf(!testAdminUrl)("price intervals", () => {
 		]);
 	});
 
+	test("price.history-kept: a partial run for an earlier day leaves the newer open row alone", async () => {
+		await collect("asda-algolia", "2026-12-21", [chainPrice("iv-past", 150)]);
+		const past = await collect("asda-algolia", "2026-12-10", [
+			chainPrice("iv-past", 120),
+		]);
+		expect(past.pricesChanged).toBe(0);
+		expect(await pricesOf("asda", "iv-past")).toEqual([
+			expect.objectContaining({
+				amountMinor: 150,
+				seenFrom: "2026-12-21",
+				seenTo: null,
+				lastSeenOn: "2026-12-21",
+			}),
+		]);
+	});
+
+	test("price.history-kept: a snapshot run for a day before the latest ok Run changes no open row and closes nothing", async () => {
+		await collect(
+			"kzp-file",
+			"2026-12-20",
+			[
+				kzp("s-1", 150, "Kaufland Sofia 1", "68134"),
+				kzp("past-1", 200, "Kaufland Sofia 1", "68134"),
+			],
+			"snapshot",
+		);
+		await collect(
+			"kzp-file",
+			"2026-12-15",
+			[
+				kzp("past-1", 180, "Kaufland Sofia 1", "68134"),
+				kzp("past-2", 300, "Kaufland Sofia 1", "68134"),
+			],
+			"snapshot",
+		);
+		expect(await pricesOf("kaufland", "past-1", "BG")).toEqual([
+			expect.objectContaining({
+				amountMinor: 200,
+				seenFrom: "2026-12-20",
+				seenTo: null,
+			}),
+		]);
+		// s-1 was missing from the old file, but the newer file listed it.
+		expect(await pricesOf("kaufland", "s-1", "BG")).toMatchObject([
+			{ amountMinor: 150, seenFrom: "2026-12-10", seenTo: null },
+		]);
+		// The newer file did not list past-2, so the old file cannot make it current.
+		expect(await pricesOf("kaufland", "past-2", "BG")).toMatchObject([
+			{ amountMinor: 300, seenFrom: "2026-12-15", seenTo: "2026-12-15" },
+		]);
+	});
+
 	test("Stores outside a watched settlement are loaded but get no Prices; a Chain is found by its ЕИК", async () => {
 		const finished = await collect(
 			"kzp-file",

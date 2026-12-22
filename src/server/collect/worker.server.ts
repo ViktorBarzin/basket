@@ -23,7 +23,12 @@ import { queueIndexRefresh, startIndexJobs } from "../explore/refresh.server";
 import { startReceiptJobs } from "../receipts/worker.server";
 import { startKzpBackfill } from "../sources/kzp-file/backfill.server";
 import { adapterFor } from "../sources/registry.server";
-import { assignTypes, chainsWaiting } from "../types/assign.server";
+import { assignChains, chainsWaiting } from "../types/assign.server";
+import {
+	ASSIGN_EXPIRE_SECONDS,
+	COLLECT_EXPIRE_SECONDS,
+	ensureQueue,
+} from "./queues.server";
 import { runSource } from "./run.server";
 import { isActive } from "./status.server";
 
@@ -113,17 +118,18 @@ export async function startJobs({
 	db,
 	routes,
 }: WorkerDeps): Promise<Scheduled[]> {
-	await boss.createQueue(TYPES_ASSIGN, {
+	await ensureQueue(boss, TYPES_ASSIGN, {
 		policy: "stately",
 		retryLimit: 1,
 		retryDelay: 600,
+		expireInSeconds: ASSIGN_EXPIRE_SECONDS,
 	});
 	await boss.schedule(TYPES_ASSIGN, "*/30 * * * *", {}, { tz: "UTC" });
 	const claude = createClaudeClient();
 	await boss.work(TYPES_ASSIGN, { localConcurrency: 2 }, async ([job]) => {
 		const data = assignData.parse(job?.data);
 		const chainIds = data.chainId ? [data.chainId] : await chainsWaiting(db);
-		for (const chainId of chainIds) await assignTypes(db, claude, { chainId });
+		await assignChains(db, claude, chainIds, job?.signal);
 	});
 
 	// kzp.backfill: a newly watched settlement's Prices from the archived gov files.
@@ -146,7 +152,11 @@ export async function startJobs({
 		const slug = d.queue.slice("collect.".length);
 		const adapter = adapterFor(slug);
 		if (!adapter) continue;
-		await boss.createQueue(d.queue, { policy: "stately", retryLimit: 0 });
+		await ensureQueue(boss, d.queue, {
+			policy: "stately",
+			retryLimit: 0,
+			expireInSeconds: COLLECT_EXPIRE_SECONDS,
+		});
 		await boss.schedule(d.queue, d.cron, {}, { tz: d.tz });
 		await boss.work(d.queue, { localConcurrency: 1 }, async ([job]) => {
 			const data = collectData.parse(job?.data);
@@ -156,6 +166,7 @@ export async function startJobs({
 				...(data.forDate ? { forDate: data.forDate } : {}),
 				mode: { kind: "live" },
 				routes,
+				...(job ? { signal: job.signal } : {}),
 				onNewProducts: (chainIds) => queueTypesAssign(boss, chainIds),
 			});
 			if (

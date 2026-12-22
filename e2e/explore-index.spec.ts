@@ -51,7 +51,13 @@ test("index.per-chain-per-category: the grid shows Categories by Chains with one
 	await expect(cell(page, "drinks", "gb-tesco")).toContainText("£4.77");
 	await expect(
 		cell(page, "dairy-eggs", "gb-aldi").getByTestId("coverage"),
-	).toHaveText(/^\d+ of \d+$/);
+	).toHaveText(/^covers \d+ of \d+$/);
+	// The row says how many shared items its totals compare (Asda has no eggs).
+	await expect(
+		page
+			.locator('[data-testid="index-row"][data-category="dairy-eggs"]')
+			.getByTestId("shared-items"),
+	).toHaveText("compared on 4 shared items");
 	expect(errors).toEqual([]);
 });
 
@@ -106,6 +112,8 @@ test("index.per-chain-per-category: clicking a cell opens the Prices tab for tha
 		"true",
 	);
 	await expect(page).toHaveURL(/categories=.*dairy-eggs/);
+	// Only the shared Product types behind the total are listed.
+	await expect(page).toHaveURL(/types=/);
 	const rows = page.getByTestId("explore-row");
 	await expect(rows.first()).toBeVisible();
 	await expect(page.getByTestId("row-chain")).toHaveText(
@@ -127,4 +135,28 @@ test("index.per-chain-per-category: Bulgaria's grid ranks Sofia's Chains for bak
 	);
 	await expect(bakery.getByTestId("cheapest-badge")).toHaveCount(1);
 	await expect(bakery).toContainText("€");
+});
+
+test("index.per-chain-per-category: on a phone each Category is a card with every Chain ranked on screen", async ({
+	browser,
+}) => {
+	const page = await signedInPage(browser, SHOPPER, "/explore");
+	await page.setViewportSize({ width: 390, height: 844 });
+	const dairy = page.locator(
+		'[data-testid="index-card"][data-category="dairy-eggs"]',
+	);
+	await expect(dairy).toBeVisible();
+	await expect(page.getByTestId("index-grid")).toBeHidden();
+	const chains = dairy.locator("button[data-chain]");
+	await expect(chains).toHaveCount(5);
+	// Ranked first, cheapest on top; every Chain fits the screen's width.
+	await expect(chains.first()).toHaveAttribute("data-chain", "gb-aldi");
+	await expect(chains.first()).toHaveAttribute("data-cheapest", "true");
+	for (const chain of await chains.all()) {
+		const box = await chain.boundingBox();
+		expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(390);
+	}
+	await expect(dairy.getByTestId("shared-items")).toHaveText(
+		"compared on 4 shared items",
+	);
 });

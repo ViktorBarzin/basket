@@ -4,10 +4,10 @@
  * edit sets `edited`; a changed Product or Product type sets
  * `match_source = 'shopper'`, which a late match job never overwrites. An
  * edit after confirm keeps the Receipt confirmed and re-writes the line's
- * receipt Price.
+ * receipt Prices, closing the ones the line no longer gives.
  */
 import { ApiError } from "@viktorbarzin/runtime";
-import { and, eq, max } from "drizzle-orm";
+import { and, eq, max, sql } from "drizzle-orm";
 
 import { dueKeys, priceKeys, receiptKeys } from "#/lib/query-keys";
 import { nextStatus } from "#/lib/receipt-status";
@@ -25,7 +25,17 @@ import type { Db, Tx } from "../db.server";
 import { realtime } from "../realtime.server";
 import { notFound, ownedReceipt, topicOf } from "./common.server";
 import { priceContext } from "./confirm.server";
-import { writeReceiptPrices } from "./prices.server";
+import { rewriteReceiptPrices } from "./prices.server";
+import { receiptTimeZone } from "./store.server";
+
+/** A time as typed on the page: `YYYY-MM-DDTHH:mm`, read in the Receipt's Country. */
+const LOCAL_MINUTE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
+
+function validLocalMinute(value: string): boolean {
+	if (!LOCAL_MINUTE.test(value)) return false;
+	const at = new Date(`${value}:00Z`);
+	return !Number.isNaN(at.getTime()) && at.toISOString().startsWith(value);
+}
 
 export interface LineFields {
 	name?: string | undefined;
@@ -148,11 +158,14 @@ async function checked(
 	return out;
 }
 
-/** After a change: publish, and for a confirmed Receipt re-write the receipt Price. */
+/**
+ * After a change: publish, and for a confirmed Receipt re-write the receipt
+ * Prices of the changed lines and the items they adjust, deleted ones too.
+ */
 async function after(
 	tx: Tx,
 	r: Receipt,
-	itemIds: readonly (string | null)[],
+	lineIds: readonly (string | null)[],
 ): Promise<void> {
 	const topic = topicOf(r.ownerSub);
 	let priced = 0;
@@ -162,8 +175,8 @@ async function after(
 			.select()
 			.from(receiptLine)
 			.where(eq(receiptLine.receiptId, r.id));
-		const items = all.filter((l) => itemIds.includes(l.id));
-		if (ctx) priced = await writeReceiptPrices(tx, ctx, items, all);
+		const ids = lineIds.filter((id): id is string => id !== null);
+		if (ctx) priced = await rewriteReceiptPrices(tx, ctx, ids, all);
 	}
 	await realtime.publishInTx(tx, topic, {
 		type: "invalidate",
@@ -195,9 +208,8 @@ export async function updateLine(
 			.update(receiptLine)
 			.set({ ...set, edited: true })
 			.where(eq(receiptLine.id, lineId));
-		const kind = set.kind ?? line.kind;
 		await after(tx, r, [
-			kind === "item" ? line.id : null,
+			line.id,
 			line.adjustsLineId,
 			set.adjustsLineId ?? null,
 		]);
@@ -235,12 +247,9 @@ export async function addLine(
 				matchSource: set.matchSource ?? "shopper",
 				edited: true,
 			})
-			.returning({ id: receiptLine.id, kind: receiptLine.kind });
+			.returning({ id: receiptLine.id });
 		if (!row) throw new Error("receipt_line insert returned no row");
-		await after(tx, r, [
-			row.kind === "item" ? row.id : null,
-			set.adjustsLineId ?? null,
-		]);
+		await after(tx, r, [row.id, set.adjustsLineId ?? null]);
 		return row.id;
 	});
 }
@@ -254,21 +263,35 @@ export async function deleteLine(
 		const { line, receipt: r } = await lineOf(tx, ownerSub, lineId);
 		editable(r);
 		await tx.delete(receiptLine).where(eq(receiptLine.id, lineId));
-		await after(tx, r, [line.adjustsLineId]);
+		await after(tx, r, [line.id, line.adjustsLineId]);
 		return r.id;
 	});
 }
 
-/** The Shopper sets the date or total when the read missed them. */
+/**
+ * The Shopper sets the date or total when the read missed them.
+ * `purchasedLocal` is the time printed on the paper, read in the Receipt's
+ * Country as the read job does, so the browser's own zone plays no part.
+ */
 export async function updateReceiptDetails(
 	db: Db,
 	ownerSub: string,
 	receiptId: string,
 	fields: {
 		purchasedAt?: Date | undefined;
+		purchasedLocal?: string | undefined;
 		totalMinor?: number | null | undefined;
 	},
 ): Promise<void> {
+	if (
+		fields.purchasedLocal !== undefined &&
+		!validLocalMinute(fields.purchasedLocal)
+	)
+		throw new ApiError(
+			400,
+			"invalid_date",
+			"the purchase time must be a real date and time, YYYY-MM-DDTHH:mm",
+		);
 	await db.transaction(async (tx) => {
 		const r = await ownedReceipt(tx, ownerSub, receiptId, { forUpdate: true });
 		if (r.status !== "read" && r.status !== "unreadable")
@@ -277,10 +300,17 @@ export async function updateReceiptDetails(
 				"receipt_locked",
 				`the date and total of a ${r.status} Receipt cannot change`,
 			);
+		const timeZone =
+			fields.purchasedLocal !== undefined ? await receiptTimeZone(tx, r) : null;
 		await tx
 			.update(receipt)
 			.set({
 				...(fields.purchasedAt ? { purchasedAt: fields.purchasedAt } : {}),
+				...(fields.purchasedLocal !== undefined && timeZone
+					? {
+							purchasedAt: sql`(${fields.purchasedLocal.replace("T", " ")}::timestamp at time zone ${timeZone})`,
+						}
+					: {}),
 				...(fields.totalMinor !== undefined
 					? { totalMinor: fields.totalMinor }
 					: {}),

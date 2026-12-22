@@ -73,3 +73,33 @@ export async function submitReceipt(receiptId: string): Promise<SubmitOutcome> {
 	}
 	throw await errorOf(res);
 }
+
+export type TileState = "uploading" | "done" | "error";
+
+/** The position after the highest stored tile, so resuming never writes over one. */
+export function nextTilePosition(positions: readonly number[]): number {
+	return positions.reduce((next, p) => Math.max(next, p + 1), 0);
+}
+
+/**
+ * Sends tiles one at a time in paper order and marks each. At the first
+ * failure it stops and marks that tile and every one after it failed, so
+ * none stays uploading and the Shopper can send them again. Returns the
+ * failure, or null when every tile was sent.
+ */
+export async function sendInOrder<T extends { position: number }>(
+	parts: readonly T[],
+	send: (part: T) => Promise<void>,
+	mark: (position: number, state: TileState) => void,
+): Promise<Error | null> {
+	for (const [i, part] of parts.entries()) {
+		try {
+			await send(part);
+			mark(part.position, "done");
+		} catch (err) {
+			for (const rest of parts.slice(i)) mark(rest.position, "error");
+			return err instanceof Error ? err : new Error(String(err));
+		}
+	}
+	return null;
+}

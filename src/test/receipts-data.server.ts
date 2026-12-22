@@ -157,6 +157,7 @@ export async function makeReceipt(
 		status?: ReceiptStatus;
 		countryCode?: string | null;
 		fingerprint?: string | null;
+		currency?: string | null;
 		lines?: LineSpec[];
 	},
 ): Promise<{ receiptId: string; lineIds: string[] }> {
@@ -172,7 +173,7 @@ export async function makeReceipt(
 			receiptNumber: opts.receiptNumber ?? null,
 			countryCode: opts.countryCode ?? null,
 			fingerprint: opts.fingerprint ?? null,
-			currency: "GBP",
+			currency: opts.currency === undefined ? "GBP" : opts.currency,
 		})
 		.returning({ id: receipt.id });
 	if (!row) throw new Error("receipt insert returned no row");

@@ -90,6 +90,88 @@ describe("parseSize", () => {
 		});
 	});
 
+	test("price.unit-price: a count after the size multiplies it ('330ml 6 pack', '415G X 4')", () => {
+		expect(parseSize("Coca-Cola 330ml 6 pack")).toEqual({
+			quantity: 330,
+			unit: "ml",
+			packCount: 6,
+		});
+		expect(parseSize("Heinz Beans 415G X 4")).toEqual({
+			quantity: 415,
+			unit: "g",
+			packCount: 4,
+		});
+		expect(parseSize("Pepsi Max 330ml x 8")).toEqual({
+			quantity: 330,
+			unit: "ml",
+			packCount: 8,
+		});
+	});
+
+	test("price.unit-price: a bare count reads as pieces ('Eggs Large x12', 'Cucumber Each')", () => {
+		expect(parseSize("Eggs Large x12")).toEqual({
+			quantity: 12,
+			unit: "piece",
+			packCount: 1,
+		});
+		expect(parseSize("Sainsbury's Free Range Eggs Large x6")).toEqual({
+			quantity: 6,
+			unit: "piece",
+			packCount: 1,
+		});
+		expect(parseSize("Cucumber Each")).toEqual({
+			quantity: 1,
+			unit: "piece",
+			packCount: 1,
+		});
+	});
+
+	test("price.unit-price: a count before a piece noun reads as pieces and beats a weight ('80 Tea Bags 250g')", () => {
+		expect(parseSize("Tesco 12 Free Range Eggs")).toEqual({
+			quantity: 12,
+			unit: "piece",
+			packCount: 1,
+		});
+		expect(parseSize("Warburtons 6 Crumpets")).toEqual({
+			quantity: 6,
+			unit: "piece",
+			packCount: 1,
+		});
+		expect(parseSize("Yorkshire Tea 80 Tea Bags 250g")).toEqual({
+			quantity: 80,
+			unit: "piece",
+			packCount: 1,
+		});
+		expect(parseSize("Tesco 4 All Butter Croissants")).toEqual({
+			quantity: 4,
+			unit: "piece",
+			packCount: 1,
+		});
+	});
+
+	test("price.unit-price: a comma before exactly three digits is a thousands separator for g and ml", () => {
+		expect(parseSize("Milk 1,000ml")).toEqual({
+			quantity: 1000,
+			unit: "ml",
+			packCount: 1,
+		});
+		expect(parseSize("Porridge Oats 1,500g")).toEqual({
+			quantity: 1500,
+			unit: "g",
+			packCount: 1,
+		});
+		// A Bulgarian "1,500 кг" is 1.5 kg: no one sells 1,500 kg.
+		expect(parseSize("Захар 1,500 кг")).toEqual({
+			quantity: 1500,
+			unit: "g",
+			packCount: 1,
+		});
+	});
+
+	test("price.unit-price: a number after '/' is not a size ('1/2 pint')", () => {
+		expect(parseSize("1/2 pint single cream")).toBeNull();
+	});
+
 	test("gives null when no size is in the text", () => {
 		expect(parseSize("Bananas Loose")).toBeNull();
 		expect(parseSize("2 grapes")).toBeNull();

@@ -81,8 +81,17 @@ describe("priceIndex", () => {
 	test("index.like-for-like: totals use only the types every ranked Chain prices", () => {
 		const cells = priceIndex(DAIRY, OFF);
 		// gb-b has no eggs, so eggs are left out of every ranked total.
-		for (const chain of ["gb-a", "gb-b", "gb-c"])
+		for (const chain of ["gb-a", "gb-b", "gb-c"]) {
 			expect(cell(cells, chain).sharedTypes).toBe(4);
+			// The drill-down marks these: the Prices that make up the total.
+			expect(cell(cells, chain).shared).toEqual([
+				"butter",
+				"cheese",
+				"milk",
+				"yogurt",
+			]);
+		}
+		expect(cell(cells, "gb-d").shared).toEqual(cell(cells, "gb-a").shared);
 		expect(cell(cells, "gb-a").rank).toBe(2);
 		expect(cell(cells, "gb-c").rank).toBe(3);
 	});
@@ -120,6 +129,7 @@ describe("priceIndex", () => {
 		const cells = priceIndex(thin, OFF);
 		expect(cells.every((c) => !c.ranked && c.rank === null)).toBe(true);
 		expect(cells.every((c) => c.sharedTypes === 0)).toBe(true);
+		expect(cells.every((c) => c.shared.length === 0)).toBe(true);
 	});
 
 	test("index.like-for-like: tied totals share a rank", () => {

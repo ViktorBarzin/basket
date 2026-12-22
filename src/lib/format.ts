@@ -115,6 +115,7 @@ export function perUnit(
 	if (minor === null) return "-";
 	const amount = money(Math.round(minor), currencyCountry(currency), language);
 	if (!per) return amount;
-	const unit = per === "piece" ? (language === "bg" ? "бр." : "piece") : per;
+	const bg = { kg: "кг", L: "л", piece: "бр." } as const;
+	const unit = language === "bg" ? bg[per] : per;
 	return `${amount} / ${unit}`;
 }

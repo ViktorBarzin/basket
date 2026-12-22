@@ -1,11 +1,14 @@
 -- Current Price (specs/001-prices/data-model.md, "Current Price").
 --
--- price_status(as_of, valid_on) gives every open Price row with its last
--- sighting and two flags:
+-- price_status(as_of, valid_on) gives every open Price row first seen on or
+-- before as_of, with its last sighting and two flags. A row first seen after
+-- as_of was not the price on as_of, so a past day never gets today's Prices:
 --   fresh: as_of - last sighting <= the Source's freshness_days, where the
 --          last sighting is last_seen_on (or seen_from) for partial Sources
 --          and the Source's latest ok Run date for snapshot Sources; for a
 --          leaflet Price with an end date, fresh while as_of <= valid_to.
+--          A sighting after as_of counts as fresh, since the open row held
+--          from seen_from through it.
 --   valid: valid_from <= valid_on (or null) and valid_on <= valid_to (or null).
 -- current_price(as_of, valid_on) keeps the rows that are both, and is what
 -- every comparison reads (outcome.no-stale-as-current).
@@ -57,7 +60,7 @@ LANGUAGE sql STABLE AS $$
 			ELSE lo.for_date
 		END AS last_sighting
 	) sighting
-	WHERE p.seen_to IS NULL
+	WHERE p.seen_to IS NULL AND p.seen_from <= as_of
 $$;
 --> statement-breakpoint
 CREATE OR REPLACE FUNCTION current_price(as_of date, valid_on date)

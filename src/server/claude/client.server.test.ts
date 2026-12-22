@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import { type FakeClaude, startFakeClaude } from "#/test/fake-claude.server";
 import {
+	ClaudeAnswerError,
 	ClaudeError,
 	createClaudeClient,
 	firstJsonValue,
@@ -56,7 +57,7 @@ describe("Claude client", () => {
 		expect(() => firstJsonValue("no json here")).toThrow(ClaudeError);
 	});
 
-	test("a malformed answer throws", async () => {
+	test("a malformed answer throws a ClaudeAnswerError, which a caller can tell from a service fault", async () => {
 		fake.answer = () => '{"products":"nope"}';
 		await expect(
 			createClaudeClient(fake.settings).completeJson({
@@ -65,7 +66,7 @@ describe("Claude client", () => {
 				user: "",
 				schema,
 			}),
-		).rejects.toBeInstanceOf(ClaudeError);
+		).rejects.toBeInstanceOf(ClaudeAnswerError);
 		fake.answer = () => "I cannot help with that.";
 		await expect(
 			createClaudeClient(fake.settings).completeJson({
@@ -74,7 +75,13 @@ describe("Claude client", () => {
 				user: "",
 				schema,
 			}),
-		).rejects.toBeInstanceOf(ClaudeError);
+		).rejects.toBeInstanceOf(ClaudeAnswerError);
+		fake.answer = () => new Response("busy", { status: 503 });
+		const fault = await createClaudeClient(fake.settings)
+			.completeJson({ model: "haiku", system: "", user: "", schema })
+			.catch((e: unknown) => e);
+		expect(fault).toBeInstanceOf(ClaudeError);
+		expect(fault).not.toBeInstanceOf(ClaudeAnswerError);
 	});
 
 	test("a 503 throws with its status", async () => {

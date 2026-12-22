@@ -39,6 +39,8 @@ export interface IndexCell {
 	ranked: boolean;
 	/** The types every ranked Chain prices; the same for each Chain of the Category. */
 	sharedTypes: number;
+	/** Those shared types' slugs, sorted; empty when the Category has no ranking. */
+	shared: string[];
 	/** Sum over the shared types of unit price times reference quantity, rounded once. */
 	totalMinor: number | null;
 	/** Percent above the cheapest, one decimal; 0 for the cheapest. */
@@ -123,6 +125,7 @@ export function priceIndex(
 			shared = shared.filter((t) => types?.has(t));
 		}
 		const canRank = rankable.length > 0 && shared.length >= MIN_SHARED_TYPES;
+		const sharedSorted = [...shared].sort();
 		const totals = new Map<string, { total: number; usesCard: boolean }>();
 		if (canRank)
 			for (const chain of rankable) {
@@ -150,6 +153,7 @@ export function priceIndex(
 				typesInCategory,
 				ranked: t !== undefined,
 				sharedTypes: canRank ? shared.length : 0,
+				shared: canRank ? sharedSorted : [],
 				totalMinor: t?.total ?? null,
 				vsCheapestPct:
 					t && cheapestTotal !== null && cheapestTotal > 0

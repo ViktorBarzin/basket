@@ -6,9 +6,12 @@
  * discount makes it a Card price at the effective amount and the printed
  * amount a Shelf price; another discount makes it a Promo price. Deposits
  * are not part of the Price. Lines with no Product write no Price: they are
- * priced only from the Shopper's own Receipts.
+ * priced only from the Shopper's own Receipts. A line edited after confirm
+ * closes the receipt Prices it no longer gives.
  */
-import { and, eq, inArray, isNull } from "drizzle-orm";
+import { and, eq, inArray, isNull, sql } from "drizzle-orm";
+
+import { addDays } from "#/lib/dates";
 import {
 	applyPrices,
 	type IntervalRun,
@@ -104,25 +107,35 @@ export function observationsOf(
 	return [{ ...base, kind, amountMinor: effective }, shelf];
 }
 
+async function receiptSource(
+	tx: Tx,
+	ctx: PriceContext,
+): Promise<{ id: string }> {
+	const [src] = await tx
+		.select({ id: source.id })
+		.from(source)
+		.where(eq(source.slug, `receipts-${ctx.countryCode.toLowerCase()}`));
+	if (!src) throw new Error(`no receipts Source for ${ctx.countryCode}`);
+	return src;
+}
+
 /**
  * Writes the receipt Prices of the given item lines and links each line to
  * the Price of its own kind. A Receipt older than what the Source already
  * holds for the same Product, Store and kind changes nothing there.
- * Returns how many lines got a Price.
+ * Returns how many lines got a Price; `linked` collects the ids of the
+ * Prices it linked to a line.
  */
 export async function writeReceiptPrices(
 	tx: Tx,
 	ctx: PriceContext,
 	items: readonly ReceiptLine[],
 	allLines: readonly ReceiptLine[],
+	linked: Set<number> = new Set(),
 ): Promise<number> {
 	const matched = items.filter((l) => l.kind === "item" && l.productId);
 	if (matched.length === 0) return 0;
-	const [src] = await tx
-		.select({ id: source.id })
-		.from(source)
-		.where(eq(source.slug, `receipts-${ctx.countryCode.toLowerCase()}`));
-	if (!src) throw new Error(`no receipts Source for ${ctx.countryCode}`);
+	const src = await receiptSource(tx, ctx);
 	const sizes = new Map(
 		(
 			await tx
@@ -190,11 +203,13 @@ export async function writeReceiptPrices(
 					),
 				),
 			);
-		for (const row of rows)
+		for (const row of rows) {
+			linked.add(row.id);
 			await tx
 				.update(price)
 				.set({ receiptLineId: line.id })
 				.where(eq(price.id, row.id));
+		}
 		const ownRow = rows.find((r) => r.kind === own.kind);
 		await tx
 			.update(receiptLine)
@@ -203,4 +218,51 @@ export async function writeReceiptPrices(
 		if (ownRow) written += 1;
 	}
 	return written;
+}
+
+/**
+ * After lines of a confirmed Receipt change, added or deleted: writes the
+ * receipt Prices the lines give now, and closes the open ones still linked
+ * to these lines that they no longer give (a deleted line, a cleared or
+ * changed Product, a removed discount). A closed Price ends the day before
+ * the Receipt, or on its first day when it began that day. Returns how many
+ * Prices were written or closed.
+ */
+export async function rewriteReceiptPrices(
+	tx: Tx,
+	ctx: PriceContext,
+	lineIds: readonly string[],
+	allLines: readonly ReceiptLine[],
+): Promise<number> {
+	const linked = new Set<number>();
+	const items = allLines.filter((l) => lineIds.includes(l.id));
+	const written = await writeReceiptPrices(tx, ctx, items, allLines, linked);
+	if (lineIds.length === 0) return written;
+	const src = await receiptSource(tx, ctx);
+	const stale = (
+		await tx
+			.select({ id: price.id })
+			.from(price)
+			.where(
+				and(
+					eq(price.sourceId, src.id),
+					inArray(price.receiptLineId, [...lineIds]),
+					isNull(price.seenTo),
+				),
+			)
+	)
+		.map((row) => row.id)
+		.filter((id) => !linked.has(id));
+	if (stale.length === 0) return written;
+	await tx
+		.update(price)
+		.set({
+			seenTo: sql`greatest(${price.seenFrom}, ${addDays(ctx.day, -1)}::date)`,
+		})
+		.where(inArray(price.id, stale));
+	await tx
+		.update(receiptLine)
+		.set({ priceId: null })
+		.where(inArray(receiptLine.priceId, stale));
+	return written + stale.length;
 }

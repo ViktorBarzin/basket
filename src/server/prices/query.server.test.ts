@@ -181,7 +181,12 @@ describe.skipIf(!testAdminUrl)("comparison", () => {
 		const later = await compare(typeId, "BG", { date: "2026-12-22" });
 		expect(later.rows).toHaveLength(0);
 		expect(later.stale).toHaveLength(1);
-		expect(later.stale[0]).toMatchObject({ stale: true, best: false });
+		expect(later.stale[0]).toMatchObject({
+			stale: true,
+			best: false,
+			staleReason: { kind: "no_good_run", days: 2 },
+		});
+		expect(fresh.rows[0]?.staleReason).toBeNull();
 	});
 
 	test("fresh.stale-after-limit: a partial Price is fresh while last_seen_on is within freshness_days", async () => {
@@ -200,6 +205,8 @@ describe.skipIf(!testAdminUrl)("comparison", () => {
 		const stale = await compare(typeId, "GB", { date: "2026-12-22" });
 		expect(stale.rows).toHaveLength(0);
 		expect(stale.stale[0]?.stale).toBe(true);
+		// A partial Source may run fine and still miss this Product.
+		expect(stale.stale[0]?.staleReason).toEqual({ kind: "not_seen", days: 2 });
 	});
 
 	test("outcome.no-stale-as-current: no stale Price is ever the picked Price", async () => {

@@ -5,13 +5,21 @@
  * the Shopper; below, the Shopper picks a Store or adds one before confirm.
  */
 import { ApiError } from "@viktorbarzin/runtime";
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, inArray, ne, sql } from "drizzle-orm";
 
 import { receiptKeys } from "#/lib/query-keys";
-import { chain, country, receipt, store } from "../db/schema.server";
+import {
+	chain,
+	country,
+	product,
+	receipt,
+	receiptLine,
+	store,
+} from "../db/schema.server";
 import type { Db, Tx } from "../db.server";
 import { realtime } from "../realtime.server";
-import { ownedReceipt, topicOf } from "./common.server";
+import type { JobQueue } from "../sources/kzp-file/watch.server";
+import { ownedReceipt, RECEIPT_MATCH, topicOf } from "./common.server";
 
 export const STORE_MATCH = 0.6;
 const CANDIDATES = 5;
@@ -35,6 +43,46 @@ export async function countryOfCurrency(
 		.from(country)
 		.where(eq(country.currency, currency.trim().toUpperCase()));
 	return row ?? null;
+}
+
+/**
+ * The time zone a Receipt's printed time is in: its currency's Country,
+ * else its Chain's, else London. The page shows the time in the same
+ * Country (`receiptCountry`).
+ */
+export async function receiptTimeZone(
+	db: Db | Tx,
+	r: { currency: string | null; chainId: string | null },
+): Promise<string> {
+	const home = await countryOfCurrency(db, r.currency);
+	if (home) return home.timeZone;
+	if (r.chainId) {
+		const [row] = await db
+			.select({ timeZone: country.timeZone })
+			.from(chain)
+			.innerJoin(country, eq(country.code, chain.countryCode))
+			.where(eq(chain.id, r.chainId));
+		if (row) return row.timeZone;
+	}
+	return "Europe/London";
+}
+
+/** `at` as the `YYYY-MM-DDTHH:mm` a clock in `timeZone` shows. */
+export function localMinute(at: Date, timeZone: string): string {
+	const parts = Object.fromEntries(
+		new Intl.DateTimeFormat("en-GB", {
+			timeZone,
+			year: "numeric",
+			month: "2-digit",
+			day: "2-digit",
+			hour: "2-digit",
+			minute: "2-digit",
+			hourCycle: "h23",
+		})
+			.formatToParts(at)
+			.map((p) => [p.type, p.value]),
+	);
+	return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
 }
 
 /** The Chain a read name means, within one Country when it is known. */
@@ -115,17 +163,63 @@ export type StoreChoice =
 	  };
 
 /**
+ * Lines matched to a Product of another Chain than `chainId` lose that
+ * Product and keep its Product type (match.line-to-product). Returns how
+ * many item lines the match job may match again: those the Shopper did not
+ * match.
+ */
+async function dropOtherChainProducts(
+	tx: Tx,
+	receiptId: string,
+	chainId: string,
+): Promise<number> {
+	const stale = await tx
+		.select({
+			id: receiptLine.id,
+			matchSource: receiptLine.matchSource,
+			productTypeId: product.productTypeId,
+		})
+		.from(receiptLine)
+		.innerJoin(product, eq(product.id, receiptLine.productId))
+		.where(
+			and(eq(receiptLine.receiptId, receiptId), ne(product.chainId, chainId)),
+		);
+	for (const line of stale)
+		await tx
+			.update(receiptLine)
+			.set({
+				productId: null,
+				productTypeId: sql`coalesce(${receiptLine.productTypeId}, ${line.productTypeId})`,
+				...(line.matchSource === "shopper" ? {} : { matchSource: "none" }),
+			})
+			.where(eq(receiptLine.id, line.id));
+	const [open] = await tx
+		.select({ n: sql<number>`count(*)::int` })
+		.from(receiptLine)
+		.where(
+			and(
+				eq(receiptLine.receiptId, receiptId),
+				eq(receiptLine.kind, "item"),
+				inArray(receiptLine.matchSource, ["claude", "none"]),
+			),
+		);
+	return open?.n ?? 0;
+}
+
+/**
  * Sets the Receipt's Store, or adds a Store the Shopper typed in (with
  * `added_by_sub`: UK Stores come from Shoppers). Not after confirm, since
- * the Store decides the Country and the Prices.
+ * the Store decides the Country and the Prices. A Store of another Chain
+ * drops the Products of the old Chain and queues `receipt.match` again.
  */
 export async function setReceiptStore(
 	db: Db,
+	queue: JobQueue,
 	ownerSub: string,
 	receiptId: string,
 	choice: StoreChoice,
 ): Promise<void> {
-	await db.transaction(async (tx) => {
+	const rematch = await db.transaction(async (tx) => {
 		const owned = await ownedReceipt(tx, ownerSub, receiptId, {
 			forUpdate: true,
 		});
@@ -169,12 +263,19 @@ export async function setReceiptStore(
 			.update(receipt)
 			.set({ storeId: picked.id, chainId: picked.chainId })
 			.where(and(eq(receipt.id, receiptId), eq(receipt.ownerSub, ownerSub)));
+		const rematch =
+			owned.chainId !== picked.chainId &&
+			(await dropOtherChainProducts(tx, receiptId, picked.chainId)) > 0;
 		await realtime.publishInTx(tx, topicOf(ownerSub), {
 			type: "invalidate",
 			keys: [receiptKeys.all],
 			source: null,
 		});
+		return rematch;
 	});
+	// After commit, so the job reads the new Chain.
+	if (rematch)
+		await queue.send(RECEIPT_MATCH, { receiptId }, { singletonKey: receiptId });
 }
 
 export interface ChainOption {

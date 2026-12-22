@@ -42,7 +42,7 @@ test("explore.view-in-link: changing a filter updates the table in under 1 s and
 	);
 	const errors = collectErrors(page);
 	await expect(page.getByTestId("explore-row").first()).toBeVisible();
-	const kinds = page.getByTestId("price-kind");
+	const kinds = page.getByTestId("explore-table").getByTestId("price-kind");
 	expect(await kinds.allInnerTexts()).toContain("SHELF");
 
 	await page.getByTestId("filter-kinds").locator("summary").click();
@@ -223,6 +223,18 @@ test("explore.pivot: Categories by Chains with the median unit price in each cel
 	await expect(
 		page.locator('[data-testid="pivot-cell"][data-mixed="false"]').first(),
 	).toContainText("£");
+	// A Category row mixes Product types, so no cell is marked lowest.
+	await expect(page.getByTestId("mixed-types-note")).toBeVisible();
+	await expect(
+		page.locator('[data-testid="pivot-cell"][data-lowest="true"]'),
+	).toHaveCount(0);
+	// Product types as rows compare one item across Chains.
+	await page.getByTestId("pivot-rows").selectOption("type");
+	await expect(page).toHaveURL(/type/);
+	await expect(page.getByTestId("mixed-types-note")).toHaveCount(0);
+	await expect(
+		page.locator('[data-testid="pivot-cell"][data-lowest="true"]').first(),
+	).toBeVisible();
 	await page.getByTestId("pivot-value").selectOption("count");
 	await expect(page).toHaveURL(/count/);
 	await expect(page.getByTestId("pivot-cell").first()).toHaveText(/^\d+$/);
@@ -288,4 +300,52 @@ test("agent.same-queries: Use from an agent shows the same View as an API call",
 			rows.map((r) => Number(r.getAttribute("data-price-id"))),
 		);
 	expect(json.rows.map((r) => r.priceId)).toEqual(ids);
+});
+
+test("explore.filters: in Bulgarian, Product types, kinds and units read in Bulgarian", async ({
+	browser,
+	baseURL,
+}) => {
+	const page = await signedInPage(browser, SHOPPER, "/");
+	await page
+		.context()
+		.addCookies([
+			{ name: "basket-lang", value: "bg", url: baseURL ?? page.url() },
+		]);
+	await page.goto(
+		explorePath({
+			show: "prices",
+			countries: ["BG"],
+			types: ["fresh-milk-3-1l"],
+			kinds: ["shelf"],
+		}),
+	);
+	const row = page.getByTestId("explore-row").first();
+	await expect(row).toContainText("Прясно мляко от 2 % до 3.6 % 1 л");
+	await expect(row).toContainText("Редовна цена");
+	await expect(row.getByTestId("row-unit-price")).toContainText("/ л");
+	await expect(row).not.toContainText("fresh milk");
+});
+
+test("explore.filters: on a phone the filters fold away and each Price is a card with its unit price first", async ({
+	browser,
+}) => {
+	const page = await signedInPage(
+		browser,
+		SHOPPER,
+		explorePath({
+			show: "prices",
+			countries: ["GB"],
+			categories: ["dairy-eggs"],
+		}),
+	);
+	await page.setViewportSize({ width: 390, height: 844 });
+	await expect(page.getByTestId("filters-toggle")).toBeVisible();
+	await expect(page.getByTestId("filter-chains")).toBeHidden();
+	const card = page.getByTestId("explore-cards").locator("li").first();
+	await expect(card).toBeInViewport();
+	await expect(card).toContainText(/^£\d+\.\d{2} \/ (kg|l|piece)/);
+	await expect(page.getByTestId("explore-table")).toBeHidden();
+	await page.getByTestId("filters-toggle").click();
+	await expect(page.getByTestId("filter-chains")).toBeVisible();
 });

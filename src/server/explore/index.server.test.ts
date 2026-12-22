@@ -108,6 +108,10 @@ describe.skipIf(!testAdminUrl)("the Price index", () => {
 			sharedTypes: 4,
 			ranked: true,
 		});
+		// Asda prices no eggs, so the shared list the total covers has none.
+		const shared = cell(rows, "dairy-eggs", "gb-aldi")?.shared ?? [];
+		expect(shared).toHaveLength(4);
+		expect(shared.some((slug) => slug.includes("egg"))).toBe(false);
 	});
 
 	test("index.per-chain-per-category: a Product outside its type's size band does not count", async () => {
@@ -195,6 +199,20 @@ describe.skipIf(!testAdminUrl)("the Price index", () => {
 		const rows = await index({ countries: ["BG"], categories: ["bakery"] });
 		expect(rows.length).toBeGreaterThan(0);
 		expect(rows.every((r) => r.day === yesterday)).toBe(true);
+	});
+
+	test("index.per-chain-per-category: a Country with no index answers no rows and blames no filter", async () => {
+		const answer = await runView(
+			database.db,
+			shopper,
+			ViewSchema.parse({
+				show: "index",
+				countries: ["GB"],
+				day: addDays(fixture.gbToday, -300),
+			}),
+		);
+		expect(answer.rows).toEqual([]);
+		expect(answer.emptiedBy).toBeNull();
 	});
 
 	test("index.cards-toggle: with a Clubcard on file, Tesco's rows use Card prices and set usesCardPrices (question 2)", async () => {

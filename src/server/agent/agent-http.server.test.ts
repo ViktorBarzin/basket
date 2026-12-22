@@ -31,6 +31,7 @@ import {
 import { buildExploreFixture, type ExploreFixture } from "#/test/explore-data";
 import { questions } from "#/test/questions";
 import { buy, chainId, makeStore, typeId } from "#/test/receipts-data.server";
+import { agentLinkCode } from "../db/schema.server";
 import { Catalog } from "../explore/catalog.server";
 import { TypeDetail } from "../explore/history.server";
 import { runView } from "../explore/run-view.server";
@@ -276,6 +277,43 @@ describe.skipIf(!ready)("agent HTTP routes", () => {
 		);
 		expect(me.linked).toBe(true);
 		expect(me.ownData).toBe(true);
+	});
+
+	test("agent.token-required: a linked token cannot call the Shopper's server functions", async () => {
+		const ids = serverFnIds();
+		const mint = ids.get("createAgentLinkCode");
+		const list = ids.get("listAgentLinks");
+		if (!mint || !list)
+			throw new Error("agent server functions not in the build");
+		const before = await database.db.$count(agentLinkCode);
+		const post = await fetch(`${server.origin}/_serverFn/${mint}`, {
+			method: "POST",
+			headers: {
+				...bearer(agentToken),
+				"x-tsr-serverFn": "true",
+				accept: "application/json",
+				"content-type": "application/json",
+				origin: server.origin,
+			},
+			body: JSON.stringify(await toJSONAsync({ data: undefined })),
+		});
+		expect(post.status).toBe(403);
+		const payload = encodeURIComponent(
+			JSON.stringify(await toJSONAsync({ data: undefined })),
+		);
+		const get = await fetch(
+			`${server.origin}/_serverFn/${list}?payload=${payload}`,
+			{
+				headers: {
+					...bearer(agentToken),
+					"x-tsr-serverFn": "true",
+					accept: "application/json",
+				},
+			},
+		);
+		expect(get.status).toBe(403);
+		const after = await database.db.$count(agentLinkCode);
+		expect(after).toEqual(before);
 	});
 
 	test("agent.tools: a linked token reads its Shopper's Due list and Split", async () => {

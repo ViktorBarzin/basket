@@ -5,7 +5,12 @@ import type { CSSProperties } from "react";
 import { app } from "#/app.config";
 import { AppShell } from "#/components/app-shell";
 import { TypeHistoryChart } from "#/components/explore/type-history-chart";
-import { KindChip, kindLabel, Label } from "#/components/price-bits";
+import {
+	KindChip,
+	kindLabel,
+	Label,
+	staleReasonText,
+} from "#/components/price-bits";
 import { COUNTRIES } from "#/components/type-search";
 import { todayIn } from "#/lib/dates";
 import {
@@ -325,6 +330,9 @@ function TypeView({
 					rowTestId="stale-row"
 					title={t("type.stale")}
 					lead={t("type.staleLead")}
+					reason={(row) =>
+						row.staleReason ? staleReasonText(row.staleReason, t) : null
+					}
 					rows={data.stale}
 					country={country}
 					language={language}
@@ -518,6 +526,7 @@ function ApartList({
 	rowTestId,
 	title,
 	lead,
+	reason,
 	rows,
 	country,
 	language,
@@ -527,6 +536,8 @@ function ApartList({
 	rowTestId: string;
 	title: string;
 	lead: string;
+	/** One line per row on why it is apart. */
+	reason?: (row: Row) => string | null;
 	rows: Row[];
 	country: CountryCode;
 	language: Language;
@@ -560,6 +571,14 @@ function ApartList({
 							</span>
 						</div>
 						<ProductLine row={row} language={language} />
+						{reason?.(row) ? (
+							<p
+								data-testid="stale-reason"
+								className="text-xs text-muted-foreground"
+							>
+								{reason(row)}
+							</p>
+						) : null}
 						<PriceFacts row={row} country={country} language={language} t={t} />
 					</li>
 				))}

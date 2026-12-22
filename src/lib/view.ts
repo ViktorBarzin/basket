@@ -38,7 +38,7 @@ export type Show = (typeof SHOWS)[number];
 /** Sort keys each `show` accepts. */
 export const SORT_KEYS_BY_SHOW = {
 	index: ["category", "chain", "rank", "total"],
-	prices: [...FIELDS, "unitPrice", "amount", "seenFrom"],
+	prices: [...FIELDS, "unitPrice", "amount", "seenFrom", "lastSeen"],
 	groups: [...FIELDS, "count", "min", "median", "max"],
 	pivot: [...FIELDS, "value", "count"],
 } as const satisfies Record<Show, readonly string[]>;
@@ -48,6 +48,7 @@ export const SORT_KEYS = [
 	"unitPrice",
 	"amount",
 	"seenFrom",
+	"lastSeen",
 	"count",
 	"min",
 	"median",
@@ -59,7 +60,7 @@ export const SORT_KEYS = [
 export const SortKey = z
 	.enum(SORT_KEYS)
 	.describe(
-		"A Field, or unitPrice, amount, seenFrom (prices); count, min, median, max (groups); value, count (pivot); total, rank (index).",
+		"A Field, or unitPrice, amount, seenFrom, lastSeen (prices); count, min, median, max (groups); value, count (pivot); total, rank (index).",
 	);
 export type SortKey = z.infer<typeof SortKey>;
 

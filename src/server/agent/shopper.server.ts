@@ -6,6 +6,7 @@
  */
 import { createHash, randomInt } from "node:crypto";
 import type { AuthUser } from "@viktorbarzin/auth";
+import { ApiError } from "@viktorbarzin/runtime";
 import { and, asc, eq, gt, isNull, lt, or } from "drizzle-orm";
 
 import { agentKeys } from "#/lib/query-keys";
@@ -66,6 +67,37 @@ export async function resolveShopper(
 		linked: true,
 		ownData: true,
 	};
+}
+
+/**
+ * The caller's own key for a session-only /api route, such as a Receipt
+ * upload: an agent's token gets 403, like a server function (research R9).
+ */
+export function sessionSub(user: AuthUser): string {
+	if (user.via === "token") throw sessionRequired();
+	return ownSub(user);
+}
+
+function sessionRequired(): ApiError {
+	return new ApiError(
+		403,
+		"session_required",
+		"This call needs a signed-in Shopper. Agents use /api/v1 or /api/mcp.",
+	);
+}
+
+/**
+ * The Shopper behind a server function call. Server functions are the
+ * app's own UI and read and write the Shopper's data, so they take a
+ * session only: an agent's token, linked or not, gets 403. Agents use the
+ * read-only /api/v1 and /api/mcp routes (research R9).
+ */
+export async function resolveSessionShopper(
+	db: Db | Tx,
+	user: AuthUser,
+): Promise<Shopper> {
+	if (user.via === "token") throw sessionRequired();
+	return resolveShopper(db, user);
 }
 
 /** `last_used_at` moves at most once an hour, so reads do not write every time. */

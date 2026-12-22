@@ -456,6 +456,30 @@ describe.skipIf(!testAdminUrl)("confirmReceipt", () => {
 		expect(has(null, receiptKeys.all)).toBe(false);
 	});
 
+	test("match.line-to-product: confirm refuses a line whose Product is of another Chain than the Receipt's Store", async () => {
+		const sainsburys = await chainId(database.db, "GB", "sainsburys");
+		const holborn = await makeStore(database.db, {
+			chainId: sainsburys,
+			name: "Sainsbury's Holborn",
+		});
+		const r = await makeReceipt(database.db, {
+			ownerSub: "confirm-chain",
+			storeId: holborn,
+			chainId: sainsburys,
+			purchasedAt: noon(DAY),
+			lines: tescoLines(),
+		});
+		await expect(
+			confirmReceipt(database.db, "confirm-chain", r.receiptId),
+		).rejects.toMatchObject({ status: 400, code: "product_of_other_chain" });
+		expect((await receiptRow(r.receiptId)).status).toBe("read");
+		const written = await database.db
+			.select()
+			.from(price)
+			.where(eq(price.storeId, holborn));
+		expect(written).toEqual([]);
+	});
+
 	test("shopper.own-data: Shopper b cannot confirm Shopper a's Receipt", async () => {
 		const r = await makeReceipt(database.db, {
 			ownerSub: "confirm-a",

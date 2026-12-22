@@ -15,6 +15,7 @@ import { source } from "../db/schema.server";
 import { INDEX_REFRESH } from "../explore/refresh.server";
 import { KZP_BACKFILL } from "../sources/kzp-file/backfill.server";
 import { adapters } from "../sources/registry.server";
+import { COLLECT_EXPIRE_SECONDS, ensureQueue } from "./queues.server";
 import {
 	bossOptions,
 	desiredSchedules,
@@ -63,6 +64,30 @@ describe.skipIf(!testAdminUrl)("worker", () => {
 		);
 		expect(typeof id).toBe("string");
 		expect((await boss.getQueue(KZP_BACKFILL))?.name).toBe(KZP_BACKFILL);
+	});
+
+	test("collect.one-attempt-per-run: long jobs get room past pg-boss's 15-minute default, also on a queue made before", async () => {
+		expect((await boss.getQueue(TYPES_ASSIGN))?.expireInSeconds).toBe(3600);
+		expect((await boss.getQueue(KZP_BACKFILL))?.expireInSeconds).toBe(
+			COLLECT_EXPIRE_SECONDS,
+		);
+		await boss.createQueue("collect.old-queue", {
+			policy: "stately",
+			retryLimit: 0,
+		});
+		expect((await boss.getQueue("collect.old-queue"))?.expireInSeconds).toBe(
+			900,
+		);
+		await ensureQueue(boss, "collect.old-queue", {
+			policy: "stately",
+			retryLimit: 0,
+			expireInSeconds: COLLECT_EXPIRE_SECONDS,
+		});
+		expect(await boss.getQueue("collect.old-queue")).toMatchObject({
+			policy: "stately",
+			retryLimit: 0,
+			expireInSeconds: COLLECT_EXPIRE_SECONDS,
+		});
 	});
 
 	test("index.refresh: the worker serves the queue and schedules 00:30 in each Country", async () => {

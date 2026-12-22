@@ -30,7 +30,9 @@ Output:
 }]}
 ```
 
-`new_type` is `{name_en, name_bg, unit, band_min, band_max, search_terms_en, search_terms_bg}` when `type_id` is null. A Product whose size cannot be read gets `size_quantity: null`. When `fixed_type_id` is set, `type_id` must equal it. Unknown ids or a missing Product fail the batch.
+`new_type` is `{name_en, name_bg, unit, band_min, band_max, search_terms_en, search_terms_bg}` when `type_id` is null. A Product whose size cannot be read gets `size_quantity: null`. When `fixed_type_id` is set, `type_id` must equal it; when it does not, the Product keeps its fixed type and Claude's brand and size are not used.
+
+One bad answer does not block a Chain. The good answers of a batch are written. The Products it misses, or answers with an unknown type, are asked again. An answer that does not match the schema splits the batch in halves until the bad Product is alone. A Product that still has no good answer alone is given up: it is marked assigned with the type it had, and a Shopper can move it (type.shopper-corrects). A batch takes at most 16 calls. A fault of the service (unreachable, non-200, timeout) fails the job and leaves the batch waiting. The 30-minute sweep goes on to the next Chain when one fails. Answers naming unknown ids are ignored.
 
 ## leaflet.offers (model `haiku`)
 

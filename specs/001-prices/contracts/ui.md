@@ -11,7 +11,7 @@ Server functions are the app's private RPC (`src/server/prices.functions.ts`). O
 | `/products/$productId` | name, code, Chain, size, type, price history (intervals), "Move to another type" | price.history-kept, type.shopper-corrects |
 | `/sources` | each Source: Chain, Country, status, last good run, last run's outcome and stop reason | fresh.source-status-visible |
 
-Test ids: `type-rows`, `type-row`, `type-row-other` (the same Chain's other Products), `unit-price`, `price-kind`, `card-price`, `label-card`, `label-online`, `label-stale`, `price-source`, `price-seen`, `outside-band` with `outside-row`, `stale-rows` with `stale-row`, `store-picker`, `product-name`, `price-interval`, `move-type`, `source-row`, `source-status`, `source-stop-reason`.
+Test ids: `type-rows`, `type-row`, `type-row-other` (the same Chain's other Products), `unit-price`, `price-kind`, `card-price`, `label-card`, `label-online`, `label-stale`, `price-source`, `price-seen`, `outside-band` with `outside-row`, `stale-rows` with `stale-row`, `store-picker`, `product-name`, `price-interval`, `move-type` with `move-type-option` and `move-type-new`, `stale-reason` (one line per stale row: not seen by its partial Source for more than N days, no good run of its snapshot Source for more than N days, or an ended offer), `source-row`, `source-status`, `source-stop-reason`.
 
 ## Server functions
 

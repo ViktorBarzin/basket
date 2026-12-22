@@ -2,12 +2,14 @@
  * The Explore filter bar (explore.filters): Country, Chains, Stores,
  * Categories, Product types, brands, kinds, sources, dates, stale Prices
  * and search text. The index takes only the first four; normaliseView drops
- * the rest, so the bar hides them there.
+ * the rest, so the bar hides them there. On a phone the bar folds behind
+ * a "Filters (n)" button, so the answer is on the first screen.
  */
 import { useEffect, useRef, useState } from "react";
 
 import { addDays } from "#/lib/dates";
 import { type Language, type Translate, typeName } from "#/lib/i18n";
+import { cn } from "#/lib/utils";
 import {
 	type CountryCode,
 	PRICE_KINDS,
@@ -82,156 +84,177 @@ export function FilterBar({
 		hint: s.city,
 	}));
 
-	const hasFilters =
-		Boolean(
-			view.chains ||
-				view.stores ||
-				view.categories ||
-				(!index &&
-					(view.types ||
-						view.brands ||
-						view.kinds ||
-						view.sources ||
-						view.sourceKinds ||
-						view.q)),
-		) ||
-		(!index && (view.when !== "current" || view.stale !== "include"));
+	const [open, setOpen] = useState(false);
+	const set = [
+		view.chains,
+		view.stores,
+		view.categories,
+		...(index
+			? []
+			: [
+					view.types,
+					view.brands,
+					view.kinds,
+					view.sources,
+					view.sourceKinds,
+					view.q,
+					view.when !== "current",
+					view.stale !== "include",
+				]),
+	].filter(Boolean).length;
+	const hasFilters = set > 0;
 
 	return (
 		<section
 			aria-label={t("explore.filters")}
 			data-testid="filter-bar"
-			className="flex flex-wrap items-center gap-2"
+			className="flex flex-col gap-2"
 		>
-			<MultiPicker
-				testId="filter-chains"
-				label={t("explore.filter.chains")}
-				options={chainOptions}
-				selected={view.chains ?? []}
-				placeholder={t("explore.filter.chains")}
-				onChange={(v) => onChange({ chains: list(v) })}
-			/>
-			{storeOptions.length > 0 ? (
+			<button
+				type="button"
+				data-testid="filters-toggle"
+				aria-expanded={open}
+				onClick={() => setOpen(!open)}
+				className="w-fit rounded-full border-2 border-foreground/80 bg-paper px-3.5 py-1.5 text-sm font-semibold sm:hidden"
+			>
+				{t("explore.filtersCount", { n: String(set) })}
+			</button>
+			<div
+				className={cn(
+					"flex-wrap items-center gap-2 sm:flex",
+					open ? "flex" : "hidden",
+				)}
+			>
 				<MultiPicker
-					testId="filter-stores"
-					label={t("explore.filter.stores")}
-					options={storeOptions}
-					selected={view.stores ?? []}
-					placeholder={t("explore.filter.stores")}
-					onChange={(v) => onChange({ stores: list(v) })}
+					testId="filter-chains"
+					label={t("explore.filter.chains")}
+					options={chainOptions}
+					selected={view.chains ?? []}
+					placeholder={t("explore.filter.chains")}
+					onChange={(v) => onChange({ chains: list(v) })}
 				/>
-			) : null}
-			<MultiPicker
-				testId="filter-categories"
-				label={t("explore.filter.categories")}
-				options={categoryOptions}
-				selected={view.categories ?? []}
-				placeholder={t("explore.filter.categories")}
-				onChange={(v) => onChange({ categories: list(v) })}
-			/>
-			{index ? null : (
-				<>
+				{storeOptions.length > 0 ? (
 					<MultiPicker
-						testId="filter-types"
-						label={t("explore.filter.types")}
-						options={typeOptions}
-						selected={view.types ?? []}
-						placeholder={t("explore.filter.types")}
-						onChange={(v) => onChange({ types: list(v) })}
+						testId="filter-stores"
+						label={t("explore.filter.stores")}
+						options={storeOptions}
+						selected={view.stores ?? []}
+						placeholder={t("explore.filter.stores")}
+						onChange={(v) => onChange({ stores: list(v) })}
 					/>
-					<BrandPicker
-						brands={view.brands ?? []}
-						t={t}
-						onChange={(v) => onChange({ brands: list(v) })}
-					/>
-					<MultiPicker
-						testId="filter-kinds"
-						label={t("explore.filter.kinds")}
-						options={PRICE_KINDS.map((k) => ({
-							value: k,
-							label: t(`explore.kind.${k}`),
-						}))}
-						selected={view.kinds ?? []}
-						onChange={(v) =>
-							onChange({
-								kinds: list(PRICE_KINDS.filter((k) => v.includes(k))),
-							})
-						}
-					/>
-					<MultiPicker
-						testId="filter-sources"
-						label={t("explore.filter.sources")}
-						options={sourceOptions}
-						selected={view.sources ?? []}
-						placeholder={t("explore.filter.sources")}
-						onChange={(v) => onChange({ sources: list(v) })}
-					/>
-					<MultiPicker
-						testId="filter-sourceKinds"
-						label={t("explore.filter.sourceKinds")}
-						options={SOURCE_KINDS.map((k) => ({
-							value: k,
-							label: t(`explore.sourceKind.${k}`),
-						}))}
-						selected={view.sourceKinds ?? []}
-						onChange={(v) =>
-							onChange({
-								sourceKinds: list(SOURCE_KINDS.filter((k) => v.includes(k))),
-							})
-						}
-					/>
-					<WhenPicker
-						when={view.when}
-						today={today}
-						t={t}
-						onChange={(when) => onChange({ when })}
-					/>
-					<Popover
-						testId="filter-stale"
-						active={view.stale !== "include"}
-						label={`${t("explore.filter.stale")}: ${t(`explore.stale.${view.stale}`)}`}
-					>
-						<Segmented
-							label={t("explore.filter.stale")}
-							value={view.stale}
-							options={(["include", "exclude", "only"] as const).map((s) => ({
-								value: s,
-								label: t(`explore.stale.${s}`),
-							}))}
-							onChange={(stale) => onChange({ stale })}
+				) : null}
+				<MultiPicker
+					testId="filter-categories"
+					label={t("explore.filter.categories")}
+					options={categoryOptions}
+					selected={view.categories ?? []}
+					placeholder={t("explore.filter.categories")}
+					onChange={(v) => onChange({ categories: list(v) })}
+				/>
+				{index ? null : (
+					<>
+						<MultiPicker
+							testId="filter-types"
+							label={t("explore.filter.types")}
+							options={typeOptions}
+							selected={view.types ?? []}
+							placeholder={t("explore.filter.types")}
+							onChange={(v) => onChange({ types: list(v) })}
 						/>
-					</Popover>
-					<SearchText
-						q={view.q ?? ""}
-						t={t}
-						onChange={(q) => onChange({ q: q.trim() ? q : undefined })}
-					/>
-				</>
-			)}
-			{hasFilters ? (
-				<button
-					type="button"
-					data-testid="clear-filters"
-					onClick={() =>
-						onChange({
-							chains: undefined,
-							stores: undefined,
-							categories: undefined,
-							types: undefined,
-							brands: undefined,
-							kinds: undefined,
-							sources: undefined,
-							sourceKinds: undefined,
-							q: undefined,
-							when: "current",
-							stale: "include",
-						})
-					}
-					className="px-2 text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
-				>
-					{t("explore.clearAll")}
-				</button>
-			) : null}
+						<BrandPicker
+							brands={view.brands ?? []}
+							t={t}
+							onChange={(v) => onChange({ brands: list(v) })}
+						/>
+						<MultiPicker
+							testId="filter-kinds"
+							label={t("explore.filter.kinds")}
+							options={PRICE_KINDS.map((k) => ({
+								value: k,
+								label: t(`explore.kind.${k}`),
+							}))}
+							selected={view.kinds ?? []}
+							onChange={(v) =>
+								onChange({
+									kinds: list(PRICE_KINDS.filter((k) => v.includes(k))),
+								})
+							}
+						/>
+						<MultiPicker
+							testId="filter-sources"
+							label={t("explore.filter.sources")}
+							options={sourceOptions}
+							selected={view.sources ?? []}
+							placeholder={t("explore.filter.sources")}
+							onChange={(v) => onChange({ sources: list(v) })}
+						/>
+						<MultiPicker
+							testId="filter-sourceKinds"
+							label={t("explore.filter.sourceKinds")}
+							options={SOURCE_KINDS.map((k) => ({
+								value: k,
+								label: t(`explore.sourceKind.${k}`),
+							}))}
+							selected={view.sourceKinds ?? []}
+							onChange={(v) =>
+								onChange({
+									sourceKinds: list(SOURCE_KINDS.filter((k) => v.includes(k))),
+								})
+							}
+						/>
+						<WhenPicker
+							when={view.when}
+							today={today}
+							t={t}
+							onChange={(when) => onChange({ when })}
+						/>
+						<Popover
+							testId="filter-stale"
+							active={view.stale !== "include"}
+							label={`${t("explore.filter.stale")}: ${t(`explore.stale.${view.stale}`)}`}
+						>
+							<Segmented
+								label={t("explore.filter.stale")}
+								value={view.stale}
+								options={(["include", "exclude", "only"] as const).map((s) => ({
+									value: s,
+									label: t(`explore.stale.${s}`),
+								}))}
+								onChange={(stale) => onChange({ stale })}
+							/>
+						</Popover>
+						<SearchText
+							q={view.q ?? ""}
+							t={t}
+							onChange={(q) => onChange({ q: q.trim() ? q : undefined })}
+						/>
+					</>
+				)}
+				{hasFilters ? (
+					<button
+						type="button"
+						data-testid="clear-filters"
+						onClick={() =>
+							onChange({
+								chains: undefined,
+								stores: undefined,
+								categories: undefined,
+								types: undefined,
+								brands: undefined,
+								kinds: undefined,
+								sources: undefined,
+								sourceKinds: undefined,
+								q: undefined,
+								when: "current",
+								stale: "include",
+							})
+						}
+						className="px-2 text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+					>
+						{t("explore.clearAll")}
+					</button>
+				) : null}
+			</div>
 		</section>
 	);
 }

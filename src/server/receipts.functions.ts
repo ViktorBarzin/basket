@@ -9,6 +9,7 @@ import { z } from "zod";
 
 import { sessionShopper, withStatus } from "./agent/session.server";
 import { pool } from "./db.server";
+import { webJobs } from "./jobs.server";
 import { confirmReceipt as confirm } from "./receipts/confirm.server";
 import {
 	addLine as add,
@@ -93,7 +94,13 @@ export const deleteLine = createServerFn({ method: "POST" })
 export const updateReceiptDetails = createServerFn({ method: "POST" })
 	.validator(
 		ReceiptId.extend({
+			/** Older pages send an instant; kept so a tab opened before a deploy still saves. */
 			purchasedAt: z.iso.datetime({ offset: true }).optional(),
+			/** The time printed on the paper, read in the Receipt's Country. */
+			purchasedLocal: z
+				.string()
+				.regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/)
+				.optional(),
 			totalMinor: z.number().int().min(0).max(10_000_000).nullable().optional(),
 		}),
 	)
@@ -102,6 +109,7 @@ export const updateReceiptDetails = createServerFn({ method: "POST" })
 		return withStatus(async () => {
 			await updateDetails(pool.getDb(), shopper.sub, data.receiptId, {
 				purchasedAt: data.purchasedAt ? new Date(data.purchasedAt) : undefined,
+				purchasedLocal: data.purchasedLocal,
 				totalMinor: data.totalMinor,
 			});
 			return getReceiptView(pool.getDb(), shopper.sub, data.receiptId);
@@ -127,6 +135,7 @@ export const setReceiptStore = createServerFn({ method: "POST" })
 		return withStatus(async () => {
 			await setStore(
 				pool.getDb(),
+				webJobs,
 				shopper.sub,
 				data.receiptId,
 				"storeId" in data

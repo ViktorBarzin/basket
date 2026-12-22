@@ -86,6 +86,7 @@ export function toPriceRow(raw: Raw): PriceRow {
 		category: s(raw.category),
 		type: s(raw.type),
 		typeName: s(raw.type_name),
+		typeNameBg: s(raw.type_name_bg),
 		productId: String(raw.product_id),
 		productName: String(raw.product_name),
 		brand: s(raw.brand),
@@ -113,16 +114,20 @@ export function toPriceRow(raw: Raw): PriceRow {
 function toGroupRow(raw: Raw, view: View): GroupRow {
 	const key: Record<string, string | null> = {};
 	const label: Record<string, string> = {};
+	const labelBg: Record<string, string> = {};
 	(view.groupBy ?? []).forEach((field, i) => {
 		key[field] = s(raw[`g${i}`]);
 		label[field] = s(raw[`l${i}`]) ?? "";
+		labelBg[field] = s(raw[`lb${i}`]) ?? "";
 	});
 	const unit = s(raw.unit) as GroupRow["unit"];
 	key.unit = unit;
 	label.unit = unit ?? "no size";
+	labelBg.unit = unit ?? "без размер";
 	return {
 		key,
 		label,
+		labelBg,
 		count: Number(raw.count),
 		minUnit: round2(raw.min_unit),
 		medianUnit: round2(raw.median_unit),
@@ -136,9 +141,11 @@ function toPivotCell(raw: Raw, view: View): PivotCell {
 	const rows = pivotRowFields(view);
 	const row: Record<string, string | null> = {};
 	const labels: string[] = [];
+	const labelsBg: string[] = [];
 	rows.forEach((field, i) => {
 		row[field] = s(raw[`r${i}`]);
 		labels.push(s(raw[`rl${i}`]) ?? "");
+		labelsBg.push(s(raw[`rlb${i}`]) ?? "");
 	});
 	const mixed = Number(raw.units) > 1;
 	const value =
@@ -151,7 +158,9 @@ function toPivotCell(raw: Raw, view: View): PivotCell {
 		row,
 		col: s(raw.c),
 		rowLabel: labels.join(" / "),
+		rowLabelBg: labelsBg.join(" / "),
 		colLabel: s(raw.cl) ?? "",
+		colLabelBg: s(raw.clb) ?? "",
 		value,
 		count: Number(raw.count),
 		unit: mixed ? null : (s(raw.unit) as PivotCell["unit"]),

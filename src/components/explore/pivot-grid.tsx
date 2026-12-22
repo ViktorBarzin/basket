@@ -2,9 +2,14 @@
  * The Pivot tab (explore.pivot): one field as rows, another as columns, and
  * a unit price statistic or a count in each cell. A cell that mixes units
  * (kg and L) shows its count and "mixed units", never a price. The lowest
- * price in each row wears the yellow tag.
+ * price in each row wears the yellow tag, but only when each row is one
+ * Product type: a Category's or a Chain's lowest unit price compares
+ * different items (yoghurt against cheddar), so there a note says so.
+ * Labels follow the Shopper's language.
  */
+import { fieldValueLabel, pivotRowLabel } from "#/lib/explore-labels";
 import type { PivotCell } from "#/lib/explore-rows";
+import { likeForLike } from "#/lib/explore-url";
 import { perUnit } from "#/lib/format";
 import type { Language, Translate } from "#/lib/i18n";
 import { cn } from "#/lib/utils";
@@ -116,106 +121,133 @@ export function PivotGrid({
 		const id = stableJson(c.row);
 		let row = rowById.get(id);
 		if (!row) {
-			row = { id, label: c.rowLabel, cells: new Map() };
+			row = { id, label: pivotRowLabel(c, language, t), cells: new Map() };
 			rowById.set(id, row);
 			rows.push(row);
 		}
 		const col = c.col ?? "";
 		row.cells.set(col, c);
-		cols.set(col, c.colLabel);
+		cols.set(
+			col,
+			view.pivot
+				? fieldValueLabel(
+						view.pivot.cols,
+						c.col,
+						{ label: c.colLabel, labelBg: c.colLabelBg },
+						language,
+						t,
+					)
+				: c.colLabel,
+		);
 	}
 	const colList = [...cols.entries()].sort((a, b) => a[1].localeCompare(b[1]));
 	const rowsField = view.pivot?.rows;
+	const fair = rowsField ? likeForLike([rowsField], view) : false;
 
 	return (
-		<div className="overflow-x-auto rounded-lg border-2 border-foreground/80 bg-paper">
-			<table
-				data-testid="pivot-grid"
-				className="w-full border-collapse text-sm"
-			>
-				<thead>
-					<tr>
-						<th
-							scope="col"
-							className="sticky left-0 z-[1] border-b-2 border-foreground bg-paper px-3 py-2 text-left font-display text-xs font-bold tracking-wide uppercase"
-						>
-							{rowsField ? fieldLabel(rowsField, t) : ""}
-						</th>
-						{colList.map(([key, label]) => (
+		<>
+			{fair || value === "count" ? null : (
+				<p
+					data-testid="mixed-types-note"
+					className="text-xs text-muted-foreground"
+				>
+					{t("explore.mixedTypes")}
+				</p>
+			)}
+			<div className="overflow-x-auto rounded-lg border-2 border-foreground/80 bg-paper">
+				<table
+					data-testid="pivot-grid"
+					className="w-full border-collapse text-sm"
+				>
+					<thead>
+						<tr>
 							<th
-								key={key}
 								scope="col"
-								className="border-b-2 border-foreground px-2.5 py-2 text-right font-display text-xs font-bold tracking-wide whitespace-nowrap uppercase"
+								className="sticky left-0 z-[1] border-b-2 border-foreground bg-paper px-3 py-2 text-left font-display text-xs font-bold tracking-wide uppercase"
 							>
-								{label}
+								{rowsField ? fieldLabel(rowsField, t) : ""}
 							</th>
-						))}
-					</tr>
-				</thead>
-				<tbody>
-					{rows.map((row) => {
-						// The yellow tag marks the lowest price, only among cells of one unit.
-						const priced = [...row.cells.values()].filter(
-							(c) => !c.mixedUnits && c.value !== null,
-						);
-						const units = new Set(priced.map((c) => c.unit));
-						const lowest =
-							value !== "count" && priced.length > 1 && units.size === 1
-								? Math.min(
-										...priced.map((c) => c.value ?? Number.POSITIVE_INFINITY),
-									)
-								: null;
-						return (
-							<tr
-								key={row.id}
-								className="border-b border-dashed last:border-b-0"
-							>
+							{colList.map(([key, label]) => (
 								<th
-									scope="row"
-									className="sticky left-0 z-[1] bg-paper px-3 py-2 text-left font-display font-bold"
+									key={key}
+									scope="col"
+									className="border-b-2 border-foreground px-2.5 py-2 text-right font-display text-xs font-bold tracking-wide whitespace-nowrap uppercase"
 								>
-									{row.label}
+									{label}
 								</th>
-								{colList.map(([key]) => {
-									const c = row.cells.get(key);
-									if (!c)
+							))}
+						</tr>
+					</thead>
+					<tbody>
+						{rows.map((row) => {
+							// The yellow tag marks the lowest price, only among cells of one unit
+							// and only when the row is one Product type.
+							const priced = [...row.cells.values()].filter(
+								(c) => !c.mixedUnits && c.value !== null,
+							);
+							const units = new Set(priced.map((c) => c.unit));
+							const lowest =
+								fair &&
+								value !== "count" &&
+								priced.length > 1 &&
+								units.size === 1
+									? Math.min(
+											...priced.map((c) => c.value ?? Number.POSITIVE_INFINITY),
+										)
+									: null;
+							return (
+								<tr
+									key={row.id}
+									className="border-b border-dashed last:border-b-0"
+								>
+									<th
+										scope="row"
+										className="sticky left-0 z-[1] bg-paper px-3 py-2 text-left font-display font-bold"
+									>
+										{row.label}
+									</th>
+									{colList.map(([key]) => {
+										const c = row.cells.get(key);
+										if (!c)
+											return (
+												<td
+													key={key}
+													className="px-2.5 py-2 text-right text-muted-foreground/60"
+												>
+													·
+												</td>
+											);
+										const low = lowest !== null && c.value === lowest;
 										return (
-											<td
-												key={key}
-												className="px-2.5 py-2 text-right text-muted-foreground/60"
-											>
-												·
+											<td key={key} className="p-1 text-right">
+												<span
+													data-testid="pivot-cell"
+													data-mixed={c.mixedUnits}
+													data-lowest={low}
+													className={cn(
+														"figures inline-block rounded-sm px-1.5 py-1 whitespace-nowrap",
+														low && "bg-tag font-bold text-tag-foreground",
+													)}
+												>
+													{value === "count" ? (
+														c.count
+													) : c.mixedUnits ? (
+														<span className="text-xs text-muted-foreground">
+															{c.count} · {t("explore.mixedUnits")}
+														</span>
+													) : (
+														perUnit(c.value, c.unit, c.currency, language)
+													)}
+												</span>
 											</td>
 										);
-									const low = lowest !== null && c.value === lowest;
-									return (
-										<td key={key} className="p-1 text-right">
-											<span
-												data-testid="pivot-cell"
-												data-mixed={c.mixedUnits}
-												className={cn(
-													"figures inline-block rounded-sm px-1.5 py-1 whitespace-nowrap",
-													low && "bg-tag font-bold text-tag-foreground",
-												)}
-											>
-												{value === "count" ? (
-													c.count
-												) : c.mixedUnits ? (
-													<span className="text-xs text-muted-foreground">
-														{c.count} · {t("explore.mixedUnits")}
-													</span>
-												) : (
-													perUnit(c.value, c.unit, c.currency, language)
-												)}
-											</span>
-										</td>
-									);
-								})}
-							</tr>
-						);
-					})}
-				</tbody>
-			</table>
-		</div>
+									})}
+								</tr>
+							);
+						})}
+					</tbody>
+				</table>
+			</div>
+		</>
 	);
 }

@@ -22,7 +22,7 @@ Test ids: `receipt-lines`, `receipt-line`, `total-difference`, `unreadable-part`
 |---|---|---|---|
 | `/api/receipts` | POST | none | `201 {receiptId}`, status `uploading` |
 | `/api/receipts/$receiptId/tiles` | POST | one JPEG, `content-type: image/jpeg`, at most 5 MiB, header `x-tile-position` | `201 {position, sha256}`; 409 if the Receipt is not `uploading` or `unreadable` |
-| `/api/receipts/$receiptId/submit` | POST | none | `202`; queues `receipt.read`; 409 `same_photo` with `{receiptId}` when the tile hashes equal an earlier Receipt's |
+| `/api/receipts/$receiptId/submit` | POST | none | `202`; queues `receipt.read`; 409 `same_photo` with `{receiptId}` when the tile hashes equal those of an earlier Receipt that was submitted and not `failed` |
 | `/api/receipts/$receiptId/tiles/$position` | GET | | the JPEG, streamed; 404 unless the caller owns it |
 
 All use `appAuth.handleApi`, so the CSRF check covers browser calls. Zod schemas in `src/server/receipts/api.server.ts`.
@@ -34,8 +34,8 @@ All use `appAuth.handleApi`, so the CSRF check covers browser calls. Zod schemas
 | `listReceipts` | `{cursor?}` | Receipts with status and total difference |
 | `getReceipt` | `{receiptId}` | Receipt, tiles (each with its `/api` URL), lines, Store candidates, each item line's candidate Products, total difference |
 | `updateLine` / `addLine` / `deleteLine` | line fields | the Receipt; sets `edited` and, for match changes, `match_source = 'shopper'` |
-| `updateReceiptDetails` | `{receiptId, purchasedAt?, totalMinor?}` | the Receipt; for a read that missed the date or total, before confirm |
-| `setReceiptStore` | `{receiptId, storeId} \| {receiptId, newStore: {chainId, name, address}}` | the Receipt |
+| `updateReceiptDetails` | `{receiptId, purchasedLocal?, totalMinor?}` | the Receipt; for a read that missed the date or total, before confirm. `purchasedLocal` is `YYYY-MM-DDTHH:mm` as printed, read in the Receipt's Country; the view gives it back the same way. `purchasedAt` (an instant) still works for pages opened before this change |
+| `setReceiptStore` | `{receiptId, storeId} \| {receiptId, newStore: {chainId, name, address}}` | the Receipt; a Store of another Chain drops the old Chain's Products from the lines, keeps their Product types and queues `receipt.match` again |
 | `confirmReceipt` | `{receiptId}` | `{status: "confirmed" \| "duplicate", duplicateOf?}`; writes receipt Prices for matched lines |
 | `getDueList` | `{country?: "GB"\|"BG"}` | `{trip, country, currency, date, items: {type, usualSize, quantity, nextDue, reason, lastPaid, compared}[]}`; `lastPaid` is null when `compared` |
 | `setTripDate` | `{tripId, date}` | the Due list |
