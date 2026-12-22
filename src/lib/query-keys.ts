@@ -60,3 +60,23 @@ export const agentKeys = {
 	all: ["agents"] as const,
 	links: () => [...agentKeys.all, "links"] as const,
 };
+
+/** A Shopper's Receipts (002): published to the owner's own topic. */
+export const receiptKeys = {
+	all: ["receipts"] as const,
+	list: () => [...receiptKeys.all, "list"] as const,
+	detail: (receiptId: string) =>
+		[...receiptKeys.all, "detail", receiptId] as const,
+};
+
+/** A Shopper's Due list and Trips (002): published to the owner's own topic. */
+export const dueKeys = {
+	all: ["due"] as const,
+	list: (country?: string) =>
+		[...dueKeys.all, "list", country ?? null] as const,
+};
+
+/** A Shopper's settings (002, 003): published to the owner's own topic. */
+export const settingsKeys = {
+	all: ["settings"] as const,
+};

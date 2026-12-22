@@ -24,7 +24,8 @@ export interface PriceObservation {
 
 export interface IntervalRun {
 	sourceId: string;
-	runId: string;
+	/** Null for receipt Sources, which have no Runs. */
+	runId: string | null;
 	forDate: string;
 	coverage: "snapshot" | "partial";
 }

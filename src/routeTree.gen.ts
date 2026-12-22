@@ -26,6 +26,7 @@ import { Route as TypesTypeIdRouteImport } from './routes/types/$typeId'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiAuthFinishRouteImport } from './routes/api/auth/finish'
 import { Route as ApiAuthStartRouteImport } from './routes/api/auth/start'
+import { Route as ApiReceiptsIndexRouteImport } from './routes/api/receipts/index'
 import { Route as ApiV1AgentLinkRouteImport } from './routes/api/v1/agent-link'
 import { Route as ApiV1CatalogRouteImport } from './routes/api/v1/catalog'
 import { Route as ApiV1DueRouteImport } from './routes/api/v1/due'
@@ -37,7 +38,10 @@ import { Route as ApiV1QueryRouteImport } from './routes/api/v1/query'
 import { Route as ApiV1SearchRouteImport } from './routes/api/v1/search'
 import { Route as ApiV1SourcesRouteImport } from './routes/api/v1/sources'
 import { Route as ApiV1SplitRouteImport } from './routes/api/v1/split'
+import { Route as ApiReceiptsReceiptIdSubmitRouteImport } from './routes/api/receipts/$receiptId/submit'
 import { Route as ApiV1TypesSlugRouteImport } from './routes/api/v1/types/$slug'
+import { Route as ApiReceiptsReceiptIdTilesIndexRouteImport } from './routes/api/receipts/$receiptId/tiles/index'
+import { Route as ApiReceiptsReceiptIdTilesPositionRouteImport } from './routes/api/receipts/$receiptId/tiles/$position'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -124,6 +128,11 @@ const ApiAuthStartRoute = ApiAuthStartRouteImport.update({
   path: '/api/auth/start',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiReceiptsIndexRoute = ApiReceiptsIndexRouteImport.update({
+  id: '/api/receipts/',
+  path: '/api/receipts/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1AgentLinkRoute = ApiV1AgentLinkRouteImport.update({
   id: '/api/v1/agent-link',
   path: '/api/v1/agent-link',
@@ -179,11 +188,29 @@ const ApiV1SplitRoute = ApiV1SplitRouteImport.update({
   path: '/api/v1/split',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiReceiptsReceiptIdSubmitRoute =
+  ApiReceiptsReceiptIdSubmitRouteImport.update({
+    id: '/api/receipts/$receiptId/submit',
+    path: '/api/receipts/$receiptId/submit',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiV1TypesSlugRoute = ApiV1TypesSlugRouteImport.update({
   id: '/api/v1/types/$slug',
   path: '/api/v1/types/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiReceiptsReceiptIdTilesIndexRoute =
+  ApiReceiptsReceiptIdTilesIndexRouteImport.update({
+    id: '/api/receipts/$receiptId/tiles/',
+    path: '/api/receipts/$receiptId/tiles/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiReceiptsReceiptIdTilesPositionRoute =
+  ApiReceiptsReceiptIdTilesPositionRouteImport.update({
+    id: '/api/receipts/$receiptId/tiles/$position',
+    path: '/api/receipts/$receiptId/tiles/$position',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -214,7 +241,11 @@ export interface FileRoutesByFullPath {
   '/api/v1/search': typeof ApiV1SearchRoute
   '/api/v1/sources': typeof ApiV1SourcesRoute
   '/api/v1/split': typeof ApiV1SplitRoute
+  '/api/receipts/': typeof ApiReceiptsIndexRoute
+  '/api/receipts/$receiptId/submit': typeof ApiReceiptsReceiptIdSubmitRoute
   '/api/v1/types/$slug': typeof ApiV1TypesSlugRoute
+  '/api/receipts/$receiptId/tiles/$position': typeof ApiReceiptsReceiptIdTilesPositionRoute
+  '/api/receipts/$receiptId/tiles/': typeof ApiReceiptsReceiptIdTilesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -245,7 +276,11 @@ export interface FileRoutesByTo {
   '/api/v1/search': typeof ApiV1SearchRoute
   '/api/v1/sources': typeof ApiV1SourcesRoute
   '/api/v1/split': typeof ApiV1SplitRoute
+  '/api/receipts': typeof ApiReceiptsIndexRoute
+  '/api/receipts/$receiptId/submit': typeof ApiReceiptsReceiptIdSubmitRoute
   '/api/v1/types/$slug': typeof ApiV1TypesSlugRoute
+  '/api/receipts/$receiptId/tiles/$position': typeof ApiReceiptsReceiptIdTilesPositionRoute
+  '/api/receipts/$receiptId/tiles': typeof ApiReceiptsReceiptIdTilesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -277,7 +312,11 @@ export interface FileRoutesById {
   '/api/v1/search': typeof ApiV1SearchRoute
   '/api/v1/sources': typeof ApiV1SourcesRoute
   '/api/v1/split': typeof ApiV1SplitRoute
+  '/api/receipts/': typeof ApiReceiptsIndexRoute
+  '/api/receipts/$receiptId/submit': typeof ApiReceiptsReceiptIdSubmitRoute
   '/api/v1/types/$slug': typeof ApiV1TypesSlugRoute
+  '/api/receipts/$receiptId/tiles/$position': typeof ApiReceiptsReceiptIdTilesPositionRoute
+  '/api/receipts/$receiptId/tiles/': typeof ApiReceiptsReceiptIdTilesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -310,7 +349,11 @@ export interface FileRouteTypes {
     | '/api/v1/search'
     | '/api/v1/sources'
     | '/api/v1/split'
+    | '/api/receipts/'
+    | '/api/receipts/$receiptId/submit'
     | '/api/v1/types/$slug'
+    | '/api/receipts/$receiptId/tiles/$position'
+    | '/api/receipts/$receiptId/tiles/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -341,7 +384,11 @@ export interface FileRouteTypes {
     | '/api/v1/search'
     | '/api/v1/sources'
     | '/api/v1/split'
+    | '/api/receipts'
+    | '/api/receipts/$receiptId/submit'
     | '/api/v1/types/$slug'
+    | '/api/receipts/$receiptId/tiles/$position'
+    | '/api/receipts/$receiptId/tiles'
   id:
     | '__root__'
     | '/'
@@ -372,7 +419,11 @@ export interface FileRouteTypes {
     | '/api/v1/search'
     | '/api/v1/sources'
     | '/api/v1/split'
+    | '/api/receipts/'
+    | '/api/receipts/$receiptId/submit'
     | '/api/v1/types/$slug'
+    | '/api/receipts/$receiptId/tiles/$position'
+    | '/api/receipts/$receiptId/tiles/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -404,7 +455,11 @@ export interface RootRouteChildren {
   ApiV1SearchRoute: typeof ApiV1SearchRoute
   ApiV1SourcesRoute: typeof ApiV1SourcesRoute
   ApiV1SplitRoute: typeof ApiV1SplitRoute
+  ApiReceiptsIndexRoute: typeof ApiReceiptsIndexRoute
+  ApiReceiptsReceiptIdSubmitRoute: typeof ApiReceiptsReceiptIdSubmitRoute
   ApiV1TypesSlugRoute: typeof ApiV1TypesSlugRoute
+  ApiReceiptsReceiptIdTilesPositionRoute: typeof ApiReceiptsReceiptIdTilesPositionRoute
+  ApiReceiptsReceiptIdTilesIndexRoute: typeof ApiReceiptsReceiptIdTilesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -528,6 +583,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthStartRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/receipts/': {
+      id: '/api/receipts/'
+      path: '/api/receipts'
+      fullPath: '/api/receipts/'
+      preLoaderRoute: typeof ApiReceiptsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/agent-link': {
       id: '/api/v1/agent-link'
       path: '/api/v1/agent-link'
@@ -605,11 +667,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1SplitRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/receipts/$receiptId/submit': {
+      id: '/api/receipts/$receiptId/submit'
+      path: '/api/receipts/$receiptId/submit'
+      fullPath: '/api/receipts/$receiptId/submit'
+      preLoaderRoute: typeof ApiReceiptsReceiptIdSubmitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/types/$slug': {
       id: '/api/v1/types/$slug'
       path: '/api/v1/types/$slug'
       fullPath: '/api/v1/types/$slug'
       preLoaderRoute: typeof ApiV1TypesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/receipts/$receiptId/tiles/': {
+      id: '/api/receipts/$receiptId/tiles/'
+      path: '/api/receipts/$receiptId/tiles'
+      fullPath: '/api/receipts/$receiptId/tiles/'
+      preLoaderRoute: typeof ApiReceiptsReceiptIdTilesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/receipts/$receiptId/tiles/$position': {
+      id: '/api/receipts/$receiptId/tiles/$position'
+      path: '/api/receipts/$receiptId/tiles/$position'
+      fullPath: '/api/receipts/$receiptId/tiles/$position'
+      preLoaderRoute: typeof ApiReceiptsReceiptIdTilesPositionRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -644,7 +727,12 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1SearchRoute: ApiV1SearchRoute,
   ApiV1SourcesRoute: ApiV1SourcesRoute,
   ApiV1SplitRoute: ApiV1SplitRoute,
+  ApiReceiptsIndexRoute: ApiReceiptsIndexRoute,
+  ApiReceiptsReceiptIdSubmitRoute: ApiReceiptsReceiptIdSubmitRoute,
   ApiV1TypesSlugRoute: ApiV1TypesSlugRoute,
+  ApiReceiptsReceiptIdTilesPositionRoute:
+    ApiReceiptsReceiptIdTilesPositionRoute,
+  ApiReceiptsReceiptIdTilesIndexRoute: ApiReceiptsReceiptIdTilesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -22,6 +22,7 @@ import {
 	numeric,
 	pgEnum,
 	pgTable,
+	pgView,
 	primaryKey,
 	text,
 	timestamp,
@@ -488,6 +489,213 @@ export const agentLinkCode = pgTable(
 	(t) => [index("agent_link_code_owner_idx").on(t.ownerSub)],
 );
 
+/* Receipts and the Due list (specs/002-receipts/data-model.md). Per Shopper through `owner_sub`. */
+
+export const language = pgEnum("language", ["en", "bg"]);
+export const receiptStatus = pgEnum("receipt_status", [
+	"uploading",
+	"reading",
+	"read",
+	"unreadable",
+	"failed",
+	"confirmed",
+	"duplicate",
+]);
+export const quantityUnit = pgEnum("quantity_unit", ["piece", "kg"]);
+export const lineKind = pgEnum("line_kind", ["item", "discount", "deposit"]);
+export const matchSource = pgEnum("match_source", [
+	"claude",
+	"shopper",
+	"none",
+]);
+export const tripStatus = pgEnum("trip_status", ["open", "done"]);
+export const dueAction = pgEnum("due_action", ["add", "remove"]);
+
+/** One row per Shopper (shopper.language); 003 adds Split settings. */
+export const shopperSettings = pgTable("shopper_settings", {
+	sub: text("sub").primaryKey(),
+	language: language("language").notNull().default("en"),
+	createdAt: createdAt(),
+});
+
+export const receipt = pgTable(
+	"receipt",
+	{
+		id: uuid("id").primaryKey().defaultRandom(),
+		ownerSub: text("owner_sub").notNull(),
+		status: receiptStatus("status").notNull().default("uploading"),
+		chainId: uuid("chain_id").references(() => chain.id),
+		/** Required to confirm. */
+		storeId: uuid("store_id").references(() => store.id),
+		/** The Store's Country, set on confirm. */
+		countryCode: text("country_code").references(() => country.code),
+		/** Required to confirm. */
+		purchasedAt: timestamp("purchased_at", {
+			withTimezone: true,
+			mode: "date",
+		}),
+		/** As printed, in minor units. */
+		totalMinor: integer("total_minor"),
+		currency: text("currency"),
+		receiptNumber: text("receipt_number"),
+		/** Chain, minute, total and number (research R4); set on confirm. */
+		fingerprint: text("fingerprint"),
+		duplicateOf: uuid("duplicate_of").references((): AnyPgColumn => receipt.id),
+		/** `[{where, reason}]` from the read (receipt.unreadable-said). */
+		unreadable: jsonb("unreadable")
+			.$type<{ where: string; reason: string }[]>()
+			.notNull()
+			.default(sql`'[]'::jsonb`),
+		/** The Store name and address as read, for picking or adding the Store. */
+		readStore: jsonb("read_store").$type<{
+			chain: string | null;
+			name: string | null;
+			address: string | null;
+		}>(),
+		/** The validated Claude answer, kept for re-checks. */
+		readRaw: jsonb("read_raw").$type<unknown>(),
+		readError: text("read_error"),
+		createdAt: createdAt(),
+		readAt: timestamp("read_at", { withTimezone: true, mode: "date" }),
+		confirmedAt: timestamp("confirmed_at", {
+			withTimezone: true,
+			mode: "date",
+		}),
+	},
+	(t) => [
+		uniqueIndex("receipt_owner_fingerprint_confirmed_unique")
+			.on(t.ownerSub, t.fingerprint)
+			.where(sql`${t.status} = 'confirmed'`),
+		index("receipt_owner_created_idx").on(t.ownerSub, t.createdAt),
+	],
+);
+
+export const receiptTile = pgTable(
+	"receipt_tile",
+	{
+		receiptId: uuid("receipt_id")
+			.notNull()
+			.references(() => receipt.id, { onDelete: "cascade" }),
+		/** Order on the paper. */
+		position: integer("position").notNull(),
+		/** `receipts/<sub>/<receiptId>/<n>.jpg`. */
+		objectKey: text("object_key").notNull(),
+		sha256: text("sha256").notNull(),
+		/** At most 5 MiB. */
+		bytes: integer("bytes").notNull(),
+	},
+	(t) => [
+		primaryKey({ columns: [t.receiptId, t.position] }),
+		check(
+			"receipt_tile_bytes_check",
+			sql`${t.bytes} > 0 and ${t.bytes} <= 5242880`,
+		),
+	],
+);
+
+export const receiptLine = pgTable(
+	"receipt_line",
+	{
+		id: uuid("id").primaryKey().defaultRandom(),
+		receiptId: uuid("receipt_id")
+			.notNull()
+			.references(() => receipt.id, { onDelete: "cascade" }),
+		position: integer("position").notNull(),
+		/** The shop's wording. */
+		name: text("name").notNull(),
+		/** Weight in kg when `quantity_unit` is `kg`. */
+		quantity: numeric("quantity", { mode: "number" }).notNull(),
+		quantityUnit: quantityUnit("quantity_unit").notNull().default("piece"),
+		/** As printed; negative for discounts. */
+		amountMinor: integer("amount_minor").notNull(),
+		kind: lineKind("kind").notNull().default("item"),
+		/** Discount and deposit lines only: the item line they belong to. */
+		adjustsLineId: uuid("adjusts_line_id").references(
+			(): AnyPgColumn => receiptLine.id,
+			{ onDelete: "set null" },
+		),
+		productId: uuid("product_id").references(() => product.id),
+		/** Set when `product_id` is null (match.line-to-type). */
+		productTypeId: uuid("product_type_id").references(() => productType.id),
+		matchSource: matchSource("match_source").notNull().default("none"),
+		/** The Price this line opened or confirmed. */
+		priceId: bigint("price_id", { mode: "number" }).references(() => price.id),
+		/** The Shopper changed a field. */
+		edited: boolean("edited").notNull().default(false),
+	},
+	(t) => [
+		check("receipt_line_quantity_check", sql`${t.quantity} > 0`),
+		check(
+			"receipt_line_adjusts_check",
+			sql`${t.kind} <> 'item' or ${t.adjustsLineId} is null`,
+		),
+		index("receipt_line_receipt_idx").on(t.receiptId, t.position),
+	],
+);
+
+export const trip = pgTable(
+	"trip",
+	{
+		id: uuid("id").primaryKey().defaultRandom(),
+		ownerSub: text("owner_sub").notNull(),
+		countryCode: text("country_code")
+			.notNull()
+			.references(() => country.code),
+		tripDate: date("trip_date", { mode: "string" }).notNull(),
+		status: tripStatus("status").notNull().default("open"),
+		createdAt: createdAt(),
+		doneAt: timestamp("done_at", { withTimezone: true, mode: "date" }),
+	},
+	(t) => [
+		uniqueIndex("trip_owner_country_open_unique")
+			.on(t.ownerSub, t.countryCode)
+			.where(sql`${t.status} = 'open'`),
+	],
+);
+
+export const dueEdit = pgTable(
+	"due_edit",
+	{
+		tripId: uuid("trip_id")
+			.notNull()
+			.references(() => trip.id, { onDelete: "cascade" }),
+		productTypeId: uuid("product_type_id")
+			.notNull()
+			.references(() => productType.id),
+		action: dueAction("action").notNull(),
+		/** For `add`. */
+		quantity: integer("quantity"),
+		createdAt: createdAt(),
+	},
+	(t) => [
+		primaryKey({ columns: [t.tripId, t.productTypeId] }),
+		check(
+			"due_edit_quantity_check",
+			sql`${t.quantity} is null or ${t.quantity} > 0`,
+		),
+	],
+);
+
+/**
+ * One row per `item` line of a confirmed Receipt (data-model.md "purchase
+ * (view)"), defined in SQL by migration 0007. Duplicates never appear.
+ */
+export const purchase = pgView("purchase", {
+	ownerSub: text("owner_sub").notNull(),
+	countryCode: text("country_code").notNull(),
+	productTypeId: uuid("product_type_id").notNull(),
+	purchasedOn: date("purchased_on", { mode: "string" }).notNull(),
+	/** The Product's size times quantity, or the weight for kg lines; null when unknown. */
+	sizeInTypeUnit: numeric("size_in_type_unit", { mode: "number" }),
+	quantity: numeric("quantity", { mode: "number" }).notNull(),
+	/** Packs bought: the quantity, or 1 for a kg line. */
+	packs: numeric("packs", { mode: "number" }).notNull(),
+	effectiveAmountMinor: integer("effective_amount_minor").notNull(),
+	storeId: uuid("store_id").notNull(),
+	receiptId: uuid("receipt_id").notNull(),
+	receiptLineId: uuid("receipt_line_id").notNull(),
+}).existing();
+
 export type Country = typeof country.$inferSelect;
 export type Chain = typeof chain.$inferSelect;
 export type Store = typeof store.$inferSelect;
@@ -503,3 +711,12 @@ export type SourceTransport = (typeof sourceTransport.enumValues)[number];
 export type RunOutcome = (typeof runOutcome.enumValues)[number];
 export type SizeUnit = (typeof sizeUnit.enumValues)[number];
 export type PriceKind = (typeof priceKind.enumValues)[number];
+export type Receipt = typeof receipt.$inferSelect;
+export type ReceiptLine = typeof receiptLine.$inferSelect;
+export type ReceiptTile = typeof receiptTile.$inferSelect;
+export type Trip = typeof trip.$inferSelect;
+export type ReceiptStatus = (typeof receiptStatus.enumValues)[number];
+export type LineKind = (typeof lineKind.enumValues)[number];
+export type QuantityUnit = (typeof quantityUnit.enumValues)[number];
+export type MatchSource = (typeof matchSource.enumValues)[number];
+export type Language = (typeof language.enumValues)[number];

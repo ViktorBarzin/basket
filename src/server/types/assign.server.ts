@@ -13,14 +13,14 @@ import { z } from "zod";
 import { priceKeys, typeKeys } from "#/lib/query-keys";
 import type { ClaudeClient } from "../claude/client.server";
 import { chain, product, productType } from "../db/schema.server";
-import type { Db } from "../db.server";
+import type { Db, Tx } from "../db.server";
 import { realtime } from "../realtime.server";
 
 export const ASSIGN_BATCH = 100;
 
 const unit = z.enum(["g", "ml", "piece"]);
 
-const newType = z.object({
+export const newType = z.object({
 	name_en: z.string().min(1),
 	name_bg: z.string().min(1),
 	unit,
@@ -44,6 +44,36 @@ export const assignAnswer = z.object({
 	),
 });
 export type AssignAnswer = z.infer<typeof assignAnswer>;
+
+export type NewType = z.infer<typeof newType>;
+
+/** Adds a Product type Claude proposed, with a slug of its own; returns its id. */
+export async function insertNewType(tx: Tx, t: NewType): Promise<string> {
+	const base = slugify(t.name_en);
+	const taken = await tx
+		.select({ slug: productType.slug })
+		.from(productType)
+		.where(
+			sql`${productType.slug} = ${base} or ${productType.slug} like ${`${base}-%`}`,
+		);
+	const slug = taken.length === 0 ? base : `${base}-${taken.length + 1}`;
+	const [row] = await tx
+		.insert(productType)
+		.values({
+			slug,
+			nameEn: t.name_en,
+			nameBg: t.name_bg,
+			unit: t.unit,
+			bandMin: Math.min(t.band_min, t.band_max),
+			bandMax: Math.max(t.band_min, t.band_max),
+			searchTermsEn: t.search_terms_en,
+			searchTermsBg: t.search_terms_bg,
+			origin: "claude",
+		})
+		.returning({ id: productType.id });
+	if (!row) throw new Error("product_type insert returned no row");
+	return row.id;
+}
 
 export class AssignError extends Error {
 	constructor(message: string) {
@@ -178,31 +208,7 @@ export async function assignTypes(
 					const nameKey = t.name_en.toLowerCase();
 					typeId = madeByName.get(nameKey) ?? null;
 					if (typeId === null) {
-						const base = slugify(t.name_en);
-						const taken = await tx
-							.select({ slug: productType.slug })
-							.from(productType)
-							.where(
-								sql`${productType.slug} = ${base} or ${productType.slug} like ${`${base}-%`}`,
-							);
-						const slug =
-							taken.length === 0 ? base : `${base}-${taken.length + 1}`;
-						const [row] = await tx
-							.insert(productType)
-							.values({
-								slug,
-								nameEn: t.name_en,
-								nameBg: t.name_bg,
-								unit: t.unit,
-								bandMin: Math.min(t.band_min, t.band_max),
-								bandMax: Math.max(t.band_min, t.band_max),
-								searchTermsEn: t.search_terms_en,
-								searchTermsBg: t.search_terms_bg,
-								origin: "claude",
-							})
-							.returning({ id: productType.id });
-						if (!row) throw new Error("product_type insert returned no row");
-						typeId = row.id;
+						typeId = await insertNewType(tx, t);
 						madeByName.set(nameKey, typeId);
 						created += 1;
 					}

@@ -30,11 +30,12 @@ All use `appAuth.handleApi`, so the CSRF check covers browser calls. Zod schemas
 | Function | Input | Output |
 |---|---|---|
 | `listReceipts` | `{cursor?}` | Receipts with status and total difference |
-| `getReceipt` | `{receiptId}` | Receipt, tiles, lines, Store candidates, total difference |
+| `getReceipt` | `{receiptId}` | Receipt, tiles (each with its `/api` URL), lines, Store candidates, each item line's candidate Products, total difference |
 | `updateLine` / `addLine` / `deleteLine` | line fields | the Receipt; sets `edited` and, for match changes, `match_source = 'shopper'` |
+| `updateReceiptDetails` | `{receiptId, purchasedAt?, totalMinor?}` | the Receipt; for a read that missed the date or total, before confirm |
 | `setReceiptStore` | `{receiptId, storeId} \| {receiptId, newStore: {chainId, name, address}}` | the Receipt |
 | `confirmReceipt` | `{receiptId}` | `{status: "confirmed" \| "duplicate", duplicateOf?}`; writes receipt Prices for matched lines |
-| `getDueList` | `{country?: "GB"\|"BG"}` | `{trip, country, items: {type, usualSize, nextDue, lastPaid?, compared}[]}` |
+| `getDueList` | `{country?: "GB"\|"BG"}` | `{trip, country, currency, date, items: {type, usualSize, quantity, nextDue, reason, lastPaid, compared}[]}`; `lastPaid` is null when `compared` |
 | `setTripDate` | `{tripId, date}` | the Due list |
 | `editDue` | `{tripId, productTypeId, action: "add"\|"remove", quantity?}` | the Due list |
 | `setLanguage` | `{language: "en"\|"bg"}` | settings |

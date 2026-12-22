@@ -1,0 +1,30 @@
+{
+	"lines": [
+		{
+			"index": 0,
+			"product_id": "{{product:tesco-milk}}",
+			"type_id": null,
+			"new_type": null
+		},
+		{
+			"index": 1,
+			"product_id": null,
+			"type_id": "{{type:white-bread-800g}}",
+			"new_type": null
+		},
+		{
+			"index": 2,
+			"product_id": null,
+			"type_id": null,
+			"new_type": {
+				"name_en": "sourdough loaf, 800 g",
+				"name_bg": "хляб с квас, 800 г",
+				"unit": "g",
+				"band_min": 600,
+				"band_max": 1000,
+				"search_terms_en": ["sourdough"],
+				"search_terms_bg": ["хляб с квас"]
+			}
+		}
+	]
+}

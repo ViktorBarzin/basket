@@ -1,0 +1,33 @@
+{
+	"chain": "Tesco",
+	"store_name": "Tesco Express",
+	"store_address": "12 Example Road, London E1 1AA",
+	"purchased_at": "2026-12-20T18:42",
+	"currency": "GBP",
+	"total": null,
+	"receipt_number": "4281",
+	"lines": [
+		{
+			"name": "TESCO SEMI SKIM MILK 4PT",
+			"quantity": 1,
+			"unit": "piece",
+			"amount": 1.75,
+			"kind": "item",
+			"adjusts": null
+		},
+		{
+			"name": "TESCO WHITE BREAD 800G",
+			"quantity": 1,
+			"unit": "piece",
+			"amount": 1.4,
+			"kind": "item",
+			"adjusts": null
+		}
+	],
+	"unreadable": [
+		{
+			"where": "bottom third, after line 2",
+			"reason": "blurred"
+		}
+	]
+}

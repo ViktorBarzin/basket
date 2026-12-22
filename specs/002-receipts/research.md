@@ -14,6 +14,8 @@ Phase 0 for `specs/002-receipts/spec.md`. The stack, the worker, the Claude clie
 
 **Decision**: Upload ends with `POST /api/receipts/$receiptId/submit`, which queues pg-boss job `receipt.read`. The worker sends all tiles in order, as `image_url` parts, in one call to claude-agent-service chat completions, model `sonnet`, `no_tools: true` (`contracts/claude-calls.md`). The system message requires: read only what is printed, never guess a line, list each part it could not read with where it is, mark discount, saving and deposit lines and the line each belongs to, and give the Store, date and time, total, currency and receipt number. The answer is zod-validated; the Receipt moves to `read` or `unreadable` and the owner's tabs are told through realtime.
 
+The submit route queues the job through a send-only pg-boss on the web pod's own pool (`fromBunSql`, no supervise, schedule, migrate or instance row), so it opens no connection beyond the 5-per-pod budget; the worker creates the queues. A failed call is tried once more inside the job; a second failure, or any other error, ends `failed`, never stuck in `reading`.
+
 **Rationale**: receipt.reads-lines and receipt.unreadable-said. The receipts report measured LLM vision far above Tesseract on line items (0.837 F1 for a small model against 0.115 for Tesseract plus rules). Sonnet is the service's default and book-search's choice for photos. Latency is measured on the 30-receipt test set (outcome.lines-read-right); if the median read takes over 30 s, the same harness tries `haiku` and the faster model that still meets the outcome is kept.
 
 **Alternatives**: Tesseract `bul` (text only, weak on line structure); a local Qwen2.5-VL (lower F1 in the report, needs GPU time).
@@ -38,11 +40,13 @@ Phase 0 for `specs/002-receipts/spec.md`. The stack, the worker, the Claude clie
 
 ## R6. Total check
 
-**Decision**: `difference = total - sum(effective amounts of item lines) - sum(deposit lines not attached to an item)`. Any non-zero difference flags the Receipt with the amount, on the review page and in the Receipt list (receipt.total-check). The flag clears when edits make it zero; the Shopper may still save with a difference.
+**Decision**: `difference = total - sum(effective amounts of item lines) - sum(discount and deposit lines not attached to an item)`. A discount for the whole basket then counts as printed. Any non-zero difference flags the Receipt with the amount, on the review page and in the Receipt list (receipt.total-check). The flag clears when edits make it zero; the Shopper may still save with a difference.
 
 ## R7. Matching lines
 
 **Decision**: After a read, job `receipt.match` builds, for each item line, up to 8 candidate Products of the Receipt's Chain: those with a Price at that Store or for the whole Chain within 7 days of the Receipt date whose amount equals the line's unit amount, then the closest names by `pg_trgm`. One `haiku` call per Receipt gets, per line, a candidate id or `none`, and a Product type (from the Country's type list, or a new one) for every line (`contracts/claude-calls.md`). A matched line sets `product_id`, and its type is the Product's. An unmatched line keeps a direct `product_type_id`. The Shopper can change either (match.shopper-corrects); a changed line keeps `match_source = 'shopper'`.
+
+A non-loyalty discount makes the matched Price a Promo price at the effective amount. A Receipt older than the open receipt Price for the same Product, Store and kind changes nothing there, so a late photo never moves a current Price back.
 
 On confirm, each matched line writes its In-store price into the `receipts-<country>` Source through the 001 interval writer (match.receipt-price, price.receipt-is-in-store). Unmatched lines write no Price: they are priced only from the Shopper's own Receipts (US4).
 

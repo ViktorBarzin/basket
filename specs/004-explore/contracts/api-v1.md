@@ -15,7 +15,7 @@ Server routes under `src/routes/api/v1/`. Each calls `appAuth.handleApi(request,
 | POST `/api/v1/query` | yes | `View` or `{link}` (contracts/view.md) | `ViewAnswer` | agent.same-queries, explore.* |
 | GET `/api/v1/export.csv` | yes | `?view=<View as JSON>` | `text/csv` stream, `content-disposition: attachment; filename="basket-<show>-<date>.csv"` | explore.export |
 | GET `/api/v1/types/{slug}` | yes | `?country=&days=` (days 7 to 365, default 90) | `{type, category, rows: PriceRow[], outsideBand: PriceRow[], history: {chain, points: {day, unitPriceMinor, stale}[]}[]}` | explore.product-type-page |
-| GET `/api/v1/due` | yes, linked | `?country=` | 002's `getDueList` answer; until 002 lands, 501 `not_available_yet` | agent.tools |
+| GET `/api/v1/due` | yes, linked | `?country=` | 002's `getDueList` answer, read-only (no Trip is made; `trip` is null until the Shopper opens the Due list) | agent.tools |
 | GET `/api/v1/split` | yes, linked | `?country=` | 003's `Split` for the open Trip of that Country, computed without storing a snapshot or sending `split.opened`; until 003 lands, 501 `not_available_yet` | agent.tools |
 
 "Linked": a token whose agent has no `agent_link` answers 409 `agent_not_linked` with `{steps}` naming `/agents` and `agent-link`. A session user is always its own Shopper.
@@ -30,7 +30,7 @@ The `@viktorbarzin/runtime` envelope `{error: {code, message, details?}}`.
 | 403 | `access_pending` | signed in, not a member |
 | 409 | `agent_not_linked` | per-Shopper route, unlinked token |
 | 400, 422 | view errors | contracts/view.md |
-| 501 | `not_available_yet` | `/due` and `/split` before 002 and 003 land |
+| 501 | `not_available_yet` | `/split` before 003 lands |
 
 ## OpenAPI document
 

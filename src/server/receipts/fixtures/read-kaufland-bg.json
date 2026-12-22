@@ -1,0 +1,44 @@
+{
+	"chain": "Kaufland",
+	"store_name": "Кауфланд София-Младост",
+	"store_address": "бул. Примерен 1, София",
+	"purchased_at": "2026-12-18T17:20",
+	"currency": "EUR",
+	"total": 3.37,
+	"receipt_number": null,
+	"lines": [
+		{
+			"name": "ПРЯСНО МЛЯКО 3% 1Л",
+			"quantity": 1,
+			"unit": "piece",
+			"amount": 1.29,
+			"kind": "item",
+			"adjusts": null
+		},
+		{
+			"name": "ХЛЯБ ДОБРУДЖА 500Г",
+			"quantity": 2,
+			"unit": "piece",
+			"amount": 1.58,
+			"kind": "item",
+			"adjusts": null
+		},
+		{
+			"name": "KAUFLAND CARD ОТСТЪПКА",
+			"quantity": 1,
+			"unit": "piece",
+			"amount": -0.2,
+			"kind": "discount",
+			"adjusts": 0
+		},
+		{
+			"name": "БАНАНИ",
+			"quantity": 0.5,
+			"unit": "kg",
+			"amount": 0.7,
+			"kind": "item",
+			"adjusts": null
+		}
+	],
+	"unreadable": []
+}

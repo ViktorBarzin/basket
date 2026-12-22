@@ -22,6 +22,7 @@ const label = createHandlerLabeler({
 		"/api/v1/export.csv",
 		"/api/v1/due",
 		"/api/v1/split",
+		"/api/receipts",
 		"/api/mcp",
 		"/api/events",
 		"/healthz",

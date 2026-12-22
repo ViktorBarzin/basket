@@ -39,7 +39,8 @@ purchase, rhythm: derived
 | receipt_number | text null | |
 | fingerprint | text null | research R4; set on confirm |
 | duplicate_of | uuid FK receipt null | |
-| unreadable | jsonb | `[{where, reason}]` from the read |
+| unreadable | jsonb | `[{where, reason}]` from the read; a line with no readable amount is listed here instead of saved |
+| read_store | jsonb null | `{chain, name, address}` as read, for the Store picker and "add Store" |
 | read_raw | jsonb null | the validated Claude answer, kept for re-checks |
 | read_error | text null | |
 | created_at, read_at, confirmed_at | timestamptz | |
@@ -94,7 +95,7 @@ PK `(receipt_id, position)`.
 
 ## purchase (view)
 
-One row per `item` line of a `confirmed` Receipt: `owner_sub`, `country_code`, `product_type_id` (the Product's type, else the line's), `purchased_on` (date in the Country's time zone), `size_in_type_unit` (the Product's size times quantity, or the weight for `kg` lines, or null), `quantity`, `effective_amount_minor`, `store_id`, `receipt_line_id`. Duplicates never appear here.
+One row per `item` line of a `confirmed` Receipt, defined in SQL by migration `0007_receipts_search.sql`: `owner_sub`, `country_code`, `product_type_id` (the Product's type, else the line's), `purchased_on` (date in the Country's time zone), `size_in_type_unit` (the Product's size times pack count times quantity when the Product's unit is the type's, or the weight times 1000 for `kg` lines of a `g` or `ml` type, else null), `quantity`, `packs` (the quantity, or 1 for a `kg` line), `effective_amount_minor`, `store_id`, `receipt_id`, `receipt_line_id`. Duplicates never appear here.
 
 ## rhythm (computed)
 
@@ -127,4 +128,4 @@ PK `(trip_id, product_type_id)`; a later edit of the same type replaces the earl
 
 ## Due list (computed)
 
-For a Trip: every type whose Rhythm makes it due and not abandoned on `trip_date`, minus `remove` edits, plus `add` edits, each with the usual size, and with the last price paid and its Store when no current Price exists at any Store in the Country (due.uncompared-items).
+For a Trip: every type whose Rhythm makes it due and not abandoned on `trip_date`, minus `remove` edits, plus `add` edits, each with the usual size, and with the last price paid per pack and its Store when no current Price exists at any Store in the Country (due.uncompared-items). Each item carries `reason` (`rhythm` or `added`) and `quantity` (1, or the added quantity). The answer is `{trip, country, currency, date, items}`; `trip` is null only for an agent's read, which makes no Trip (`/api/v1/due`, MCP `get_due_list`).

@@ -5,7 +5,8 @@
  * Source; and `types.assign`, two at a time across Chains, retried once
  * after 10 minutes, plus a sweep every 30 minutes for Products that no run
  * queued (runs by hand with `bun run collect`); and `kzp.backfill`, one
- * settlement at a time.
+ * settlement at a time; and `receipt.read` and `receipt.match` for
+ * submitted Receipts (002).
  */
 import { getLogger } from "@viktorbarzin/log";
 import { type PgSettings, readPasswordFile } from "@viktorbarzin/pg";
@@ -19,6 +20,7 @@ import { country, source } from "../db/schema.server";
 import type { Db } from "../db.server";
 import type { CollectRoutes } from "../env.server";
 import { queueIndexRefresh, startIndexJobs } from "../explore/refresh.server";
+import { startReceiptJobs } from "../receipts/worker.server";
 import { startKzpBackfill } from "../sources/kzp-file/backfill.server";
 import { adapterFor } from "../sources/registry.server";
 import { assignTypes, chainsWaiting } from "../types/assign.server";
@@ -129,6 +131,9 @@ export async function startJobs({
 
 	// index.refresh: the Price index grid, after each ok Run and at 00:30.
 	await startIndexJobs({ boss, db });
+
+	// receipt.read and receipt.match: Receipts the Shopper submitted (002).
+	await startReceiptJobs({ boss, db, claude });
 
 	const desired = await desiredSchedules(db);
 	const wanted = new Set(desired.map((d) => d.queue));

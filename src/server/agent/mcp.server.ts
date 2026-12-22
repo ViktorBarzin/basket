@@ -11,6 +11,7 @@ import { z } from "zod";
 import { ViewAnswer } from "#/lib/explore-rows";
 import { ViewObject, viewShape } from "#/lib/view";
 import type { Db } from "../db.server";
+import { getDueList } from "../due/list.server";
 import { serviceInfo } from "../env.server";
 import { Catalog, getCatalog } from "../explore/catalog.server";
 import { ViewError } from "../explore/errors.server";
@@ -19,6 +20,7 @@ import { SearchAnswer, searchCatalog } from "../explore/search.server";
 import { notAvailableYet, parseView, requireOwnData } from "./api.server";
 import {
 	CountryQuery,
+	DueListAnswer,
 	entry,
 	PerShopperAnswer,
 	SearchQuery,
@@ -158,13 +160,17 @@ export function buildMcpServer(db: Db, shopper: Shopper): McpServer {
 			title: "Due list",
 			description: entry("get_due_list").summary,
 			inputSchema: CountryQuery,
-			outputSchema: PerShopperAnswer,
+			outputSchema: DueListAnswer,
 			annotations: READ_ONLY,
 		},
-		() =>
+		(input) =>
 			attempt(async () => {
 				requireOwnData(shopper);
-				throw notAvailableYet("The Due list");
+				const list = await getDueList(db, shopper.sub, {
+					country: input.country,
+					create: false,
+				});
+				return { ...list };
 			}),
 	);
 	server.registerTool(

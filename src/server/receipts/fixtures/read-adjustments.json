@@ -1,0 +1,52 @@
+{
+	"chain": "Tesco",
+	"store_name": "Tesco Express",
+	"store_address": "12 Example Road, London E1 1AA",
+	"purchased_at": "2026-12-21T10:05",
+	"currency": "GBP",
+	"total": 3.02,
+	"receipt_number": "5120",
+	"lines": [
+		{
+			"name": "TESCO SEMI SKIM MILK 4PT",
+			"quantity": 1,
+			"unit": "piece",
+			"amount": 1.75,
+			"kind": "item",
+			"adjusts": null
+		},
+		{
+			"name": "CLUBCARD PRICE SAVING",
+			"quantity": 1,
+			"unit": "piece",
+			"amount": -0.3,
+			"kind": "discount",
+			"adjusts": 0
+		},
+		{
+			"name": "SPARKLING WATER 2L",
+			"quantity": 1,
+			"unit": "piece",
+			"amount": 0.55,
+			"kind": "item",
+			"adjusts": null
+		},
+		{
+			"name": "BOTTLE DEPOSIT",
+			"quantity": 1,
+			"unit": "piece",
+			"amount": 0.2,
+			"kind": "deposit",
+			"adjusts": 2
+		},
+		{
+			"name": "LOOSE BANANAS",
+			"quantity": 0.82,
+			"unit": "kg",
+			"amount": 0.82,
+			"kind": "item",
+			"adjusts": null
+		}
+	],
+	"unreadable": []
+}

@@ -30,12 +30,13 @@ import {
 } from "#/test/database.server";
 import { buildExploreFixture, type ExploreFixture } from "#/test/explore-data";
 import { questions } from "#/test/questions";
+import { buy, chainId, makeStore, typeId } from "#/test/receipts-data.server";
 import { Catalog } from "../explore/catalog.server";
 import { TypeDetail } from "../explore/history.server";
 import { runView } from "../explore/run-view.server";
 import { SearchAnswer } from "../explore/search.server";
 import { MCP_TOOLS } from "./mcp.server";
-import { AgentLinked, Me } from "./registry.server";
+import { AgentLinked, DueListAnswer, Me } from "./registry.server";
 import { createLinkCode, type Shopper } from "./shopper.server";
 
 const APP_DIR = resolve(import.meta.dir, "../../..");
@@ -276,14 +277,35 @@ describe.skipIf(!ready)("agent HTTP routes", () => {
 		expect(me.ownData).toBe(true);
 	});
 
-	test("agent.tools: a linked token's Due list and Split answer 501 not_available_yet", async () => {
-		for (const path of ["/api/v1/due?country=GB", "/api/v1/split?country=GB"]) {
-			const res = await api(path, { token: agentToken });
-			expect(res.status).toBe(501);
-			expect(
-				((await res.json()) as { error: { code: string } }).error.code,
-			).toBe("not_available_yet");
-		}
+	test("agent.tools: a linked token reads its Shopper's Due list; the Split answers 501 not_available_yet", async () => {
+		const due = await api("/api/v1/due?country=GB", { token: agentToken });
+		expect(due.status).toBe(200);
+		const empty = DueListAnswer.parse(await due.json());
+		expect(empty.country).toBe("GB");
+		expect(empty.items).toEqual([]);
+		// Read-only: an agent's read makes no Trip.
+		expect(empty.trip).toBeNull();
+		const milk = await typeId(database.db, "semi-skimmed-milk-2-pints");
+		await buy(database.db, {
+			ownerSub: memberSub,
+			storeId: await makeStore(database.db, {
+				chainId: await chainId(database.db, "GB", "tesco"),
+				name: "Tesco Express Agent Test",
+			}),
+			countryCode: "GB",
+			typeId: milk,
+			today: fixture.gbToday,
+			daysAgo: [21, 14, 7],
+		});
+		const list = DueListAnswer.parse(
+			await (await api("/api/v1/due", { token: agentToken })).json(),
+		);
+		expect(list.items.map((i) => i.type.id)).toEqual([milk]);
+		const split = await api("/api/v1/split?country=GB", { token: agentToken });
+		expect(split.status).toBe(501);
+		expect(
+			((await split.json()) as { error: { code: string } }).error.code,
+		).toBe("not_available_yet");
 	});
 
 	test("agent.self-describing: a wrong View answers 400 invalid_view with the field that is wrong", async () => {
@@ -390,7 +412,7 @@ describe.skipIf(!ready)("MCP tools", () => {
 		await client.close();
 	});
 
-	test("agent.tools: get_split on an unlinked token answers agent_not_linked; linked, not_available_yet", async () => {
+	test("agent.tools: get_split on an unlinked token answers agent_not_linked; get_due_list on a linked token answers the Due list", async () => {
 		const lone = await mcpClient(loneToken);
 		const unlinked = await lone.callTool({
 			name: "get_split",
@@ -404,8 +426,13 @@ describe.skipIf(!ready)("MCP tools", () => {
 			name: "get_due_list",
 			arguments: { country: "GB" },
 		});
-		expect(due.isError).toBe(true);
-		expect(JSON.stringify(due.content)).toContain("not_available_yet");
+		expect(due.isError).toBeFalsy();
+		expect(DueListAnswer.parse(due.structuredContent).country).toBe("GB");
+		const split = await linked.callTool({
+			name: "get_split",
+			arguments: { country: "GB" },
+		});
+		expect(JSON.stringify(split.content)).toContain("not_available_yet");
 		await linked.close();
 	});
 

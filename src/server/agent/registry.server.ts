@@ -111,8 +111,48 @@ export const SourcesAnswer = z.object({
 	),
 });
 
-/** The Due list (002) and Split (003) answers; their areas define the fields. */
+/** The Split (003) answer; its area defines the fields. */
 export const PerShopperAnswer = z.looseObject({});
+
+/** The Due list (002 contracts/ui.md `getDueList`). */
+export const DueListAnswer = z.object({
+	trip: z
+		.object({ id: z.string(), date: z.string() })
+		.nullable()
+		.describe("The open Trip; null when the Shopper has none yet."),
+	country: CountryCode,
+	currency: z.string(),
+	date: z.string().describe("The Trip date, or today with no open Trip."),
+	items: z.array(
+		z.object({
+			type: z.object({
+				id: z.string(),
+				slug: z.string(),
+				nameEn: z.string(),
+				nameBg: z.string(),
+				unit: z.enum(["g", "ml", "piece"]),
+			}),
+			usualSize: z
+				.number()
+				.nullable()
+				.describe("The usual pack size in the type's unit."),
+			quantity: z.number().describe("Packs to buy."),
+			nextDue: z.string().nullable(),
+			reason: z.enum(["rhythm", "added"]),
+			lastPaid: z
+				.object({
+					amountMinor: z.number(),
+					day: z.string(),
+					store: z.object({ id: z.string(), name: z.string() }),
+				})
+				.nullable()
+				.describe(
+					"The last price paid per pack and where, when no source prices the type.",
+				),
+			compared: z.boolean(),
+		}),
+	),
+});
 
 const QUESTION_4 = {
 	show: "groups",
@@ -237,10 +277,10 @@ export const registry: readonly RouteEntry[] = [
 		path: "/api/v1/due",
 		operationId: "get_due_list",
 		summary:
-			"The linked Shopper's Due list for a Country. Needs a linked token. Not available until the receipts area lands.",
+			"The linked Shopper's Due list for a Country: the Product types their Rhythm says they need by the open Trip's date, in the usual size, with their hand edits. Absent country: the Country of their latest Receipt. Needs a linked token.",
 		auth: "linked",
 		query: CountryQuery,
-		output: PerShopperAnswer,
+		output: DueListAnswer,
 		example: { query: { country: "GB" } },
 	},
 	{
