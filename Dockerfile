@@ -37,6 +37,7 @@ ENV NODE_ENV=production \
     SERVICE_VERSION=${SERVICE_VERSION}
 COPY --from=build /src/.output/ ./
 COPY --from=build /src/drizzle/ ./drizzle/
+COPY --from=build /src/node_modules/playwright-core/ ./node_modules/playwright-core/
 # The distroless image has no shell and no sleep. On Cloud a stopping
 # instance runs the preStop hook `sleep <5 + shutdownDelaySeconds>` so
 # requests in flight finish before SIGTERM; without a sleep binary the hook

@@ -9,7 +9,7 @@
 	"scripts": {
 		"dev": "bunx --bun vite dev --host 127.0.0.1 --port ${PORT:-3000}",
 		"build": "vite build && bun run build:entrypoints",
-		"build:entrypoints": "bun build --target bun --outdir .output/entrypoints src/entrypoints/migrate.ts src/entrypoints/worker.ts src/entrypoints/collect.ts",
+		"build:entrypoints": "bun build --target bun --external playwright-core --outdir .output/entrypoints src/entrypoints/migrate.ts src/entrypoints/worker.ts src/entrypoints/collect.ts",
 		"start": "bun .output/server/index.mjs",
 		"migrate": "bun .output/entrypoints/migrate.js",
 		"collect": "bun .output/entrypoints/collect.js",
