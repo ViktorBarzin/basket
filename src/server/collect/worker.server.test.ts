@@ -2,6 +2,9 @@
  * The worker on pg-boss over the Bun SQL adapter (TEST_DATABASE_URL).
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { eq } from "drizzle-orm";
 import { PgBoss } from "pg-boss";
 
@@ -50,6 +53,24 @@ afterAll(async () => {
 });
 
 describe.skipIf(!testAdminUrl)("worker", () => {
+	test("pg-boss reads the password file when the database URL has no password, as in the cluster", async () => {
+		const url = new URL(database.url);
+		const password = decodeURIComponent(url.password);
+		url.password = "";
+		const file = join(tmpdir(), `basket-pw-${process.pid}`);
+		await writeFile(file, `${password}\n`, { mode: 0o600 });
+		const filed = new PgBoss(
+			bossOptions({ url: url.toString(), passwordFile: file }),
+		);
+		try {
+			await filed.start();
+			expect(await filed.getQueues()).toBeArray();
+		} finally {
+			await filed.stop({ graceful: false });
+			await rm(file, { force: true });
+		}
+	});
+
 	test("the worker holds JOB_POOL_MAX connections: one for pg-boss, the rest for Drizzle", () => {
 		expect(
 			bossOptions({ url: "postgres://x@h/db", passwordFile: null }).max,

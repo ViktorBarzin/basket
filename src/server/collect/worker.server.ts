@@ -51,15 +51,28 @@ const assignData = z
  */
 export function bossOptions(settings: PgSettings): ConstructorOptions {
 	return {
-		connectionString: settings.url,
-		...(settings.passwordFile
-			? {
-					password: () => readPasswordFile(settings.passwordFile ?? ""),
-				}
-			: {}),
+		...connectionFields(settings),
 		max: 1,
 		schema: "pgboss",
 		application_name: "basket-worker",
+	};
+}
+
+/**
+ * pg lets a connectionString override every field, and a URL with no
+ * password sets the password to undefined, so the password function
+ * would never run. With a password file, pass the URL's parts instead.
+ */
+function connectionFields(settings: PgSettings): ConstructorOptions {
+	const { passwordFile } = settings;
+	if (!passwordFile) return { connectionString: settings.url };
+	const url = new URL(settings.url);
+	return {
+		host: url.hostname,
+		port: url.port ? Number(url.port) : 5432,
+		user: decodeURIComponent(url.username),
+		database: decodeURIComponent(url.pathname.slice(1)),
+		password: () => readPasswordFile(passwordFile),
 	};
 }
 
