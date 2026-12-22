@@ -4,8 +4,10 @@ import type { CSSProperties } from "react";
 
 import { app } from "#/app.config";
 import { AppShell } from "#/components/app-shell";
+import { TypeHistoryChart } from "#/components/explore/type-history-chart";
 import { KindChip, kindLabel, Label } from "#/components/price-bits";
 import { COUNTRIES } from "#/components/type-search";
+import { todayIn } from "#/lib/dates";
 import {
 	bandText,
 	type CountryCode,
@@ -21,9 +23,13 @@ import {
 	useLanguage,
 } from "#/lib/i18n";
 import { memberAccess } from "#/lib/page-access";
-import { priceKeys } from "#/lib/query-keys";
+import { categoryKeys, exploreKeys, priceKeys } from "#/lib/query-keys";
 import { cn } from "#/lib/utils";
+import { listCategories } from "#/server/categories.functions";
+import { getTypeHistory } from "#/server/explore.functions";
 import { getTypeComparison } from "#/server/prices.functions";
+
+const HISTORY_DAYS = 90;
 
 interface TypeSearch {
 	country?: CountryCode;
@@ -135,6 +141,20 @@ function TypeView({
 	t: Translate;
 }) {
 	const navigate = Route.useNavigate();
+	const categories = useQuery({
+		queryKey: categoryKeys.list(),
+		queryFn: () => listCategories(),
+	});
+	const history = useQuery({
+		queryKey: exploreKeys.typeHistory(data.type.id, country, HISTORY_DAYS),
+		queryFn: () =>
+			getTypeHistory({
+				data: { typeId: data.type.id, country, days: HISTORY_DAYS },
+			}),
+	});
+	const category = categories.data?.find((c) =>
+		c.types.some((type) => type.id === data.type.id),
+	);
 	const scopeOf = (row: Row) =>
 		row.store ? `store:${row.store.id}` : `chain:${row.chain.id}`;
 	const others = new Map<string, Row[]>();
@@ -163,6 +183,38 @@ function TypeView({
 					</span>
 					{" · "}
 					{t("type.ranked")}
+				</p>
+				<p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-muted-foreground">
+					<span>
+						{t("type.category")}:{" "}
+						<span data-testid="type-category" className="text-foreground">
+							{category
+								? language === "bg"
+									? category.nameBg
+									: category.nameEn
+								: "..."}
+						</span>{" "}
+						<Link
+							to="/categories"
+							hash={`type-${data.type.id}`}
+							data-testid="change-category"
+							className="underline underline-offset-2 hover:text-foreground"
+						>
+							{t("type.changeCategory")}
+						</Link>
+					</span>
+					<Link
+						to="/explore"
+						search={{
+							show: "prices",
+							countries: [country],
+							types: [data.type.slug],
+						}}
+						data-testid="type-explore"
+						className="font-medium text-foreground underline underline-offset-2"
+					>
+						{t("explore.seeInExplore")}
+					</Link>
 				</p>
 				<nav aria-label={t("country.label")} className="flex gap-1.5">
 					{COUNTRIES.map((code) => (
@@ -235,6 +287,25 @@ function TypeView({
 					))}
 				</ol>
 			)}
+
+			<section className="flex flex-col gap-2 rounded-lg border bg-paper p-3.5">
+				<h2 className="font-display text-base font-bold tracking-wide uppercase">
+					{t("explore.history")}
+				</h2>
+				{history.data ? (
+					<TypeHistoryChart
+						history={history.data}
+						unit={data.type.unit}
+						country={country}
+						today={todayIn(country === "BG" ? "Europe/Sofia" : "Europe/London")}
+						days={HISTORY_DAYS}
+						language={language}
+						t={t}
+					/>
+				) : (
+					<p className="text-sm text-muted-foreground">{t("search.loading")}</p>
+				)}
+			</section>
 
 			{data.outsideBand.length > 0 ? (
 				<ApartList

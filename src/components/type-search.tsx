@@ -5,8 +5,10 @@ import { app } from "#/app.config";
 import type { CountryCode } from "#/lib/format";
 import { bandText } from "#/lib/format";
 import { typeName, useLanguage } from "#/lib/i18n";
-import { typeKeys } from "#/lib/query-keys";
+import { categoryKeys, exploreKeys, typeKeys } from "#/lib/query-keys";
 import { cn } from "#/lib/utils";
+import { listCategories } from "#/server/categories.functions";
+import { searchCatalog } from "#/server/explore.functions";
 import { searchTypes } from "#/server/prices.functions";
 
 export const COUNTRIES: readonly CountryCode[] = ["GB", "BG"];
@@ -19,12 +21,15 @@ export function TypeSearch({
 	country,
 	q,
 	realtime,
+	catalog = false,
 	onCountry,
 	onQ,
 }: {
 	country: CountryCode;
 	q: string;
 	realtime: boolean;
+	/** Search Products too, with names in both languages (explore.search, on /types). */
+	catalog?: boolean;
 	onCountry: (country: CountryCode) => void;
 	onQ: (q: string) => void;
 }) {
@@ -81,44 +86,171 @@ export function TypeSearch({
 					className="h-12 w-full rounded-lg border-2 border-foreground/80 bg-paper pr-3 pl-11 text-base shadow-[3px_3px_0_var(--foreground)] outline-none placeholder:text-muted-foreground focus-visible:border-foreground focus-visible:shadow-[3px_3px_0_var(--tag)]"
 				/>
 			</label>
-			<section data-testid="type-search" aria-busy={types.isPending}>
-				{types.isPending ? (
-					<p className="py-3 text-muted-foreground">{t("search.loading")}</p>
-				) : types.isError ? (
-					<p role="alert">{t("search.error")}</p>
-				) : types.data.length === 0 ? (
-					<p className="py-3 text-muted-foreground" data-testid="no-types">
-						{t("search.none")}
-					</p>
-				) : (
-					<ul className="flex flex-col divide-y divide-dashed overflow-hidden rounded-lg border bg-paper">
-						{types.data.map((type, i) => (
-							<li
-								key={type.id}
-								className="rise"
-								style={{ "--i": Math.min(i, 12) } as React.CSSProperties}
-							>
-								<Link
-									to="/types/$typeId"
-									params={{ typeId: type.id }}
-									search={{ country }}
-									className="flex items-baseline justify-between gap-3 px-4 py-3 transition-colors hover:bg-muted"
+			{catalog && query !== "" ? (
+				<CatalogResults country={country} q={query} />
+			) : (
+				<section data-testid="type-search" aria-busy={types.isPending}>
+					{types.isPending ? (
+						<p className="py-3 text-muted-foreground">{t("search.loading")}</p>
+					) : types.isError ? (
+						<p role="alert">{t("search.error")}</p>
+					) : types.data.length === 0 ? (
+						<p className="py-3 text-muted-foreground" data-testid="no-types">
+							{t("search.none")}
+						</p>
+					) : (
+						<ul className="flex flex-col divide-y divide-dashed overflow-hidden rounded-lg border bg-paper">
+							{types.data.map((type, i) => (
+								<li
+									key={type.id}
+									className="rise"
+									style={{ "--i": Math.min(i, 12) } as React.CSSProperties}
 								>
-									<span data-testid="type-result" className="font-medium">
-										{typeName(type, language)}
-									</span>
-									<span className="figures shrink-0 text-xs text-muted-foreground">
-										{bandText(
-											{ min: type.band[0], max: type.band[1], unit: type.unit },
-											language,
-										)}
-									</span>
-								</Link>
-							</li>
-						))}
-					</ul>
-				)}
-			</section>
+									<Link
+										to="/types/$typeId"
+										params={{ typeId: type.id }}
+										search={{ country }}
+										className="flex items-baseline justify-between gap-3 px-4 py-3 transition-colors hover:bg-muted"
+									>
+										<span data-testid="type-result" className="font-medium">
+											{typeName(type, language)}
+										</span>
+										<span className="figures shrink-0 text-xs text-muted-foreground">
+											{bandText(
+												{
+													min: type.band[0],
+													max: type.band[1],
+													unit: type.unit,
+												},
+												language,
+											)}
+										</span>
+									</Link>
+								</li>
+							))}
+						</ul>
+					)}
+				</section>
+			)}
 		</div>
+	);
+}
+
+/**
+ * Product types and Products whose name holds the text, in Bulgarian or
+ * English, matched without regard to case in either alphabet.
+ */
+function CatalogResults({ country, q }: { country: CountryCode; q: string }) {
+	const { language, t } = useLanguage();
+	const results = useQuery({
+		queryKey: exploreKeys.search(q, country),
+		queryFn: () => searchCatalog({ data: { q, country, limit: 20 } }),
+		placeholderData: (previous) => previous,
+	});
+	// Search answers slugs; the type page is keyed by id.
+	const categories = useQuery({
+		queryKey: categoryKeys.list(),
+		queryFn: () => listCategories(),
+	});
+	const idOf = new Map(
+		(categories.data ?? []).flatMap((c) =>
+			c.types.map((type) => [type.slug, type.id] as const),
+		),
+	);
+	const other = language === "bg" ? "en" : "bg";
+	return (
+		<section
+			data-testid="search-results"
+			aria-busy={results.isPending}
+			className="flex flex-col gap-4"
+		>
+			{results.isPending ? (
+				<p className="py-3 text-muted-foreground">{t("search.loading")}</p>
+			) : results.isError ? (
+				<p role="alert">{t("search.error")}</p>
+			) : results.data.types.length === 0 &&
+				results.data.products.length === 0 ? (
+				<p className="py-3 text-muted-foreground" data-testid="no-results">
+					{t("search.catalogNone")}
+				</p>
+			) : (
+				<>
+					{results.data.types.length > 0 ? (
+						<div className="flex flex-col gap-1.5">
+							<h2 className="font-display text-sm font-bold tracking-wider uppercase">
+								{t("search.types")}
+							</h2>
+							<ul className="flex flex-col divide-y divide-dashed overflow-hidden rounded-lg border bg-paper">
+								{results.data.types.map((type) => {
+									const id = idOf.get(type.slug);
+									const body = (
+										<>
+											<span data-testid="type-result" className="font-medium">
+												{typeName(type, language)}
+											</span>
+											<span
+												lang={other}
+												className="text-sm text-muted-foreground"
+											>
+												{typeName(type, other)}
+											</span>
+										</>
+									);
+									return (
+										<li key={type.slug}>
+											{id ? (
+												<Link
+													to="/types/$typeId"
+													params={{ typeId: id }}
+													search={{ country }}
+													className="flex flex-col px-4 py-2.5 transition-colors hover:bg-muted"
+												>
+													{body}
+												</Link>
+											) : (
+												<span className="flex flex-col px-4 py-2.5">
+													{body}
+												</span>
+											)}
+										</li>
+									);
+								})}
+							</ul>
+						</div>
+					) : null}
+					{results.data.products.length > 0 ? (
+						<div className="flex flex-col gap-1.5">
+							<h2 className="font-display text-sm font-bold tracking-wider uppercase">
+								{t("search.products")}
+							</h2>
+							<ul className="flex flex-col divide-y divide-dashed overflow-hidden rounded-lg border bg-paper">
+								{results.data.products.map((p) => (
+									<li key={p.id}>
+										<Link
+											to="/products/$productId"
+											params={{ productId: p.id }}
+											className="flex items-baseline justify-between gap-3 px-4 py-2.5 transition-colors hover:bg-muted"
+										>
+											<span data-testid="product-result" className="min-w-0">
+												{p.name}
+												{p.sizeLabel ? (
+													<span className="text-muted-foreground">
+														{" "}
+														· {p.sizeLabel}
+													</span>
+												) : null}
+											</span>
+											<span className="shrink-0 text-xs text-muted-foreground uppercase">
+												{p.chain.slice(3)}
+											</span>
+										</Link>
+									</li>
+								))}
+							</ul>
+						</div>
+					) : null}
+				</>
+			)}
+		</section>
 	);
 }

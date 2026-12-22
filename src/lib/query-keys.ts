@@ -40,10 +40,13 @@ export const exploreKeys = {
 		[...priceKeys.all, "search", q, country ?? null] as const,
 	typeHistory: (typeId: string, country: string, days: number) =>
 		[...priceKeys.all, "type-history", typeId, country, days] as const,
+	stores: (country: string) => [...exploreKeys.all, "stores", country] as const,
 };
 
 export const indexKeys = {
 	all: [...priceKeys.all, "index"] as const,
+	/** An index View: a refresh or a Category move invalidates `indexKeys.all`. */
+	view: (view: unknown) => [...indexKeys.all, view] as const,
 };
 
 /** Categories are shared: a move publishes these to topic `null`. */

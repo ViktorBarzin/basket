@@ -25,18 +25,27 @@ const LANGUAGES: ReadonlyArray<{
  */
 export function AppShell({
 	status,
+	wide = false,
 	children,
 }: {
 	status: PageAccess;
+	/** Tables and grids (Explore) use the full width of the window. */
+	wide?: boolean;
 	children: ReactNode;
 }) {
+	const width = wide ? "max-w-7xl" : "max-w-2xl";
 	const queryClient = useQueryClient();
 	useRealtimeInvalidation({ queryClient, enabled: status.realtime });
 	const { t } = useLanguage();
 	return (
 		<div className="flex min-h-dvh flex-col">
 			<header className="receipt-edge sticky top-0 z-10 bg-paper shadow-[0_1px_0_var(--border)]">
-				<div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-4 pt-3">
+				<div
+					className={cn(
+						"mx-auto flex items-center justify-between gap-3 px-4 pt-3",
+						width,
+					)}
+				>
 					<Link
 						to="/"
 						className="flex items-center gap-2"
@@ -56,17 +65,32 @@ export function AppShell({
 				</div>
 				<nav
 					aria-label={app.displayName}
-					className="mx-auto flex max-w-2xl gap-1 px-3 pt-2 pb-2 text-sm"
+					className={cn(
+						"mx-auto flex flex-wrap gap-1 px-3 pt-2 pb-2 text-sm",
+						width,
+					)}
 				>
+					<NavLink to="/explore">{t("nav.explore")}</NavLink>
 					<NavLink to="/types">{t("nav.types")}</NavLink>
+					<NavLink to="/categories">{t("nav.categories")}</NavLink>
 					<NavLink to="/sources">{t("nav.sources")}</NavLink>
 				</nav>
 			</header>
-			<main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-5 px-4 pt-6 pb-10">
+			<main
+				className={cn(
+					"mx-auto flex w-full flex-1 flex-col gap-5 px-4 pt-6 pb-10",
+					width,
+				)}
+			>
 				{children}
 			</main>
 			<footer className="border-t border-dashed">
-				<div className="mx-auto flex max-w-2xl flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-4 text-sm text-muted-foreground">
+				<div
+					className={cn(
+						"mx-auto flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-4 text-sm text-muted-foreground",
+						width,
+					)}
+				>
 					<span className="min-w-0 break-all" data-testid="username">
 						{status.username}
 					</span>
@@ -95,7 +119,7 @@ function NavLink({
 	to,
 	children,
 }: {
-	to: "/types" | "/sources";
+	to: "/explore" | "/types" | "/categories" | "/sources";
 	children: ReactNode;
 }) {
 	return (

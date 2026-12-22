@@ -14,6 +14,7 @@ import { getCatalog as catalogIn } from "./explore/catalog.server";
 import { typeHistory } from "./explore/history.server";
 import { runView, todayByCountry } from "./explore/run-view.server";
 import { searchCatalog as searchIn } from "./explore/search.server";
+import { listWatchedStores } from "./prices/stores.server";
 
 /** One View's answer (contracts/view.md "ViewAnswer"). */
 export const runViewFn = createServerFn({ method: "GET" })
@@ -68,4 +69,12 @@ export const getTypeHistory = createServerFn({ method: "GET" })
 			days: data.days ?? 90,
 			today: todayByCountry()[data.country],
 		});
+	});
+
+/** The Stores the Store filter offers: Bulgarian Stores in a watched settlement. */
+export const listExploreStores = createServerFn({ method: "GET" })
+	.validator(z.object({ country: CountryCode }))
+	.handler(async ({ data }) => {
+		await sessionShopper();
+		return listWatchedStores(pool.getDb(), { country: data.country });
 	});

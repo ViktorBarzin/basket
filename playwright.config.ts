@@ -52,6 +52,7 @@ process.env.E2E_CONTROL_PORT ??= String(await freePort());
 process.env.E2E_CLOUD_PORT ??= String(await freePort());
 process.env.E2E_CLOUD_CONTROL_PORT ??= String(await freePort());
 const port = Number(process.env.E2E_PORT);
+const EXPLORE_SPECS = /(explore[\w-]*|categories)\.spec\.ts$/;
 const cloudPort = Number(process.env.E2E_CLOUD_PORT);
 
 export default defineConfig({
@@ -72,7 +73,18 @@ export default defineConfig({
 	projects: [
 		{
 			name: "desktop-chromium",
-			testIgnore: /cloud\.spec\.ts$/,
+			testIgnore: [/cloud\.spec\.ts$/, EXPLORE_SPECS],
+			use: { ...devices["Desktop Chrome"] },
+		},
+		{
+			// The Explore specs add the Explore fixture day (more Chains and
+			// Products for the same milk types) and move Product types between
+			// Categories, which would change the rows the other specs count. They
+			// share the stack, so they run after the rest. `--no-deps` runs them
+			// alone.
+			name: "explore",
+			testMatch: EXPLORE_SPECS,
+			dependencies: ["desktop-chromium"],
 			use: { ...devices["Desktop Chrome"] },
 		},
 		{

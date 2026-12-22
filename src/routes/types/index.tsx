@@ -42,6 +42,7 @@ function TypesPage() {
 				country={country}
 				q={search.q ?? ""}
 				realtime={status.realtime}
+				catalog
 				onCountry={(next) =>
 					navigate({
 						search: (prev) => ({ ...prev, country: next }),

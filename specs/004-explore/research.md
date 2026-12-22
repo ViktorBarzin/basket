@@ -127,11 +127,11 @@ Phase 0 for `specs/004-explore/spec.md`. Read: the spec, `GLOSSARY.md`, the cons
 
 ## R13. Price history chart on the Product type page
 
-**Decision**: ECharts 6 through `echarts/core` with only the line chart, grid, tooltip, legend and the SVG renderer, as `wealth` does in `src/components/charts/kit/echarts.ts`. One step line per Chain: the lowest unit price inside the size band each day over the last 90 days (a `generate_series` over days joined to overlapping Price intervals), dashed where only stale Prices exist. The chart is loaded with `React.lazy`, so it stays out of the Explore bundle. The build loads the `dataviz` skill before the chart code.
+**Decision**: Plain SVG in `src/components/explore/type-history-chart.tsx`, with no chart library. One step line per Chain: the lowest unit price inside the size band each day over the last 90 days (a `generate_series` over days joined to overlapping Price intervals), dashed where only stale Prices exist. A legend, end labels, a crosshair with a tooltip of every Chain's price that day, and a table view. Series colours come from the `dataviz` reference palette in fixed order, keyed by the Chain's place in a stable order; a ninth Chain and later are grey.
 
-**Rationale**: explore.product-type-page. Viktor's TanStack Start app already uses ECharts this way, so the pattern and its look are known. Step lines match interval data.
+**Rationale**: explore.product-type-page. The first draft chose ECharts 6, as `wealth` uses it. At build time the chart is one line chart on one page, and the SVG is about 300 lines with no dependency and nothing to lazy-load, so ECharts was not added. Step lines match interval data.
 
-**Alternatives**: Recharts (used in two older frontends; a second library on the same stack). Hand-drawn SVG (tooltips and legends by hand).
+**Alternatives**: ECharts 6 through `echarts/core` (the first draft; a new dependency for one chart). Recharts (used in two older frontends; a second library on the same stack).
 
 ## R14. The agent guide
 

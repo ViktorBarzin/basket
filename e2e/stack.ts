@@ -9,6 +9,7 @@ import { startMockAuthentik } from "@viktorbarzin/auth/testing";
 import { migratedTestDatabase } from "@viktorbarzin/pg/testing";
 
 import { app } from "../src/app.config";
+import { holdCard, seedExplore } from "./explore-control";
 import { ageSource, seedPrices } from "./prices-control";
 import { seed, writeType } from "./types-control";
 
@@ -115,6 +116,12 @@ const control = Bun.serve({
 		}
 		if (pathname === "/seed-prices")
 			return Response.json(await seedPrices(database.client));
+		if (pathname === "/seed-explore")
+			return Response.json(await seedExplore(database.client));
+		if (pathname === "/hold-card") {
+			await holdCard(database.client, String(body.sub), String(body.chain));
+			return Response.json({ ok: true });
+		}
 		if (pathname === "/age-source") {
 			await ageSource(database.client, String(body.slug), Number(body.days));
 			return Response.json({ ok: true });

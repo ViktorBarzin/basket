@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AgentsRouteImport } from './routes/agents'
+import { Route as CategoriesRouteImport } from './routes/categories'
+import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as HealthzRouteImport } from './routes/healthz'
 import { Route as PendingRouteImport } from './routes/pending'
 import { Route as SourcesRouteImport } from './routes/sources'
@@ -45,6 +47,16 @@ const IndexRoute = IndexRouteImport.update({
 const AgentsRoute = AgentsRouteImport.update({
   id: '/agents',
   path: '/agents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriesRoute = CategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExploreRoute = ExploreRouteImport.update({
+  id: '/explore',
+  path: '/explore',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HealthzRoute = HealthzRouteImport.update({
@@ -176,6 +188,8 @@ const ApiV1TypesSlugRoute = ApiV1TypesSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/agents': typeof AgentsRoute
+  '/categories': typeof CategoriesRoute
+  '/explore': typeof ExploreRoute
   '/healthz': typeof HealthzRoute
   '/pending': typeof PendingRoute
   '/sources': typeof SourcesRoute
@@ -205,6 +219,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/agents': typeof AgentsRoute
+  '/categories': typeof CategoriesRoute
+  '/explore': typeof ExploreRoute
   '/healthz': typeof HealthzRoute
   '/pending': typeof PendingRoute
   '/sources': typeof SourcesRoute
@@ -235,6 +251,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/agents': typeof AgentsRoute
+  '/categories': typeof CategoriesRoute
+  '/explore': typeof ExploreRoute
   '/healthz': typeof HealthzRoute
   '/pending': typeof PendingRoute
   '/sources': typeof SourcesRoute
@@ -266,6 +284,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/agents'
+    | '/categories'
+    | '/explore'
     | '/healthz'
     | '/pending'
     | '/sources'
@@ -295,6 +315,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/agents'
+    | '/categories'
+    | '/explore'
     | '/healthz'
     | '/pending'
     | '/sources'
@@ -324,6 +346,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/agents'
+    | '/categories'
+    | '/explore'
     | '/healthz'
     | '/pending'
     | '/sources'
@@ -354,6 +378,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AgentsRoute: typeof AgentsRoute
+  CategoriesRoute: typeof CategoriesRoute
+  ExploreRoute: typeof ExploreRoute
   HealthzRoute: typeof HealthzRoute
   PendingRoute: typeof PendingRoute
   SourcesRoute: typeof SourcesRoute
@@ -395,6 +421,20 @@ declare module '@tanstack/react-router' {
       path: '/agents'
       fullPath: '/agents'
       preLoaderRoute: typeof AgentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categories': {
+      id: '/categories'
+      path: '/categories'
+      fullPath: '/categories'
+      preLoaderRoute: typeof CategoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explore': {
+      id: '/explore'
+      path: '/explore'
+      fullPath: '/explore'
+      preLoaderRoute: typeof ExploreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/healthz': {
@@ -578,6 +618,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AgentsRoute: AgentsRoute,
+  CategoriesRoute: CategoriesRoute,
+  ExploreRoute: ExploreRoute,
   HealthzRoute: HealthzRoute,
   PendingRoute: PendingRoute,
   SourcesRoute: SourcesRoute,

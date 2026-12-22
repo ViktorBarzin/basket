@@ -12,7 +12,7 @@ Explore lets a Shopper and an agent ask the same questions of Basket's Prices. P
 
 **Language/Version**: TypeScript 6 on Bun 1.4.3.
 
-**Primary Dependencies**: TanStack Start 1.169.1, Router 1.170 (zod 4 `validateSearch`, `stripSearchParams`), TanStack Query, Drizzle 0.45, zod 4.6 (`z.toJSONSchema` for OpenAPI and MCP), `@viktorbarzin/auth` (bearer JWT, `handleApi`), `@viktorbarzin/runtime` (`readJson`, `readQuery`, error envelope), `@viktorbarzin/realtime`, pg-boss 12 (001's worker). New: `@modelcontextprotocol/sdk` 1.32.3 (`McpServer`, `WebStandardStreamableHTTPServerTransport`), `echarts` 6 through `echarts/core`.
+**Primary Dependencies**: TanStack Start 1.169.1, Router 1.170 (zod 4 `validateSearch`, `stripSearchParams`), TanStack Query, Drizzle 0.45, zod 4.6 (`z.toJSONSchema` for OpenAPI and MCP), `@viktorbarzin/auth` (bearer JWT, `handleApi`), `@viktorbarzin/runtime` (`readJson`, `readQuery`, error envelope), `@viktorbarzin/realtime`, pg-boss 12 (001's worker). New: `@modelcontextprotocol/sdk` 1.32.3 (`McpServer`, `WebStandardStreamableHTTPServerTransport`). The price history chart is plain SVG (research R13).
 
 **Storage**: The shared CNPG Postgres database `basket` (001). New tables and views in [data-model.md](data-model.md). No Bucket use.
 
@@ -34,7 +34,7 @@ Explore lets a Shopper and an agent ask the same questions of Basket's Prices. P
 
 | Principle | Status | How |
 |---|---|---|
-| One default stack, shared plumbing in packages | Pass | Template stack. Identity, validation, errors and realtime come from the `@viktorbarzin/*` packages; the MCP SDK and ECharts are libraries inside the app, not new services. |
+| One default stack, shared plumbing in packages | Pass | Template stack. Identity, validation, errors and realtime come from the `@viktorbarzin/*` packages; the MCP SDK is a library inside the app, not a new service. |
 | Server-only code in `*.server.ts` | Pass | `runView`, SQL, the registry, MCP and Shopper resolution live in `src/server/**/*.server.ts`. `src/lib/view.ts`, `explore-rows.ts` and `csv.ts` are pure and hold no server imports. |
 | Server functions for the UI, `/api` for everyone else | Pass | The UI calls `runViewFn` and the other server functions ([contracts/ui.md](contracts/ui.md)). Agents call `/api/v1` and `/api/mcp` with zod schemas and `appAuth.handleApi` ([contracts/api-v1.md](contracts/api-v1.md), [contracts/mcp.md](contracts/mcp.md)). The browser's CSV download uses `/api/v1/export.csv`, since a stream cannot go through a server function (002 uses `/api` for the same reason). |
 | Every change is additive across one deploy | Pass | New tables, a new column with a default, new indexes, a new SQL function and schema. No server function is renamed or removed. |
@@ -106,8 +106,7 @@ src/
 │           ├── search.ts, query.ts, export[.]csv.ts, due.ts, split.ts
 │           └── types/$slug.ts
 ├── components/
-│   ├── explore/                      # filter bar, index grid, price table, groups, pivot, agent-call dialog
-│   └── charts/echarts.ts             # tree-shaken ECharts setup (wealth's pattern)
+│   └── explore/                      # filter bar, index grid, price table, groups, pivot, agent call, history chart (SVG)
 ├── entrypoints/worker.ts             # 001's worker; startJobs also starts index.refresh
 └── test/
     ├── explore-data.ts               # builds the fixture day and the 400,000-Price set

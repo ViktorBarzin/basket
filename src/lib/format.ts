@@ -99,3 +99,22 @@ export function shortDateTime(
 		timeZone: TIME_ZONE[country],
 	}).format(new Date(iso));
 }
+
+/** The Country whose currency an Explore row is in. */
+export function currencyCountry(currency: "GBP" | "EUR"): CountryCode {
+	return currency === "EUR" ? "BG" : "GB";
+}
+
+/** An Explore unit price, already per kg, L or piece: "£1.36 / L". */
+export function perUnit(
+	minor: number | null,
+	per: "kg" | "L" | "piece" | null,
+	currency: "GBP" | "EUR",
+	language: Language,
+): string {
+	if (minor === null) return "-";
+	const amount = money(Math.round(minor), currencyCountry(currency), language);
+	if (!per) return amount;
+	const unit = per === "piece" ? (language === "bg" ? "бр." : "piece") : per;
+	return `${amount} / ${unit}`;
+}
