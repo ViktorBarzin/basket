@@ -25,6 +25,7 @@ A Shopper in London opens a Product type, such as "semi-skimmed milk, 2 pints", 
 1. **Given** a daily UK collection has run, **When** a Shopper opens "semi-skimmed milk, 2 pints", **Then** they see one row per Chain that sells it, each with unit price, price kind, source and date seen.
 2. **Given** Tesco offers a Clubcard price, **When** the Shopper views the Product, **Then** both the Shelf price and the Card price are shown and labelled.
 3. **Given** a 1 pint and a 4 pint bottle of the same milk fall in the "milk, 2 pints" size band, **When** prices are compared, **Then** they are ranked by price per litre.
+4. **Given** a Source gives a photo for a Product, **When** a Shopper views its Product type, **Then** that Product's row shows the photo; a Product with no photo shows a placeholder.
 
 ---
 
@@ -109,6 +110,7 @@ Viktor learns on the day a source stops returning prices, and Shoppers never see
 - **price.unit-price**: Basket MUST work out a unit price (per kg, per L or per piece) for every Price whose Product has a known size.
 - **price.size-band**: Each Product type MUST have a size band, and comparisons MUST include only Products whose size falls inside it.
 - **price.history-kept**: Basket MUST keep every Price it collects, not only the latest, so a Product's price history can be shown.
+- **product.photo**: Basket MUST keep the photo address a Product's Source gives and show the photo next to the Product wherever it is listed, with a placeholder when there is none. Photos load from the Chain's own address; Basket makes no extra request to a Chain to get them.
 
 **Product types**
 

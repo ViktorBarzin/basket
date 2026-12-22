@@ -42,6 +42,7 @@ A Shopper filters prices by any mix of Country, Chain, Store, Category, Product 
 2. **Given** a view link, **When** another Shopper opens it, **Then** they see the same view on their own data.
 3. **Given** a view, **When** the Shopper exports it, **Then** they get the same rows as CSV.
 4. **Given** a Product type, **When** the Shopper opens it, **Then** they see every Product across Chains ranked by unit price, and a chart of its price history per Chain.
+5. **Given** a list of Products or Product types, **When** the Shopper scans it, **Then** each row shows a small photo, so they can find an item without reading every name.
 
 ---
 
@@ -91,6 +92,7 @@ An agent, such as Claude in a homelab session, asks Basket "cheapest 1 L milk at
 - **explore.export**: A Shopper MUST be able to export any view as CSV.
 - **explore.product-type-page**: Each Product type MUST have a page listing its Products across Chains by unit price, with a price history chart per Chain.
 - **explore.search**: A Shopper MUST be able to search Products and Product types by name in Bulgarian or English.
+- **explore.photos**: Every list of Products or Product types (the home page, search results, the Product type page, and Explore's Prices and Groups by Product or Product type) MUST show a small photo per row: the Product's own photo, or for a Product type the photo of its cheapest fresh Product.
 - **explore.no-cross-country-sums**: Basket MUST NOT sum, average or rank prices across Countries.
 - **explore.suspect-prices**: Basket MUST mark a Price as suspect when its unit price is more than 10 times above or below the median unit price of its Product type in its Country, MUST leave suspect Prices out of Explore views and their counts, min, median and max by default, and MUST let a Shopper show them or list only them.
 
