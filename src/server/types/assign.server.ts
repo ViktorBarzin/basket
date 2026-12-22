@@ -15,7 +15,17 @@
  * batch moves on; a Shopper can still move it (type.shopper-corrects).
  */
 import { getLogger } from "@viktorbarzin/log";
-import { and, asc, eq, inArray, isNull, ne, or, sql } from "drizzle-orm";
+import {
+	and,
+	asc,
+	eq,
+	inArray,
+	isNotNull,
+	isNull,
+	ne,
+	or,
+	sql,
+} from "drizzle-orm";
 import { z } from "zod";
 
 import { priceKeys, typeKeys } from "#/lib/query-keys";
@@ -386,7 +396,30 @@ export async function assignChains(
 }
 
 /** Chains with Products waiting for `types.assign`. */
+/**
+ * A government-file Product arrives with its fixed Product type and a size
+ * read from the file, so Claude would add only the brand. Mark these
+ * assigned without a call: about 48,000 of them would otherwise queue some
+ * 500 calls a day on the shared claude-agent-service. Their brand stays
+ * empty until a Receipt or a Shopper fills it.
+ */
+async function settleRuleTyped(db: Db): Promise<void> {
+	await db
+		.update(product)
+		.set({ typeAssignedAt: new Date() })
+		.where(
+			and(
+				eq(product.typeSource, "rule"),
+				isNotNull(product.productTypeId),
+				isNotNull(product.sizeQuantity),
+				isNull(product.typeAssignedAt),
+				isNull(product.supersededBy),
+			),
+		);
+}
+
 export async function chainsWaiting(db: Db): Promise<string[]> {
+	await settleRuleTyped(db);
 	const rows = await db
 		.selectDistinct({ chainId: product.chainId })
 		.from(product)

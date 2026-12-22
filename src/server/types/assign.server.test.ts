@@ -109,6 +109,42 @@ function answerAll(type: string) {
 }
 
 describe.skipIf(!testAdminUrl)("types.assign", () => {
+	test("type.assigned-once: a government-file Product with its fixed type and a size skips Claude", async () => {
+		const milk = await typeId("semi-skimmed-milk-2-pints");
+		const sized = await addProducts(
+			"kaufland",
+			2,
+			{
+				typeSource: "rule",
+				productTypeId: milk,
+				sizeQuantity: 1000,
+				sizeUnit: "ml",
+			},
+			"BG",
+		);
+		const [unsized] = await addProducts(
+			"kaufland",
+			1,
+			{ typeSource: "rule", productTypeId: milk },
+			"BG",
+		);
+		await chainsWaiting(database.db);
+		const rows = await database.db
+			.select()
+			.from(product)
+			.where(inArray(product.id, [...sized, unsized ?? ""]));
+		const settled = rows
+			.filter((r) => r.typeAssignedAt !== null)
+			.map((r) => r.id);
+		expect(settled.sort()).toEqual([...sized].sort());
+		expect(fake.requests).toHaveLength(0);
+		// Keep the unsized one out of later tests on this Chain.
+		await database.db
+			.update(product)
+			.set({ typeAssignedAt: new Date() })
+			.where(eq(product.id, unsized ?? ""));
+	});
+
 	test("type.assigned-once: an unassigned Product gets one type, brand and size, and a second run sends no call", async () => {
 		const milk = await typeId("semi-skimmed-milk-2-pints");
 		const [id] = await addProducts("tesco", 1);

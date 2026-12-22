@@ -176,6 +176,8 @@ Lidl is one Chain in each Country, with two Sources in each.
 
 **Alternatives**: Name rules only (ADR-0002 rejected fuzzy matching); Claude per Product (100x the calls).
 
+**Update 2026-12-22**: The first live run measured about 2 minutes per call on the shared claude-agent-service. The 2026-12-20 government file holds 47,692 Products, so its backlog would hold the service for about 17 hours. A government-file Product that arrives with its fixed type and a size from the file is now marked assigned without a call. Claude would add only its brand, and the brand stays empty until a Receipt or a Shopper fills it.
+
 ## R10. Calling Claude without new spend
 
 **Decision**: Use claude-agent-service's restricted pod, `http://claude-agent-restricted.claude-agent.svc.cluster.local:8080`, endpoint `POST /v1/chat/completions` (OpenAI-shaped, synchronous) with `no_tools: true`, Bearer token from Vault `secret/claude-agent-service` `api_bearer_token` copied into `secret/basket` as `claude_agent_token` (Wrongmove's pattern, `stacks/real-estate-crawler/wrongmove.tf`). Images go as `image_url` data URIs (JPEG). Each answer is parsed with zod; a malformed answer fails that batch and the job retries once.
