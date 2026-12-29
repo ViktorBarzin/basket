@@ -1,7 +1,7 @@
 import { createFileRoute, redirect, useRouter } from "@tanstack/react-router";
+import { Button } from "@viktorbarzin/ui";
 import { useState } from "react";
 
-import { Button } from "#/components/ui/button";
 import {
 	approveAccessRequest,
 	getAccessStatus,
@@ -23,12 +23,12 @@ export const Route = createFileRoute("/admin/requests")({
 	},
 	component: RequestsPage,
 	errorComponent: ({ error }) => (
-		<main className="mx-auto max-w-xl p-6">
+		<div className="mx-auto max-w-xl p-6">
 			<h1 className="mb-3 text-2xl font-semibold">Access requests</h1>
 			<p role="alert">
 				{error instanceof Error ? error.message : String(error)}
 			</p>
-		</main>
+		</div>
 	),
 });
 
@@ -52,7 +52,7 @@ function RequestsPage() {
 	}
 
 	return (
-		<main className="mx-auto flex max-w-xl flex-col gap-4 p-6">
+		<div className="mx-auto flex max-w-xl flex-col gap-4 p-6">
 			<h1 className="text-2xl font-semibold">Access requests</h1>
 			{failure ? (
 				<p role="alert" className="text-destructive">
@@ -95,6 +95,6 @@ function RequestsPage() {
 					))}
 				</ul>
 			)}
-		</main>
+		</div>
 	);
 }

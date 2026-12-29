@@ -5,17 +5,16 @@ import {
 	useQueryClient,
 } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Button, cn } from "@viktorbarzin/ui";
 import { type CSSProperties, type FormEvent, useState } from "react";
 
 import { app } from "#/app.config";
-import { AppShell } from "#/components/app-shell";
-import { Button } from "#/components/ui/button";
+import { Page } from "#/components/page";
 import { type CountryCode, money } from "#/lib/format";
 import { useLanguage } from "#/lib/i18n";
 import { minorText, parseMinor } from "#/lib/money-input";
 import { memberAccess } from "#/lib/page-access";
 import { storeKeys } from "#/lib/query-keys";
-import { cn } from "#/lib/utils";
 import {
 	addMyStore,
 	addStore,
@@ -80,9 +79,9 @@ function StoresPage() {
 	const data = mine.data;
 
 	return (
-		<AppShell status={status}>
+		<Page>
 			<header className="flex flex-col gap-2">
-				<h1 className="font-display text-3xl font-bold tracking-tight uppercase">
+				<h1 className="font-heading text-3xl font-bold tracking-tight uppercase">
 					{t("stores.title")}
 				</h1>
 				<p className="text-sm text-muted-foreground">{t("stores.lead")}</p>
@@ -102,7 +101,7 @@ function StoresPage() {
 								"rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
 								country === code
 									? "border-foreground bg-foreground text-background"
-									: "bg-paper text-muted-foreground hover:text-foreground",
+									: "bg-card text-muted-foreground hover:text-foreground",
 							)}
 						>
 							{t(`country.${code}`)}
@@ -165,7 +164,7 @@ function StoresPage() {
 					/>
 				</>
 			) : null}
-		</AppShell>
+		</Page>
 	);
 }
 
@@ -178,11 +177,13 @@ function SectionTitle({
 }) {
 	return (
 		<div className="flex items-baseline justify-between gap-3 border-b-2 border-foreground pb-1">
-			<h2 className="font-display text-lg font-bold tracking-tight uppercase">
+			<h2 className="font-heading text-lg font-bold tracking-tight uppercase">
 				{children}
 			</h2>
 			{aside ? (
-				<span className="figures text-xs text-muted-foreground">{aside}</span>
+				<span className="tabular-nums text-xs text-muted-foreground">
+					{aside}
+				</span>
 			) : null}
 		</div>
 	);
@@ -219,12 +220,12 @@ function MyStoreList({
 							key={s.id}
 							data-testid="my-store"
 							data-store={s.id}
-							className="rise flex items-center gap-3 rounded-lg border bg-paper py-2.5 pr-1.5 pl-3"
+							className="rise flex items-center gap-3 rounded-lg border bg-card py-2.5 pr-1.5 pl-3"
 							style={{ "--i": i } as CSSProperties}
 						>
 							<span
 								aria-hidden="true"
-								className="figures grid size-7 shrink-0 place-items-center rounded-full bg-foreground text-xs font-bold text-background"
+								className="tabular-nums grid size-7 shrink-0 place-items-center rounded-full bg-foreground text-xs font-bold text-background"
 							>
 								{i + 1}
 							</span>
@@ -306,7 +307,7 @@ function StorePicker({
 			data-testid="store-picker"
 			className="flex flex-col gap-3 rounded-lg border-2 border-dashed border-foreground/30 p-3.5"
 		>
-			<h2 className="font-display text-lg font-bold uppercase">
+			<h2 className="font-heading text-lg font-bold uppercase">
 				{t("stores.pick")}
 			</h2>
 			<p className="text-xs text-muted-foreground">
@@ -424,7 +425,7 @@ function NewStore({
 		event.currentTarget.reset();
 	}
 	return (
-		<details className="group rounded-md border bg-paper">
+		<details className="group rounded-md border bg-card">
 			<summary
 				data-testid="new-store-open"
 				className="cursor-pointer px-3 py-2 text-sm font-medium underline-offset-4 hover:underline"
@@ -517,7 +518,7 @@ function Cards({
 									"flex w-full items-center justify-between gap-3 rounded-lg border-2 px-3 py-2.5 text-left transition-colors disabled:opacity-60",
 									c.held
 										? "border-card-price bg-card-price/10"
-										: "border-border bg-paper hover:border-foreground/40",
+										: "border-border bg-card hover:border-foreground/40",
 								)}
 							>
 								<span className="flex flex-col">
@@ -583,10 +584,10 @@ function Settings({
 							disabled={busy}
 							onClick={() => onMaxStores(n)}
 							className={cn(
-								"figures grid size-11 place-items-center rounded-md border-2 text-lg font-bold transition-colors",
+								"tabular-nums grid size-11 place-items-center rounded-md border-2 text-lg font-bold transition-colors",
 								data.maxStores === n
 									? "border-foreground bg-foreground text-background"
-									: "border-foreground/20 bg-paper hover:border-foreground",
+									: "border-foreground/20 bg-card hover:border-foreground",
 							)}
 						>
 							{n}
@@ -606,12 +607,12 @@ function Settings({
 				</label>
 				<span className="text-xs text-muted-foreground">
 					{t("stores.minSavingLead")}{" "}
-					<span className="figures">
+					<span className="tabular-nums">
 						({money(data.minSavingMinor, data.country, language)})
 					</span>
 				</span>
 				<div className="flex items-center gap-2">
-					<span className="figures text-lg font-bold">
+					<span className="tabular-nums text-lg font-bold">
 						{data.currency === "GBP" ? "£" : "€"}
 					</span>
 					<input
@@ -621,7 +622,7 @@ function Settings({
 						value={text}
 						aria-invalid={!valid}
 						onChange={(e) => setText(e.target.value)}
-						className="figures h-11 w-28 rounded-md border-2 border-foreground/20 bg-background px-3 text-base focus:border-foreground focus:outline-none"
+						className="tabular-nums h-11 w-28 rounded-md border-2 border-foreground/20 bg-background px-3 text-base focus:border-foreground focus:outline-none"
 					/>
 					<Button
 						type="submit"

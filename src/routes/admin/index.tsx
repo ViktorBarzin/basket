@@ -17,19 +17,19 @@ export const Route = createFileRoute("/admin/")({
 	},
 	component: AdminPage,
 	errorComponent: ({ error }) => (
-		<main className="mx-auto max-w-xl p-6">
+		<div className="mx-auto max-w-xl p-6">
 			<h1 className="mb-3 text-2xl font-semibold">Admin</h1>
 			<p role="alert">
 				{error instanceof Error ? error.message : String(error)}
 			</p>
-		</main>
+		</div>
 	),
 });
 
 function AdminPage() {
 	const { status, overview } = Route.useLoaderData();
 	return (
-		<main
+		<div
 			className="mx-auto flex max-w-xl flex-col gap-4 p-6"
 			data-testid="admin-home"
 		>
@@ -49,6 +49,6 @@ function AdminPage() {
 			<a className="text-sm underline" href="/">
 				Back to {app.displayName}
 			</a>
-		</main>
+		</div>
 	);
 }

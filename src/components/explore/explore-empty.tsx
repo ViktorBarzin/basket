@@ -7,7 +7,7 @@ import type { Translate } from "#/lib/i18n";
 import type { FilterKey } from "#/lib/view";
 import { filterLabel } from "./controls";
 
-export function EmptyState({
+export function ExploreEmpty({
 	emptiedBy,
 	noIndex = false,
 	t,
@@ -25,9 +25,9 @@ export function EmptyState({
 			<section
 				data-testid="explore-empty"
 				data-reason="no-index"
-				className="flex flex-col items-start gap-2 rounded-lg border-2 border-dashed border-foreground/40 bg-paper p-5"
+				className="flex flex-col items-start gap-2 rounded-lg border-2 border-dashed border-foreground/40 bg-card p-5"
 			>
-				<p className="font-display text-xl font-bold uppercase">
+				<p className="font-heading text-xl font-bold uppercase">
 					{t("explore.indexEmpty")}
 				</p>
 				<p className="max-w-prose text-sm">{t("explore.indexEmptyWhy")}</p>
@@ -36,9 +36,9 @@ export function EmptyState({
 	return (
 		<section
 			data-testid="explore-empty"
-			className="flex flex-col items-start gap-3 rounded-lg border-2 border-dashed border-foreground/40 bg-paper p-5"
+			className="flex flex-col items-start gap-3 rounded-lg border-2 border-dashed border-foreground/40 bg-card p-5"
 		>
-			<p className="font-display text-xl font-bold uppercase">
+			<p className="font-heading text-xl font-bold uppercase">
 				{t("explore.empty")}
 			</p>
 			{emptiedBy && name ? (

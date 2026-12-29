@@ -1,9 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
+import { Button, cn } from "@viktorbarzin/ui";
 import { type FormEvent, useState } from "react";
 
-import { Button } from "#/components/ui/button";
 import { useLanguage } from "#/lib/i18n";
-import { cn } from "#/lib/utils";
 import { chainsQuery } from "./queries";
 import type { ReceiptView } from "./use-receipt-write";
 
@@ -50,7 +49,7 @@ export function StorePicker({
 			{read && (read.name || read.address) ? (
 				<p className="text-xs text-muted-foreground">
 					{t("receipt.readAs")}:{" "}
-					<span className="font-figures text-foreground">
+					<span className="font-mono text-foreground">
 						{[read.chain, read.name, read.address].filter(Boolean).join(", ")}
 					</span>
 				</p>

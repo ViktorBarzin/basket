@@ -25,12 +25,12 @@ export const FIELDS = [
 	"source",
 	"sourceKind",
 ] as const;
-export const Field = z
+export const ViewField = z
 	.enum(FIELDS)
 	.describe(
 		"A field Prices can be grouped or pivoted by: country, chain, store, category, type (Product type), product, brand, kind (shelf, promo, card), source or sourceKind.",
 	);
-export type Field = z.infer<typeof Field>;
+export type ViewField = z.infer<typeof ViewField>;
 
 export const SHOWS = ["index", "prices", "groups", "pivot"] as const;
 export type Show = (typeof SHOWS)[number];
@@ -223,7 +223,7 @@ export const viewShape = {
 			"index only: a Chain is ranked in a Category only when it prices at least this share of the Category's Product types.",
 		),
 	groupBy: z
-		.array(Field)
+		.array(ViewField)
 		.min(1)
 		.max(4)
 		.optional()
@@ -232,8 +232,8 @@ export const viewShape = {
 		),
 	pivot: z
 		.object({
-			rows: Field,
-			cols: Field,
+			rows: ViewField,
+			cols: ViewField,
 			value: z.enum(PIVOT_VALUES).default("min"),
 		})
 		.optional()

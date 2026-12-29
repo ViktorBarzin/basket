@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
+import { cn } from "@viktorbarzin/ui";
 
 import { app } from "#/app.config";
 import { ProductPhoto } from "#/components/product-photo";
@@ -7,7 +8,6 @@ import type { CountryCode } from "#/lib/format";
 import { bandText } from "#/lib/format";
 import { typeName, useLanguage } from "#/lib/i18n";
 import { categoryKeys, exploreKeys, typeKeys } from "#/lib/query-keys";
-import { cn } from "#/lib/utils";
 import { listCategories } from "#/server/categories.functions";
 import { searchCatalog } from "#/server/explore.functions";
 import { searchTypes } from "#/server/prices.functions";
@@ -57,7 +57,7 @@ export function TypeSearch({
 							"rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
 							country === code
 								? "border-foreground bg-foreground text-background"
-								: "bg-paper text-muted-foreground hover:text-foreground",
+								: "bg-card text-muted-foreground hover:text-foreground",
 						)}
 					>
 						{t(`country.${code}`)}
@@ -84,7 +84,7 @@ export function TypeSearch({
 					value={q}
 					maxLength={100}
 					onChange={(event) => onQ(event.target.value)}
-					className="h-12 w-full rounded-lg border-2 border-foreground/80 bg-paper pr-3 pl-11 text-base shadow-[3px_3px_0_var(--foreground)] outline-none placeholder:text-muted-foreground focus-visible:border-foreground focus-visible:shadow-[3px_3px_0_var(--tag)]"
+					className="h-12 w-full rounded-lg border-2 border-foreground/80 bg-card pr-3 pl-11 text-base shadow-[3px_3px_0_var(--foreground)] outline-none placeholder:text-muted-foreground focus-visible:border-foreground focus-visible:shadow-[3px_3px_0_var(--tag)]"
 				/>
 			</label>
 			{catalog && query !== "" ? (
@@ -100,7 +100,7 @@ export function TypeSearch({
 							{t("search.none")}
 						</p>
 					) : (
-						<ul className="flex flex-col divide-y divide-dashed overflow-hidden rounded-lg border bg-paper">
+						<ul className="flex flex-col divide-y divide-dashed overflow-hidden rounded-lg border bg-card">
 							{types.data.map((type, i) => (
 								<li
 									key={type.id}
@@ -123,7 +123,7 @@ export function TypeSearch({
 										>
 											{typeName(type, language)}
 										</span>
-										<span className="figures shrink-0 text-xs text-muted-foreground">
+										<span className="tabular-nums shrink-0 text-xs text-muted-foreground">
 											{bandText(
 												{
 													min: type.band[0],
@@ -185,10 +185,10 @@ function CatalogResults({ country, q }: { country: CountryCode; q: string }) {
 				<>
 					{results.data.types.length > 0 ? (
 						<div className="flex flex-col gap-1.5">
-							<h2 className="font-display text-sm font-bold tracking-wider uppercase">
+							<h2 className="font-heading text-sm font-bold tracking-wider uppercase">
 								{t("search.types")}
 							</h2>
-							<ul className="flex flex-col divide-y divide-dashed overflow-hidden rounded-lg border bg-paper">
+							<ul className="flex flex-col divide-y divide-dashed overflow-hidden rounded-lg border bg-card">
 								{results.data.types.map((type) => {
 									const id = idOf.get(type.slug);
 									const body = (
@@ -234,10 +234,10 @@ function CatalogResults({ country, q }: { country: CountryCode; q: string }) {
 					) : null}
 					{results.data.products.length > 0 ? (
 						<div className="flex flex-col gap-1.5">
-							<h2 className="font-display text-sm font-bold tracking-wider uppercase">
+							<h2 className="font-heading text-sm font-bold tracking-wider uppercase">
 								{t("search.products")}
 							</h2>
-							<ul className="flex flex-col divide-y divide-dashed overflow-hidden rounded-lg border bg-paper">
+							<ul className="flex flex-col divide-y divide-dashed overflow-hidden rounded-lg border bg-card">
 								{results.data.products.map((p) => (
 									<li key={p.id}>
 										<Link

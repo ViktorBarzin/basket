@@ -1,10 +1,10 @@
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { buttonVariants, cn } from "@viktorbarzin/ui";
 import { useState } from "react";
 
 import { app } from "#/app.config";
-import { AppShell } from "#/components/app-shell";
+import { Page } from "#/components/page";
 import { TypeSearch } from "#/components/type-search";
-import { Button } from "#/components/ui/button";
 import type { CountryCode } from "#/lib/format";
 import { useLanguage } from "#/lib/i18n";
 import { getAccessStatus, type PageAccess } from "#/server/access.functions";
@@ -39,17 +39,17 @@ function Landing({ signInUrl }: { signInUrl: string }) {
 		<main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-5 p-6">
 			<span
 				aria-hidden="true"
-				className="grid size-12 -rotate-6 place-items-center rounded-md bg-tag font-display text-2xl font-black text-tag-foreground shadow"
+				className="grid size-12 -rotate-6 place-items-center rounded-md bg-tag font-heading text-2xl font-black text-tag-foreground shadow"
 			>
 				B
 			</span>
-			<h1 className="font-display text-4xl font-bold uppercase">
+			<h1 className="font-heading text-4xl font-bold uppercase">
 				{app.displayName}
 			</h1>
 			<p className="text-muted-foreground">Sign in to use {app.displayName}.</p>
-			<Button asChild className="self-start">
-				<a href={signInUrl}>Sign in</a>
-			</Button>
+			<a href={signInUrl} className={cn(buttonVariants(), "self-start")}>
+				Sign in
+			</a>
 		</main>
 	);
 }
@@ -59,9 +59,9 @@ function MemberHome({ status }: { status: PageAccess }) {
 	const [country, setCountry] = useState<CountryCode>("GB");
 	const [q, setQ] = useState("");
 	return (
-		<AppShell status={status}>
+		<Page>
 			<section className="flex flex-col gap-1">
-				<h1 className="font-display text-4xl font-bold tracking-tight uppercase">
+				<h1 className="font-heading text-4xl font-bold tracking-tight uppercase">
 					{app.displayName}
 				</h1>
 				<p className="text-muted-foreground">{t("home.lead")}</p>
@@ -79,6 +79,6 @@ function MemberHome({ status }: { status: PageAccess }) {
 			>
 				{t("home.sources")}
 			</Link>
-		</AppShell>
+		</Page>
 	);
 }

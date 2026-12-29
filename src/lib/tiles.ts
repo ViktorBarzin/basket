@@ -87,7 +87,9 @@ export async function cutPhoto(file: Blob): Promise<Blob[]> {
 	for (const t of tilePlan(width, height)) {
 		canvas.width = t.width;
 		canvas.height = t.height;
-		ctx.fillStyle = "#fff";
+		// The JPEG matte under transparent pixels, the same in light and dark
+		// mode: these are pixels sent to the reader, not a colour on the page.
+		ctx.fillStyle = "white";
 		ctx.fillRect(0, 0, t.width, t.height);
 		ctx.drawImage(image, t.sx, t.sy, t.sw, t.sh, 0, 0, t.width, t.height);
 		out.push(await toJpeg(canvas));

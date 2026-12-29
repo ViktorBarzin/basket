@@ -7,7 +7,6 @@ import { defaultStringifySearch } from "@tanstack/react-router";
 
 import {
 	type CountryCode,
-	type Field,
 	type FilterKey,
 	normaliseView,
 	type Show,
@@ -16,6 +15,7 @@ import {
 	type SortKey,
 	stableJson,
 	type View,
+	type ViewField,
 	viewDefaults,
 	viewShape,
 } from "./view";
@@ -145,7 +145,7 @@ export function sortBy(view: View, by: SortKey): View {
  * one type. A Category's or a Chain's lowest unit price mixes Product types
  * (yoghurt against cheddar), so the page marks no lowest there.
  */
-export function likeForLike(fields: readonly Field[], view: View): boolean {
+export function likeForLike(fields: readonly ViewField[], view: View): boolean {
 	return (
 		fields.includes("type") ||
 		fields.includes("product") ||

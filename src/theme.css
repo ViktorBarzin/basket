@@ -1,0 +1,78 @@
+/*
+ * Basket's domain colours, on top of the shared theme (@viktorbarzin/ui):
+ * the page itself uses the library's neutral colours and Geist. Each
+ * variable here means something on a price:
+ *
+ *   --tag         the yellow shelf-edge label on the cheapest row
+ *   --promo       a promotion price, and totals that need checking
+ *   --card-price  a price that needs the chain's loyalty card
+ *   --ok          a Source whose last run succeeded
+ *   --photo-matte the backdrop behind product photos, which are shot on white
+ *   --chart-1..8  one line per Chain in the price history chart: the library's
+ *                 neutral chart colours are greys, and eight Chains need eight
+ *                 hues (dataviz reference palette, validated)
+ *
+ * The dark values go in both dark blocks: the first is a person's dark
+ * choice, the second a dark device with no choice.
+ */
+:root {
+	--tag: #ffd60a;
+	--tag-foreground: #17150f;
+	--promo: #d7261e;
+	--promo-foreground: #ffffff;
+	--card-price: #1d4ed8;
+	--ok: #059669;
+	--ok-foreground: #ffffff;
+	--photo-matte: white;
+	--chart-1: #257de0;
+	--chart-2: #f47230;
+	--chart-3: #00b894;
+	--chart-4: #f2a600;
+	--chart-5: #ee7fac;
+	--chart-6: #008a17;
+	--chart-7: #6a4ce2;
+	--chart-8: #ec4647;
+}
+
+:root[data-theme="dark"] {
+	--tag: #f5c400;
+	--tag-foreground: #12110e;
+	--promo: #ff5a4f;
+	--card-price: #7aa2ff;
+	--chart-1: #338ced;
+	--chart-2: #e76624;
+	--chart-3: #00a888;
+	--chart-4: #d28e05;
+	--chart-5: #e24d8b;
+	--chart-6: #0aac23;
+	--chart-7: #9887ef;
+	--chart-8: #eb6263;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) {
+		--tag: #f5c400;
+		--tag-foreground: #12110e;
+		--promo: #ff5a4f;
+		--card-price: #7aa2ff;
+		--chart-1: #338ced;
+		--chart-2: #e76624;
+		--chart-3: #00a888;
+		--chart-4: #d28e05;
+		--chart-5: #e24d8b;
+		--chart-6: #0aac23;
+		--chart-7: #9887ef;
+		--chart-8: #eb6263;
+	}
+}
+
+@theme inline {
+	--color-tag: var(--tag);
+	--color-tag-foreground: var(--tag-foreground);
+	--color-promo: var(--promo);
+	--color-promo-foreground: var(--promo-foreground);
+	--color-card-price: var(--card-price);
+	--color-ok: var(--ok);
+	--color-ok-foreground: var(--ok-foreground);
+	--color-photo-matte: var(--photo-matte);
+}

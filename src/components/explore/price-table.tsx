@@ -6,15 +6,15 @@
  * page. On a phone each row is a card with the unit price first.
  */
 import { Link } from "@tanstack/react-router";
+import { cn } from "@viktorbarzin/ui";
 
-import { KindChip, Label } from "#/components/price-bits";
+import { KindChip, PriceLabel } from "#/components/price-bits";
 import { ProductPhoto } from "#/components/product-photo";
 import { priceTypeName, sizeWords } from "#/lib/explore-labels";
 import type { PriceRow } from "#/lib/explore-rows";
 import { activeSort } from "#/lib/explore-url";
 import { currencyCountry, money, perUnit, shortDate } from "#/lib/format";
 import type { Language, MessageKey, Translate } from "#/lib/i18n";
-import { cn } from "#/lib/utils";
 import type { SortKey, View } from "#/lib/view";
 import { SortHeader } from "./controls";
 
@@ -58,7 +58,7 @@ export function PriceTable({
 				language={language}
 				t={t}
 			/>
-			<div className="hidden overflow-x-auto rounded-lg border-2 border-foreground/80 bg-paper sm:block">
+			<div className="hidden overflow-x-auto rounded-lg border-2 border-foreground/80 bg-card sm:block">
 				<table
 					data-testid="explore-table"
 					className="w-full border-collapse text-sm"
@@ -87,7 +87,7 @@ export function PriceTable({
 									data-stale={r.stale}
 									className={cn(
 										"border-b border-dashed align-top last:border-b-0 hover:bg-muted/50",
-										r.stale && "text-stale opacity-60 grayscale",
+										r.stale && "text-muted-foreground opacity-60 grayscale",
 									)}
 								>
 									<td className="max-w-80 px-2.5 py-2">
@@ -119,7 +119,7 @@ export function PriceTable({
 									<td className="px-2.5 py-2 whitespace-nowrap">
 										<span
 											data-testid="row-chain"
-											className="font-display font-bold uppercase"
+											className="font-heading font-bold uppercase"
 										>
 											{r.chainName}
 										</span>
@@ -136,12 +136,12 @@ export function PriceTable({
 											{t(`explore.kind.${r.kind}`)}
 										</KindChip>
 									</td>
-									<td className="figures px-2.5 py-2 text-right whitespace-nowrap">
+									<td className="tabular-nums px-2.5 py-2 text-right whitespace-nowrap">
 										{money(r.amountMinor, country, language)}
 									</td>
 									<td
 										data-testid="row-unit-price"
-										className="figures px-2.5 py-2 text-right font-bold whitespace-nowrap"
+										className="tabular-nums px-2.5 py-2 text-right font-bold whitespace-nowrap"
 									>
 										{perUnit(r.unitPriceMinor, r.unit, r.currency, language)}
 									</td>
@@ -149,7 +149,7 @@ export function PriceTable({
 										<span className="text-xs">{r.source}</span>
 										<RowLabels row={r} t={t} />
 									</td>
-									<td className="figures px-2.5 py-2 text-xs whitespace-nowrap text-muted-foreground">
+									<td className="tabular-nums px-2.5 py-2 text-xs whitespace-nowrap text-muted-foreground">
 										<Seen row={r} language={language} t={t} testId="row-seen" />
 									</td>
 								</tr>
@@ -202,25 +202,25 @@ function RowLabels({
 	return (
 		<span className="mt-1 flex flex-wrap gap-1">
 			{row.online ? (
-				<Label testId={id("label-online")} tone="online">
+				<PriceLabel testId={id("label-online")} tone="online">
 					{t("label.online")}
-				</Label>
+				</PriceLabel>
 			) : null}
 			{row.stale ? (
-				<Label testId={id("label-stale")} tone="stale">
+				<PriceLabel testId={id("label-stale")} tone="stale">
 					{t("label.stale")}
-				</Label>
+				</PriceLabel>
 			) : null}
 			{row.mayIncludeCard ? (
-				<Label testId={id("label-card")} tone="card">
+				<PriceLabel testId={id("label-card")} tone="card">
 					{t("label.mayNeedCard")}
-				</Label>
+				</PriceLabel>
 			) : null}
 			{row.suspect ? (
 				<span title={t("explore.suspectHelp")}>
-					<Label testId={id("label-suspect")} tone="stale">
+					<PriceLabel testId={id("label-suspect")} tone="stale">
 						{t("explore.suspectLabel")}
-					</Label>
+					</PriceLabel>
 				</span>
 			) : null}
 		</span>
@@ -248,8 +248,8 @@ function PriceCards({
 						key={r.priceId}
 						data-stale={r.stale}
 						className={cn(
-							"flex gap-3 rounded-lg border-2 border-foreground/80 bg-paper p-3",
-							r.stale && "text-stale opacity-60 grayscale",
+							"flex gap-3 rounded-lg border-2 border-foreground/80 bg-card p-3",
+							r.stale && "text-muted-foreground opacity-60 grayscale",
 						)}
 					>
 						<ProductPhoto
@@ -258,15 +258,15 @@ function PriceCards({
 						/>
 						<div className="min-w-0 flex-1">
 							<div className="flex items-baseline justify-between gap-3">
-								<span className="figures text-lg font-bold">
+								<span className="tabular-nums text-lg font-bold">
 									{perUnit(r.unitPriceMinor, r.unit, r.currency, language)}
 								</span>
-								<span className="figures text-sm whitespace-nowrap">
+								<span className="tabular-nums text-sm whitespace-nowrap">
 									{money(r.amountMinor, country, language)}
 								</span>
 							</div>
 							<div className="mt-1 flex items-baseline justify-between gap-3">
-								<span className="font-display font-bold uppercase">
+								<span className="font-heading font-bold uppercase">
 									{r.chainName}
 								</span>
 								<KindChip kind={r.kind}>{t(`explore.kind.${r.kind}`)}</KindChip>

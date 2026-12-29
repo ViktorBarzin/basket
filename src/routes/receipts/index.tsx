@@ -1,15 +1,15 @@
 import { infiniteQueryOptions, useInfiniteQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Button, buttonVariants, cn } from "@viktorbarzin/ui";
 import type { CSSProperties } from "react";
 
 import { app } from "#/app.config";
-import { AppShell } from "#/components/app-shell";
+import { Page } from "#/components/page";
 import {
 	amount,
 	receiptCountry,
 	StatusChip,
 } from "#/components/receipts/receipt-bits";
-import { Button } from "#/components/ui/button";
 import { shortDateTime } from "#/lib/format";
 import { useLanguage } from "#/lib/i18n";
 import { memberAccess } from "#/lib/page-access";
@@ -50,32 +50,33 @@ function ReceiptsPage() {
 	const rows = receipts.data?.pages.flatMap((p) => p.receipts) ?? [];
 
 	return (
-		<AppShell status={status}>
+		<Page>
 			<header className="flex flex-col gap-3">
-				<h1 className="font-display text-3xl font-bold tracking-tight uppercase">
+				<h1 className="font-heading text-3xl font-bold tracking-tight uppercase">
 					{t("receipts.title")}
 				</h1>
 				<p className="text-sm text-muted-foreground">{t("receipts.lead")}</p>
-				<Button
-					asChild
-					size="lg"
-					className="h-12 self-stretch text-base sm:self-start"
+				<Link
+					to="/receipts/new"
+					search={{}}
+					className={cn(
+						buttonVariants({ size: "lg" }),
+						"h-12 self-stretch text-base sm:self-start",
+					)}
 				>
-					<Link to="/receipts/new" search={{}}>
-						<svg
-							aria-hidden="true"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							strokeWidth="2"
-							strokeLinejoin="round"
-						>
-							<path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
-							<circle cx="12" cy="13" r="3.5" />
-						</svg>
-						{t("receipts.add")}
-					</Link>
-				</Button>
+					<svg
+						aria-hidden="true"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						strokeWidth="2"
+						strokeLinejoin="round"
+					>
+						<path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+						<circle cx="12" cy="13" r="3.5" />
+					</svg>
+					{t("receipts.add")}
+				</Link>
 			</header>
 			{rows.length === 0 ? (
 				<p
@@ -87,7 +88,7 @@ function ReceiptsPage() {
 			) : (
 				<ul
 					data-testid="receipt-list"
-					className="flex flex-col divide-y divide-dashed rounded-lg border bg-paper"
+					className="flex flex-col divide-y divide-dashed rounded-lg border bg-card"
 				>
 					{rows.map((r, i) => {
 						const country = receiptCountry(r.currency);
@@ -118,7 +119,7 @@ function ReceiptsPage() {
 											{flag ? (
 												<span
 													data-testid="check-total"
-													className="rounded-sm bg-promo px-1 font-semibold text-white"
+													className="rounded-sm bg-promo px-1 font-semibold text-promo-foreground"
 												>
 													{t("receipts.checkTotal")}
 												</span>
@@ -126,7 +127,7 @@ function ReceiptsPage() {
 										</span>
 									</div>
 									<div className="flex shrink-0 flex-col items-end gap-1">
-										<span className="figures text-base font-semibold">
+										<span className="tabular-nums text-base font-semibold">
 											{r.totalMinor === null
 												? "-"
 												: amount(r.totalMinor, country, language)}
@@ -149,6 +150,6 @@ function ReceiptsPage() {
 					{t("receipts.more")}
 				</Button>
 			) : null}
-		</AppShell>
+		</Page>
 	);
 }

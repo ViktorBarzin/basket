@@ -5,17 +5,16 @@ import {
 	useQueryClient,
 } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Button, cn } from "@viktorbarzin/ui";
 import { type CSSProperties, type FormEvent, useState } from "react";
 
 import { app } from "#/app.config";
-import { AppShell } from "#/components/app-shell";
+import { Page } from "#/components/page";
 import { ProductPhoto } from "#/components/product-photo";
-import { Button } from "#/components/ui/button";
 import { type CountryCode, money, shortDate, sizeText } from "#/lib/format";
 import { typeName, useLanguage } from "#/lib/i18n";
 import { memberAccess } from "#/lib/page-access";
 import { dueKeys, pinKeys, typeKeys } from "#/lib/query-keys";
-import { cn } from "#/lib/utils";
 import { editDue, getDueList, setTripDate } from "#/server/due.functions";
 import { searchTypes } from "#/server/prices.functions";
 import {
@@ -81,9 +80,9 @@ function DuePage() {
 	const country = list?.country ?? search.country ?? "GB";
 
 	return (
-		<AppShell status={status}>
+		<Page>
 			<header className="flex flex-col gap-2">
-				<h1 className="font-display text-3xl font-bold tracking-tight uppercase">
+				<h1 className="font-heading text-3xl font-bold tracking-tight uppercase">
 					{t("due.title")}
 				</h1>
 				<p className="text-sm text-muted-foreground">{t("due.lead")}</p>
@@ -103,7 +102,7 @@ function DuePage() {
 								"rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
 								country === code
 									? "border-foreground bg-foreground text-background"
-									: "bg-paper text-muted-foreground hover:text-foreground",
+									: "bg-card text-muted-foreground hover:text-foreground",
 							)}
 						>
 							{t(`country.${code}`)}
@@ -123,7 +122,7 @@ function DuePage() {
 								if (!tripId || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
 								write.mutate(() => setTripDate({ data: { tripId, date } }));
 							}}
-							className="figures h-10 rounded-md border-2 border-foreground/20 bg-background px-2 text-sm text-foreground focus:border-foreground focus:outline-none"
+							className="tabular-nums h-10 rounded-md border-2 border-foreground/20 bg-background px-2 text-sm text-foreground focus:border-foreground focus:outline-none"
 						/>
 					</label>
 				) : null}
@@ -164,7 +163,7 @@ function DuePage() {
 					}}
 				/>
 			) : null}
-		</AppShell>
+		</Page>
 	);
 }
 
@@ -191,12 +190,12 @@ function DueItems({
 		);
 	return (
 		<section className="flex flex-col gap-2">
-			<p className="figures text-xs text-muted-foreground">
+			<p className="tabular-nums text-xs text-muted-foreground">
 				{t("due.items", { n: String(list.items.length) })}
 			</p>
 			<ul
 				data-testid="due-items"
-				className="flex flex-col divide-y divide-dashed rounded-lg border bg-paper"
+				className="flex flex-col divide-y divide-dashed rounded-lg border bg-card"
 			>
 				{list.items.map((item, i) => {
 					const name = typeName(item.type, language);
@@ -220,7 +219,7 @@ function DueItems({
 										{name}
 									</Link>
 									{item.quantity > 1 ? (
-										<span className="figures text-sm font-bold">
+										<span className="tabular-nums text-sm font-bold">
 											&times;{item.quantity}
 										</span>
 									) : null}
@@ -241,7 +240,7 @@ function DueItems({
 										</span>
 									) : null}
 									{item.nextDue ? (
-										<span className="figures">
+										<span className="tabular-nums">
 											{t("due.dueOn", {
 												day: shortDate(item.nextDue, language),
 											})}
@@ -262,7 +261,7 @@ function DueItems({
 									<span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
 										<span
 											data-testid="not-compared"
-											className="rounded-sm border border-stale px-1 font-semibold text-stale uppercase"
+											className="rounded-sm border border-muted-foreground px-1 font-semibold text-muted-foreground uppercase"
 										>
 											{t("due.notCompared")}
 										</span>
@@ -355,7 +354,7 @@ function AddDue({
 			onSubmit={submit}
 			className="flex flex-col gap-2 rounded-lg border-2 border-dashed border-foreground/30 p-3.5"
 		>
-			<h2 className="font-display text-lg font-bold uppercase">
+			<h2 className="font-heading text-lg font-bold uppercase">
 				{t("due.add")}
 			</h2>
 			<p className="text-xs text-muted-foreground">{t("due.addLead")}</p>
@@ -413,7 +412,7 @@ function AddDue({
 						max={99}
 						defaultValue={1}
 						data-testid="due-quantity"
-						className="figures h-10 w-20 rounded-md border-2 border-foreground/20 bg-background px-2 text-base text-foreground"
+						className="tabular-nums h-10 w-20 rounded-md border-2 border-foreground/20 bg-background px-2 text-base text-foreground"
 					/>
 				</label>
 				<Button

@@ -1,14 +1,14 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { cn } from "@viktorbarzin/ui";
 
 import { app } from "#/app.config";
-import { AppShell } from "#/components/app-shell";
+import { Page } from "#/components/page";
 import { COUNTRIES } from "#/components/type-search";
 import { asCountry, type CountryCode, shortDateTime } from "#/lib/format";
 import { useLanguage } from "#/lib/i18n";
 import { memberAccess } from "#/lib/page-access";
 import { sourceKeys } from "#/lib/query-keys";
-import { cn } from "#/lib/utils";
 import { listSources } from "#/server/prices.functions";
 
 interface SourcesSearch {
@@ -31,12 +31,13 @@ type SourceStatusName =
 	| "no_route";
 
 const STATUS_STYLE: Record<SourceStatusName, string> = {
-	ok: "bg-emerald-600 text-white",
+	ok: "bg-ok text-ok-foreground",
 	stale: "bg-tag text-tag-foreground",
-	blocked: "bg-promo text-white",
+	blocked: "bg-promo text-promo-foreground",
 	failing: "bg-promo/15 text-promo",
 	stopped: "bg-muted text-muted-foreground",
-	no_route: "border border-dashed border-stale text-stale",
+	no_route:
+		"border border-dashed border-muted-foreground text-muted-foreground",
 };
 
 /**
@@ -69,9 +70,9 @@ function SourcesPage() {
 	});
 
 	return (
-		<AppShell status={status}>
+		<Page>
 			<header className="flex flex-col gap-2">
-				<h1 className="font-display text-3xl font-bold tracking-tight uppercase">
+				<h1 className="font-heading text-3xl font-bold tracking-tight uppercase">
 					{t("sources.title")}
 				</h1>
 				<p className="text-sm text-muted-foreground">{t("sources.lead")}</p>
@@ -86,7 +87,7 @@ function SourcesPage() {
 								"rounded-full border px-3 py-1 text-sm font-medium",
 								code === country
 									? "border-foreground bg-foreground text-background"
-									: "bg-paper text-muted-foreground hover:text-foreground",
+									: "bg-card text-muted-foreground hover:text-foreground",
 							)}
 						>
 							{code ? t(`country.${code}`) : t("sources.all")}
@@ -108,13 +109,13 @@ function SourcesPage() {
 								data-testid="source-row"
 								data-slug={s.slug}
 								data-status={s.status}
-								className="flex flex-col gap-2 rounded-lg border bg-paper p-3.5"
+								className="flex flex-col gap-2 rounded-lg border bg-card p-3.5"
 							>
 								<div className="flex items-start justify-between gap-3">
 									<div className="min-w-0">
 										<p
 											data-testid="source-chain"
-											className="font-display text-lg leading-tight font-bold uppercase"
+											className="font-heading text-lg leading-tight font-bold uppercase"
 										>
 											{s.chain ??
 												t(
@@ -123,7 +124,7 @@ function SourcesPage() {
 														: "sources.governmentFile",
 												)}
 										</p>
-										<p className="figures text-xs text-muted-foreground">
+										<p className="tabular-nums text-xs text-muted-foreground">
 											{s.slug} · {t(`country.${code}`)}
 										</p>
 									</div>
@@ -141,7 +142,7 @@ function SourcesPage() {
 									<dt className="text-muted-foreground">
 										{t("sources.lastGood")}
 									</dt>
-									<dd data-testid="source-last-good" className="figures">
+									<dd data-testid="source-last-good" className="tabular-nums">
 										{s.lastGoodRunAt
 											? shortDateTime(s.lastGoodRunAt, code, language)
 											: t("sources.never")}
@@ -151,7 +152,7 @@ function SourcesPage() {
 											<dt className="text-muted-foreground">
 												{t("sources.lastOutcome")}
 											</dt>
-											<dd data-testid="source-outcome" className="figures">
+											<dd data-testid="source-outcome" className="tabular-nums">
 												{s.lastOutcome}
 												{s.lastRunAt
 													? `, ${shortDateTime(s.lastRunAt, code, language)}`
@@ -174,6 +175,6 @@ function SourcesPage() {
 					})}
 				</ul>
 			)}
-		</AppShell>
+		</Page>
 	);
 }

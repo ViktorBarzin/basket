@@ -11,12 +11,12 @@ import { createHash } from "node:crypto";
 import { type SQL, sql } from "drizzle-orm";
 
 import {
-	type Field,
 	type FilterKey,
 	manyCountries,
 	type SortItem,
 	stableJson,
 	type View,
+	type ViewField,
 } from "#/lib/view";
 import { ViewError } from "./errors.server";
 
@@ -262,59 +262,61 @@ interface SortExpr {
  * Bulgarian. Only Categories and Product types have their own Bulgarian
  * names; the page words the rest (kinds, Chain-wide) from the key.
  */
-export const FIELD_SQL: Record<Field, { key: SQL; label: SQL; labelBg: SQL }> =
-	{
-		country: {
-			key: sql`b.country`,
-			label: sql`min(b.country)`,
-			labelBg: sql`min(b.country)`,
-		},
-		chain: {
-			key: sql`b.chain`,
-			label: sql`min(b.chain_name)`,
-			labelBg: sql`min(b.chain_name)`,
-		},
-		store: {
-			key: sql`b.store_id::text`,
-			label: sql`coalesce(min(b.store_name), 'Chain-wide')`,
-			labelBg: sql`coalesce(min(b.store_name), 'За цялата верига')`,
-		},
-		category: {
-			key: sql`b.category`,
-			label: sql`coalesce(min(b.category_name), 'No Category')`,
-			labelBg: sql`coalesce(min(b.category_name_bg), 'Без категория')`,
-		},
-		type: {
-			key: sql`b.type`,
-			label: sql`coalesce(min(b.type_name), 'No Product type')`,
-			labelBg: sql`coalesce(min(b.type_name_bg), 'Без вид продукт')`,
-		},
-		product: {
-			key: sql`b.product_id::text`,
-			label: sql`min(b.product_name)`,
-			labelBg: sql`min(b.product_name)`,
-		},
-		brand: {
-			key: sql`b.brand`,
-			label: sql`coalesce(min(b.brand), 'No brand')`,
-			labelBg: sql`coalesce(min(b.brand), 'Без марка')`,
-		},
-		kind: {
-			key: sql`b.kind`,
-			label: sql`min(b.kind)`,
-			labelBg: sql`min(b.kind)`,
-		},
-		source: {
-			key: sql`b.source`,
-			label: sql`min(b.source)`,
-			labelBg: sql`min(b.source)`,
-		},
-		sourceKind: {
-			key: sql`b.source_kind`,
-			label: sql`min(b.source_kind)`,
-			labelBg: sql`min(b.source_kind)`,
-		},
-	};
+export const FIELD_SQL: Record<
+	ViewField,
+	{ key: SQL; label: SQL; labelBg: SQL }
+> = {
+	country: {
+		key: sql`b.country`,
+		label: sql`min(b.country)`,
+		labelBg: sql`min(b.country)`,
+	},
+	chain: {
+		key: sql`b.chain`,
+		label: sql`min(b.chain_name)`,
+		labelBg: sql`min(b.chain_name)`,
+	},
+	store: {
+		key: sql`b.store_id::text`,
+		label: sql`coalesce(min(b.store_name), 'Chain-wide')`,
+		labelBg: sql`coalesce(min(b.store_name), 'За цялата верига')`,
+	},
+	category: {
+		key: sql`b.category`,
+		label: sql`coalesce(min(b.category_name), 'No Category')`,
+		labelBg: sql`coalesce(min(b.category_name_bg), 'Без категория')`,
+	},
+	type: {
+		key: sql`b.type`,
+		label: sql`coalesce(min(b.type_name), 'No Product type')`,
+		labelBg: sql`coalesce(min(b.type_name_bg), 'Без вид продукт')`,
+	},
+	product: {
+		key: sql`b.product_id::text`,
+		label: sql`min(b.product_name)`,
+		labelBg: sql`min(b.product_name)`,
+	},
+	brand: {
+		key: sql`b.brand`,
+		label: sql`coalesce(min(b.brand), 'No brand')`,
+		labelBg: sql`coalesce(min(b.brand), 'Без марка')`,
+	},
+	kind: {
+		key: sql`b.kind`,
+		label: sql`min(b.kind)`,
+		labelBg: sql`min(b.kind)`,
+	},
+	source: {
+		key: sql`b.source`,
+		label: sql`min(b.source)`,
+		labelBg: sql`min(b.source)`,
+	},
+	sourceKind: {
+		key: sql`b.source_kind`,
+		label: sql`min(b.source_kind)`,
+		labelBg: sql`min(b.source_kind)`,
+	},
+};
 
 /** A Price row's sort expression; nulls sort last with numbers, first with text. */
 function priceSort(by: SortItem["by"], dir: SortItem["dir"]): SortExpr {
@@ -535,7 +537,7 @@ export function groupsQuery(view: View, today: Today): SQL {
 	const sortExpr = (by: SortItem["by"]): SQL => {
 		if (by === "count" || by === "min" || by === "median" || by === "max")
 			return STAT_SQL[by];
-		const i = fields.indexOf(by as Field);
+		const i = fields.indexOf(by as ViewField);
 		if (i < 0)
 			throw new ViewError(
 				400,
@@ -569,7 +571,7 @@ export function groupsQuery(view: View, today: Today): SQL {
  * than one Country is in scope and neither axis is the Country
  * (explore.no-cross-country-sums).
  */
-export function pivotRowFields(view: View): Field[] {
+export function pivotRowFields(view: View): ViewField[] {
 	const pivot = view.pivot;
 	if (!pivot) return [];
 	return manyCountries(view) &&
@@ -595,7 +597,7 @@ export function pivotQuery(view: View, today: Today): SQL {
 	const sortExpr = (by: SortItem["by"]): SQL => {
 		if (by === "value") return STAT_SQL[pivot.value];
 		if (by === "count") return STAT_SQL.count;
-		const i = rows.indexOf(by as Field);
+		const i = rows.indexOf(by as ViewField);
 		if (i >= 0) return sql.raw(`rl${i}`);
 		if (by === pivot.cols) return sql.raw("cl");
 		throw new ViewError(

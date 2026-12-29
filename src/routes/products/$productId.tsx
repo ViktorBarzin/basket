@@ -8,7 +8,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { type FormEvent, useState } from "react";
 
 import { app } from "#/app.config";
-import { AppShell } from "#/components/app-shell";
+import { Page } from "#/components/page";
 import { KindChip, kindLabel } from "#/components/price-bits";
 import { ProductPhoto } from "#/components/product-photo";
 import {
@@ -66,7 +66,7 @@ function ProductPage() {
 	const data = detail.data;
 
 	return (
-		<AppShell status={status}>
+		<Page>
 			{!valid || (detail.isSuccess && data === null) ? (
 				<p role="alert">{t("product.notFound")}</p>
 			) : detail.isError ? (
@@ -95,20 +95,20 @@ function ProductPage() {
 							className="shadow-[3px_3px_0_var(--border)]"
 						/>
 						<div className="flex min-w-0 flex-col gap-1">
-							<p className="font-display text-sm font-bold tracking-wide text-muted-foreground uppercase">
+							<p className="font-heading text-sm font-bold tracking-wide text-muted-foreground uppercase">
 								{data.chain.name}
 							</p>
 							<h1
 								data-testid="product-title"
-								className="font-display text-3xl leading-tight font-bold tracking-tight break-words"
+								className="font-heading text-3xl leading-tight font-bold tracking-tight break-words"
 							>
 								{data.product.name}
 							</h1>
 						</div>
 					</header>
-					<dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-lg border bg-paper p-4 text-sm">
+					<dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-lg border bg-card p-4 text-sm">
 						<dt className="text-muted-foreground">{t("product.code")}</dt>
-						<dd className="figures" data-testid="product-code">
+						<dd className="tabular-nums" data-testid="product-code">
 							{data.product.code}
 						</dd>
 						{data.product.brand ? (
@@ -118,7 +118,7 @@ function ProductPage() {
 							</>
 						) : null}
 						<dt className="text-muted-foreground">{t("product.size")}</dt>
-						<dd className="figures">
+						<dd className="tabular-nums">
 							{sizeText(data.product.size, language) || t("product.noSize")}
 						</dd>
 						<dt className="text-muted-foreground">{t("product.type")}</dt>
@@ -151,7 +151,7 @@ function ProductPage() {
 						t={t}
 					/>
 					<section className="flex flex-col gap-2">
-						<h2 className="font-display text-lg font-bold tracking-wide uppercase">
+						<h2 className="font-heading text-lg font-bold tracking-wide uppercase">
 							{t("product.history")}
 						</h2>
 						{data.history.length === 0 ? (
@@ -159,7 +159,7 @@ function ProductPage() {
 						) : (
 							<ol
 								data-testid="price-history"
-								className="flex flex-col divide-y divide-dashed rounded-lg border bg-paper"
+								className="flex flex-col divide-y divide-dashed rounded-lg border bg-card"
 							>
 								{data.history.map((h) => {
 									const country = asCountry(data.chain.country);
@@ -174,7 +174,7 @@ function ProductPage() {
 													{kindLabel(h.kind, data.chain.loyaltyCardName, t)}
 												</KindChip>
 												<p className="text-xs text-muted-foreground">
-													<span className="figures">
+													<span className="tabular-nums">
 														{shortDate(h.seenFrom, language)} &rarr;{" "}
 														{h.seenTo
 															? shortDate(h.seenTo, language)
@@ -186,11 +186,11 @@ function ProductPage() {
 												</p>
 											</div>
 											<div className="shrink-0 text-right">
-												<p className="figures font-bold">
+												<p className="tabular-nums font-bold">
 													{money(h.amountMinor, country, language)}
 												</p>
 												{data.product.size ? (
-													<p className="figures text-xs text-muted-foreground">
+													<p className="tabular-nums text-xs text-muted-foreground">
 														{unitPrice(
 															h.unitPriceMinor,
 															data.product.size.unit,
@@ -208,7 +208,7 @@ function ProductPage() {
 					</section>
 				</>
 			)}
-		</AppShell>
+		</Page>
 	);
 }
 
@@ -287,9 +287,9 @@ function MoveType({
 	return (
 		<section
 			data-testid="move-type"
-			className="flex flex-col gap-2 rounded-lg border bg-paper p-4"
+			className="flex flex-col gap-2 rounded-lg border bg-card p-4"
 		>
-			<h2 className="font-display text-lg font-bold tracking-wide uppercase">
+			<h2 className="font-heading text-lg font-bold tracking-wide uppercase">
 				{t("move.title")}
 			</h2>
 			<p className="text-sm text-muted-foreground">{t("move.lead")}</p>

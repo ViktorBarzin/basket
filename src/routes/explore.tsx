@@ -5,18 +5,19 @@ import {
 	stripSearchParams,
 } from "@tanstack/react-router";
 import { track } from "@viktorbarzin/telemetry/browser";
+import { cn } from "@viktorbarzin/ui";
 import { useEffect, useMemo, useState } from "react";
 
 import { app } from "#/app.config";
-import { AppShell } from "#/components/app-shell";
 import { AgentCall } from "#/components/explore/agent-call";
 import { Segmented } from "#/components/explore/controls";
-import { EmptyState } from "#/components/explore/empty-state";
+import { ExploreEmpty } from "#/components/explore/explore-empty";
 import { FilterBar } from "#/components/explore/filter-bar";
 import { GroupPicker, GroupsTable } from "#/components/explore/groups-table";
 import { IndexGrid, type StaleChain } from "#/components/explore/index-grid";
 import { PivotGrid, PivotPicker } from "#/components/explore/pivot-grid";
 import { PriceTable } from "#/components/explore/price-table";
+import { Page } from "#/components/page";
 import { todayIn } from "#/lib/dates";
 import type {
 	GroupRow,
@@ -37,7 +38,6 @@ import {
 import { useLanguage } from "#/lib/i18n";
 import { memberAccess } from "#/lib/page-access";
 import { categoryKeys, exploreKeys, indexKeys } from "#/lib/query-keys";
-import { cn } from "#/lib/utils";
 import {
 	type CountryCode,
 	manyCountries,
@@ -240,10 +240,10 @@ function ExplorePage() {
 	};
 
 	return (
-		<AppShell status={status} wide>
+		<Page wide>
 			<header className="flex flex-wrap items-end justify-between gap-4">
 				<div className="flex flex-col gap-1">
-					<h1 className="font-display text-4xl leading-none font-bold tracking-tight uppercase">
+					<h1 className="font-heading text-4xl leading-none font-bold tracking-tight uppercase">
 						{t("explore.title")}
 					</h1>
 					<p className="text-sm text-muted-foreground">{t("explore.lead")}</p>
@@ -253,7 +253,7 @@ function ExplorePage() {
 						type="button"
 						data-testid="copy-link"
 						onClick={() => void copy()}
-						className="rounded-full border-2 border-foreground/80 bg-paper px-3.5 py-1.5 text-sm font-semibold hover:bg-muted"
+						className="rounded-full border-2 border-foreground/80 bg-card px-3.5 py-1.5 text-sm font-semibold hover:bg-muted"
 					>
 						{copied ? t("explore.copied") : t("explore.copyLink")}
 					</button>
@@ -439,7 +439,7 @@ function ExplorePage() {
 				) : !data ? (
 					<p className="text-muted-foreground">{t("explore.loading")}</p>
 				) : data.rows.length === 0 ? (
-					<EmptyState
+					<ExploreEmpty
 						emptiedBy={
 							unknownKeys.some((u) => u.key === data.emptiedBy)
 								? null
@@ -486,7 +486,7 @@ function ExplorePage() {
 			</section>
 
 			{origin ? <AgentCall origin={origin} view={view} t={t} /> : null}
-		</AppShell>
+		</Page>
 	);
 }
 
@@ -508,7 +508,7 @@ function TabButton({
 			aria-pressed={active}
 			onClick={onClick}
 			className={cn(
-				"-mb-0.5 rounded-t-md border-2 border-b-0 px-3.5 py-1.5 font-display text-sm font-bold tracking-wide uppercase transition-colors",
+				"-mb-0.5 rounded-t-md border-2 border-b-0 px-3.5 py-1.5 font-heading text-sm font-bold tracking-wide uppercase transition-colors",
 				active
 					? "border-foreground bg-foreground text-background"
 					: "border-transparent text-muted-foreground hover:text-foreground",
@@ -547,7 +547,7 @@ function CardsSwitch({
 				onClick={() => onChange(!on)}
 				className={cn(
 					"relative h-6 w-11 rounded-full border-2 border-foreground/80 transition-colors",
-					on ? "bg-card-price" : "bg-paper",
+					on ? "bg-card-price" : "bg-card",
 				)}
 			>
 				<span
@@ -657,7 +657,10 @@ function Pager({
 }) {
 	return (
 		<div className="flex items-center justify-between gap-3 text-sm">
-			<span data-testid="row-count" className="figures text-muted-foreground">
+			<span
+				data-testid="row-count"
+				className="tabular-nums text-muted-foreground"
+			>
 				{t("explore.rows", { n: String(count) })}
 			</span>
 			<span className="flex gap-2">

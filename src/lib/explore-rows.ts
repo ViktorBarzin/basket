@@ -11,11 +11,11 @@ import {
 	CountryCode,
 	FIELDS,
 	FILTER_KEYS,
-	type Field,
 	PRICE_KINDS,
 	SHOWS,
 	type Show,
 	SOURCE_KINDS,
+	type ViewField,
 	ViewObject,
 } from "./view";
 
@@ -101,7 +101,7 @@ export type PriceRow = z.infer<typeof PriceRow>;
 
 const FieldValues = z
 	.record(z.string(), z.string().nullable())
-	.describe("Group key per Field, plus unit.");
+	.describe("Group key per ViewField, plus unit.");
 const FieldLabels = z.record(z.string(), z.string());
 
 export const GroupRow = z
@@ -235,7 +235,7 @@ export const ViewAnswer = z
 export type ViewAnswer = z.infer<typeof ViewAnswer>;
 export type ExploreRow = ViewAnswer["rows"][number];
 
-export const FIELD_LABELS: Record<Field | "unit", string> = {
+export const FIELD_LABELS: Record<ViewField | "unit", string> = {
 	country: "Country",
 	chain: "Chain",
 	store: "Store",
@@ -302,7 +302,10 @@ const INDEX_COLUMNS: Column[] = [
 /** The columns of an answer, in CSV order. */
 export function columnsFor(
 	show: Show,
-	opts: { groupBy?: readonly Field[]; pivotRows?: readonly Field[] } = {},
+	opts: {
+		groupBy?: readonly ViewField[];
+		pivotRows?: readonly ViewField[];
+	} = {},
 ): Column[] {
 	switch (show) {
 		case "index":

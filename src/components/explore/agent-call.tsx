@@ -18,7 +18,7 @@ export function AgentCall({
 }) {
 	const call = agentCall(origin, view);
 	return (
-		<details className="group rounded-lg border bg-paper text-sm">
+		<details className="group rounded-lg border bg-card text-sm">
 			<summary className="cursor-pointer px-3.5 py-2 font-medium select-none">
 				{t("explore.agent")}
 			</summary>

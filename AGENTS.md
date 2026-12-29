@@ -264,6 +264,34 @@ App, anyone with a homelab account. Keep family-only data in a private App.
 
 Run the full line in "Test locally first" before the push.
 
+## Pages and components come from `@viktorbarzin/ui`
+
+The look is shared: `@viktorbarzin/ui` holds the stock shadcn components (on
+Base UI), the neutral theme with light and dark modes and the Geist font,
+and the App shell. Its README lists every export.
+
+- **Library first.** `__root.tsx` wraps members' pages in `AppShell`
+  (sidebar on desktop, tab bar on phones); add a page to the navigation in
+  `navItems` there. The tab bar holds five items; the others set
+  `phone: false` and open from the menu button that `Page`
+  (`src/components/page.tsx`) shows on phones. Links into the app go through
+  `AppLink`, the router's Link in the shape the library takes.
+- **Own components only for the domain.** Price chips, the Price index grid
+  and the receipt slips live in `src/components/`. Never copy a library
+  component to change it, and never name a component like one
+  (`PriceLabel`, not `Label`): a missing component or a fix belongs in the
+  library, in app-stack.
+- **Colours only through the theme.** `src/theme.css` holds Basket's domain
+  colours (`tag`, `promo`, `card-price`, `ok`, `photo-matte`, the eight
+  chart lines) for light and both dark blocks. It is the one file where
+  colour values are allowed; markup uses theme colours (`bg-tag`,
+  `text-muted-foreground`), never `bg-red-500` or `#fff`.
+- `bun run check` runs `ui-guard` after Biome. It fails on a local copy of a
+  library component and on a fixed colour, and names the file and line.
+- The colour mode (light, dark or the device's) is the library's: the
+  inline script in `__root.tsx` applies the stored choice before the first
+  paint, and `ModeSwitch` on `/settings` changes it.
+
 ## Load the TanStack skills before you write Start or Router code
 
 TanStack ships agent skills inside its npm packages (TanStack Intent), written

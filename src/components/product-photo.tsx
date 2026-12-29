@@ -1,7 +1,7 @@
+import { cn } from "@viktorbarzin/ui";
 import { useEffect, useRef, useState } from "react";
 
 import { photoUrl } from "#/lib/photo";
-import { cn } from "#/lib/utils";
 
 /** Pixel sizes: list rows on a phone, a page header, the product page. */
 const SIZES = { sm: 40, md: 48, lg: 72, xl: 128 } as const;
@@ -62,7 +62,7 @@ export function ProductPhoto({
 				style={style}
 				className={cn(
 					frame,
-					"border-dashed bg-muted bg-[repeating-linear-gradient(135deg,transparent_0_6px,color-mix(in_oklab,var(--border)_55%,transparent)_6px_7px)] font-display font-bold text-muted-foreground/80 uppercase select-none after:content-[attr(data-initial)]",
+					"border-dashed bg-muted bg-[repeating-linear-gradient(135deg,transparent_0_6px,color-mix(in_oklab,var(--border)_55%,transparent)_6px_7px)] font-heading font-bold text-muted-foreground/80 uppercase select-none after:content-[attr(data-initial)]",
 					size === "sm" ? "text-base" : size === "md" ? "text-lg" : null,
 					size === "lg" ? "text-2xl" : null,
 					size === "xl" ? "text-5xl" : null,
@@ -71,7 +71,7 @@ export function ProductPhoto({
 		);
 	}
 	return (
-		<span style={style} className={cn(frame, "bg-white")}>
+		<span style={style} className={cn(frame, "bg-photo-matte")}>
 			<img
 				ref={img}
 				data-testid="product-photo"

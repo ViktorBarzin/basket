@@ -1,14 +1,15 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { cn } from "@viktorbarzin/ui";
 import type { CSSProperties } from "react";
 
 import { app } from "#/app.config";
-import { AppShell } from "#/components/app-shell";
 import { TypeHistoryChart } from "#/components/explore/type-history-chart";
+import { Page } from "#/components/page";
 import {
 	KindChip,
 	kindLabel,
-	Label,
+	PriceLabel,
 	staleReasonText,
 } from "#/components/price-bits";
 import { ProductPhoto } from "#/components/product-photo";
@@ -30,7 +31,6 @@ import {
 } from "#/lib/i18n";
 import { memberAccess } from "#/lib/page-access";
 import { categoryKeys, exploreKeys, priceKeys } from "#/lib/query-keys";
-import { cn } from "#/lib/utils";
 import { listCategories } from "#/server/categories.functions";
 import { getTypeHistory } from "#/server/explore.functions";
 import { getTypeComparison } from "#/server/prices.functions";
@@ -106,7 +106,7 @@ function TypePage() {
 	});
 
 	return (
-		<AppShell status={status}>
+		<Page>
 			<Link
 				to="/types"
 				search={{ country }}
@@ -129,7 +129,7 @@ function TypePage() {
 					t={t}
 				/>
 			)}
-		</AppShell>
+		</Page>
 	);
 }
 
@@ -184,13 +184,13 @@ function TypeView({
 						}
 						size="lg"
 					/>
-					<h1 className="min-w-0 font-display text-3xl leading-none font-bold tracking-tight">
+					<h1 className="min-w-0 font-heading text-3xl leading-none font-bold tracking-tight">
 						{typeName(data.type, language)}
 					</h1>
 				</div>
 				<p className="text-sm text-muted-foreground">
 					{t("type.band")}:{" "}
-					<span className="figures text-foreground">
+					<span className="tabular-nums text-foreground">
 						{bandText(
 							{
 								min: data.type.bandMin,
@@ -247,7 +247,7 @@ function TypeView({
 								"rounded-full border px-3 py-1 text-sm font-medium",
 								code === country
 									? "border-foreground bg-foreground text-background"
-									: "bg-paper text-muted-foreground hover:text-foreground",
+									: "bg-card text-muted-foreground hover:text-foreground",
 							)}
 						>
 							{t(`country.${code}`)}
@@ -271,7 +271,7 @@ function TypeView({
 									replace: true,
 								})
 							}
-							className="h-11 rounded-lg border-2 border-foreground/80 bg-paper px-3"
+							className="h-11 rounded-lg border-2 border-foreground/80 bg-card px-3"
 						>
 							<option value="">{t("type.allStores")}</option>
 							{data.stores.map((s) => (
@@ -307,8 +307,8 @@ function TypeView({
 				</ol>
 			)}
 
-			<section className="flex flex-col gap-2 rounded-lg border bg-paper p-3.5">
-				<h2 className="font-display text-base font-bold tracking-wide uppercase">
+			<section className="flex flex-col gap-2 rounded-lg border bg-card p-3.5">
+				<h2 className="font-heading text-base font-bold tracking-wide uppercase">
 					{t("explore.history")}
 				</h2>
 				{history.data ? (
@@ -377,20 +377,20 @@ function RankedRow({
 		<li
 			data-testid="type-row"
 			data-chain={row.chain.slug}
-			className="rise overflow-hidden rounded-lg border bg-paper shadow-[0_1px_0_var(--border)]"
+			className="rise overflow-hidden rounded-lg border bg-card shadow-[0_1px_0_var(--border)]"
 			style={{ "--i": Math.min(rank - 1, 12) } as CSSProperties}
 		>
 			<div className="flex gap-3 p-3.5">
 				<span
 					aria-hidden="true"
-					className="figures w-6 shrink-0 pt-0.5 text-lg font-bold text-muted-foreground"
+					className="tabular-nums w-6 shrink-0 pt-0.5 text-lg font-bold text-muted-foreground"
 				>
 					{rank}
 				</span>
 				<div className="flex min-w-0 flex-1 flex-col gap-1.5">
 					<div className="flex items-start justify-between gap-3">
 						<div className="min-w-0">
-							<p className="font-display text-lg leading-tight font-bold uppercase">
+							<p className="font-heading text-lg leading-tight font-bold uppercase">
 								{row.chain.name}
 							</p>
 							{row.store ? (
@@ -409,7 +409,7 @@ function RankedRow({
 						>
 							<p
 								data-testid="unit-price"
-								className="figures text-xl leading-tight font-bold"
+								className="tabular-nums text-xl leading-tight font-bold"
 							>
 								{unitPrice(
 									row.unitPriceMinor,
@@ -418,7 +418,7 @@ function RankedRow({
 									language,
 								)}
 							</p>
-							<p className="figures text-[11px] opacity-75">
+							<p className="tabular-nums text-[11px] opacity-75">
 								{money(row.amountMinor, country, language)}
 							</p>
 						</div>
@@ -440,7 +440,7 @@ function RankedRow({
 								className="flex items-center justify-between gap-3"
 							>
 								<ProductLine row={other} language={language} />
-								<span className="figures shrink-0">
+								<span className="tabular-nums shrink-0">
 									{unitPrice(
 										other.unitPriceMinor,
 										other.product.size?.unit ?? "piece",
@@ -509,26 +509,26 @@ function PriceFacts({
 						</KindChip>
 						<span
 							data-testid="card-price"
-							className="figures text-xs font-semibold text-card-price"
+							className="tabular-nums text-xs font-semibold text-card-price"
 						>
 							{money(row.card.amountMinor, country, language)}
 						</span>
 					</span>
 				) : null}
 				{row.online ? (
-					<Label testId="label-online" tone="online">
+					<PriceLabel testId="label-online" tone="online">
 						{t("label.online")}
-					</Label>
+					</PriceLabel>
 				) : null}
 				{row.stale ? (
-					<Label testId="label-stale" tone="stale">
+					<PriceLabel testId="label-stale" tone="stale">
 						{t("label.stale")}
-					</Label>
+					</PriceLabel>
 				) : null}
 				{row.mayIncludeCard ? (
-					<Label testId="label-card" tone="card">
+					<PriceLabel testId="label-card" tone="card">
 						{t("label.mayNeedCard")}
-					</Label>
+					</PriceLabel>
 				) : null}
 			</div>
 			<p className="text-[11px] text-muted-foreground">
@@ -567,7 +567,7 @@ function ApartList({
 }) {
 	return (
 		<section data-testid={testId} className="flex flex-col gap-2 pt-2">
-			<h2 className="font-display text-base font-bold tracking-wide uppercase">
+			<h2 className="font-heading text-base font-bold tracking-wide uppercase">
 				{title}
 			</h2>
 			<p className="text-xs text-muted-foreground">{lead}</p>
@@ -579,7 +579,7 @@ function ApartList({
 						className="flex flex-col gap-1.5 p-3 opacity-90"
 					>
 						<div className="flex items-baseline justify-between gap-3">
-							<p className="font-display font-bold uppercase">
+							<p className="font-heading font-bold uppercase">
 								{row.chain.name}
 								{row.store ? (
 									<span className="font-sans text-xs font-normal normal-case text-muted-foreground">
@@ -588,7 +588,7 @@ function ApartList({
 									</span>
 								) : null}
 							</p>
-							<span className="figures text-sm">
+							<span className="tabular-nums text-sm">
 								{money(row.amountMinor, country, language)}
 							</span>
 						</div>

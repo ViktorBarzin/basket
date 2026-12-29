@@ -7,7 +7,7 @@ import {
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { app } from "#/app.config";
-import { AppShell } from "#/components/app-shell";
+import { Page } from "#/components/page";
 import { typeName, useLanguage } from "#/lib/i18n";
 import { memberAccess } from "#/lib/page-access";
 import { categoryKeys } from "#/lib/query-keys";
@@ -55,9 +55,9 @@ function CategoriesPage() {
 		language === "bg" ? c.nameBg : c.nameEn;
 
 	return (
-		<AppShell status={status}>
+		<Page>
 			<header className="flex flex-col gap-2">
-				<h1 className="font-display text-3xl font-bold tracking-tight uppercase">
+				<h1 className="font-heading text-3xl font-bold tracking-tight uppercase">
 					{t("categories.title")}
 				</h1>
 				<p className="text-sm text-muted-foreground">{t("categories.lead")}</p>
@@ -72,10 +72,10 @@ function CategoriesPage() {
 					<a
 						key={c.slug}
 						href={`#category-${c.slug}`}
-						className="rounded-full border bg-paper px-2.5 py-1 hover:border-foreground"
+						className="rounded-full border bg-card px-2.5 py-1 hover:border-foreground"
 					>
 						{name(c)}{" "}
-						<span className="figures text-xs text-muted-foreground">
+						<span className="tabular-nums text-xs text-muted-foreground">
 							{c.types.length}
 						</span>
 					</a>
@@ -89,7 +89,7 @@ function CategoriesPage() {
 					data-category={c.slug}
 					className="flex scroll-mt-28 flex-col gap-2"
 				>
-					<h2 className="font-display text-xl font-bold uppercase">
+					<h2 className="font-heading text-xl font-bold uppercase">
 						{name(c)}
 					</h2>
 					{c.types.length === 0 ? (
@@ -97,7 +97,7 @@ function CategoriesPage() {
 							{t("categories.empty")}
 						</p>
 					) : (
-						<ul className="flex flex-col divide-y divide-dashed rounded-lg border bg-paper">
+						<ul className="flex flex-col divide-y divide-dashed rounded-lg border bg-card">
 							{c.types.map((type) => (
 								<li
 									key={type.id}
@@ -140,6 +140,6 @@ function CategoriesPage() {
 					)}
 				</section>
 			))}
-		</AppShell>
+		</Page>
 	);
 }

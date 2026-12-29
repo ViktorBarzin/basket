@@ -3,13 +3,14 @@
  * Shopper's language, a segmented switch, a multi-select pop-over and a
  * sortable column header.
  */
+
+import { cn } from "@viktorbarzin/ui";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
 import type { MessageKey, Translate } from "#/lib/i18n";
-import { cn } from "#/lib/utils";
-import type { Field, FilterKey, SortItem } from "#/lib/view";
+import type { FilterKey, SortItem, ViewField } from "#/lib/view";
 
-const FIELD_MESSAGE: Record<Field | "unit", MessageKey> = {
+const FIELD_MESSAGE: Record<ViewField | "unit", MessageKey> = {
 	country: "explore.field.country",
 	chain: "explore.col.chain",
 	store: "explore.col.store",
@@ -23,7 +24,7 @@ const FIELD_MESSAGE: Record<Field | "unit", MessageKey> = {
 	unit: "explore.field.unit",
 };
 
-export function fieldLabel(field: Field | "unit", t: Translate): string {
+export function fieldLabel(field: ViewField | "unit", t: Translate): string {
 	return t(FIELD_MESSAGE[field]);
 }
 
@@ -48,7 +49,7 @@ export function Segmented<T extends string>({
 	return (
 		<fieldset
 			data-testid={testId}
-			className="flex w-fit rounded-full border-2 border-foreground/80 bg-paper p-0.5 text-sm font-semibold"
+			className="flex w-fit rounded-full border-2 border-foreground/80 bg-card p-0.5 text-sm font-semibold"
 		>
 			<legend className="sr-only">{label}</legend>
 			{options.map((o) => (
@@ -110,7 +111,7 @@ export function Popover({
 					"flex cursor-pointer list-none items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors select-none [&::-webkit-details-marker]:hidden",
 					active
 						? "border-foreground bg-foreground text-background"
-						: "border-foreground/25 bg-paper text-foreground hover:border-foreground/60",
+						: "border-foreground/25 bg-card text-foreground hover:border-foreground/60",
 				)}
 			>
 				{label}
@@ -125,7 +126,7 @@ export function Popover({
 					<path d="m3 4.5 3 3 3-3" />
 				</svg>
 			</summary>
-			<div className="absolute top-full left-0 z-20 mt-1.5 w-72 max-w-[85vw] rounded-lg border-2 border-foreground/80 bg-paper p-2 shadow-[4px_4px_0_var(--foreground)]">
+			<div className="absolute top-full left-0 z-20 mt-1.5 w-72 max-w-[85vw] rounded-lg border-2 border-foreground/80 bg-card p-2 shadow-[4px_4px_0_var(--foreground)]">
 				{children}
 			</div>
 		</details>
@@ -180,7 +181,7 @@ export function MultiPicker({
 				<>
 					{label}
 					{selected.length > 0 ? (
-						<span className="figures rounded-full bg-tag px-1.5 text-xs text-tag-foreground">
+						<span className="tabular-nums rounded-full bg-tag px-1.5 text-xs text-tag-foreground">
 							{selected.length}
 						</span>
 					) : null}
@@ -203,7 +204,7 @@ export function MultiPicker({
 						o.group && o.group !== lastGroup ? (
 							<li
 								key={`g:${o.group}`}
-								className="px-1.5 pt-2 pb-1 font-display text-[11px] font-bold tracking-wider text-muted-foreground uppercase"
+								className="px-1.5 pt-2 pb-1 font-heading text-[11px] font-bold tracking-wider text-muted-foreground uppercase"
 							>
 								{o.group}
 							</li>
@@ -261,7 +262,7 @@ export function SortHeader({
 						: "none"
 			}
 			className={cn(
-				"sticky top-0 z-[1] border-b-2 border-foreground bg-paper px-2.5 py-2 font-display text-xs font-bold tracking-wide whitespace-nowrap uppercase",
+				"sticky top-0 z-[1] border-b-2 border-foreground bg-card px-2.5 py-2 font-heading text-xs font-bold tracking-wide whitespace-nowrap uppercase",
 				align === "right" ? "text-right" : "text-left",
 			)}
 		>

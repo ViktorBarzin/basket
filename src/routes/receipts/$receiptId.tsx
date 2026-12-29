@@ -1,9 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Button, buttonVariants, cn } from "@viktorbarzin/ui";
 import { type FormEvent, useState } from "react";
 
 import { app } from "#/app.config";
-import { AppShell } from "#/components/app-shell";
+import { Page } from "#/components/page";
 import {
 	LineEditor,
 	type LineInput,
@@ -27,14 +28,12 @@ import {
 	type ReceiptView,
 	useReceiptWrite,
 } from "#/components/receipts/use-receipt-write";
-import { Button } from "#/components/ui/button";
 import { type CountryCode, shortDateTime } from "#/lib/format";
 import { type Language, typeName, useLanguage } from "#/lib/i18n";
 import { minorText, parseMinor } from "#/lib/money-input";
 import { memberAccess } from "#/lib/page-access";
 import { dueKeys, receiptKeys } from "#/lib/query-keys";
 import { submitReceipt } from "#/lib/receipt-upload";
-import { cn } from "#/lib/utils";
 import {
 	addLine,
 	confirmReceipt,
@@ -79,7 +78,7 @@ function ReceiptPage() {
 	});
 
 	return (
-		<AppShell status={status} wide>
+		<Page wide>
 			<div className="mx-auto flex w-full max-w-5xl flex-col gap-5">
 				<Link
 					to="/receipts"
@@ -98,7 +97,7 @@ function ReceiptPage() {
 					<ReceiptBody receipt={receipt.data} />
 				)}
 			</div>
-		</AppShell>
+		</Page>
 	);
 }
 
@@ -122,12 +121,12 @@ function ReceiptBody({ receipt }: { receipt: ReceiptView }) {
 				<div className="flex min-w-0 flex-col gap-1">
 					<h1
 						data-testid="receipt-title"
-						className="font-display text-3xl leading-none font-bold tracking-tight uppercase"
+						className="font-heading text-3xl leading-none font-bold tracking-tight uppercase"
 					>
 						{title}
 					</h1>
 					{receipt.purchasedAt ? (
-						<p className="figures text-sm text-muted-foreground">
+						<p className="tabular-nums text-sm text-muted-foreground">
 							{shortDateTime(receipt.purchasedAt, country, language)}
 						</p>
 					) : null}
@@ -170,7 +169,7 @@ function Photo({ receipt }: { receipt: ReceiptView }) {
 						src={tile.url}
 						alt={t("receipt.photoPart", { n: String(tile.position + 1) })}
 						loading="lazy"
-						className="block w-full border border-foreground/10 bg-paper"
+						className="block w-full border border-foreground/10 bg-card"
 					/>
 				</li>
 			))}
@@ -178,16 +177,16 @@ function Photo({ receipt }: { receipt: ReceiptView }) {
 	);
 	return (
 		<>
-			<details className="group rounded-lg border bg-paper md:hidden">
+			<details className="group rounded-lg border bg-card md:hidden">
 				<summary className="flex cursor-pointer items-center justify-between px-3.5 py-2.5 text-sm font-semibold">
 					{t("receipt.photo")}
-					<span className="figures text-xs text-muted-foreground">
+					<span className="tabular-nums text-xs text-muted-foreground">
 						{receipt.tiles.length}
 					</span>
 				</summary>
 				<div className="px-3.5 pb-3.5">{tiles}</div>
 			</details>
-			<div className="sticky top-32 hidden max-h-[calc(100dvh-9rem)] overflow-y-auto rounded-lg border bg-paper p-3 md:block">
+			<div className="sticky top-32 hidden max-h-[calc(100dvh-9rem)] overflow-y-auto rounded-lg border bg-card p-3 md:block">
 				{tiles}
 			</div>
 		</>
@@ -199,11 +198,13 @@ function Uploading({ receipt }: { receipt: ReceiptView }) {
 	return (
 		<Slip className="flex flex-col gap-3">
 			<p className="text-sm">{t("receipt.uploadingLead")}</p>
-			<Button asChild className="self-start">
-				<Link to="/receipts/new" search={{ receipt: receipt.id }}>
-					{t("receipt.continueUpload")}
-				</Link>
-			</Button>
+			<Link
+				to="/receipts/new"
+				search={{ receipt: receipt.id }}
+				className={cn(buttonVariants(), "self-start")}
+			>
+				{t("receipt.continueUpload")}
+			</Link>
 		</Slip>
 	);
 }
@@ -212,7 +213,7 @@ function Reading() {
 	const { t } = useLanguage();
 	return (
 		<Slip testId="receipt-reading" className="flex flex-col gap-2">
-			<h2 className="font-display text-xl font-bold uppercase">
+			<h2 className="font-heading text-xl font-bold uppercase">
 				{t("receipt.readingTitle")}
 			</h2>
 			<p className="text-sm text-muted-foreground">
@@ -241,7 +242,7 @@ function Failed({ receipt }: { receipt: ReceiptView }) {
 	});
 	return (
 		<Slip className="flex flex-col gap-3">
-			<h2 className="font-display text-xl font-bold uppercase">
+			<h2 className="font-heading text-xl font-bold uppercase">
 				{t("receipt.failedTitle")}
 			</h2>
 			<p className="text-sm text-muted-foreground">{t("receipt.failedLead")}</p>
@@ -296,7 +297,7 @@ function Review({
 			{receipt.status === "duplicate" ? (
 				<div
 					data-testid="receipt-duplicate"
-					className="flex flex-col gap-1.5 rounded-lg border-2 border-stale px-4 py-3 text-sm"
+					className="flex flex-col gap-1.5 rounded-lg border-2 border-muted-foreground px-4 py-3 text-sm"
 				>
 					<p className="font-medium">{t("receipt.duplicate")}</p>
 					{receipt.duplicateOf ? (
@@ -315,9 +316,9 @@ function Review({
 			{receipt.unreadable.length > 0 ? (
 				<section
 					data-testid="unreadable"
-					className="flex flex-col gap-2 rounded-lg border-2 border-promo bg-paper px-4 py-3"
+					className="flex flex-col gap-2 rounded-lg border-2 border-promo bg-card px-4 py-3"
 				>
-					<h2 className="font-display text-lg font-bold text-promo uppercase">
+					<h2 className="font-heading text-lg font-bold text-promo uppercase">
 						{t("receipt.unreadableTitle")}
 					</h2>
 					<ul className="flex flex-col gap-1 text-sm">
@@ -341,15 +342,17 @@ function Review({
 						{t("receipt.unreadableLead")}
 					</p>
 					{open ? (
-						<Button asChild variant="outline" className="self-start">
-							<Link
-								to="/receipts/new"
-								search={{ receipt: receipt.id }}
-								data-testid="new-photo"
-							>
-								{t("receipt.newPhoto")}
-							</Link>
-						</Button>
+						<Link
+							to="/receipts/new"
+							search={{ receipt: receipt.id }}
+							data-testid="new-photo"
+							className={cn(
+								buttonVariants({ variant: "outline" }),
+								"self-start",
+							)}
+						>
+							{t("receipt.newPhoto")}
+						</Link>
 					) : null}
 				</section>
 			) : null}
@@ -372,7 +375,7 @@ function Review({
 					</div>
 					{receipt.store && !changingStore ? (
 						<p data-testid="receipt-store" className="flex flex-col">
-							<span className="font-display text-lg font-bold uppercase">
+							<span className="font-heading text-lg font-bold uppercase">
 								{storeTitle(receipt.chain?.name ?? null, receipt.store.name)}
 							</span>
 							<span className="text-xs text-muted-foreground">
@@ -507,13 +510,13 @@ function Details({
 		return (
 			<dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
 				<dt className="text-muted-foreground">{t("receipt.date")}</dt>
-				<dd className="figures text-right">
+				<dd className="tabular-nums text-right">
 					{shortDateTime(receipt.purchasedAt, country, language) || "-"}
 				</dd>
 				{receipt.receiptNumber ? (
 					<>
 						<dt className="text-muted-foreground">{t("receipt.number")}</dt>
-						<dd className="figures text-right">{receipt.receiptNumber}</dd>
+						<dd className="tabular-nums text-right">{receipt.receiptNumber}</dd>
 					</>
 				) : null}
 			</dl>
@@ -533,7 +536,7 @@ function Details({
 					data-testid="receipt-date"
 					defaultValue={receipt.purchasedLocal ?? ""}
 					className={cn(
-						"figures h-11 w-full min-w-0 rounded-md border-2 bg-background px-2 text-sm text-foreground focus:border-foreground focus:outline-none",
+						"tabular-nums h-11 w-full min-w-0 rounded-md border-2 bg-background px-2 text-sm text-foreground focus:border-foreground focus:outline-none",
 						receipt.purchasedAt ? "border-foreground/20" : "border-promo",
 					)}
 				/>
@@ -547,7 +550,7 @@ function Details({
 					defaultValue={
 						receipt.totalMinor === null ? "" : minorText(receipt.totalMinor)
 					}
-					className="figures h-11 w-full rounded-md border-2 border-foreground/20 bg-background px-2 text-right text-base text-foreground focus:border-foreground focus:outline-none"
+					className="tabular-nums h-11 w-full rounded-md border-2 border-foreground/20 bg-background px-2 text-right text-base text-foreground focus:border-foreground focus:outline-none"
 				/>
 			</label>
 			{dirty ? (
@@ -637,13 +640,13 @@ function Line({
 				<div className="flex min-w-0 flex-1 flex-col gap-0.5">
 					<span
 						data-testid="line-name-text"
-						className="font-figures text-sm break-words uppercase"
+						className="font-mono text-sm break-words uppercase"
 					>
 						{line.name}
 					</span>
 					<span className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
 						{qty ? (
-							<span data-testid="line-quantity-text" className="figures">
+							<span data-testid="line-quantity-text" className="tabular-nums">
 								{qty}
 							</span>
 						) : null}
@@ -666,7 +669,7 @@ function Line({
 					<span
 						data-testid="line-amount-text"
 						className={cn(
-							"figures text-sm font-semibold",
+							"tabular-nums text-sm font-semibold",
 							line.amountMinor < 0 && "text-promo",
 							effective !== null &&
 								"text-xs text-muted-foreground line-through",
@@ -675,7 +678,7 @@ function Line({
 						{amount(line.amountMinor, country, language)}
 					</span>
 					{effective !== null ? (
-						<span className="figures text-sm font-semibold">
+						<span className="tabular-nums text-sm font-semibold">
 							{amount(effective, country, language)}
 						</span>
 					) : null}
@@ -776,12 +779,12 @@ function Totals({
 	return (
 		<section className="flex flex-col gap-2">
 			<div className="flex items-baseline justify-between">
-				<span className="font-display text-lg font-bold uppercase">
+				<span className="font-heading text-lg font-bold uppercase">
 					{t("receipt.total")}
 				</span>
 				<span
 					data-testid="receipt-total"
-					className="figures text-2xl font-bold"
+					className="tabular-nums text-2xl font-bold"
 				>
 					{receipt.totalMinor === null
 						? "-"
@@ -791,9 +794,9 @@ function Totals({
 			{diff !== null && diff !== 0 && receipt.totalMinor !== null ? (
 				<output
 					data-testid="total-difference"
-					className="flex flex-col gap-0.5 rounded-md bg-promo px-3 py-2 text-white"
+					className="flex flex-col gap-0.5 rounded-md bg-promo px-3 py-2 text-promo-foreground"
 				>
-					<span className="figures font-bold">
+					<span className="tabular-nums font-bold">
 						{t("receipt.difference", {
 							amount: amount(Math.abs(diff), country, language),
 						})}

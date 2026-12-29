@@ -5,11 +5,12 @@
  * the rest, so the bar hides them there. On a phone the bar folds behind
  * a "Filters (n)" button, so the answer is on the first screen.
  */
+
+import { cn } from "@viktorbarzin/ui";
 import { useEffect, useRef, useState } from "react";
 
 import { addDays } from "#/lib/dates";
 import { type Language, type Translate, typeName } from "#/lib/i18n";
-import { cn } from "#/lib/utils";
 import {
 	type CountryCode,
 	PRICE_KINDS,
@@ -116,7 +117,7 @@ export function FilterBar({
 				data-testid="filters-toggle"
 				aria-expanded={open}
 				onClick={() => setOpen(!open)}
-				className="w-fit rounded-full border-2 border-foreground/80 bg-paper px-3.5 py-1.5 text-sm font-semibold sm:hidden"
+				className="w-fit rounded-full border-2 border-foreground/80 bg-card px-3.5 py-1.5 text-sm font-semibold sm:hidden"
 			>
 				{t("explore.filtersCount", { n: String(set) })}
 			</button>
@@ -302,7 +303,7 @@ function BrandPicker({
 				<>
 					{t("explore.filter.brands")}
 					{brands.length > 0 ? (
-						<span className="figures rounded-full bg-tag px-1.5 text-xs text-tag-foreground">
+						<span className="tabular-nums rounded-full bg-tag px-1.5 text-xs text-tag-foreground">
 							{brands.length}
 						</span>
 					) : null}
@@ -450,7 +451,7 @@ function SearchText({
 				value={text}
 				maxLength={80}
 				onChange={(e) => setText(e.target.value)}
-				className="h-9 w-56 rounded-full border border-foreground/25 bg-paper px-3.5 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-foreground"
+				className="h-9 w-56 rounded-full border border-foreground/25 bg-card px-3.5 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-foreground"
 			/>
 		</label>
 	);

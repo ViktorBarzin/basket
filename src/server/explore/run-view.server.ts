@@ -18,10 +18,10 @@ import {
 } from "#/lib/explore-rows";
 import {
 	type CountryCode,
-	type Field,
 	type FilterKey,
 	normaliseView,
 	type View,
+	type ViewField,
 } from "#/lib/view";
 import type { Shopper } from "../agent/shopper.server";
 import { seedCountries } from "../db/seed-data.server";
@@ -188,7 +188,7 @@ const COUNTRY_OF: Record<GroupRow["currency"], CountryCode> = {
 async function withPhotos<Row extends GroupRow | PivotCell>(
 	tx: Tx,
 	rows: Row[],
-	fields: readonly Field[],
+	fields: readonly ViewField[],
 ): Promise<Row[]> {
 	const keysOf = (row: Row) => ("row" in row ? row.row : row.key);
 	if (fields.includes("product")) {

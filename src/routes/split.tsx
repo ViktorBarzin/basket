@@ -1,16 +1,16 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { cn } from "@viktorbarzin/ui";
 import { type CSSProperties, useEffect, useRef } from "react";
 
 import { app } from "#/app.config";
-import { AppShell } from "#/components/app-shell";
-import { KindChip, kindLabel, Label } from "#/components/price-bits";
+import { Page } from "#/components/page";
+import { KindChip, kindLabel, PriceLabel } from "#/components/price-bits";
 import { ProductPhoto } from "#/components/product-photo";
 import { type CountryCode, money, shortDate } from "#/lib/format";
 import { type Translate, typeName, useLanguage } from "#/lib/i18n";
 import { memberAccess } from "#/lib/page-access";
 import { dueKeys, splitKeys } from "#/lib/query-keys";
-import { cn } from "#/lib/utils";
 import { getDueList } from "#/server/due.functions";
 import { getSplit, openSplit } from "#/server/split.functions";
 
@@ -93,9 +93,9 @@ function SplitPage() {
 	}, [tripId]);
 
 	return (
-		<AppShell status={status}>
+		<Page>
 			<header className="flex flex-col gap-2">
-				<h1 className="font-display text-3xl font-bold tracking-tight uppercase">
+				<h1 className="font-heading text-3xl font-bold tracking-tight uppercase">
 					{t("split.title")}
 				</h1>
 				<p className="text-sm text-muted-foreground">{t("split.lead")}</p>
@@ -115,7 +115,7 @@ function SplitPage() {
 								"rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
 								country === code
 									? "border-foreground bg-foreground text-background"
-									: "bg-paper text-muted-foreground hover:text-foreground",
+									: "bg-card text-muted-foreground hover:text-foreground",
 							)}
 						>
 							{t(`country.${code}`)}
@@ -123,7 +123,7 @@ function SplitPage() {
 					))}
 				</fieldset>
 				{data ? (
-					<p className="figures text-xs text-muted-foreground">
+					<p className="tabular-nums text-xs text-muted-foreground">
 						{t("split.trip", {
 							date: shortDate(data.split.tripDate, language),
 						})}
@@ -138,7 +138,7 @@ function SplitPage() {
 			) : null}
 
 			{data ? <SplitBody view={data} /> : null}
-		</AppShell>
+		</Page>
 	);
 }
 
@@ -209,7 +209,7 @@ function SplitBody({ view }: { view: SplitView }) {
 				<p
 					data-testid="skipped-store"
 					data-store={s.skipped.storeId}
-					className="rounded-lg border-2 border-dashed border-foreground/40 bg-paper px-3.5 py-3 text-sm"
+					className="rounded-lg border-2 border-dashed border-foreground/40 bg-card px-3.5 py-3 text-sm"
 				>
 					{skippedText(s.skipped, {
 						store: storeName(s.skipped.storeId),
@@ -243,7 +243,7 @@ function SplitBody({ view }: { view: SplitView }) {
 			{s.unpriced.length > 0 ? (
 				<section className="flex flex-col gap-2">
 					<div className="flex items-baseline justify-between border-b-2 border-foreground pb-1">
-						<h2 className="font-display text-lg font-bold tracking-tight uppercase">
+						<h2 className="font-heading text-lg font-bold tracking-tight uppercase">
 							{t("split.unpriced")}
 						</h2>
 						<span className="text-xs text-muted-foreground">
@@ -339,19 +339,19 @@ function Summary({
 		view.myStores.find((m) => m.id === single?.storeId)?.name ?? "";
 	return (
 		<section className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-stretch">
-			<div className="flex flex-col justify-between gap-3 rounded-lg border-2 border-foreground bg-paper p-4">
+			<div className="flex flex-col justify-between gap-3 rounded-lg border-2 border-foreground bg-card p-4">
 				<div className="flex items-baseline justify-between gap-3">
-					<span className="font-display text-sm font-bold tracking-wide uppercase">
+					<span className="font-heading text-sm font-bold tracking-wide uppercase">
 						{t("split.total")}
 					</span>
 					<span
 						data-testid="split-total"
-						className="figures text-3xl font-black tracking-tight"
+						className="tabular-nums text-3xl font-black tracking-tight"
 					>
 						{amount(s.totalMinor)}
 					</span>
 				</div>
-				<p className="figures text-xs text-muted-foreground">
+				<p className="tabular-nums text-xs text-muted-foreground">
 					{t("split.items", { n: String(itemsInSplit) })} ·{" "}
 					{s.stores.map((st) => st.name).join(" + ")}
 				</p>
@@ -368,13 +368,13 @@ function Summary({
 							<span className="font-medium">{singleName}</span>
 						</span>
 						<span className="flex flex-col items-end">
-							<span className="figures font-semibold">
+							<span className="tabular-nums font-semibold">
 								{amount(single.totalMinor)}
 							</span>
 							{single.itemsCompared < itemsInSplit ? (
 								<span
 									data-testid="items-compared"
-									className="figures text-xs text-muted-foreground"
+									className="tabular-nums text-xs text-muted-foreground"
 								>
 									{t("split.onItems", {
 										k: String(single.itemsCompared),
@@ -395,12 +395,12 @@ function Summary({
 						aria-hidden="true"
 						className="absolute top-3 right-3 size-2.5 rounded-full border-2 border-tag-foreground/60 bg-background"
 					/>
-					<span className="font-display text-sm font-bold tracking-wide uppercase">
+					<span className="font-heading text-sm font-bold tracking-wide uppercase">
 						{t("split.saving")}
 					</span>
 					<span
 						data-testid="saving-amount"
-						className="figures text-4xl leading-none font-black"
+						className="tabular-nums text-4xl leading-none font-black"
 					>
 						{amount(s.savingMinor)}
 					</span>
@@ -440,23 +440,23 @@ function StoreSlip({
 		<article
 			data-testid="split-store"
 			data-store={store.storeId}
-			className="slip rise relative bg-paper px-4 pt-4 pb-3 shadow-[0_1px_0_var(--border)]"
+			className="slip rise relative bg-card px-4 pt-4 pb-3 shadow-[0_1px_0_var(--border)]"
 			style={{ "--i": index } as CSSProperties}
 		>
 			<header className="flex items-center gap-3 border-b border-dashed pb-2">
 				<span
 					aria-hidden="true"
-					className="figures grid size-8 shrink-0 -rotate-6 place-items-center rounded-sm bg-foreground text-sm font-black text-background"
+					className="tabular-nums grid size-8 shrink-0 -rotate-6 place-items-center rounded-sm bg-foreground text-sm font-black text-background"
 				>
 					{index + 1}
 				</span>
 				<h2
 					data-testid="split-store-name"
-					className="min-w-0 flex-1 font-display text-xl leading-tight font-bold tracking-tight break-words uppercase"
+					className="min-w-0 flex-1 font-heading text-xl leading-tight font-bold tracking-tight break-words uppercase"
 				>
 					{store.name}
 				</h2>
-				<span className="figures text-xs text-muted-foreground">
+				<span className="tabular-nums text-xs text-muted-foreground">
 					{t("split.items", { n: String(store.items.length) })}
 				</span>
 			</header>
@@ -478,7 +478,7 @@ function StoreSlip({
 							<span className="text-xs text-muted-foreground">
 								{name(item.productTypeId)} · {item.sizeLabel}
 								{item.quantity > 1 ? (
-									<span className="figures font-bold text-foreground">
+									<span className="tabular-nums font-bold text-foreground">
 										{" "}
 										&times;{item.quantity}
 									</span>
@@ -489,20 +489,20 @@ function StoreSlip({
 									{kindLabel(item.kind, null, t)}
 								</KindChip>
 								{item.online ? (
-									<Label testId="label-online" tone="online">
+									<PriceLabel testId="label-online" tone="online">
 										{t("label.online")}
-									</Label>
+									</PriceLabel>
 								) : null}
 								{item.mayIncludeCard ? (
-									<Label testId="label-may-need-card" tone="card">
+									<PriceLabel testId="label-may-need-card" tone="card">
 										{t("label.mayNeedCard")}
-									</Label>
+									</PriceLabel>
 								) : null}
 							</span>
 						</div>
 						<span
 							data-testid="split-item-cost"
-							className="figures shrink-0 pt-0.5 text-sm font-semibold"
+							className="tabular-nums shrink-0 pt-0.5 text-sm font-semibold"
 						>
 							{money(item.costMinor, country, language)}
 						</span>
@@ -510,12 +510,12 @@ function StoreSlip({
 				))}
 			</ul>
 			<footer className="flex items-baseline justify-between border-t-2 border-foreground pt-2">
-				<span className="font-display text-sm font-bold tracking-widest uppercase">
+				<span className="font-heading text-sm font-bold tracking-widest uppercase">
 					{t("split.storeTotal")}
 				</span>
 				<span
 					data-testid="split-store-total"
-					className="figures text-lg font-black"
+					className="tabular-nums text-lg font-black"
 				>
 					{money(store.totalMinor, country, language)}
 				</span>

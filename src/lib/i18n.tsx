@@ -276,6 +276,8 @@ const en = {
 	"nav.receipts": "Receipts",
 	"nav.due": "Due list",
 	"nav.settings": "Settings",
+	"nav.home": "Home",
+	"nav.menu": "Menu",
 	"receipts.title": "Receipts",
 	"receipts.lead":
 		"Photograph each paper Receipt. Basket reads the lines and learns what you buy.",
@@ -409,6 +411,11 @@ const en = {
 	"settings.languageLead":
 		"Pages and Product types show in this language. Receipt lines keep the shop's wording.",
 	"settings.saved": "Saved",
+	"settings.appearance": "Appearance",
+	"settings.colourMode": "Colour mode",
+	"settings.modeLight": "Light",
+	"settings.modeDark": "Dark",
+	"settings.modeDevice": "Device",
 	"nav.split": "Split",
 	"nav.stores": "My stores",
 	"stores.title": "My stores",
@@ -747,6 +754,8 @@ const bg: Record<MessageKey, string> = {
 	"nav.receipts": "Касови бележки",
 	"nav.due": "За купуване",
 	"nav.settings": "Настройки",
+	"nav.home": "Начало",
+	"nav.menu": "Меню",
 	"receipts.title": "Касови бележки",
 	"receipts.lead":
 		"Снимайте всяка касова бележка. Basket чете редовете и научава какво купувате.",
@@ -879,6 +888,11 @@ const bg: Record<MessageKey, string> = {
 	"settings.languageLead":
 		"Страниците и видовете продукти са на този език. Редовете на бележките остават както в магазина.",
 	"settings.saved": "Запазено",
+	"settings.appearance": "Изглед",
+	"settings.colourMode": "Светъл или тъмен режим",
+	"settings.modeLight": "Светъл",
+	"settings.modeDark": "Тъмен",
+	"settings.modeDevice": "Като устройството",
 	"nav.split": "Разпределение",
 	"nav.stores": "Моите магазини",
 	"stores.title": "Моите магазини",

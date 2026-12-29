@@ -8,14 +8,15 @@
  * column is never off screen.
  */
 
+import { cn } from "@viktorbarzin/ui";
+
 import { ProductPhoto } from "#/components/product-photo";
 import { fieldValueLabel } from "#/lib/explore-labels";
 import type { GroupRow } from "#/lib/explore-rows";
 import { activeSort, likeForLike } from "#/lib/explore-url";
 import { perUnit } from "#/lib/format";
 import type { Language, Translate } from "#/lib/i18n";
-import { cn } from "#/lib/utils";
-import { FIELDS, type Field, type SortKey, type View } from "#/lib/view";
+import { FIELDS, type SortKey, type View, type ViewField } from "#/lib/view";
 import { fieldLabel, SortHeader } from "./controls";
 
 const MAX_GROUP_FIELDS = 3;
@@ -25,7 +26,7 @@ const MAX_GROUP_FIELDS = 3;
  * Product type, as `runView` picks it; null when neither is grouped.
  */
 export function photoField(
-	fields: readonly Field[],
+	fields: readonly ViewField[],
 ): "product" | "type" | null {
 	if (fields.includes("product")) return "product";
 	if (fields.includes("type")) return "type";
@@ -38,9 +39,9 @@ export function GroupPicker({
 	t,
 	onChange,
 }: {
-	groupBy: readonly Field[];
+	groupBy: readonly ViewField[];
 	t: Translate;
-	onChange: (groupBy: Field[]) => void;
+	onChange: (groupBy: ViewField[]) => void;
 }) {
 	const own = groupBy.filter((f) => f !== "country");
 	const full = own.length >= MAX_GROUP_FIELDS;
@@ -49,7 +50,7 @@ export function GroupPicker({
 			data-testid="group-picker"
 			className="flex flex-wrap items-center gap-1.5"
 		>
-			<legend className="mr-1 float-left font-display text-xs font-bold tracking-wider uppercase">
+			<legend className="mr-1 float-left font-heading text-xs font-bold tracking-wider uppercase">
 				{t("explore.groupBy")}
 			</legend>
 			{FIELDS.map((f) => {
@@ -72,11 +73,13 @@ export function GroupPicker({
 							"inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-sm transition-colors disabled:opacity-40",
 							on
 								? "border-foreground bg-foreground text-background"
-								: "border-foreground/25 bg-paper hover:border-foreground/60",
+								: "border-foreground/25 bg-card hover:border-foreground/60",
 						)}
 					>
 						{on ? (
-							<span className="figures text-[11px] opacity-70">{at + 1}</span>
+							<span className="tabular-nums text-[11px] opacity-70">
+								{at + 1}
+							</span>
 						) : null}
 						{fieldLabel(f, t)}
 					</button>
@@ -130,7 +133,7 @@ export function GroupsTable({
 				t={t}
 				onSort={onSort}
 			/>
-			<div className="hidden overflow-x-auto rounded-lg border-2 border-foreground/80 bg-paper sm:block">
+			<div className="hidden overflow-x-auto rounded-lg border-2 border-foreground/80 bg-card sm:block">
 				<table
 					data-testid="explore-table"
 					className="w-full border-collapse text-sm"
@@ -169,7 +172,7 @@ export function GroupsTable({
 										data-field={f}
 										className={cn(
 											"px-2.5 py-2",
-											i === 0 && "font-display font-bold uppercase",
+											i === 0 && "font-heading font-bold uppercase",
 										)}
 									>
 										{f === pictured ? (
@@ -188,13 +191,15 @@ export function GroupsTable({
 										)}
 									</td>
 								))}
-								<td className="figures px-2.5 py-2 text-right">{r.count}</td>
+								<td className="tabular-nums px-2.5 py-2 text-right">
+									{r.count}
+								</td>
 								{(["minUnit", "medianUnit", "maxUnit"] as const).map((k) => (
 									<td
 										key={k}
 										data-testid={`group-${k}`}
 										className={cn(
-											"figures px-2.5 py-2 text-right whitespace-nowrap",
+											"tabular-nums px-2.5 py-2 text-right whitespace-nowrap",
 											k === "minUnit" && "font-bold",
 										)}
 									>
@@ -212,7 +217,7 @@ export function GroupsTable({
 
 function keyLabel(
 	r: GroupRow,
-	f: Field,
+	f: ViewField,
 	language: Language,
 	t: Translate,
 ): string {
@@ -237,7 +242,7 @@ function GroupCards({
 	t,
 	onSort,
 }: {
-	fields: readonly Field[];
+	fields: readonly ViewField[];
 	rows: readonly GroupRow[];
 	sort: ReturnType<typeof activeSort>;
 	language: Language;
@@ -257,7 +262,7 @@ function GroupCards({
 				data-testid="group-card-sort"
 				className="flex flex-wrap items-center gap-1.5"
 			>
-				<legend className="mr-1 float-left font-display text-xs font-bold tracking-wider uppercase">
+				<legend className="mr-1 float-left font-heading text-xs font-bold tracking-wider uppercase">
 					{t("explore.sortBy")}
 				</legend>
 				{STATS.map((s) => {
@@ -272,7 +277,7 @@ function GroupCards({
 								"inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-sm",
 								dir
 									? "border-foreground bg-foreground text-background"
-									: "border-foreground/25 bg-paper",
+									: "border-foreground/25 bg-card",
 							)}
 						>
 							{t(s.label)}
@@ -288,7 +293,7 @@ function GroupCards({
 					<li
 						key={JSON.stringify(r.key)}
 						data-testid="group-card"
-						className="flex flex-col gap-1 rounded-lg border-2 border-foreground/80 bg-paper p-3"
+						className="flex flex-col gap-1 rounded-lg border-2 border-foreground/80 bg-card p-3"
 					>
 						{/* The photo sits in the title row, so the figures below keep the card's full width. */}
 						<div className="flex items-center gap-3">
@@ -300,12 +305,12 @@ function GroupCards({
 							) : null}
 							<div className="min-w-0 flex-1">
 								<div className="flex items-baseline justify-between gap-3">
-									<span className="min-w-0 font-display font-bold break-words uppercase">
+									<span className="min-w-0 font-heading font-bold break-words uppercase">
 										{fields[0] ? keyLabel(r, fields[0], language, t) : null}
 									</span>
 									<span
 										data-testid="group-card-lead"
-										className="figures text-lg font-bold whitespace-nowrap"
+										className="tabular-nums text-lg font-bold whitespace-nowrap"
 									>
 										{perUnit(r[lead], r.unit, r.currency, language)}
 									</span>
@@ -325,7 +330,7 @@ function GroupCards({
 								<div key={s.key} className="flex min-w-0 flex-col">
 									<dt className="text-muted-foreground">{t(s.label)}</dt>
 									{/* A long figure such as "£12.99 / piece" wraps after its amount. */}
-									<dd className="figures break-words">
+									<dd className="tabular-nums break-words">
 										{s.key === "count"
 											? r.count
 											: perUnit(r[s.key], r.unit, r.currency, language)}

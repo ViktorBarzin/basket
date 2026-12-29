@@ -1,12 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
+import { Button, cn } from "@viktorbarzin/ui";
 import { type FormEvent, useState } from "react";
 
-import { Button } from "#/components/ui/button";
 import type { CountryCode } from "#/lib/format";
 import { typeName, useLanguage } from "#/lib/i18n";
 import { minorText, parseMinor } from "#/lib/money-input";
 import { typeKeys } from "#/lib/query-keys";
-import { cn } from "#/lib/utils";
 import { searchTypes } from "#/server/prices.functions";
 import type { LineView, ReceiptView } from "./use-receipt-write";
 
@@ -86,7 +85,7 @@ export function LineEditor({
 					defaultValue={line?.name ?? ""}
 					maxLength={200}
 					required
-					className={cn(field, "font-figures text-foreground uppercase")}
+					className={cn(field, "font-mono text-foreground uppercase")}
 				/>
 			</label>
 			<div className="grid grid-cols-[1fr_auto_1fr] gap-2">
@@ -97,7 +96,7 @@ export function LineEditor({
 						data-testid="line-quantity"
 						inputMode="decimal"
 						defaultValue={line ? String(line.quantity) : "1"}
-						className={cn(field, "figures text-foreground")}
+						className={cn(field, "tabular-nums text-foreground")}
 					/>
 				</label>
 				<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
@@ -118,7 +117,7 @@ export function LineEditor({
 						data-testid="line-amount"
 						inputMode="decimal"
 						defaultValue={line ? minorText(line.amountMinor) : ""}
-						className={cn(field, "figures text-right text-foreground")}
+						className={cn(field, "tabular-nums text-right text-foreground")}
 					/>
 				</label>
 			</div>

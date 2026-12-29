@@ -1,11 +1,11 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Button, cn } from "@viktorbarzin/ui";
 import { type ChangeEvent, useEffect, useRef, useState } from "react";
 
-import { AppShell } from "#/components/app-shell";
+import { Page } from "#/components/page";
 import { receiptQuery, UUID } from "#/components/receipts/queries";
 import { Slip } from "#/components/receipts/receipt-bits";
-import { Button } from "#/components/ui/button";
 import { useLanguage } from "#/lib/i18n";
 import { memberAccess } from "#/lib/page-access";
 import { receiptKeys } from "#/lib/query-keys";
@@ -22,7 +22,6 @@ import {
 	uploadTile,
 } from "#/lib/receipt-upload";
 import { cutPhoto } from "#/lib/tiles";
-import { cn } from "#/lib/utils";
 
 interface NewSearch {
 	/** Add photos to this Receipt instead of starting a new one. */
@@ -70,7 +69,7 @@ export const Route = createFileRoute("/receipts/new")({
 });
 
 function NewReceiptPage() {
-	const { status, existing } = Route.useLoaderData();
+	const { existing } = Route.useLoaderData();
 	const { t } = useLanguage();
 	const navigate = useNavigate();
 	const queryClient = useQueryClient();
@@ -229,7 +228,7 @@ function NewReceiptPage() {
 		!sending;
 
 	return (
-		<AppShell status={status}>
+		<Page>
 			<Link
 				to="/receipts"
 				className="self-start text-sm text-muted-foreground hover:text-foreground"
@@ -237,7 +236,7 @@ function NewReceiptPage() {
 				&larr; {t("receipt.back")}
 			</Link>
 			<header className="flex flex-col gap-2">
-				<h1 className="font-display text-3xl font-bold tracking-tight uppercase">
+				<h1 className="font-heading text-3xl font-bold tracking-tight uppercase">
 					{t("new.title")}
 				</h1>
 				<p className="text-sm text-muted-foreground">
@@ -302,7 +301,7 @@ function NewReceiptPage() {
 					<p
 						data-testid="upload-progress"
 						aria-live="polite"
-						className="figures text-sm"
+						className="tabular-nums text-sm"
 					>
 						{cutting
 							? t("new.cutting")
@@ -369,7 +368,7 @@ function NewReceiptPage() {
 			>
 				{sending ? t("new.reading") : t("new.read")}
 			</Button>
-		</AppShell>
+		</Page>
 	);
 }
 
@@ -394,7 +393,7 @@ function PhotoButton({
 				"relative flex min-h-24 cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 px-3 py-4 text-center text-sm font-semibold transition-colors focus-within:ring-[3px] focus-within:ring-ring/50",
 				primary
 					? "border-foreground bg-foreground text-background hover:bg-foreground/90"
-					: "border-dashed border-foreground/40 bg-paper hover:border-foreground",
+					: "border-dashed border-foreground/40 bg-card hover:border-foreground",
 				disabled && "pointer-events-none opacity-50",
 			)}
 		>

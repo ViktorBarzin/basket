@@ -11,12 +11,12 @@
  * a line names the Chains left out because their Prices are stale.
  */
 import { Link } from "@tanstack/react-router";
+import { cn } from "@viktorbarzin/ui";
 import type { CSSProperties } from "react";
 
 import type { PriceIndexRow } from "#/lib/explore-rows";
 import { currencyCountry, money, shortDate } from "#/lib/format";
 import type { Language, Translate } from "#/lib/i18n";
-import { cn } from "#/lib/utils";
 
 /** A Chain the index leaves out because all its Prices are stale. */
 export interface StaleChain {
@@ -90,7 +90,7 @@ export function IndexGrid({
 				{day && day < today ? (
 					<p
 						data-testid="index-as-of"
-						className="figures rounded-sm border border-dashed border-stale px-2 py-0.5 text-xs text-stale"
+						className="tabular-nums rounded-sm border border-dashed border-muted-foreground px-2 py-0.5 text-xs text-muted-foreground"
 					>
 						{t("explore.asOf", { day: shortDate(day, language) })}
 					</p>
@@ -111,7 +111,7 @@ export function IndexGrid({
 					{t("explore.scrollMore")} &rarr;
 				</p>
 			) : null}
-			<div className="hidden overflow-x-auto rounded-lg border-2 border-foreground/80 bg-paper shadow-[4px_4px_0_var(--foreground)] sm:block">
+			<div className="hidden overflow-x-auto rounded-lg border-2 border-foreground/80 bg-card shadow-[4px_4px_0_var(--foreground)] sm:block">
 				<table
 					data-testid="index-grid"
 					className="w-full border-collapse text-sm"
@@ -120,7 +120,7 @@ export function IndexGrid({
 						<tr>
 							<th
 								scope="col"
-								className="sticky left-0 z-[2] border-b-2 border-foreground bg-paper px-3 py-2.5 text-left font-display text-xs font-bold tracking-wide uppercase"
+								className="sticky left-0 z-[2] border-b-2 border-foreground bg-card px-3 py-2.5 text-left font-heading text-xs font-bold tracking-wide uppercase"
 							>
 								{t("explore.col.category")}
 							</th>
@@ -129,7 +129,7 @@ export function IndexGrid({
 									key={key}
 									scope="col"
 									data-chain={key}
-									className="border-b-2 border-foreground px-2 py-2.5 text-center font-display text-sm font-bold tracking-tight whitespace-nowrap uppercase"
+									className="border-b-2 border-foreground px-2 py-2.5 text-center font-heading text-sm font-bold tracking-tight whitespace-nowrap uppercase"
 								>
 									{name}
 								</th>
@@ -147,9 +147,9 @@ export function IndexGrid({
 							>
 								<th
 									scope="row"
-									className="sticky left-0 z-[1] bg-paper px-3 py-2 text-left align-middle"
+									className="sticky left-0 z-[1] bg-card px-3 py-2 text-left align-middle"
 								>
-									<span className="block font-display text-base leading-tight font-bold">
+									<span className="block font-heading text-base leading-tight font-bold">
 										{line.name}
 									</span>
 									<SharedNote line={line} t={t} />
@@ -206,7 +206,7 @@ function IndexNotes({
 	return (
 		<footer className="flex flex-col gap-1 text-xs text-muted-foreground">
 			{leftOut.length > 0 ? (
-				<p data-testid="stale-chains" className="text-sm text-stale">
+				<p data-testid="stale-chains" className="text-sm text-muted-foreground">
 					{t("explore.staleChains", {
 						chains: leftOut
 							.map((c) =>
@@ -249,7 +249,7 @@ function SharedNote({ line, t }: { line: CategoryLine; t: Translate }) {
 	return line.ranked > 1 ? (
 		<span
 			data-testid="shared-items"
-			className="figures block text-[11px] font-normal text-muted-foreground"
+			className="tabular-nums block text-[11px] font-normal text-muted-foreground"
 		>
 			{t("explore.sharedItems", { n: String(line.shared) })}
 		</span>
@@ -293,9 +293,9 @@ function IndexCards({
 						key={line.slug}
 						data-testid="index-card"
 						data-category={line.slug}
-						className="rounded-lg border-2 border-foreground/80 bg-paper p-3"
+						className="rounded-lg border-2 border-foreground/80 bg-card p-3"
 					>
-						<h3 className="font-display text-base leading-tight font-bold">
+						<h3 className="font-heading text-base leading-tight font-bold">
 							{line.name}
 						</h3>
 						<SharedNote line={line} t={t} />
@@ -345,10 +345,10 @@ function IndexCardRow({
 					? "bg-tag font-bold text-tag-foreground"
 					: cell.ranked
 						? "hover:bg-muted"
-						: "text-stale opacity-70",
+						: "text-muted-foreground opacity-70",
 			)}
 		>
-			<span className="font-display font-bold uppercase">
+			<span className="font-heading font-bold uppercase">
 				{cell.chainName}
 				{cell.cheapest ? (
 					<span className="ml-1.5 rounded-sm bg-foreground px-1 py-px text-[10px] tracking-wider text-background">
@@ -356,7 +356,7 @@ function IndexCardRow({
 					</span>
 				) : null}
 			</span>
-			<span className="figures flex items-baseline gap-2 text-right">
+			<span className="tabular-nums flex items-baseline gap-2 text-right">
 				{cell.ranked && cell.totalMinor !== null ? (
 					<>
 						{cell.vsCheapestPct ? (
@@ -415,7 +415,7 @@ function IndexCell({
 					? "bg-tag text-tag-foreground shadow-[2px_2px_0_var(--foreground)]"
 					: cell.ranked
 						? "border border-border bg-background hover:border-foreground/60"
-						: "border border-dashed border-stale/60 text-stale opacity-70 hover:opacity-100",
+						: "border border-dashed border-muted-foreground/60 text-muted-foreground opacity-70 hover:opacity-100",
 			)}
 		>
 			{cell.cheapest ? (
@@ -428,14 +428,14 @@ function IndexCell({
 			) : null}
 			<span
 				data-testid="index-total"
-				className="figures text-base leading-tight font-bold"
+				className="tabular-nums text-base leading-tight font-bold"
 			>
 				{cell.totalMinor !== null && cell.ranked
 					? money(cell.totalMinor, country, language)
 					: "-"}
 			</span>
 			<span className="flex items-center gap-1 text-[11px]">
-				{pct ? <span className="figures font-semibold">{pct}</span> : null}
+				{pct ? <span className="tabular-nums font-semibold">{pct}</span> : null}
 				{cell.usesCardPrices ? (
 					<span
 						data-testid="card-mark"
@@ -448,7 +448,7 @@ function IndexCell({
 			<span
 				data-testid="coverage"
 				className={cn(
-					"figures text-[11px]",
+					"tabular-nums text-[11px]",
 					cell.cheapest ? "opacity-80" : "text-muted-foreground",
 				)}
 			>

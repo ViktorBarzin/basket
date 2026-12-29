@@ -7,19 +7,20 @@
  * different items (yoghurt against cheddar), so there a note says so.
  * Labels follow the Shopper's language.
  */
+import { cn } from "@viktorbarzin/ui";
+
 import { ProductPhoto } from "#/components/product-photo";
 import { fieldValueLabel, pivotRowLabel } from "#/lib/explore-labels";
 import type { PivotCell } from "#/lib/explore-rows";
 import { likeForLike } from "#/lib/explore-url";
 import { perUnit } from "#/lib/format";
 import type { Language, Translate } from "#/lib/i18n";
-import { cn } from "#/lib/utils";
 import {
 	FIELDS,
-	type Field,
 	PIVOT_VALUES,
 	stableJson,
 	type View,
+	type ViewField,
 } from "#/lib/view";
 import { fieldLabel } from "./controls";
 
@@ -35,10 +36,14 @@ export function PivotPicker({
 	onChange: (pivot: Pivot) => void;
 }) {
 	const select =
-		"h-9 rounded-md border-2 border-foreground/80 bg-paper px-2 text-sm font-medium";
-	const fieldSelect = (which: "rows" | "cols", label: string, other: Field) => (
+		"h-9 rounded-md border-2 border-foreground/80 bg-card px-2 text-sm font-medium";
+	const fieldSelect = (
+		which: "rows" | "cols",
+		label: string,
+		other: ViewField,
+	) => (
 		<label className="flex items-center gap-1.5 text-sm">
-			<span className="font-display text-xs font-bold tracking-wider uppercase">
+			<span className="font-heading text-xs font-bold tracking-wider uppercase">
 				{label}
 			</span>
 			<select
@@ -76,7 +81,7 @@ export function PivotPicker({
 			</button>
 			{fieldSelect("cols", t("explore.pivotCols"), pivot.rows)}
 			<label className="flex items-center gap-1.5 text-sm">
-				<span className="font-display text-xs font-bold tracking-wider uppercase">
+				<span className="font-heading text-xs font-bold tracking-wider uppercase">
 					{t("explore.pivotValue")}
 				</span>
 				<select
@@ -164,7 +169,7 @@ export function PivotGrid({
 					{t("explore.mixedTypes")}
 				</p>
 			)}
-			<div className="overflow-x-auto rounded-lg border-2 border-foreground/80 bg-paper">
+			<div className="overflow-x-auto rounded-lg border-2 border-foreground/80 bg-card">
 				<table
 					data-testid="pivot-grid"
 					className="w-full border-collapse text-sm"
@@ -173,7 +178,7 @@ export function PivotGrid({
 						<tr>
 							<th
 								scope="col"
-								className="sticky left-0 z-[1] border-b-2 border-foreground bg-paper px-3 py-2 text-left font-display text-xs font-bold tracking-wide uppercase"
+								className="sticky left-0 z-[1] border-b-2 border-foreground bg-card px-3 py-2 text-left font-heading text-xs font-bold tracking-wide uppercase"
 							>
 								{rowsField ? fieldLabel(rowsField, t) : ""}
 							</th>
@@ -181,7 +186,7 @@ export function PivotGrid({
 								<th
 									key={key}
 									scope="col"
-									className="border-b-2 border-foreground px-2.5 py-2 text-right font-display text-xs font-bold tracking-wide whitespace-nowrap uppercase"
+									className="border-b-2 border-foreground px-2.5 py-2 text-right font-heading text-xs font-bold tracking-wide whitespace-nowrap uppercase"
 								>
 									{label}
 								</th>
@@ -212,7 +217,7 @@ export function PivotGrid({
 								>
 									<th
 										scope="row"
-										className="sticky left-0 z-[1] bg-paper px-3 py-2 text-left font-display font-bold"
+										className="sticky left-0 z-[1] bg-card px-3 py-2 text-left font-heading font-bold"
 									>
 										{pictured ? (
 											<span className="flex items-center gap-2.5">
@@ -246,7 +251,7 @@ export function PivotGrid({
 													data-mixed={c.mixedUnits}
 													data-lowest={low}
 													className={cn(
-														"figures inline-block rounded-sm px-1.5 py-1 whitespace-nowrap",
+														"tabular-nums inline-block rounded-sm px-1.5 py-1 whitespace-nowrap",
 														low && "bg-tag font-bold text-tag-foreground",
 													)}
 												>

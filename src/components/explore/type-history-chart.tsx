@@ -23,7 +23,7 @@ const SLOTS = 8;
 /** Series colour by the Chain's place in a stable order, never by rank. */
 function colourOf(index: number): string {
 	return index < SLOTS
-		? `var(--series-${index + 1})`
+		? `var(--chart-${index + 1})`
 		: "var(--muted-foreground)";
 }
 
@@ -189,7 +189,7 @@ export function TypeHistoryChart({
 								y={y(v)}
 								textAnchor="end"
 								dominantBaseline="middle"
-								className="figures fill-muted-foreground text-[10px]"
+								className="tabular-nums fill-muted-foreground text-[10px]"
 							>
 								{fmt(v)}
 							</text>
@@ -261,7 +261,7 @@ export function TypeHistoryChart({
 				{hover ? (
 					<div
 						role="tooltip"
-						className="pointer-events-none absolute top-2 rounded-md border-2 border-foreground/80 bg-paper px-2.5 py-1.5 text-xs shadow-[3px_3px_0_var(--foreground)]"
+						className="pointer-events-none absolute top-2 rounded-md border-2 border-foreground/80 bg-card px-2.5 py-1.5 text-xs shadow-[3px_3px_0_var(--foreground)]"
 						style={
 							x(hover) > W / 2
 								? { right: `${((W - x(hover)) / W) * 100 + 2}%` }
@@ -279,7 +279,7 @@ export function TypeHistoryChart({
 										style={{ background: colourOf(i) }}
 									/>
 									<span className="flex-1">{c.chainName}</span>
-									<span className="figures">
+									<span className="tabular-nums">
 										{fmt(p.unitPriceMinor)} / {per}
 										{p.stale ? ` (${t("label.stale")})` : ""}
 									</span>
@@ -319,7 +319,7 @@ export function TypeHistoryChart({
 									>
 										<td className="py-1 pr-2">{c.chainName}</td>
 										<td className="py-1 pr-2">{shortDate(p.day, language)}</td>
-										<td className="figures py-1 text-right">
+										<td className="tabular-nums py-1 text-right">
 											{fmt(p.unitPriceMinor)} / {per}
 											{p.stale ? ` (${t("label.stale")})` : ""}
 										</td>

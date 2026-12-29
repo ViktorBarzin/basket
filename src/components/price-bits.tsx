@@ -1,7 +1,7 @@
+import { cn } from "@viktorbarzin/ui";
 import type { ReactNode } from "react";
 
 import type { Translate } from "#/lib/i18n";
-import { cn } from "#/lib/utils";
 
 export type PriceKindName = "shelf" | "promo" | "card";
 
@@ -41,7 +41,7 @@ export function staleReasonText(
 
 const KIND_STYLE: Record<PriceKindName, string> = {
 	shelf: "border-foreground/25 text-foreground",
-	promo: "border-promo bg-promo text-white",
+	promo: "border-promo bg-promo text-promo-foreground",
 	card: "border-card-price text-card-price",
 };
 
@@ -68,7 +68,7 @@ export function KindChip({
 }
 
 /** A small label: "online", "stale", "may need a card". */
-export function Label({
+export function PriceLabel({
 	testId,
 	tone,
 	children,
@@ -83,7 +83,8 @@ export function Label({
 			className={cn(
 				"inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium",
 				tone === "online" && "bg-muted text-muted-foreground",
-				tone === "stale" && "border border-dashed border-stale text-stale",
+				tone === "stale" &&
+					"border border-dashed border-muted-foreground text-muted-foreground",
 				tone === "card" && "bg-card-price/10 text-card-price",
 			)}
 		>

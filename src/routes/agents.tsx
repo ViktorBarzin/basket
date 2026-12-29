@@ -5,10 +5,10 @@ import {
 	useQueryClient,
 } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
+import { Button } from "@viktorbarzin/ui";
 
 import { app } from "#/app.config";
-import { AppShell } from "#/components/app-shell";
-import { Button } from "#/components/ui/button";
+import { Page } from "#/components/page";
 import { shortDateTime } from "#/lib/format";
 import { useLanguage } from "#/lib/i18n";
 import { memberAccess } from "#/lib/page-access";
@@ -56,9 +56,9 @@ function AgentsPage() {
 	});
 
 	return (
-		<AppShell status={status}>
+		<Page>
 			<header className="flex flex-col gap-2">
-				<h1 className="font-display text-3xl font-bold tracking-tight uppercase">
+				<h1 className="font-heading text-3xl font-bold tracking-tight uppercase">
 					{t("agents.title")}
 				</h1>
 				<p className="text-sm text-muted-foreground">{t("agents.lead")}</p>
@@ -73,10 +73,10 @@ function AgentsPage() {
 					{t("agents.makeCode")}
 				</Button>
 				{code.data ? (
-					<div className="flex flex-col gap-1 rounded-lg border bg-paper p-3.5">
+					<div className="flex flex-col gap-1 rounded-lg border bg-card p-3.5">
 						<p
 							data-testid="link-code"
-							className="figures font-display text-2xl font-bold tracking-widest"
+							className="tabular-nums font-heading text-2xl font-bold tracking-widest"
 						>
 							{code.data.code}
 						</p>
@@ -88,7 +88,7 @@ function AgentsPage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="font-display text-lg font-bold uppercase">
+				<h2 className="font-heading text-lg font-bold uppercase">
 					{t("agents.linked")}
 				</h2>
 				{links.data && links.data.length > 0 ? (
@@ -97,11 +97,11 @@ function AgentsPage() {
 							<li
 								key={l.agentSub}
 								data-testid="agent-link-row"
-								className="flex items-center justify-between gap-3 rounded-lg border bg-paper p-3.5"
+								className="flex items-center justify-between gap-3 rounded-lg border bg-card p-3.5"
 							>
 								<div className="min-w-0">
 									<p className="font-bold break-all">{l.agentUsername}</p>
-									<p className="figures text-xs text-muted-foreground">
+									<p className="tabular-nums text-xs text-muted-foreground">
 										{t("agents.linkedOn")}:{" "}
 										{shortDateTime(l.createdAt, "GB", language)} ·{" "}
 										{t("agents.lastUsed")}:{" "}
@@ -129,16 +129,16 @@ function AgentsPage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="font-display text-lg font-bold uppercase">
+				<h2 className="font-heading text-lg font-bold uppercase">
 					{t("agents.guide")}
 				</h2>
 				<pre
 					data-testid="agent-guide"
-					className="overflow-x-auto rounded-lg border bg-paper p-3.5 text-xs whitespace-pre-wrap"
+					className="overflow-x-auto rounded-lg border bg-card p-3.5 text-xs whitespace-pre-wrap"
 				>
 					{guide}
 				</pre>
 			</section>
-		</AppShell>
+		</Page>
 	);
 }

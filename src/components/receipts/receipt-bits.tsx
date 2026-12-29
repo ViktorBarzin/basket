@@ -1,9 +1,9 @@
+import { cn } from "@viktorbarzin/ui";
 import type { ReactNode } from "react";
 
 import { type CountryCode, money } from "#/lib/format";
 import { type Language, useLanguage } from "#/lib/i18n";
 import type { ReceiptStatus } from "#/lib/receipt-status";
-import { cn } from "#/lib/utils";
 
 /** The Country whose money a Receipt is in: its currency, else its Chain's. */
 export function receiptCountry(
@@ -30,7 +30,7 @@ const STATUS_TONE: Record<ReceiptStatus, string> = {
 	unreadable: "border-promo text-promo",
 	failed: "border-destructive bg-destructive text-destructive-foreground",
 	confirmed: "border-foreground bg-foreground text-background",
-	duplicate: "border-stale text-stale line-through",
+	duplicate: "border-muted-foreground text-muted-foreground line-through",
 };
 
 /** A Receipt's status as a small stamped label. */
@@ -41,7 +41,7 @@ export function StatusChip({ status }: { status: ReceiptStatus }) {
 			data-testid="receipt-status"
 			data-status={status}
 			className={cn(
-				"inline-flex shrink-0 items-center rounded-sm border px-1.5 py-0.5 font-display text-[11px] font-bold tracking-wide uppercase",
+				"inline-flex shrink-0 items-center rounded-sm border px-1.5 py-0.5 font-heading text-[11px] font-bold tracking-wide uppercase",
 				STATUS_TONE[status],
 			)}
 		>
@@ -64,7 +64,7 @@ export function Slip({
 		<div
 			data-testid={testId}
 			className={cn(
-				"slip relative bg-paper px-4 py-5 shadow-[0_1px_2px_rgb(0_0_0/0.08),0_8px_24px_-12px_rgb(0_0_0/0.25)]",
+				"slip relative bg-card px-4 py-5 shadow-[0_1px_2px_rgb(0_0_0/0.08),0_8px_24px_-12px_rgb(0_0_0/0.25)]",
 				className,
 			)}
 		>
