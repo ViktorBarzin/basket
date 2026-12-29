@@ -231,12 +231,24 @@ export const seedSources: readonly SeedSource[] = [
 		schedule: "0 6 * * *",
 	},
 	{
+		// Retired: Akamai answered 403 to every run since 2026-12-22; the row
+		// keeps its Runs and Prices. sainsburys-cdp replaced it.
 		slug: "sainsburys-api",
 		country: "GB",
 		chain: "sainsburys",
 		kind: "online",
 		coverage: "partial",
 		transport: "impersonate",
+		schedule: null,
+		retiredOn: "2026-12-29",
+	},
+	{
+		slug: "sainsburys-cdp",
+		country: "GB",
+		chain: "sainsburys",
+		kind: "online",
+		coverage: "partial",
+		transport: "browser",
 		schedule: "15 6 * * *",
 	},
 	{

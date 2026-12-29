@@ -6,13 +6,13 @@
 
 ## Summary
 
-Basket collects a daily Price for each Product it can see, from UK Chains' own website endpoints (London first) and from the Bulgarian government's daily file and online shops (Sofia second). A pg-boss worker runs one adapter per Source under a shared run engine that makes one attempt per item, stops a Source at its first 401, 403 or 429, and records each Run. Prices are stored as change intervals, so the full history stays small. Claude, through Viktor's claude-agent-service, assigns new Products to Basket's own Product types in batches; a Shopper's correction always wins. Requests that need Chrome's TLS fingerprint (Tesco, Sainsbury's, Waitrose, M&S, Lidl UK) go through a small curl_cffi sidecar in the worker pod; Ocado goes through the cluster's chrome-service. Lidl is a Chain in both Countries: in the UK from lidl.co.uk's product data, with the weekly leaflets as the fallback, and in Bulgaria from the government file plus lidl.bg's weekly offers. Source status is exported as Prometheus gauges, and a `Basket` rule group alerts Viktor the day a Source stops. Details: [research.md](research.md).
+Basket collects a daily Price for each Product it can see, from UK Chains' own website endpoints (London first) and from the Bulgarian government's daily file and online shops (Sofia second). A pg-boss worker runs one adapter per Source under a shared run engine that makes one attempt per item, stops a Source at its first 401, 403 or 429, and records each Run. Prices are stored as change intervals, so the full history stays small. Claude, through Viktor's claude-agent-service, assigns new Products to Basket's own Product types in batches; a Shopper's correction always wins. Requests that need Chrome's TLS fingerprint (Tesco, Waitrose, M&S, Lidl UK) go through a small curl_cffi sidecar in the worker pod; Ocado and Sainsbury's go through the cluster's chrome-service. Lidl is a Chain in both Countries: in the UK from lidl.co.uk's product data, with the weekly leaflets as the fallback, and in Bulgaria from the government file plus lidl.bg's weekly offers. Source status is exported as Prometheus gauges, and a `Basket` rule group alerts Viktor the day a Source stops. Details: [research.md](research.md).
 
 ## Technical Context
 
 **Language/Version**: TypeScript 6 on Bun 1.4.3 (app and worker); Python 3.13 for the fetch sidecar only.
 
-**Primary Dependencies**: TanStack Start 1.169.1, TanStack Router and Query, Drizzle 0.45 (bun-sql), `@viktorbarzin/*` packages, pg-boss 12, zod 4, `fflate` (ZIP), `csv-parse` (CSV), `playwright-core` (`connectOverCDP` to chrome-service, Ocado only); sidecar: `curl_cffi`, `pypdfium2`.
+**Primary Dependencies**: TanStack Start 1.169.1, TanStack Router and Query, Drizzle 0.45 (bun-sql), `@viktorbarzin/*` packages, pg-boss 12, zod 4, `fflate` (ZIP), `csv-parse` (CSV), `playwright-core` (`connectOverCDP` to chrome-service, Ocado and Sainsbury's); sidecar: `curl_cffi`, `pypdfium2`.
 
 **Storage**: Shared CNPG Postgres, database `basket` (tables in [data-model.md](data-model.md)); Garage bucket `basket` for the gov ZIP archive and leaflet PDFs (research R14).
 
@@ -82,7 +82,7 @@ src/
 │   │   └── active-types.server.ts
 │   ├── sources/<slug>/            # one adapter each, with fixtures/ and tests
 │   │   # asda-algolia, iceland-algolia, aldi-search, morrisons-ws, tesco-xapi,
-│   │   # sainsburys-api, waitrose-content, ms-plp, ocado-cdp, lidl-gb,
+│   │   # sainsburys-cdp, waitrose-content, ms-plp, ocado-cdp, lidl-gb,
 │   │   # lidl-gb-leaflet (fallback), kzp-file; Sofia phase: tmarket-online,
 │   │   # ebag, glovo-kaufland, glovo-billa, glovo-fantastico, lidl-bg-offers
 │   ├── types/assign.server.ts     # types.assign job

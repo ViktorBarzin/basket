@@ -551,13 +551,13 @@ const GB_PRICES: PriceSpec[] = [
 	// Sainsbury's: milk only fresh (1 of 5 dairy types); its butter is stale.
 	{
 		product: "sains-milk",
-		source: "sainsburys-api",
+		source: "sainsburys-cdp",
 		kind: "shelf",
 		amount: 165,
 	},
 	{
 		product: "sains-butter",
-		source: "sainsburys-api",
+		source: "sainsburys-cdp",
 		kind: "shelf",
 		amount: 240,
 		lastSeen: 10,

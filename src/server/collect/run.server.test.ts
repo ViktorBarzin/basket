@@ -206,11 +206,11 @@ describe.skipIf(!testAdminUrl)("run engine", () => {
 		await database.db
 			.update(source)
 			.set({ egress: "london" })
-			.where(eq(source.slug, "sainsburys-api"));
+			.where(eq(source.slug, "sainsburys-cdp"));
 		let called = false;
 		const finished = await runSource({
 			db: database.db,
-			adapter: fakeAdapter("sainsburys-api", async function* () {
+			adapter: fakeAdapter("sainsburys-cdp", async function* () {
 				called = true;
 				yield chainPrice("s-1", 100);
 			}),

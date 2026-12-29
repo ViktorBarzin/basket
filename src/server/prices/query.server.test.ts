@@ -453,22 +453,22 @@ describe.skipIf(!testAdminUrl)("comparison", () => {
 		);
 		await addPrice({
 			productId: pint,
-			sourceSlug: "sainsburys-api",
+			sourceSlug: "sainsburys-cdp",
 			amountMinor: 75,
 		});
 		await addPrice({
 			productId: fourPints,
-			sourceSlug: "sainsburys-api",
+			sourceSlug: "sainsburys-cdp",
 			amountMinor: 165,
 		});
 		await addPrice({
 			productId: sixPints,
-			sourceSlug: "sainsburys-api",
+			sourceSlug: "sainsburys-cdp",
 			amountMinor: 200,
 		});
 		await addPrice({
 			productId: noSize,
-			sourceSlug: "sainsburys-api",
+			sourceSlug: "sainsburys-cdp",
 			amountMinor: 10,
 		});
 		const result = await compare(typeId, "GB");

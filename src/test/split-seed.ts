@@ -68,7 +68,7 @@ const LONDON = {
 	},
 	C: {
 		chain: "sainsburys",
-		source: "sainsburys-api",
+		source: "sainsburys-cdp",
 		name: "Sainsbury's Dalston",
 		brand: "Sainsbury's",
 	},
@@ -255,7 +255,7 @@ export async function seedSplitPrices(
 				await addPrice(made.id, "receipts-gb", amount, "shelf", stores.A);
 			// t13 at Sainsbury's: a Nectar price, used only with a Nectar card.
 			if (key === "t13" && letter === "C")
-				await addPrice(made.id, "sainsburys-api", 150, "card");
+				await addPrice(made.id, "sainsburys-cdp", 150, "card");
 		}
 	}
 	typeIds[UNPRICED_TYPE] = typeOf(UNPRICED_TYPE).id;

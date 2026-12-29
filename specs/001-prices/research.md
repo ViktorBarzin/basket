@@ -32,7 +32,7 @@ Phase 0 for `specs/001-prices/spec.md`. Sources read: the spec, `GLOSSARY.md`, A
 
 **Alternatives**:
 - A Python CronJob per chain that also parses and writes to Postgres: duplicates the Run and budget logic in a second language and needs a database connection per job.
-- The cluster's `chrome-service` over CDP for the Akamai chains too: a real browser passes Akamai's sensor script, but chrome-service is one shared browser used by tripit, wealth and chesscom-streak, and a few hundred page-context calls a day per chain would hold it for minutes. Kept as the route for Ocado (R4) and as the next step for any chain where curl_cffi gets 403.
+- The cluster's `chrome-service` over CDP for the Akamai chains too: a real browser passes Akamai's sensor script, but chrome-service is one shared browser used by tripit, wealth and chesscom-streak, and a few hundred page-context calls a day per chain would hold it for minutes. Kept as the route for Ocado and Sainsbury's (R4) and as the next step for any chain where curl_cffi gets 403.
 - BasketScout's keyless API: rejected in ADR-0001 (a competitor's service, 600-request limit).
 
 ## R4. UK sources, one per Chain
@@ -46,7 +46,7 @@ All UK prices are national Online prices (spec Assumptions), stored per Chain wi
 | Aldi | `asl.api.aldi.co.uk/commerce/v3/product-search`, `servicePoint=C091`, `limit=60` | direct | shelf | Price in pence. |
 | Morrisons | `groceries.morrisons.com/api/webproductpagews/v6/product-pages/search` | direct | shelf, promo, card (More Card) | robots.txt disallows `/api/`; accepted under ADR-0001 for the private prototype. |
 | Tesco | `xapi.tesco.com` GraphQL `search`, public `x-apikey` | sidecar | shelf, promo, card (Clubcard Price) | Fallback: browse pages with the Apollo cache, same transport. |
-| Sainsbury's | `groceries-api/gol-services/product/v1/product?filter[keyword]=` | sidecar | shelf, promo, card (Nectar Price) | |
+| Sainsbury's (`sainsburys-cdp`) | `chrome-service` over CDP: a fresh context loads the search page `/groceries/search?searchTerm=<term>` once per type; the products come from the page's Next.js flight payload (`self.__next_f.push`), as the groceries-api product records | browser | shelf, promo, card (Nectar Price) | The page is rendered on the server and calls no product API. A Nectar promotion makes the shown price the Card price and its `original_price` the Shelf price. `sainsburys-api` (the groceries-api search over the sidecar) is retired: Akamai answered 403 to it. |
 | Waitrose | `api/content-prod/v2/cms/publish/productcontent/search/-1`, `Authorization: Bearer unauthenticated` | sidecar | shelf, promo | |
 | M&S | `/food/_data/api/fetch-plp` with cookie `MS_FOOD_STORE=919` (Southbank Place) | sidecar | shelf, promo | Category-driven: each M&S food category is mapped to the Product types it holds. |
 | Ocado | `chrome-service` over CDP: a fresh context loads ocado.com once to clear the AWS WAF challenge, then calls `webproductpagews/v6/product-pages/search` from the page | browser | shelf, promo | Same pattern as wealth's Fidelity connector (`stacks/wealth/jobs.tf`); needs chrome-service's NetworkPolicy to admit namespace `basket` on 9222. |
@@ -59,7 +59,7 @@ Co-op is the 11th Chain without a route; outcome.uk-chains-covered (9 of 11) lea
 **What the build's probes found** (2026-12-21, one request per endpoint, docs/research/2026-12-21-live-probes.md):
 
 - Asda, Iceland, Aldi, Morrisons, Tesco, Waitrose, M&S and Lidl UK answered 200 on the routes above.
-- Sainsbury's answered Akamai's 403 to curl_cffi through the sidecar. `sainsburys-api` rests on a synthetic fixture; a live run ends `blocked` until a browser route (chrome-service) is tried.
+- Sainsbury's answered Akamai's 403 to curl_cffi through the sidecar, from Sofia and through a London residential proxy; every `sainsburys-api` Run from 2026-12-22 to 2026-12-29 ended `blocked` (the first two after 2 and 4 answers of 200). On 2026-12-29 chrome-service loaded the search page from Sofia with 200, while a `fetch()` of the groceries-api from inside that page still got 403. So `sainsburys-cdp` reads the page, and `sainsburys-api` is retired (`retired_on` 2026-12-29).
 - Ocado: the AWS WAF page answered 202, set `aws-waf-token`, then reloaded as 200. The new site has no `window.__INITIAL_STATE__`; the CSRF token is in the page HTML as `"csrf":{"token":...}`, and the adapter sends it as `x-csrf-token`.
 - Co-op: Chrome over chrome-service passed Imperva, but the deals page lists only deal names and calls no product API. Prices sit behind a store choice on shop.coop.co.uk, which was not probed. Co-op keeps `transport = 'none'`.
 - Bulgaria: eBag (`/categories/<id>/products/json`), Glovo (store page, then `api.glovoapp.com` per category) and lidl.bg (the campaign pages linked from the home page, items in `data-grid-data`; no search API) have direct routes. tmarketonline.bg answered a Cloudflare 403, so `tmarket-online` has `transport = 'none'`. lidl.bg's IANs, padded to 7 digits, are Lidl's codes in the gov file, so an offer attaches to the gov-file Product.

@@ -20,16 +20,16 @@ import {
 } from "../../collect/errors.server";
 import { BLOCKING_STATUSES } from "../../collect/http.server";
 import {
+	type ConnectPage,
+	connectPage,
+	type PageDriver,
+} from "../browser.server";
+import {
 	type ActiveType,
 	type BrowserSession,
 	defineAdapter,
 	type Observation,
 } from "../types.server";
-import {
-	type ConnectPage,
-	connectPage,
-	type PageDriver,
-} from "./browser.server";
 
 export const WARM_URL = "https://www.ocado.com/";
 const SEARCH_URL =

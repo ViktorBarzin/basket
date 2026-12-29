@@ -121,6 +121,7 @@ describe.skipIf(!testAdminUrl)("seed", () => {
 			"kzp-file",
 			"tesco-xapi",
 			"sainsburys-api",
+			"sainsburys-cdp",
 			"asda-algolia",
 			"morrisons-ws",
 			"aldi-search",
@@ -158,6 +159,11 @@ describe.skipIf(!testAdminUrl)("seed", () => {
 			freshnessDays: 14,
 		});
 		expect(bySlug["lidl-gb-leaflet"]?.kind).toBe("leaflet");
+		expect(bySlug["sainsburys-api"]).toMatchObject({
+			retiredOn: "2026-12-29",
+			schedule: null,
+		});
+		expect(bySlug["sainsburys-cdp"]?.transport).toBe("browser");
 	});
 
 	test("collect.bg-government-file: each Bulgarian Chain carries the ЕИК the government file names it by", async () => {

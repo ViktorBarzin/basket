@@ -209,7 +209,7 @@ test("fresh.source-status-visible: /sources shows one row per Source with Chain,
 	await expect(tesco.getByTestId("source-outcome")).toContainText("ok");
 
 	const blocked = page.locator(
-		'[data-testid="source-row"][data-slug="sainsburys-api"]',
+		'[data-testid="source-row"][data-slug="sainsburys-cdp"]',
 	);
 	await expect(blocked.getByTestId("source-status")).toHaveText("blocked");
 	await expect(blocked.getByTestId("source-outcome")).toContainText("blocked");

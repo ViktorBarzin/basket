@@ -1,5 +1,6 @@
 /**
- * One page on chrome-service (CHROME_CDP_URL) over playwright-core's
+ * One page on chrome-service (CHROME_CDP_URL) for the browser Sources
+ * (ocado-cdp, sainsburys-cdp), over playwright-core's
  * `connectOverCDP`. chrome-service is one browser shared with other apps, so
  * the page lives in a fresh context of its own, never the browser's default
  * context, and closing it closes that context and disconnects without
@@ -13,13 +14,19 @@ import {
 	type Page,
 } from "playwright-core";
 
-import { RequestFailed } from "../../collect/errors.server";
-import type { HttpRequest, HttpResponse } from "../types.server";
+import { RequestFailed } from "../collect/errors.server";
+import type { HttpRequest, HttpResponse } from "./types.server";
 
 /** The steps a browser Source takes on its page. */
 export interface PageDriver {
 	/** Loads `url`; the status of the first answer to the document, or null. */
 	goto(url: string, timeoutMs: number): Promise<number | null>;
+	/**
+	 * Loads `url` and waits for the page's load event, so the next step never
+	 * meets a page still navigating. The answer is the document as the server
+	 * sent it (after redirects), not the DOM the page's scripts made of it.
+	 */
+	load(url: string, timeoutMs: number): Promise<HttpResponse>;
 	/** The status of the latest answer to the page's document, or null. */
 	documentStatus(): number | null;
 	/** Names of the cookies the context holds now. */
@@ -68,6 +75,19 @@ function driverFor(
 				timeout: timeoutMs,
 			});
 			return res?.status() ?? null;
+		},
+		async load(url, timeoutMs) {
+			const res = await page.goto(url, {
+				waitUntil: "load",
+				timeout: timeoutMs,
+			});
+			if (res === null)
+				throw new RequestFailed("network", `no answer to the document ${url}`);
+			return {
+				status: res.status(),
+				headers: res.headers(),
+				body: new Uint8Array(await res.body()),
+			};
 		},
 		documentStatus: () => lastStatus,
 		async cookieNames() {

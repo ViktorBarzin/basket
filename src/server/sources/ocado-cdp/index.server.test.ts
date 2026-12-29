@@ -19,13 +19,13 @@ import { RequestFailed, SourceBlocked } from "../../collect/errors.server";
 import { fixtureTransport } from "../../collect/fixture-transport.server";
 import { runSource } from "../../collect/run.server";
 import { price, product, run } from "../../db/schema.server";
+import type { PageDriver } from "../browser.server";
 import type {
 	ActiveType,
 	HttpRequest,
 	HttpResponse,
 	Observation,
 } from "../types.server";
-import type { PageDriver } from "./browser.server";
 import {
 	createOcadoCdp,
 	ocadoCdp,
@@ -137,6 +137,9 @@ function fakeDriver(
 		fetch: async (req) => {
 			driver.fetched.push(req);
 			return (opts.answer ?? fixtureAnswer)(req);
+		},
+		load: async () => {
+			throw new Error("ocado-cdp never loads a page by load()");
 		},
 		wait: async () => {},
 		close: async () => {

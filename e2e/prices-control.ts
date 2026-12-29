@@ -74,7 +74,7 @@ export async function seedPrices(client: SQL): Promise<PriceFixture> {
 		);
 	await okRun("kzp-file", bgToday, "snapshot");
 	await db.insert(run).values({
-		sourceId: await sourceIdBySlug(db, "sainsburys-api"),
+		sourceId: await sourceIdBySlug(db, "sainsburys-cdp"),
 		coverage: "partial",
 		forDate: gbToday,
 		outcome: "blocked",
