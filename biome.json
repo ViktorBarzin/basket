@@ -41,7 +41,7 @@
 				"noLabelWithoutControl": {
 					"level": "error",
 					"options": {
-						"inputComponents": ["Input", "Switch", "Checkbox"],
+						"inputComponents": ["Input", "Switch", "Checkbox", "NativeSelect"],
 						"labelComponents": ["Label"]
 					}
 				}

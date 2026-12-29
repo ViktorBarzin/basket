@@ -8,7 +8,7 @@
  * Labels follow the Shopper's language.
  */
 import { Button, cn } from "@viktorbarzin/ui";
-
+import { NativeSelect } from "#/components/native-select";
 import { ProductPhoto } from "#/components/product-photo";
 import { fieldValueLabel, pivotRowLabel } from "#/lib/explore-labels";
 import type { PivotCell } from "#/lib/explore-rows";
@@ -35,8 +35,6 @@ export function PivotPicker({
 	t: Translate;
 	onChange: (pivot: Pivot) => void;
 }) {
-	const select =
-		"h-9 rounded-md border-2 border-foreground/80 bg-card px-2 text-sm font-medium";
 	const fieldSelect = (
 		which: "rows" | "cols",
 		label: string,
@@ -46,21 +44,21 @@ export function PivotPicker({
 			<span className="font-heading text-xs font-bold tracking-wider uppercase">
 				{label}
 			</span>
-			<select
+			<NativeSelect
 				data-testid={`pivot-${which}`}
 				value={pivot[which]}
 				onChange={(e) => {
 					const value = FIELDS.find((f) => f === e.target.value);
 					if (value) onChange({ ...pivot, [which]: value });
 				}}
-				className={select}
+				className="w-auto"
 			>
 				{FIELDS.filter((f) => f !== other).map((f) => (
 					<option key={f} value={f}>
 						{fieldLabel(f, t)}
 					</option>
 				))}
-			</select>
+			</NativeSelect>
 		</label>
 	);
 	return (
@@ -84,21 +82,21 @@ export function PivotPicker({
 				<span className="font-heading text-xs font-bold tracking-wider uppercase">
 					{t("explore.pivotValue")}
 				</span>
-				<select
+				<NativeSelect
 					data-testid="pivot-value"
 					value={pivot.value}
 					onChange={(e) => {
 						const value = PIVOT_VALUES.find((v) => v === e.target.value);
 						if (value) onChange({ ...pivot, value });
 					}}
-					className={select}
+					className="w-auto"
 				>
 					{PIVOT_VALUES.map((v) => (
 						<option key={v} value={v}>
 							{t(`explore.value.${v}`)}
 						</option>
 					))}
-				</select>
+				</NativeSelect>
 			</label>
 		</div>
 	);

@@ -9,6 +9,7 @@ import { Button, Input } from "@viktorbarzin/ui";
 import { type FormEvent, useState } from "react";
 
 import { app } from "#/app.config";
+import { NativeSelect } from "#/components/native-select";
 import { Page, PageTitle } from "#/components/page";
 import { KindChip, kindLabel } from "#/components/price-bits";
 import { ProductPhoto } from "#/components/product-photo";
@@ -278,8 +279,6 @@ function MoveType({
 		});
 	};
 
-	const field =
-		"h-10 rounded-md border-2 border-foreground/70 bg-background px-2 text-sm";
 	return (
 		<section
 			data-testid="move-type"
@@ -341,11 +340,11 @@ function MoveType({
 					</label>
 					<label className="flex flex-col gap-1">
 						{t("move.unit")}
-						<select name="unit" className={field} defaultValue="g">
+						<NativeSelect name="unit" defaultValue="g">
 							<option value="g">{t("move.unitG")}</option>
 							<option value="ml">{t("move.unitMl")}</option>
 							<option value="piece">{t("move.unitPiece")}</option>
-						</select>
+						</NativeSelect>
 					</label>
 					<div className="grid grid-cols-2 gap-2">
 						<label className="flex flex-col gap-1">

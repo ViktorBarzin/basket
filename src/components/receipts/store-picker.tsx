@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Button, Input } from "@viktorbarzin/ui";
 import { type FormEvent, useState } from "react";
-
+import { NativeSelect } from "#/components/native-select";
 import { useLanguage } from "#/lib/i18n";
 import { chainsQuery } from "./queries";
 import type { ReceiptView } from "./use-receipt-write";
@@ -9,9 +9,6 @@ import type { ReceiptView } from "./use-receipt-write";
 export type StorePick =
 	| { storeId: string }
 	| { newStore: { chainId: string; name: string; address: string | null } };
-
-const field =
-	"h-11 w-full rounded-md border-2 border-foreground/20 bg-background px-2.5 text-base text-foreground focus:border-foreground focus:outline-none";
 
 /**
  * Pick the Receipt's Store or add one (research R3, edge case "a Store
@@ -82,12 +79,11 @@ export function StorePicker({
 				>
 					<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
 						{t("receipt.chain")}
-						<select
+						<NativeSelect
 							name="chain"
 							required
 							defaultValue={receipt.chain?.id ?? ""}
 							key={chains.data ? "loaded" : "loading"}
-							className={field}
 						>
 							<option value="" disabled>
 								{t("receipt.chain")}
@@ -97,7 +93,7 @@ export function StorePicker({
 									{c.name} ({c.countryCode})
 								</option>
 							))}
-						</select>
+						</NativeSelect>
 					</label>
 					<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
 						{t("receipt.storeName")}

@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 
 import { app } from "#/app.config";
 import { TypeHistoryChart } from "#/components/explore/type-history-chart";
+import { NativeSelect } from "#/components/native-select";
 import { Page, PageTitle } from "#/components/page";
 import {
 	KindChip,
@@ -258,7 +259,7 @@ function TypeView({
 				{data.stores.length > 0 ? (
 					<label className="flex flex-col gap-1 text-sm">
 						<span className="font-medium">{t("type.store")}</span>
-						<select
+						<NativeSelect
 							data-testid="store-picker"
 							value={storeId ?? ""}
 							onChange={(event) =>
@@ -272,7 +273,6 @@ function TypeView({
 									replace: true,
 								})
 							}
-							className="h-11 rounded-lg border-2 border-foreground/80 bg-card px-3"
 						>
 							<option value="">{t("type.allStores")}</option>
 							{data.stores.map((s) => (
@@ -280,7 +280,7 @@ function TypeView({
 									{s.chain}, {s.name}
 								</option>
 							))}
-						</select>
+						</NativeSelect>
 					</label>
 				) : null}
 			</header>

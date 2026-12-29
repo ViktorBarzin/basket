@@ -3,7 +3,9 @@
  * Price interval, column headers sort the View. Stale rows are greyed and
  * labelled; Online prices and gov-file Promo prices that may need a card
  * say so. "Seen" is the day the Price was last seen, as on the Product type
- * page. On a phone each row is a card with the unit price first.
+ * page. Price and unit price follow Product and Chain, so they stay in view
+ * when the shell's sidebar leaves the table too narrow and it scrolls
+ * sideways. On a phone each row is a card with the unit price first.
  */
 import { Link } from "@tanstack/react-router";
 import { cn } from "@viktorbarzin/ui";
@@ -25,11 +27,11 @@ const COLUMNS: ReadonlyArray<{
 }> = [
 	{ sort: "product", label: "explore.col.product" },
 	{ sort: "chain", label: "explore.col.chain" },
+	{ sort: "amount", label: "explore.col.price", align: "right" },
+	{ sort: "unitPrice", label: "explore.col.unitPrice", align: "right" },
 	{ sort: "type", label: "explore.col.type" },
 	{ sort: "category", label: "explore.col.category" },
 	{ sort: "kind", label: "explore.col.kind" },
-	{ sort: "amount", label: "explore.col.price", align: "right" },
-	{ sort: "unitPrice", label: "explore.col.unitPrice", align: "right" },
 	{ sort: "source", label: "explore.col.source" },
 	{ sort: "lastSeen", label: "explore.col.seen" },
 ];
@@ -127,15 +129,6 @@ export function PriceTable({
 											{r.storeName ?? t("explore.allChains")}
 										</span>
 									</td>
-									<td className="px-2.5 py-2">{priceTypeName(r, language)}</td>
-									<td className="px-2.5 py-2 text-muted-foreground">
-										{r.category ? categoryName(r.category) : "-"}
-									</td>
-									<td className="px-2.5 py-2">
-										<KindChip kind={r.kind}>
-											{t(`explore.kind.${r.kind}`)}
-										</KindChip>
-									</td>
 									<td className="tabular-nums px-2.5 py-2 text-right whitespace-nowrap">
 										{money(r.amountMinor, country, language)}
 									</td>
@@ -144,6 +137,15 @@ export function PriceTable({
 										className="tabular-nums px-2.5 py-2 text-right font-bold whitespace-nowrap"
 									>
 										{perUnit(r.unitPriceMinor, r.unit, r.currency, language)}
+									</td>
+									<td className="px-2.5 py-2">{priceTypeName(r, language)}</td>
+									<td className="px-2.5 py-2 text-muted-foreground">
+										{r.category ? categoryName(r.category) : "-"}
+									</td>
+									<td className="px-2.5 py-2">
+										<KindChip kind={r.kind}>
+											{t(`explore.kind.${r.kind}`)}
+										</KindChip>
 									</td>
 									<td className="px-2.5 py-2">
 										<span className="text-xs">{r.source}</span>

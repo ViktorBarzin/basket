@@ -7,6 +7,7 @@ import {
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { app } from "#/app.config";
+import { NativeSelect } from "#/components/native-select";
 import { Page, PageTitle } from "#/components/page";
 import { typeName, useLanguage } from "#/lib/i18n";
 import { memberAccess } from "#/lib/page-access";
@@ -113,7 +114,7 @@ function CategoriesPage() {
 									</Link>
 									<label className="flex items-center gap-1.5 text-xs text-muted-foreground">
 										{t("categories.moveTo")}
-										<select
+										<NativeSelect
 											data-testid="move-category"
 											value={c.slug}
 											disabled={move.isPending}
@@ -123,14 +124,14 @@ function CategoriesPage() {
 													category: e.target.value,
 												})
 											}
-											className="h-8 rounded-md border-2 border-foreground/70 bg-background px-1.5 text-sm text-foreground"
+											className="w-auto"
 										>
 											{categories.data?.map((o) => (
 												<option key={o.slug} value={o.slug}>
 													{name(o)}
 												</option>
 											))}
-										</select>
+										</NativeSelect>
 									</label>
 								</li>
 							))}

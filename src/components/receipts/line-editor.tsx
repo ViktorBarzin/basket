@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Button, cn, Input } from "@viktorbarzin/ui";
 import { type FormEvent, useState } from "react";
-
+import { NativeSelect } from "#/components/native-select";
 import type { CountryCode } from "#/lib/format";
 import { typeName, useLanguage } from "#/lib/i18n";
 import { minorText, parseMinor } from "#/lib/money-input";
@@ -17,9 +17,6 @@ export interface LineInput {
 	kind: "item" | "discount" | "deposit";
 	adjustsLineId: string | null;
 }
-
-const field =
-	"h-11 w-full rounded-md border-2 border-foreground/20 bg-background px-2.5 text-base focus:border-foreground focus:outline-none";
 
 /**
  * A line's name, quantity, unit, amount and kind (receipt.shopper-confirms,
@@ -101,14 +98,13 @@ export function LineEditor({
 				</label>
 				<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
 					{t("receipt.unit")}
-					<select
+					<NativeSelect
 						name="unit"
 						defaultValue={line?.quantityUnit ?? "piece"}
-						className={cn(field, "text-foreground")}
 					>
 						<option value="piece">{t("receipt.unit.piece")}</option>
 						<option value="kg">{t("receipt.unit.kg")}</option>
-					</select>
+					</NativeSelect>
 				</label>
 				<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
 					{t("receipt.amount")}
@@ -141,11 +137,7 @@ export function LineEditor({
 			{kind !== "item" ? (
 				<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
 					{t("receipt.adjusts")}
-					<select
-						name="adjusts"
-						defaultValue={line?.adjustsLineId ?? ""}
-						className={cn(field, "text-foreground")}
-					>
+					<NativeSelect name="adjusts" defaultValue={line?.adjustsLineId ?? ""}>
 						<option value="">{t("receipt.adjustsNone")}</option>
 						{items
 							.filter((i) => i.id !== line?.id)
@@ -154,7 +146,7 @@ export function LineEditor({
 									{i.name}
 								</option>
 							))}
-					</select>
+					</NativeSelect>
 				</label>
 			) : null}
 			{problem ? (

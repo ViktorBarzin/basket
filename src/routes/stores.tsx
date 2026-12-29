@@ -16,6 +16,7 @@ import {
 import { type CSSProperties, type FormEvent, useState } from "react";
 
 import { app } from "#/app.config";
+import { NativeSelect } from "#/components/native-select";
 import { Page, PageTitle } from "#/components/page";
 import { type CountryCode, money } from "#/lib/format";
 import { useLanguage } from "#/lib/i18n";
@@ -264,9 +265,6 @@ function MyStoreList({
 	);
 }
 
-const fieldClass =
-	"h-11 w-full rounded-md border-2 border-foreground/20 bg-background px-3 text-base focus:border-foreground focus:outline-none";
-
 function StorePicker({
 	data,
 	busy,
@@ -318,11 +316,10 @@ function StorePicker({
 				{country === "BG" ? (
 					<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
 						{t("stores.settlement")}
-						<select
+						<NativeSelect
 							data-testid="pick-settlement"
 							value={settlement}
 							onChange={(e) => setSettlement(e.target.value)}
-							className={fieldClass}
 						>
 							<option value="">{t("stores.chooseSettlement")}</option>
 							{(settlements.data ?? []).map((s) => (
@@ -330,16 +327,15 @@ function StorePicker({
 									{s.city} ({s.stores})
 								</option>
 							))}
-						</select>
+						</NativeSelect>
 					</label>
 				) : null}
 				<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
 					{t("stores.chain")}
-					<select
+					<NativeSelect
 						data-testid="pick-chain"
 						value={chainId}
 						onChange={(e) => setChainId(e.target.value)}
-						className={fieldClass}
 					>
 						<option value="">{t("stores.anyChain")}</option>
 						{data.chains.map((c) => (
@@ -347,7 +343,7 @@ function StorePicker({
 								{c.name}
 							</option>
 						))}
-					</select>
+					</NativeSelect>
 				</label>
 				<label
 					className={cn(
@@ -440,18 +436,13 @@ function NewStore({
 				<p className="text-xs text-muted-foreground">{t("stores.newLead")}</p>
 				<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
 					{t("stores.chain")}
-					<select
-						name="chainId"
-						data-testid="new-store-chain"
-						required
-						className={fieldClass}
-					>
+					<NativeSelect name="chainId" data-testid="new-store-chain" required>
 						{chains.map((c) => (
 							<option key={c.id} value={c.id}>
 								{c.name}
 							</option>
 						))}
-					</select>
+					</NativeSelect>
 				</label>
 				<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
 					{t("stores.name")}

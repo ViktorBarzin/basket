@@ -9,6 +9,7 @@ import { Button, buttonVariants, cn, Input } from "@viktorbarzin/ui";
 import { type CSSProperties, type FormEvent, useState } from "react";
 
 import { app } from "#/app.config";
+import { NativeSelect } from "#/components/native-select";
 import { Page, PageTitle } from "#/components/page";
 import { ProductPhoto } from "#/components/product-photo";
 import { type CountryCode, money, shortDate, sizeText } from "#/lib/format";
@@ -489,12 +490,12 @@ function PinBrand({
 				) : (
 					<label className="flex items-center gap-1.5">
 						<span className="sr-only">{t("pin.choose")}</span>
-						<select
+						<NativeSelect
 							data-testid="pin-brand"
 							value={pinned ?? ""}
 							disabled={save.isPending || !brands.data}
 							onChange={(e) => save.mutate(e.target.value || null)}
-							className="h-8 rounded-md border-2 border-foreground/20 bg-background px-2 text-sm text-foreground"
+							className="w-auto"
 						>
 							<option value="">{t("pin.anyOption")}</option>
 							{pinned && !options.includes(pinned) ? (
@@ -505,7 +506,7 @@ function PinBrand({
 									{b}
 								</option>
 							))}
-						</select>
+						</NativeSelect>
 					</label>
 				)
 			) : null}
