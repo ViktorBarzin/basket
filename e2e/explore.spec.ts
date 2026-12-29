@@ -50,7 +50,10 @@ test("explore.view-in-link: changing a filter updates the table in under 1 s and
 
 	await page.getByTestId("filter-kinds").locator("summary").click();
 	const started = Date.now();
-	await page.getByTestId("filter-kinds").getByLabel("Promo").check();
+	await page
+		.getByTestId("filter-kinds")
+		.getByRole("checkbox", { name: "Promo" })
+		.check();
 	await expect
 		.poll(async () => {
 			const texts = await kinds.allInnerTexts();
@@ -75,11 +78,14 @@ test("explore.view-in-link: copy the link into a new tab, same view", async ({
 	await page.getByTestId("filter-categories").locator("summary").click();
 	await page
 		.getByTestId("filter-categories")
-		.getByLabel("Dairy and eggs")
+		.getByRole("checkbox", { name: "Dairy and eggs" })
 		.check();
 	await page.keyboard.press("Escape");
 	await page.getByTestId("filter-kinds").locator("summary").click();
-	await page.getByTestId("filter-kinds").getByLabel("Promo").check();
+	await page
+		.getByTestId("filter-kinds")
+		.getByRole("checkbox", { name: "Promo" })
+		.check();
 	await page.keyboard.press("Escape");
 	await page.getByTestId("filter-when").locator("summary").click();
 	await page
@@ -99,7 +105,7 @@ test("explore.view-in-link: copy the link into a new tab, same view", async ({
 	const tab = await page.context().newPage();
 	await tab.goto(link);
 	await expect(tab.getByTestId("explore-tab-groups")).toHaveAttribute(
-		"aria-pressed",
+		"aria-selected",
 		"true",
 	);
 	expect(await rowTexts(tab, "group-row")).toEqual(rows);

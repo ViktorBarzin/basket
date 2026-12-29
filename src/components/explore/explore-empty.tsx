@@ -3,6 +3,8 @@
  * to clear it (spec edge case "a filter matches no rows"). An Index with
  * no rows and no filter to blame says the Country has no index yet.
  */
+import { Button } from "@viktorbarzin/ui";
+
 import type { Translate } from "#/lib/i18n";
 import type { FilterKey } from "#/lib/view";
 import { filterLabel } from "./controls";
@@ -48,14 +50,12 @@ export function ExploreEmpty({
 							{t("explore.emptiedBy", { filter: name })}
 						</span>
 					</p>
-					<button
-						type="button"
+					<Button
 						data-testid="clear-emptied-by"
 						onClick={() => onClear(emptiedBy)}
-						className="rounded-md bg-foreground px-3 py-1.5 text-sm font-semibold text-background"
 					>
 						{t("explore.clearFilter", { filter: name })}
-					</button>
+					</Button>
 				</>
 			) : null}
 		</section>

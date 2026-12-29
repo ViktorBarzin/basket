@@ -62,6 +62,10 @@ test("on a phone the menu opens the navigation with a long email inside the scre
 	expect(name.x).toBeGreaterThanOrEqual(0);
 	expect(name.x + name.width).toBeLessThanOrEqual(390);
 	await expect(page.getByRole("link", { name: "Product types" })).toBeVisible();
+	// Picking a destination closes the menu.
+	await page.getByRole("link", { name: "Categories" }).click();
+	await expect(page).toHaveURL(/\/categories$/);
+	await expect(page.getByRole("link", { name: "Product types" })).toBeHidden();
 });
 
 test("a non-member waits on /pending until an admin approves", async ({

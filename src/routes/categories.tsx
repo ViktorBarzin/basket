@@ -7,7 +7,7 @@ import {
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { app } from "#/app.config";
-import { Page } from "#/components/page";
+import { Page, PageTitle } from "#/components/page";
 import { typeName, useLanguage } from "#/lib/i18n";
 import { memberAccess } from "#/lib/page-access";
 import { categoryKeys } from "#/lib/query-keys";
@@ -56,12 +56,10 @@ function CategoriesPage() {
 
 	return (
 		<Page>
-			<header className="flex flex-col gap-2">
-				<h1 className="font-heading text-3xl font-bold tracking-tight uppercase">
-					{t("categories.title")}
-				</h1>
-				<p className="text-sm text-muted-foreground">{t("categories.lead")}</p>
-			</header>
+			<PageTitle
+				title={t("categories.title")}
+				description={t("categories.lead")}
+			/>
 			{move.isError ? (
 				<p role="alert" className="text-sm text-destructive">
 					{move.error.message}

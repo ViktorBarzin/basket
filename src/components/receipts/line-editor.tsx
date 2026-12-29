@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { Button, cn } from "@viktorbarzin/ui";
+import { Button, cn, Input } from "@viktorbarzin/ui";
 import { type FormEvent, useState } from "react";
 
 import type { CountryCode } from "#/lib/format";
@@ -79,24 +79,24 @@ export function LineEditor({
 		>
 			<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
 				{t("receipt.name")}
-				<input
+				<Input
 					name="name"
 					data-testid="line-name"
 					defaultValue={line?.name ?? ""}
 					maxLength={200}
 					required
-					className={cn(field, "font-mono text-foreground uppercase")}
+					className="font-mono uppercase"
 				/>
 			</label>
 			<div className="grid grid-cols-[1fr_auto_1fr] gap-2">
 				<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
 					{t("receipt.quantity")}
-					<input
+					<Input
 						name="quantity"
 						data-testid="line-quantity"
 						inputMode="decimal"
 						defaultValue={line ? String(line.quantity) : "1"}
-						className={cn(field, "tabular-nums text-foreground")}
+						className="tabular-nums"
 					/>
 				</label>
 				<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
@@ -112,12 +112,12 @@ export function LineEditor({
 				</label>
 				<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
 					{t("receipt.amount")}
-					<input
+					<Input
 						name="amount"
 						data-testid="line-amount"
 						inputMode="decimal"
 						defaultValue={line ? minorText(line.amountMinor) : ""}
-						className={cn(field, "tabular-nums text-right text-foreground")}
+						className="tabular-nums text-right"
 					/>
 				</label>
 			</div>
@@ -125,22 +125,16 @@ export function LineEditor({
 				<legend className="mb-1 text-xs font-semibold text-muted-foreground">
 					{t("receipt.kind")}
 				</legend>
-				<div className="grid grid-cols-3 gap-1 rounded-md bg-muted p-1">
+				<div className="grid grid-cols-3 gap-1">
 					{(["item", "discount", "deposit"] as const).map((k) => (
-						<button
+						<Button
 							key={k}
-							type="button"
+							variant={kind === k ? "default" : "outline"}
 							aria-pressed={kind === k}
 							onClick={() => setKind(k)}
-							className={cn(
-								"h-9 rounded-sm text-sm font-medium transition-colors",
-								kind === k
-									? "bg-foreground text-background"
-									: "text-muted-foreground hover:text-foreground",
-							)}
 						>
 							{t(`receipt.kind.${k}`)}
-						</button>
+						</Button>
 					))}
 				</div>
 			</fieldset>
@@ -266,13 +260,12 @@ export function TypePicker({
 				</h4>
 				<label className="block">
 					<span className="sr-only">{t("receipt.searchTypes")}</span>
-					<input
+					<Input
 						type="search"
 						data-testid="type-search"
 						value={q}
 						placeholder={t("receipt.searchTypes")}
 						onChange={(e) => setQ(e.target.value)}
-						className={field}
 					/>
 				</label>
 				<ul className="flex max-h-64 flex-col gap-1 overflow-y-auto">

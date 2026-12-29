@@ -3,7 +3,7 @@ import { buttonVariants, cn } from "@viktorbarzin/ui";
 import { useState } from "react";
 
 import { app } from "#/app.config";
-import { Page } from "#/components/page";
+import { Page, PageTitle } from "#/components/page";
 import { TypeSearch } from "#/components/type-search";
 import type { CountryCode } from "#/lib/format";
 import { useLanguage } from "#/lib/i18n";
@@ -43,7 +43,7 @@ function Landing({ signInUrl }: { signInUrl: string }) {
 			>
 				B
 			</span>
-			<h1 className="font-heading text-4xl font-bold uppercase">
+			<h1 className="font-heading text-4xl font-bold tracking-tight">
 				{app.displayName}
 			</h1>
 			<p className="text-muted-foreground">Sign in to use {app.displayName}.</p>
@@ -60,12 +60,7 @@ function MemberHome({ status }: { status: PageAccess }) {
 	const [q, setQ] = useState("");
 	return (
 		<Page>
-			<section className="flex flex-col gap-1">
-				<h1 className="font-heading text-4xl font-bold tracking-tight uppercase">
-					{app.displayName}
-				</h1>
-				<p className="text-muted-foreground">{t("home.lead")}</p>
-			</section>
+			<PageTitle title={app.displayName} description={t("home.lead")} />
 			<TypeSearch
 				country={country}
 				q={q}

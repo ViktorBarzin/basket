@@ -5,11 +5,11 @@ import {
 	useQueryClient,
 } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Button, cn } from "@viktorbarzin/ui";
+import { Button, buttonVariants, cn, Input } from "@viktorbarzin/ui";
 import { type CSSProperties, type FormEvent, useState } from "react";
 
 import { app } from "#/app.config";
-import { Page } from "#/components/page";
+import { Page, PageTitle } from "#/components/page";
 import { ProductPhoto } from "#/components/product-photo";
 import { type CountryCode, money, shortDate, sizeText } from "#/lib/format";
 import { typeName, useLanguage } from "#/lib/i18n";
@@ -81,12 +81,7 @@ function DuePage() {
 
 	return (
 		<Page>
-			<header className="flex flex-col gap-2">
-				<h1 className="font-heading text-3xl font-bold tracking-tight uppercase">
-					{t("due.title")}
-				</h1>
-				<p className="text-sm text-muted-foreground">{t("due.lead")}</p>
-			</header>
+			<PageTitle title={t("due.title")} description={t("due.lead")} />
 
 			<div className="flex flex-wrap items-end justify-between gap-3">
 				<fieldset data-testid="country-switch" className="flex gap-1.5">
@@ -98,12 +93,10 @@ function DuePage() {
 							search={{ country: code }}
 							aria-pressed={country === code}
 							data-country={code}
-							className={cn(
-								"rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
-								country === code
-									? "border-foreground bg-foreground text-background"
-									: "bg-card text-muted-foreground hover:text-foreground",
-							)}
+							className={buttonVariants({
+								variant: country === code ? "default" : "outline",
+								size: "sm",
+							})}
 						>
 							{t(`country.${code}`)}
 						</Link>
@@ -112,7 +105,7 @@ function DuePage() {
 				{list?.trip ? (
 					<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
 						{t("due.tripDate")}
-						<input
+						<Input
 							type="date"
 							data-testid="trip-date"
 							value={list.date}
@@ -122,7 +115,7 @@ function DuePage() {
 								if (!tripId || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
 								write.mutate(() => setTripDate({ data: { tripId, date } }));
 							}}
-							className="tabular-nums h-10 rounded-md border-2 border-foreground/20 bg-background px-2 text-sm text-foreground focus:border-foreground focus:outline-none"
+							className="tabular-nums"
 						/>
 					</label>
 				) : null}
@@ -284,13 +277,14 @@ function DueItems({
 									</span>
 								) : null}
 							</div>
-							<button
-								type="button"
+							<Button
 								data-testid="due-remove"
 								disabled={busy}
 								aria-label={t("due.removeNamed", { name })}
 								onClick={() => onRemove(item.type.id)}
-								className="grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-50"
+								variant="ghost"
+								size="icon"
+								className="shrink-0 text-muted-foreground"
 							>
 								<svg
 									aria-hidden="true"
@@ -303,7 +297,7 @@ function DueItems({
 								>
 									<path d="M6 6l12 12M18 6 6 18" />
 								</svg>
-							</button>
+							</Button>
 						</li>
 					);
 				})}
@@ -361,25 +355,20 @@ function AddDue({
 			{picked ? (
 				<p className="flex items-center justify-between gap-2 rounded-md bg-tag/40 px-3 py-2 text-sm font-medium">
 					<span data-testid="due-picked">{picked.name}</span>
-					<button
-						type="button"
-						onClick={() => setPicked(null)}
-						className="text-xs underline underline-offset-4"
-					>
+					<Button onClick={() => setPicked(null)} variant="link" size="xs">
 						{t("receipt.cancel")}
-					</button>
+					</Button>
 				</p>
 			) : (
 				<>
 					<label className="block">
 						<span className="sr-only">{t("receipt.searchTypes")}</span>
-						<input
+						<Input
 							type="search"
 							data-testid="due-search"
 							value={q}
 							placeholder={t("receipt.searchTypes")}
 							onChange={(e) => setQ(e.target.value)}
-							className="h-11 w-full rounded-md border-2 border-foreground/20 bg-background px-3 text-base focus:border-foreground focus:outline-none"
 						/>
 					</label>
 					{query && types.data ? (
@@ -405,14 +394,14 @@ function AddDue({
 			<div className="flex items-end gap-2">
 				<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
 					{t("due.quantity")}
-					<input
+					<Input
 						name="quantity"
 						type="number"
 						min={1}
 						max={99}
 						defaultValue={1}
 						data-testid="due-quantity"
-						className="tabular-nums h-10 w-20 rounded-md border-2 border-foreground/20 bg-background px-2 text-base text-foreground"
+						className="w-20 tabular-nums"
 					/>
 				</label>
 				<Button

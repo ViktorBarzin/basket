@@ -5,7 +5,16 @@ import {
 	stripSearchParams,
 } from "@tanstack/react-router";
 import { track } from "@viktorbarzin/telemetry/browser";
-import { cn } from "@viktorbarzin/ui";
+import {
+	Button,
+	buttonVariants,
+	cn,
+	Label,
+	Switch,
+	Tabs,
+	TabsList,
+	TabsTrigger,
+} from "@viktorbarzin/ui";
 import { useEffect, useMemo, useState } from "react";
 
 import { app } from "#/app.config";
@@ -17,7 +26,7 @@ import { GroupPicker, GroupsTable } from "#/components/explore/groups-table";
 import { IndexGrid, type StaleChain } from "#/components/explore/index-grid";
 import { PivotGrid, PivotPicker } from "#/components/explore/pivot-grid";
 import { PriceTable } from "#/components/explore/price-table";
-import { Page } from "#/components/page";
+import { Page, PageTitle } from "#/components/page";
 import { todayIn } from "#/lib/dates";
 import type {
 	GroupRow,
@@ -241,55 +250,56 @@ function ExplorePage() {
 
 	return (
 		<Page wide>
-			<header className="flex flex-wrap items-end justify-between gap-4">
-				<div className="flex flex-col gap-1">
-					<h1 className="font-heading text-4xl leading-none font-bold tracking-tight uppercase">
-						{t("explore.title")}
-					</h1>
-					<p className="text-sm text-muted-foreground">{t("explore.lead")}</p>
-				</div>
-				<div className="flex flex-wrap items-center gap-2">
-					<button
-						type="button"
-						data-testid="copy-link"
-						onClick={() => void copy()}
-						className="rounded-full border-2 border-foreground/80 bg-card px-3.5 py-1.5 text-sm font-semibold hover:bg-muted"
-					>
-						{copied ? t("explore.copied") : t("explore.copyLink")}
-					</button>
-					<a
-						data-testid="export-csv"
-						href={exportHref(view)}
-						download
-						onClick={() =>
-							track("explore.exported", {
-								show: view.show,
-								rows: data?.rows.length ?? 0,
-							})
-						}
-						className="rounded-full bg-foreground px-3.5 py-1.5 text-sm font-semibold text-background hover:opacity-90"
-					>
-						{t("explore.export")}
-					</a>
-				</div>
-			</header>
+			<PageTitle
+				title={t("explore.title")}
+				description={t("explore.lead")}
+				actions={
+					<>
+						<Button
+							variant="outline"
+							data-testid="copy-link"
+							onClick={() => void copy()}
+						>
+							{copied ? t("explore.copied") : t("explore.copyLink")}
+						</Button>
+						<a
+							data-testid="export-csv"
+							href={exportHref(view)}
+							download
+							onClick={() =>
+								track("explore.exported", {
+									show: view.show,
+									rows: data?.rows.length ?? 0,
+								})
+							}
+							className={buttonVariants()}
+						>
+							{t("explore.export")}
+						</a>
+					</>
+				}
+			/>
 
 			<div className="flex flex-col gap-3">
 				<div className="flex flex-wrap items-center justify-between gap-3">
-					<nav
-						aria-label={t("explore.title")}
-						className="flex gap-0.5 border-b-2 border-foreground"
+					<Tabs
+						value={view.show}
+						onValueChange={(show: Show) =>
+							go(switchShow(view, show, homeCountry))
+						}
 					>
-						{SHOWS.map((show) => (
-							<TabButton
-								key={show}
-								show={show}
-								active={view.show === show}
-								label={t(`explore.tab.${show}`)}
-								onClick={() => go(switchShow(view, show, homeCountry))}
-							/>
-						))}
-					</nav>
+						<TabsList aria-label={t("explore.title")}>
+							{SHOWS.map((show) => (
+								<TabsTrigger
+									key={show}
+									value={show}
+									data-testid={`explore-tab-${show}`}
+								>
+									{t(`explore.tab.${show}`)}
+								</TabsTrigger>
+							))}
+						</TabsList>
+					</Tabs>
 					<div className="flex flex-wrap items-center gap-3">
 						<Segmented
 							testId="country-switch"
@@ -320,17 +330,22 @@ function ExplorePage() {
 							}}
 						/>
 						{view.show === "index" ? (
-							<CardsSwitch
-								on={view.cards}
-								held={cardsHeld.length}
-								label={t("explore.myCards")}
-								help={
+							<Label
+								title={
 									cardsHeld.length > 0
 										? t("explore.myCardsHelp")
 										: t("explore.noCards")
 								}
-								onChange={(cards) => patch({ cards })}
-							/>
+							>
+								<Switch
+									data-testid="cards-switch"
+									data-held={cardsHeld.length}
+									aria-label={t("explore.myCards")}
+									checked={view.cards}
+									onCheckedChange={(cards) => patch({ cards })}
+								/>
+								{t("explore.myCards")}
+							</Label>
 						) : null}
 					</div>
 				</div>
@@ -399,23 +414,24 @@ function ExplorePage() {
 										: ""}
 								</span>
 								{u.suggestion ? (
-									<button
-										type="button"
+									<Button
+										variant="link"
+										size="xs"
 										data-testid="use-suggestion"
 										onClick={() => fixKey(u, u.suggestion)}
-										className="font-semibold underline underline-offset-4"
 									>
 										{t("explore.useSuggestion", { suggestion: u.suggestion })}
-									</button>
+									</Button>
 								) : null}
-								<button
-									type="button"
+								<Button
+									variant="link"
+									size="xs"
 									data-testid="remove-unknown"
 									onClick={() => fixKey(u, null)}
-									className="text-muted-foreground underline underline-offset-4 hover:text-foreground"
+									className="text-muted-foreground"
 								>
 									{t("explore.removeUnknown")}
-								</button>
+								</Button>
 							</span>
 						))}
 					</output>
@@ -487,79 +503,6 @@ function ExplorePage() {
 
 			{origin ? <AgentCall origin={origin} view={view} t={t} /> : null}
 		</Page>
-	);
-}
-
-function TabButton({
-	show,
-	active,
-	label,
-	onClick,
-}: {
-	show: Show;
-	active: boolean;
-	label: string;
-	onClick: () => void;
-}) {
-	return (
-		<button
-			type="button"
-			data-testid={`explore-tab-${show}`}
-			aria-pressed={active}
-			onClick={onClick}
-			className={cn(
-				"-mb-0.5 rounded-t-md border-2 border-b-0 px-3.5 py-1.5 font-heading text-sm font-bold tracking-wide uppercase transition-colors",
-				active
-					? "border-foreground bg-foreground text-background"
-					: "border-transparent text-muted-foreground hover:text-foreground",
-			)}
-		>
-			{label}
-		</button>
-	);
-}
-
-function CardsSwitch({
-	on,
-	held,
-	label,
-	help,
-	onChange,
-}: {
-	on: boolean;
-	held: number;
-	label: string;
-	help: string;
-	onChange: (on: boolean) => void;
-}) {
-	return (
-		<label
-			className="flex cursor-pointer items-center gap-2 text-sm"
-			title={help}
-		>
-			<button
-				type="button"
-				role="switch"
-				aria-checked={on}
-				aria-label={label}
-				data-testid="cards-switch"
-				data-held={held}
-				onClick={() => onChange(!on)}
-				className={cn(
-					"relative h-6 w-11 rounded-full border-2 border-foreground/80 transition-colors",
-					on ? "bg-card-price" : "bg-card",
-				)}
-			>
-				<span
-					aria-hidden="true"
-					className={cn(
-						"absolute top-0.5 left-0.5 size-4 rounded-full bg-foreground transition-transform",
-						on && "translate-x-5 bg-background",
-					)}
-				/>
-			</button>
-			<span className="font-medium">{label}</span>
-		</label>
 	);
 }
 
@@ -665,23 +608,19 @@ function Pager({
 			</span>
 			<span className="flex gap-2">
 				{first ? null : (
-					<button
-						type="button"
-						onClick={() => onPage(null)}
-						className="rounded-full border px-3 py-1 hover:border-foreground"
-					>
+					<Button variant="ghost" size="sm" onClick={() => onPage(null)}>
 						{t("explore.firstPage")}
-					</button>
+					</Button>
 				)}
 				{next ? (
-					<button
-						type="button"
+					<Button
+						variant="outline"
+						size="sm"
 						data-testid="next-page"
 						onClick={() => onPage(next)}
-						className="rounded-full border-2 border-foreground/80 px-3 py-1 font-semibold hover:bg-muted"
 					>
 						{t("explore.nextPage")}
-					</button>
+					</Button>
 				) : null}
 			</span>
 		</div>

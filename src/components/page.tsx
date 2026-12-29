@@ -1,5 +1,6 @@
 import { cn, SidebarTrigger } from "@viktorbarzin/ui";
-import type { ReactNode } from "react";
+import { PageHeader } from "@viktorbarzin/ui/shell";
+import type { ComponentProps, ReactNode } from "react";
 
 import { useLanguage } from "#/lib/i18n";
 
@@ -35,4 +36,15 @@ export function Page({
 			{children}
 		</div>
 	);
+}
+
+/**
+ * The library's PageHeader inside a Page: Page already pads the column, so
+ * the header drops its own padding.
+ */
+export function PageTitle({
+	className,
+	...props
+}: ComponentProps<typeof PageHeader>) {
+	return <PageHeader className={cn("p-0 md:p-0", className)} {...props} />;
 }

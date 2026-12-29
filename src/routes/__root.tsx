@@ -8,7 +8,7 @@ import {
 	useMatch,
 } from "@tanstack/react-router";
 import { useRealtimeInvalidation } from "@viktorbarzin/realtime/react";
-import { cn } from "@viktorbarzin/ui";
+import { Button, useSidebar } from "@viktorbarzin/ui";
 import { colorModeScript } from "@viktorbarzin/ui/mode";
 import { AppShell, type NavItem } from "@viktorbarzin/ui/shell";
 import {
@@ -25,7 +25,7 @@ import {
 	StoreIcon,
 	TagsIcon,
 } from "lucide-react";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 
 import { app } from "#/app.config";
 import { AppLink } from "#/components/app-link";
@@ -114,9 +114,25 @@ function Frame({
 			LinkComponent={AppLink}
 			sidebarFooter={<Account access={access} />}
 		>
+			<CloseMenuOnNavigate pathname={pathname} />
 			{children}
 		</AppShell>
 	);
+}
+
+/**
+ * Closes the phone menu sheet when the page changes, so a destination
+ * picked from it shows at once. Workaround: AppShell in @viktorbarzin/ui
+ * 0.1.0 leaves the sheet open after a nav link is clicked (reported as a
+ * library gap). Remove this once AppShell closes the sheet itself.
+ */
+function CloseMenuOnNavigate({ pathname }: { pathname: string }) {
+	const { setOpenMobile } = useSidebar();
+	// biome-ignore lint/correctness/useExhaustiveDependencies: pathname is the trigger
+	useEffect(() => {
+		setOpenMobile(false);
+	}, [pathname, setOpenMobile]);
+	return null;
 }
 
 /**
@@ -185,25 +201,21 @@ function Account({ access }: { access: PageAccess }) {
 	const { language, setLanguage, t } = useLanguage();
 	return (
 		<div className="flex flex-col gap-2 px-2 pb-1 text-sm group-data-[collapsible=icon]:hidden">
-			<fieldset className="flex self-start rounded-full border bg-background p-0.5 text-xs font-semibold">
+			<fieldset className="flex gap-1 self-start">
 				<legend className="sr-only">{t("nav.language")}</legend>
 				{LANGUAGES.map((l) => (
-					<button
+					<Button
 						key={l.code}
-						type="button"
+						variant={language === l.code ? "default" : "outline"}
+						size="sm"
 						lang={l.code}
 						aria-label={l.name}
 						aria-pressed={language === l.code}
 						onClick={() => setLanguage(l.code)}
-						className={cn(
-							"min-h-8 rounded-full px-2.5 transition-colors max-md:min-h-11",
-							language === l.code
-								? "bg-foreground text-background"
-								: "text-muted-foreground hover:text-foreground",
-						)}
+						className="max-md:h-11"
 					>
 						{l.short}
-					</button>
+					</Button>
 				))}
 			</fieldset>
 			<span

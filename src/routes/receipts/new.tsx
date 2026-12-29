@@ -3,7 +3,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Button, cn } from "@viktorbarzin/ui";
 import { type ChangeEvent, useEffect, useRef, useState } from "react";
 
-import { Page } from "#/components/page";
+import { Page, PageTitle } from "#/components/page";
 import { receiptQuery, UUID } from "#/components/receipts/queries";
 import { Slip } from "#/components/receipts/receipt-bits";
 import { useLanguage } from "#/lib/i18n";
@@ -235,14 +235,10 @@ function NewReceiptPage() {
 			>
 				&larr; {t("receipt.back")}
 			</Link>
-			<header className="flex flex-col gap-2">
-				<h1 className="font-heading text-3xl font-bold tracking-tight uppercase">
-					{t("new.title")}
-				</h1>
-				<p className="text-sm text-muted-foreground">
-					{existing ? t("new.again") : t("new.lead")}
-				</p>
-			</header>
+			<PageTitle
+				title={t("new.title")}
+				description={existing ? t("new.again") : t("new.lead")}
+			/>
 
 			<div className="grid grid-cols-2 gap-2">
 				<PhotoButton
@@ -344,14 +340,15 @@ function NewReceiptPage() {
 									)}
 								/>
 								{tile.state === "error" && !uploading ? (
-									<button
-										type="button"
+									<Button
 										data-testid="remove-tile"
 										onClick={() => removeTile(tile.position)}
-										className="absolute top-2 right-2 rounded-md border-2 border-foreground bg-background px-2 py-1 text-xs font-semibold hover:bg-muted"
+										variant="outline"
+										size="xs"
+										className="absolute top-2 right-2"
 									>
 										{t("new.removeTile")}
-									</button>
+									</Button>
 								) : null}
 							</li>
 						))}

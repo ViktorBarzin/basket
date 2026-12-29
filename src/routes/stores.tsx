@@ -5,11 +5,18 @@ import {
 	useQueryClient,
 } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Button, cn } from "@viktorbarzin/ui";
+import {
+	Button,
+	buttonVariants,
+	cn,
+	Input,
+	Label,
+	Switch,
+} from "@viktorbarzin/ui";
 import { type CSSProperties, type FormEvent, useState } from "react";
 
 import { app } from "#/app.config";
-import { Page } from "#/components/page";
+import { Page, PageTitle } from "#/components/page";
 import { type CountryCode, money } from "#/lib/format";
 import { useLanguage } from "#/lib/i18n";
 import { minorText, parseMinor } from "#/lib/money-input";
@@ -80,12 +87,7 @@ function StoresPage() {
 
 	return (
 		<Page>
-			<header className="flex flex-col gap-2">
-				<h1 className="font-heading text-3xl font-bold tracking-tight uppercase">
-					{t("stores.title")}
-				</h1>
-				<p className="text-sm text-muted-foreground">{t("stores.lead")}</p>
-			</header>
+			<PageTitle title={t("stores.title")} description={t("stores.lead")} />
 
 			<div className="flex flex-wrap items-center justify-between gap-3">
 				<fieldset data-testid="country-switch" className="flex gap-1.5">
@@ -97,12 +99,10 @@ function StoresPage() {
 							search={{ country: code }}
 							aria-pressed={country === code}
 							data-country={code}
-							className={cn(
-								"rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
-								country === code
-									? "border-foreground bg-foreground text-background"
-									: "bg-card text-muted-foreground hover:text-foreground",
-							)}
+							className={buttonVariants({
+								variant: country === code ? "default" : "outline",
+								size: "sm",
+							})}
 						>
 							{t(`country.${code}`)}
 						</Link>
@@ -235,13 +235,14 @@ function MyStoreList({
 									{s.chain.name} · {s.address ?? s.city}
 								</span>
 							</div>
-							<button
-								type="button"
+							<Button
+								variant="ghost"
+								size="icon"
 								data-testid="my-store-remove"
 								disabled={busy}
 								aria-label={t("stores.removeNamed", { name: s.name })}
 								onClick={() => onRemove(s.id)}
-								className="grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-50"
+								className="shrink-0 text-muted-foreground"
 							>
 								<svg
 									aria-hidden="true"
@@ -254,7 +255,7 @@ function MyStoreList({
 								>
 									<path d="M6 6l12 12M18 6 6 18" />
 								</svg>
-							</button>
+							</Button>
 						</li>
 					))}
 				</ul>
@@ -355,12 +356,11 @@ function StorePicker({
 					)}
 				>
 					{t("stores.search")}
-					<input
+					<Input
 						type="search"
 						data-testid="pick-search"
 						value={q}
 						onChange={(e) => setQ(e.target.value)}
-						className={fieldClass}
 					/>
 				</label>
 			</div>
@@ -455,22 +455,20 @@ function NewStore({
 				</label>
 				<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
 					{t("stores.name")}
-					<input
+					<Input
 						name="name"
 						data-testid="new-store-name"
 						required
 						maxLength={120}
-						className={fieldClass}
 					/>
 				</label>
 				<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
 					{t("stores.address")}
-					<input
+					<Input
 						name="address"
 						data-testid="new-store-address"
 						required
 						maxLength={200}
-						className={fieldClass}
 					/>
 				</label>
 				<Button
@@ -506,19 +504,10 @@ function Cards({
 				<ul className="grid gap-2 sm:grid-cols-2">
 					{data.cards.map((c) => (
 						<li key={c.chainId}>
-							<button
-								type="button"
-								role="switch"
-								aria-checked={c.held}
-								data-testid="loyalty-card"
-								data-chain={c.chain}
-								disabled={busy}
-								onClick={() => onToggle(c.chainId, !c.held)}
+							<Label
 								className={cn(
-									"flex w-full items-center justify-between gap-3 rounded-lg border-2 px-3 py-2.5 text-left transition-colors disabled:opacity-60",
-									c.held
-										? "border-card-price bg-card-price/10"
-										: "border-border bg-card hover:border-foreground/40",
+									"flex w-full items-center justify-between gap-3 rounded-lg border px-3 py-2.5 font-normal transition-colors",
+									c.held ? "border-card-price bg-card-price/10" : "bg-card",
 								)}
 							>
 								<span className="flex flex-col">
@@ -527,21 +516,14 @@ function Cards({
 										{c.chain}
 									</span>
 								</span>
-								<span
-									aria-hidden="true"
-									className={cn(
-										"relative h-6 w-10 shrink-0 rounded-full transition-colors",
-										c.held ? "bg-card-price" : "bg-muted",
-									)}
-								>
-									<span
-										className={cn(
-											"absolute top-0.5 size-5 rounded-full bg-background shadow transition-all",
-											c.held ? "left-[1.125rem]" : "left-0.5",
-										)}
-									/>
-								</span>
-							</button>
+								<Switch
+									data-testid="loyalty-card"
+									data-chain={c.chain}
+									checked={c.held}
+									disabled={busy}
+									onCheckedChange={(held) => onToggle(c.chainId, held)}
+								/>
+							</Label>
 						</li>
 					))}
 				</ul>
@@ -576,22 +558,18 @@ function Settings({
 				<fieldset data-testid="max-stores" className="flex gap-1.5">
 					<legend className="sr-only">{t("stores.maxStores")}</legend>
 					{[1, 2, 3, 4, 5].map((n) => (
-						<button
+						<Button
 							key={n}
-							type="button"
+							variant={data.maxStores === n ? "default" : "outline"}
+							size="icon-lg"
 							aria-pressed={data.maxStores === n}
 							data-n={n}
 							disabled={busy}
 							onClick={() => onMaxStores(n)}
-							className={cn(
-								"tabular-nums grid size-11 place-items-center rounded-md border-2 text-lg font-bold transition-colors",
-								data.maxStores === n
-									? "border-foreground bg-foreground text-background"
-									: "border-foreground/20 bg-card hover:border-foreground",
-							)}
+							className="size-11 tabular-nums"
 						>
 							{n}
-						</button>
+						</Button>
 					))}
 				</fieldset>
 			</div>
@@ -615,14 +593,14 @@ function Settings({
 					<span className="tabular-nums text-lg font-bold">
 						{data.currency === "GBP" ? "£" : "€"}
 					</span>
-					<input
+					<Input
 						id="min-saving"
 						data-testid="min-saving"
 						inputMode="decimal"
 						value={text}
 						aria-invalid={!valid}
 						onChange={(e) => setText(e.target.value)}
-						className="tabular-nums h-11 w-28 rounded-md border-2 border-foreground/20 bg-background px-3 text-base focus:border-foreground focus:outline-none"
+						className="w-28 tabular-nums"
 					/>
 					<Button
 						type="submit"

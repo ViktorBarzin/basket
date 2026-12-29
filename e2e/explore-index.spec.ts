@@ -31,7 +31,7 @@ test("index.per-chain-per-category: the grid shows Categories by Chains with one
 	const errors = collectErrors(page);
 	await expect(page.getByTestId("index-grid")).toBeVisible();
 	await expect(page.getByTestId("explore-tab-index")).toHaveAttribute(
-		"aria-pressed",
+		"aria-selected",
 		"true",
 	);
 	const rows = page.getByTestId("index-row");
@@ -119,7 +119,7 @@ test("index.per-chain-per-category: clicking a cell opens the Prices tab for tha
 	const page = await signedInPage(browser, SHOPPER, "/explore");
 	await cell(page, "dairy-eggs", "gb-aldi").click();
 	await expect(page.getByTestId("explore-tab-prices")).toHaveAttribute(
-		"aria-pressed",
+		"aria-selected",
 		"true",
 	);
 	await expect(page).toHaveURL(/categories=.*dairy-eggs/);

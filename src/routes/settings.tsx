@@ -8,7 +8,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { cn } from "@viktorbarzin/ui";
 import { ModeSwitch } from "@viktorbarzin/ui/mode";
 
-import { Page } from "#/components/page";
+import { Page, PageTitle } from "#/components/page";
 import { type Language, useLanguage } from "#/lib/i18n";
 import { memberAccess } from "#/lib/page-access";
 import { settingsKeys } from "#/lib/query-keys";
@@ -56,9 +56,7 @@ function SettingsPage() {
 
 	return (
 		<Page>
-			<h1 className="font-heading text-3xl font-bold tracking-tight uppercase">
-				{t("settings.title")}
-			</h1>
+			<PageTitle title={t("settings.title")} />
 			<fieldset data-testid="language-setting" className="flex flex-col gap-3">
 				<legend className="mb-1 font-heading text-lg font-bold uppercase">
 					{t("settings.language")}

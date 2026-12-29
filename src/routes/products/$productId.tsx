@@ -5,10 +5,11 @@ import {
 	useQueryClient,
 } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Button, Input } from "@viktorbarzin/ui";
 import { type FormEvent, useState } from "react";
 
 import { app } from "#/app.config";
-import { Page } from "#/components/page";
+import { Page, PageTitle } from "#/components/page";
 import { KindChip, kindLabel } from "#/components/price-bits";
 import { ProductPhoto } from "#/components/product-photo";
 import {
@@ -85,27 +86,22 @@ function ProductPage() {
 							&larr; {typeName(data.type, language)}
 						</Link>
 					) : null}
-					<header className="flex items-center gap-4">
+					<div className="flex items-center gap-4">
 						<ProductPhoto
 							src={data.product.imageUrl}
 							label={
 								data.type ? typeName(data.type, language) : data.product.name
 							}
 							size="xl"
-							className="shadow-[3px_3px_0_var(--border)]"
 						/>
-						<div className="flex min-w-0 flex-col gap-1">
-							<p className="font-heading text-sm font-bold tracking-wide text-muted-foreground uppercase">
-								{data.chain.name}
-							</p>
-							<h1
-								data-testid="product-title"
-								className="font-heading text-3xl leading-tight font-bold tracking-tight break-words"
-							>
-								{data.product.name}
-							</h1>
-						</div>
-					</header>
+						<PageTitle
+							className="min-w-0 flex-1 break-words"
+							title={
+								<span data-testid="product-title">{data.product.name}</span>
+							}
+							description={data.chain.name}
+						/>
+					</div>
 					<dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-lg border bg-card p-4 text-sm">
 						<dt className="text-muted-foreground">{t("product.code")}</dt>
 						<dd className="tabular-nums" data-testid="product-code">
@@ -300,12 +296,7 @@ function MoveType({
 			) : null}
 			<label className="flex flex-col gap-1 text-sm">
 				<span className="font-medium">{t("move.search")}</span>
-				<input
-					type="search"
-					value={q}
-					onChange={(e) => setQ(e.target.value)}
-					className={field}
-				/>
+				<Input type="search" value={q} onChange={(e) => setQ(e.target.value)} />
 			</label>
 			{query.length >= 2 && types.isSuccess && options.length === 0 ? (
 				<p className="text-sm text-muted-foreground">{t("move.none")}</p>
@@ -319,14 +310,14 @@ function MoveType({
 							className="flex items-center justify-between gap-3 px-3 py-2 text-sm"
 						>
 							<span>{typeName(o, language)}</span>
-							<button
-								type="button"
+							<Button
+								variant="outline"
+								size="sm"
 								disabled={move.isPending}
 								onClick={() => move.mutate({ productId, toTypeId: o.id })}
-								className="rounded-md border-2 border-foreground px-2.5 py-1 font-medium hover:bg-foreground hover:text-background disabled:opacity-50"
 							>
 								{t("move.here")}
-							</button>
+							</Button>
 						</li>
 					))}
 				</ul>
@@ -342,11 +333,11 @@ function MoveType({
 				>
 					<label className="flex flex-col gap-1">
 						{t("move.nameEn")}
-						<input name="nameEn" required maxLength={120} className={field} />
+						<Input name="nameEn" required maxLength={120} />
 					</label>
 					<label className="flex flex-col gap-1">
 						{t("move.nameBg")}
-						<input name="nameBg" required maxLength={120} className={field} />
+						<Input name="nameBg" required maxLength={120} />
 					</label>
 					<label className="flex flex-col gap-1">
 						{t("move.unit")}
@@ -359,34 +350,33 @@ function MoveType({
 					<div className="grid grid-cols-2 gap-2">
 						<label className="flex flex-col gap-1">
 							{t("move.bandMin")}
-							<input
+							<Input
 								name="bandMin"
 								type="number"
 								min="0.001"
 								step="any"
 								required
-								className={field}
 							/>
 						</label>
 						<label className="flex flex-col gap-1">
 							{t("move.bandMax")}
-							<input
+							<Input
 								name="bandMax"
 								type="number"
 								min="0.001"
 								step="any"
 								required
-								className={field}
 							/>
 						</label>
 					</div>
-					<button
+					<Button
 						type="submit"
+						variant="outline"
 						disabled={move.isPending}
-						className="self-start rounded-md border-2 border-foreground px-3 py-1.5 font-medium hover:bg-foreground hover:text-background disabled:opacity-50"
+						className="self-start"
 					>
 						{t("move.create")}
-					</button>
+					</Button>
 				</form>
 			</details>
 		</section>

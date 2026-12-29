@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 
 import { app } from "#/app.config";
 import { TypeHistoryChart } from "#/components/explore/type-history-chart";
-import { Page } from "#/components/page";
+import { Page, PageTitle } from "#/components/page";
 import {
 	KindChip,
 	kindLabel,
@@ -184,9 +184,10 @@ function TypeView({
 						}
 						size="lg"
 					/>
-					<h1 className="min-w-0 font-heading text-3xl leading-none font-bold tracking-tight">
-						{typeName(data.type, language)}
-					</h1>
+					<PageTitle
+						className="min-w-0 flex-1"
+						title={typeName(data.type, language)}
+					/>
 				</div>
 				<p className="text-sm text-muted-foreground">
 					{t("type.band")}:{" "}

@@ -6,7 +6,7 @@
  * a "Filters (n)" button, so the answer is on the first screen.
  */
 
-import { cn } from "@viktorbarzin/ui";
+import { Button, cn, Input } from "@viktorbarzin/ui";
 import { useEffect, useRef, useState } from "react";
 
 import { addDays } from "#/lib/dates";
@@ -112,15 +112,15 @@ export function FilterBar({
 			data-testid="filter-bar"
 			className="flex flex-col gap-2"
 		>
-			<button
-				type="button"
+			<Button
+				variant="outline"
 				data-testid="filters-toggle"
 				aria-expanded={open}
 				onClick={() => setOpen(!open)}
-				className="w-fit rounded-full border-2 border-foreground/80 bg-card px-3.5 py-1.5 text-sm font-semibold sm:hidden"
+				className="w-fit sm:hidden"
 			>
 				{t("explore.filtersCount", { n: String(set) })}
-			</button>
+			</Button>
 			<div
 				className={cn(
 					"flex-wrap items-center gap-2 sm:flex",
@@ -251,8 +251,8 @@ export function FilterBar({
 					</>
 				)}
 				{hasFilters ? (
-					<button
-						type="button"
+					<Button
+						variant="link"
 						data-testid="clear-filters"
 						onClick={() =>
 							onChange({
@@ -270,10 +270,10 @@ export function FilterBar({
 								suspect: "exclude",
 							})
 						}
-						className="px-2 text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+						className="text-muted-foreground"
 					>
 						{t("explore.clearAll")}
-					</button>
+					</Button>
 				) : null}
 			</div>
 		</section>
@@ -317,32 +317,27 @@ function BrandPicker({
 					add();
 				}}
 			>
-				<input
+				<Input
 					aria-label={t("explore.brandAdd")}
 					placeholder={t("explore.brandAdd")}
 					value={text}
 					maxLength={80}
 					onChange={(e) => setText(e.target.value)}
-					className="h-9 min-w-0 flex-1 rounded-md border bg-background px-2.5 text-sm outline-none focus-visible:border-foreground"
+					className="min-w-0 flex-1"
 				/>
-				<button
-					type="submit"
-					className="rounded-md bg-foreground px-3 text-sm font-semibold text-background"
-				>
-					+
-				</button>
+				<Button type="submit">+</Button>
 			</form>
 			{brands.length > 0 ? (
 				<ul className="mt-2 flex flex-wrap gap-1.5">
 					{brands.map((b) => (
 						<li key={b}>
-							<button
-								type="button"
+							<Button
+								variant="outline"
+								size="xs"
 								onClick={() => onChange(brands.filter((x) => x !== b))}
-								className="rounded-full border px-2.5 py-0.5 text-sm hover:border-foreground"
 							>
 								{b} ×
-							</button>
+							</Button>
 						</li>
 					))}
 				</ul>
@@ -389,7 +384,7 @@ function WhenPicker({
 					<div className="grid grid-cols-2 gap-2 text-sm">
 						<label className="flex flex-col gap-1">
 							{t("explore.when.from")}
-							<input
+							<Input
 								type="date"
 								data-testid="when-from"
 								value={range.from}
@@ -397,12 +392,11 @@ function WhenPicker({
 								onChange={(e) =>
 									e.target.value && onChange({ ...range, from: e.target.value })
 								}
-								className="h-9 rounded-md border bg-background px-2"
 							/>
 						</label>
 						<label className="flex flex-col gap-1">
 							{t("explore.when.to")}
-							<input
+							<Input
 								type="date"
 								data-testid="when-to"
 								value={range.to}
@@ -410,7 +404,6 @@ function WhenPicker({
 								onChange={(e) =>
 									e.target.value && onChange({ ...range, to: e.target.value })
 								}
-								className="h-9 rounded-md border bg-background px-2"
 							/>
 						</label>
 					</div>
@@ -441,18 +434,15 @@ function SearchText({
 		return () => clearTimeout(timer);
 	}, [text, q]);
 	return (
-		<label className="relative">
-			<span className="sr-only">{t("explore.filter.q")}</span>
-			<input
-				type="search"
-				data-testid="filter-q"
-				aria-label={t("explore.filter.q")}
-				placeholder={t("explore.textPlaceholder")}
-				value={text}
-				maxLength={80}
-				onChange={(e) => setText(e.target.value)}
-				className="h-9 w-56 rounded-full border border-foreground/25 bg-card px-3.5 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-foreground"
-			/>
-		</label>
+		<Input
+			type="search"
+			data-testid="filter-q"
+			aria-label={t("explore.filter.q")}
+			placeholder={t("explore.textPlaceholder")}
+			value={text}
+			maxLength={80}
+			onChange={(e) => setText(e.target.value)}
+			className="w-56"
+		/>
 	);
 }

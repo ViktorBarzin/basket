@@ -4,8 +4,16 @@
  * sortable column header.
  */
 
-import { cn } from "@viktorbarzin/ui";
-import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import {
+	Button,
+	buttonVariants,
+	Checkbox,
+	cn,
+	Input,
+	Label,
+	TableHead,
+} from "@viktorbarzin/ui";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import type { MessageKey, Translate } from "#/lib/i18n";
 import type { FilterKey, SortItem, ViewField } from "#/lib/view";
@@ -47,27 +55,19 @@ export function Segmented<T extends string>({
 	testId?: string;
 }) {
 	return (
-		<fieldset
-			data-testid={testId}
-			className="flex w-fit rounded-full border-2 border-foreground/80 bg-card p-0.5 text-sm font-semibold"
-		>
+		<fieldset data-testid={testId} className="flex w-fit flex-wrap gap-1">
 			<legend className="sr-only">{label}</legend>
 			{options.map((o) => (
-				<button
+				<Button
 					key={o.value}
-					type="button"
+					variant={value === o.value ? "default" : "outline"}
+					size="sm"
 					aria-pressed={value === o.value}
 					disabled={o.disabled}
 					onClick={() => onChange(o.value)}
-					className={cn(
-						"rounded-full px-3 py-1 transition-colors disabled:cursor-not-allowed disabled:opacity-40",
-						value === o.value
-							? "bg-foreground text-background"
-							: "text-muted-foreground hover:text-foreground",
-					)}
 				>
 					{o.label}
-				</button>
+				</Button>
 			))}
 		</fieldset>
 	);
@@ -108,10 +108,11 @@ export function Popover({
 		<details ref={ref} data-testid={testId} className="group relative">
 			<summary
 				className={cn(
-					"flex cursor-pointer list-none items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors select-none [&::-webkit-details-marker]:hidden",
-					active
-						? "border-foreground bg-foreground text-background"
-						: "border-foreground/25 bg-card text-foreground hover:border-foreground/60",
+					buttonVariants({
+						variant: active ? "default" : "outline",
+						size: "sm",
+					}),
+					"list-none select-none [&::-webkit-details-marker]:hidden",
 				)}
 			>
 				{label}
@@ -126,7 +127,7 @@ export function Popover({
 					<path d="m3 4.5 3 3 3-3" />
 				</svg>
 			</summary>
-			<div className="absolute top-full left-0 z-20 mt-1.5 w-72 max-w-[85vw] rounded-lg border-2 border-foreground/80 bg-card p-2 shadow-[4px_4px_0_var(--foreground)]">
+			<div className="absolute top-full left-0 z-20 mt-1.5 w-72 max-w-[85vw] rounded-lg bg-popover p-2 text-popover-foreground shadow-md ring-1 ring-foreground/10">
 				{children}
 			</div>
 		</details>
@@ -157,7 +158,6 @@ export function MultiPicker({
 	placeholder?: string;
 }) {
 	const [filter, setFilter] = useState("");
-	const id = useId();
 	const needle = filter.trim().toLocaleLowerCase();
 	const shown = needle
 		? options.filter(
@@ -189,13 +189,13 @@ export function MultiPicker({
 			}
 		>
 			{options.length > 10 ? (
-				<input
+				<Input
 					type="search"
 					aria-label={`${label}: ${placeholder ?? ""}`}
 					placeholder={placeholder}
 					value={filter}
 					onChange={(e) => setFilter(e.target.value)}
-					className="mb-2 h-9 w-full rounded-md border bg-background px-2.5 text-sm outline-none focus-visible:border-foreground"
+					className="mb-2"
 				/>
 			) : null}
 			<ul className="flex max-h-72 flex-col overflow-y-auto">
@@ -213,16 +213,10 @@ export function MultiPicker({
 					return [
 						header,
 						<li key={o.value}>
-							<label
-								htmlFor={`${id}-${o.value}`}
-								className="flex cursor-pointer items-baseline gap-2 rounded-md px-1.5 py-1 text-sm hover:bg-muted"
-							>
-								<input
-									id={`${id}-${o.value}`}
-									type="checkbox"
+							<Label className="cursor-pointer rounded-md px-1.5 py-1 font-normal hover:bg-muted">
+								<Checkbox
 									checked={selected.includes(o.value)}
-									onChange={() => toggle(o.value)}
-									className="translate-y-0.5 accent-foreground"
+									onCheckedChange={() => toggle(o.value)}
 								/>
 								<span className="min-w-0 flex-1">{o.label}</span>
 								{o.hint ? (
@@ -230,7 +224,7 @@ export function MultiPicker({
 										{o.hint}
 									</span>
 								) : null}
-							</label>
+							</Label>
 						</li>,
 					];
 				})}
@@ -252,7 +246,7 @@ export function SortHeader({
 	align?: "left" | "right";
 }) {
 	return (
-		<th
+		<TableHead
 			scope="col"
 			aria-sort={
 				active === "asc"
@@ -262,15 +256,15 @@ export function SortHeader({
 						: "none"
 			}
 			className={cn(
-				"sticky top-0 z-[1] border-b-2 border-foreground bg-card px-2.5 py-2 font-heading text-xs font-bold tracking-wide whitespace-nowrap uppercase",
-				align === "right" ? "text-right" : "text-left",
+				"sticky top-0 z-[1] border-b bg-card px-2.5",
+				align === "right" && "text-right",
 			)}
 		>
 			<button
 				type="button"
 				onClick={onSort}
 				className={cn(
-					"inline-flex items-center gap-1 hover:underline",
+					"inline-flex items-center gap-1 rounded-sm outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50",
 					align === "right" && "flex-row-reverse",
 				)}
 			>
@@ -279,6 +273,6 @@ export function SortHeader({
 					{active === "asc" ? "▲" : active === "desc" ? "▼" : ""}
 				</span>
 			</button>
-		</th>
+		</TableHead>
 	);
 }

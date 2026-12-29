@@ -1,10 +1,10 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { cn } from "@viktorbarzin/ui";
+import { buttonVariants } from "@viktorbarzin/ui";
 import { type CSSProperties, useEffect, useRef } from "react";
 
 import { app } from "#/app.config";
-import { Page } from "#/components/page";
+import { Page, PageTitle } from "#/components/page";
 import { KindChip, kindLabel, PriceLabel } from "#/components/price-bits";
 import { ProductPhoto } from "#/components/product-photo";
 import { type CountryCode, money, shortDate } from "#/lib/format";
@@ -94,12 +94,7 @@ function SplitPage() {
 
 	return (
 		<Page>
-			<header className="flex flex-col gap-2">
-				<h1 className="font-heading text-3xl font-bold tracking-tight uppercase">
-					{t("split.title")}
-				</h1>
-				<p className="text-sm text-muted-foreground">{t("split.lead")}</p>
-			</header>
+			<PageTitle title={t("split.title")} description={t("split.lead")} />
 
 			<div className="flex flex-wrap items-center justify-between gap-3">
 				<fieldset data-testid="country-switch" className="flex gap-1.5">
@@ -111,12 +106,10 @@ function SplitPage() {
 							search={{ country: code }}
 							aria-pressed={country === code}
 							data-country={code}
-							className={cn(
-								"rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
-								country === code
-									? "border-foreground bg-foreground text-background"
-									: "bg-card text-muted-foreground hover:text-foreground",
-							)}
+							className={buttonVariants({
+								variant: country === code ? "default" : "outline",
+								size: "sm",
+							})}
 						>
 							{t(`country.${code}`)}
 						</Link>

@@ -4,7 +4,7 @@ import { Button, buttonVariants, cn } from "@viktorbarzin/ui";
 import type { CSSProperties } from "react";
 
 import { app } from "#/app.config";
-import { Page } from "#/components/page";
+import { Page, PageTitle } from "#/components/page";
 import {
 	amount,
 	receiptCountry,
@@ -51,33 +51,28 @@ function ReceiptsPage() {
 
 	return (
 		<Page>
-			<header className="flex flex-col gap-3">
-				<h1 className="font-heading text-3xl font-bold tracking-tight uppercase">
-					{t("receipts.title")}
-				</h1>
-				<p className="text-sm text-muted-foreground">{t("receipts.lead")}</p>
-				<Link
-					to="/receipts/new"
-					search={{}}
-					className={cn(
-						buttonVariants({ size: "lg" }),
-						"h-12 self-stretch text-base sm:self-start",
-					)}
+			<PageTitle title={t("receipts.title")} description={t("receipts.lead")} />
+			<Link
+				to="/receipts/new"
+				search={{}}
+				className={cn(
+					buttonVariants({ size: "lg" }),
+					"h-12 self-stretch text-base sm:self-start",
+				)}
+			>
+				<svg
+					aria-hidden="true"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					strokeWidth="2"
+					strokeLinejoin="round"
 				>
-					<svg
-						aria-hidden="true"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						strokeWidth="2"
-						strokeLinejoin="round"
-					>
-						<path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
-						<circle cx="12" cy="13" r="3.5" />
-					</svg>
-					{t("receipts.add")}
-				</Link>
-			</header>
+					<path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+					<circle cx="12" cy="13" r="3.5" />
+				</svg>
+				{t("receipts.add")}
+			</Link>
 			{rows.length === 0 ? (
 				<p
 					data-testid="no-receipts"

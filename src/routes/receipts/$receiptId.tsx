@@ -1,10 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Button, buttonVariants, cn } from "@viktorbarzin/ui";
+import { Button, buttonVariants, cn, Input } from "@viktorbarzin/ui";
 import { type FormEvent, useState } from "react";
 
 import { app } from "#/app.config";
-import { Page } from "#/components/page";
+import { Page, PageTitle } from "#/components/page";
 import {
 	LineEditor,
 	type LineInput,
@@ -117,22 +117,17 @@ function ReceiptBody({ receipt }: { receipt: ReceiptView }) {
 
 	return (
 		<>
-			<header className="flex flex-wrap items-start justify-between gap-3">
-				<div className="flex min-w-0 flex-col gap-1">
-					<h1
-						data-testid="receipt-title"
-						className="font-heading text-3xl leading-none font-bold tracking-tight uppercase"
-					>
-						{title}
-					</h1>
-					{receipt.purchasedAt ? (
-						<p className="tabular-nums text-sm text-muted-foreground">
+			<PageTitle
+				title={<span data-testid="receipt-title">{title}</span>}
+				description={
+					receipt.purchasedAt ? (
+						<span className="tabular-nums">
 							{shortDateTime(receipt.purchasedAt, country, language)}
-						</p>
-					) : null}
-				</div>
-				<StatusChip status={receipt.status} />
-			</header>
+						</span>
+					) : null
+				}
+				actions={<StatusChip status={receipt.status} />}
+			/>
 			<div className="grid items-start gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
 				<Photo receipt={receipt} />
 				<div className="flex min-w-0 flex-col gap-5">
@@ -364,13 +359,13 @@ function Review({
 							{t("receipt.store")}
 						</h2>
 						{open && receipt.store && !changingStore ? (
-							<button
-								type="button"
+							<Button
 								onClick={() => setChangingStore(true)}
-								className="text-xs font-semibold underline underline-offset-4"
+								variant="link"
+								size="xs"
 							>
 								{t("receipt.changeStore")}
-							</button>
+							</Button>
 						) : null}
 					</div>
 					{receipt.store && !changingStore ? (
@@ -447,14 +442,14 @@ function Review({
 								}
 							/>
 						) : (
-							<button
-								type="button"
+							<Button
 								data-testid="add-line"
 								onClick={() => setAdding(true)}
-								className="mt-1 self-start rounded-md border-2 border-dashed border-foreground/30 px-3 py-2 text-sm font-semibold hover:border-foreground"
+								variant="outline"
+								className="mt-1 self-start border-dashed"
 							>
 								+ {t("receipt.addLine")}
-							</button>
+							</Button>
 						)
 					) : null}
 				</section>
@@ -530,27 +525,27 @@ function Details({
 		>
 			<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
 				{t("receipt.date")}
-				<input
+				<Input
 					type="datetime-local"
 					name="purchasedAt"
 					data-testid="receipt-date"
 					defaultValue={receipt.purchasedLocal ?? ""}
 					className={cn(
-						"tabular-nums h-11 w-full min-w-0 rounded-md border-2 bg-background px-2 text-sm text-foreground focus:border-foreground focus:outline-none",
-						receipt.purchasedAt ? "border-foreground/20" : "border-promo",
+						"min-w-0 tabular-nums",
+						!receipt.purchasedAt && "border-promo",
 					)}
 				/>
 			</label>
 			<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
 				{t("receipt.total")}
-				<input
+				<Input
 					name="total"
 					inputMode="decimal"
 					data-testid="receipt-total-input"
 					defaultValue={
 						receipt.totalMinor === null ? "" : minorText(receipt.totalMinor)
 					}
-					className="tabular-nums h-11 w-full rounded-md border-2 border-foreground/20 bg-background px-2 text-right text-base text-foreground focus:border-foreground focus:outline-none"
+					className="tabular-nums text-right"
 				/>
 			</label>
 			{dirty ? (
@@ -725,14 +720,15 @@ function Line({
 				</div>
 			) : null}
 			{editable && mode === "view" ? (
-				<button
-					type="button"
+				<Button
 					data-testid="line-edit"
 					onClick={() => setMode("edit")}
-					className="self-start text-xs font-semibold text-muted-foreground underline underline-offset-4 hover:text-foreground"
+					variant="link"
+					size="xs"
+					className="self-start text-muted-foreground"
 				>
 					{t("receipt.edit")}
-				</button>
+				</Button>
 			) : null}
 			{mode === "edit" ? (
 				<LineEditor
@@ -833,7 +829,7 @@ function ConfirmBar({ receipt }: { receipt: ReceiptView }) {
 	].filter((n): n is string => n !== null);
 
 	return (
-		<div className="sticky bottom-0 z-10 -mx-4 flex flex-col gap-2 border-t bg-background/95 px-4 py-3 backdrop-blur md:static md:mx-0 md:border-0 md:bg-transparent md:p-0">
+		<div className="sticky bottom-(--ui-tabbar-height) z-10 -mx-4 flex flex-col gap-2 border-t bg-background/95 px-4 py-3 backdrop-blur md:static md:mx-0 md:border-0 md:bg-transparent md:p-0">
 			{needs.length > 0 ? (
 				<p
 					data-testid="confirm-needs"

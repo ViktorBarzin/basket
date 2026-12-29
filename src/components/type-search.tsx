@@ -1,8 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { cn } from "@viktorbarzin/ui";
+import { Input } from "@viktorbarzin/ui";
 
 import { app } from "#/app.config";
+import { Segmented } from "#/components/explore/controls";
 import { ProductPhoto } from "#/components/product-photo";
 import type { CountryCode } from "#/lib/format";
 import { bandText } from "#/lib/format";
@@ -45,27 +46,16 @@ export function TypeSearch({
 
 	return (
 		<div className="flex flex-col gap-3">
-			<fieldset className="flex gap-1.5">
-				<legend className="sr-only">{t("country.label")}</legend>
-				{COUNTRIES.map((code) => (
-					<button
-						key={code}
-						type="button"
-						aria-pressed={country === code}
-						onClick={() => onCountry(code)}
-						className={cn(
-							"rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
-							country === code
-								? "border-foreground bg-foreground text-background"
-								: "bg-card text-muted-foreground hover:text-foreground",
-						)}
-					>
-						{t(`country.${code}`)}
-					</button>
-				))}
-			</fieldset>
-			<label className="relative block">
-				<span className="sr-only">{t("search.label")}</span>
+			<Segmented
+				label={t("country.label")}
+				value={country}
+				options={COUNTRIES.map((code) => ({
+					value: code,
+					label: t(`country.${code}`),
+				}))}
+				onChange={onCountry}
+			/>
+			<div className="relative">
 				<svg
 					aria-hidden="true"
 					viewBox="0 0 24 24"
@@ -77,16 +67,16 @@ export function TypeSearch({
 					<circle cx="11" cy="11" r="7" />
 					<path d="m20 20-3.5-3.5" />
 				</svg>
-				<input
+				<Input
 					type="search"
 					aria-label={t("search.label")}
 					placeholder={t("search.label")}
 					value={q}
 					maxLength={100}
 					onChange={(event) => onQ(event.target.value)}
-					className="h-12 w-full rounded-lg border-2 border-foreground/80 bg-card pr-3 pl-11 text-base shadow-[3px_3px_0_var(--foreground)] outline-none placeholder:text-muted-foreground focus-visible:border-foreground focus-visible:shadow-[3px_3px_0_var(--tag)]"
+					className="h-11 pl-11 md:text-base"
 				/>
-			</label>
+			</div>
 			{catalog && query !== "" ? (
 				<CatalogResults country={country} q={query} />
 			) : (

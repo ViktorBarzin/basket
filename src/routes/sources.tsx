@@ -1,9 +1,9 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { cn } from "@viktorbarzin/ui";
+import { buttonVariants, cn } from "@viktorbarzin/ui";
 
 import { app } from "#/app.config";
-import { Page } from "#/components/page";
+import { Page, PageTitle } from "#/components/page";
 import { COUNTRIES } from "#/components/type-search";
 import { asCountry, type CountryCode, shortDateTime } from "#/lib/format";
 import { useLanguage } from "#/lib/i18n";
@@ -71,30 +71,23 @@ function SourcesPage() {
 
 	return (
 		<Page>
-			<header className="flex flex-col gap-2">
-				<h1 className="font-heading text-3xl font-bold tracking-tight uppercase">
-					{t("sources.title")}
-				</h1>
-				<p className="text-sm text-muted-foreground">{t("sources.lead")}</p>
-				<nav aria-label={t("country.label")} className="flex gap-1.5">
-					{[undefined, ...COUNTRIES].map((code) => (
-						<Link
-							key={code ?? "all"}
-							to="/sources"
-							search={code ? { country: code } : {}}
-							aria-current={code === country ? "page" : undefined}
-							className={cn(
-								"rounded-full border px-3 py-1 text-sm font-medium",
-								code === country
-									? "border-foreground bg-foreground text-background"
-									: "bg-card text-muted-foreground hover:text-foreground",
-							)}
-						>
-							{code ? t(`country.${code}`) : t("sources.all")}
-						</Link>
-					))}
-				</nav>
-			</header>
+			<PageTitle title={t("sources.title")} description={t("sources.lead")} />
+			<nav aria-label={t("country.label")} className="flex gap-1.5">
+				{[undefined, ...COUNTRIES].map((code) => (
+					<Link
+						key={code ?? "all"}
+						to="/sources"
+						search={code ? { country: code } : {}}
+						aria-current={code === country ? "page" : undefined}
+						className={buttonVariants({
+							variant: code === country ? "default" : "outline",
+							size: "sm",
+						})}
+					>
+						{code ? t(`country.${code}`) : t("sources.all")}
+					</Link>
+				))}
+			</nav>
 			{sources.isError ? (
 				<p role="alert">{t("error.load")}</p>
 			) : !sources.data ? (

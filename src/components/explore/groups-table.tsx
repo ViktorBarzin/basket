@@ -8,7 +8,7 @@
  * column is never off screen.
  */
 
-import { cn } from "@viktorbarzin/ui";
+import { Button, cn } from "@viktorbarzin/ui";
 
 import { ProductPhoto } from "#/components/product-photo";
 import { fieldValueLabel } from "#/lib/explore-labels";
@@ -57,9 +57,10 @@ export function GroupPicker({
 				const at = groupBy.indexOf(f);
 				const on = at >= 0;
 				return (
-					<button
+					<Button
 						key={f}
-						type="button"
+						variant={on ? "default" : "outline"}
+						size="sm"
 						aria-pressed={on}
 						data-field={f}
 						disabled={!on && full}
@@ -69,12 +70,6 @@ export function GroupPicker({
 								: [...groupBy, f];
 							if (next.length > 0) onChange(next);
 						}}
-						className={cn(
-							"inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-sm transition-colors disabled:opacity-40",
-							on
-								? "border-foreground bg-foreground text-background"
-								: "border-foreground/25 bg-card hover:border-foreground/60",
-						)}
 					>
 						{on ? (
 							<span className="tabular-nums text-[11px] opacity-70">
@@ -82,7 +77,7 @@ export function GroupPicker({
 							</span>
 						) : null}
 						{fieldLabel(f, t)}
-					</button>
+					</Button>
 				);
 			})}
 			<span className="text-xs text-muted-foreground">
@@ -268,23 +263,18 @@ function GroupCards({
 				{STATS.map((s) => {
 					const dir = sort?.by === s.sort ? sort.dir : null;
 					return (
-						<button
+						<Button
 							key={s.key}
-							type="button"
+							variant={dir ? "default" : "outline"}
+							size="sm"
 							aria-pressed={dir !== null}
 							onClick={() => onSort(s.sort)}
-							className={cn(
-								"inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-sm",
-								dir
-									? "border-foreground bg-foreground text-background"
-									: "border-foreground/25 bg-card",
-							)}
 						>
 							{t(s.label)}
 							<span aria-hidden="true" className="text-[10px]">
 								{dir === "asc" ? "▲" : dir === "desc" ? "▼" : ""}
 							</span>
-						</button>
+						</Button>
 					);
 				})}
 			</fieldset>

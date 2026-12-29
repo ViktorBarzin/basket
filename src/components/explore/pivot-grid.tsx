@@ -7,7 +7,7 @@
  * different items (yoghurt against cheddar), so there a note says so.
  * Labels follow the Shopper's language.
  */
-import { cn } from "@viktorbarzin/ui";
+import { Button, cn } from "@viktorbarzin/ui";
 
 import { ProductPhoto } from "#/components/product-photo";
 import { fieldValueLabel, pivotRowLabel } from "#/lib/explore-labels";
@@ -69,16 +69,16 @@ export function PivotPicker({
 			className="flex flex-wrap items-center gap-3"
 		>
 			{fieldSelect("rows", t("explore.pivotRows"), pivot.cols)}
-			<button
-				type="button"
+			<Button
+				variant="outline"
+				size="icon-sm"
 				aria-label={`${t("explore.pivotRows")} ⇄ ${t("explore.pivotCols")}`}
 				onClick={() =>
 					onChange({ ...pivot, rows: pivot.cols, cols: pivot.rows })
 				}
-				className="rounded-full border px-2 py-1 text-sm hover:border-foreground"
 			>
 				⇄
-			</button>
+			</Button>
 			{fieldSelect("cols", t("explore.pivotCols"), pivot.rows)}
 			<label className="flex items-center gap-1.5 text-sm">
 				<span className="font-heading text-xs font-bold tracking-wider uppercase">

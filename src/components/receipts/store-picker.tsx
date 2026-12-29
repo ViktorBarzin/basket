@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { Button, cn } from "@viktorbarzin/ui";
+import { Button, Input } from "@viktorbarzin/ui";
 import { type FormEvent, useState } from "react";
 
 import { useLanguage } from "#/lib/i18n";
@@ -101,22 +101,20 @@ export function StorePicker({
 					</label>
 					<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
 						{t("receipt.storeName")}
-						<input
+						<Input
 							name="name"
 							data-testid="store-name"
 							required
 							maxLength={120}
 							defaultValue={read?.name ?? ""}
-							className={field}
 						/>
 					</label>
 					<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
 						{t("receipt.address")}
-						<input
+						<Input
 							name="address"
 							maxLength={300}
 							defaultValue={read?.address ?? ""}
-							className={field}
 						/>
 					</label>
 					<div className="flex gap-2">
@@ -135,15 +133,13 @@ export function StorePicker({
 					</div>
 				</form>
 			) : (
-				<button
-					type="button"
+				<Button
 					onClick={() => setAdding(true)}
-					className={cn(
-						"self-start text-sm font-semibold underline underline-offset-4",
-					)}
+					variant="link"
+					className="self-start"
 				>
 					+ {t("receipt.addStore")}
-				</button>
+				</Button>
 			)}
 			{onCancel ? (
 				<Button
