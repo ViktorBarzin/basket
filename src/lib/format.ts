@@ -69,14 +69,35 @@ export function bandText(
 		: `${n.format(band.min)} ${to} ${n.format(band.max)} ${unit}`;
 }
 
-/** An ISO date as "21 Dec". */
+/**
+ * An ISO date as "21 Dec" ("21.12" in Bulgarian). Day and month come from
+ * Intl, the separator is ours, for the reason under shortDateTime.
+ */
 export function shortDate(iso: string | null, language: Language): string {
 	if (!iso) return "";
-	return new Intl.DateTimeFormat(locale(language), {
+	const parts = new Intl.DateTimeFormat(locale(language), {
 		day: "numeric",
 		month: "short",
 		timeZone: "UTC",
-	}).format(new Date(`${iso.slice(0, 10)}T00:00:00Z`));
+	}).formatToParts(new Date(`${iso.slice(0, 10)}T00:00:00Z`));
+	return dayMonth(parts, language);
+}
+
+/** "21 Dec" or "21.12" from Intl's parts, with our own separator. */
+function dayMonth(
+	parts: Intl.DateTimeFormatPart[],
+	language: Language,
+): string {
+	const day = partValue(parts, "day");
+	const month = partValue(parts, "month");
+	return language === "bg" ? `${day}.${month}` : `${day} ${month}`;
+}
+
+function partValue(
+	parts: Intl.DateTimeFormatPart[],
+	type: Intl.DateTimeFormatPartTypes,
+): string {
+	return parts.find((p) => p.type === type)?.value ?? "";
 }
 
 const TIME_ZONE: Record<CountryCode, string> = {
@@ -84,20 +105,29 @@ const TIME_ZONE: Record<CountryCode, string> = {
 	BG: "Europe/Sofia",
 };
 
-/** A timestamp as "21 Dec, 08:05" in the Country's time zone. */
+/**
+ * A timestamp as "21 Dec, 08:05" ("21.12, 08:05" in Bulgarian) in the
+ * Country's time zone. The server and the browser both render it, so only
+ * the day, month and time values come from Intl and the separators are
+ * ours: Bun 1.5's ICU 79 writes Bulgarian dates and times as
+ * "21.12., 08:05 ч." where the browser's ICU 78 writes "21.12, 08:05", and
+ * React fails hydration on the difference.
+ */
 export function shortDateTime(
 	iso: string | null,
 	country: CountryCode,
 	language: Language,
 ): string {
 	if (!iso) return "";
-	return new Intl.DateTimeFormat(locale(language), {
+	const parts = new Intl.DateTimeFormat(locale(language), {
 		day: "numeric",
 		month: "short",
 		hour: "2-digit",
 		minute: "2-digit",
+		hourCycle: "h23",
 		timeZone: TIME_ZONE[country],
-	}).format(new Date(iso));
+	}).formatToParts(new Date(iso));
+	return `${dayMonth(parts, language)}, ${partValue(parts, "hour")}:${partValue(parts, "minute")}`;
 }
 
 /** The Country whose currency an Explore row is in. */
