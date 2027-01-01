@@ -169,6 +169,15 @@ export interface SeedSource {
 }
 
 /**
+ * Glovo answers 429 after about 40 requests a minute: every Run from
+ * 2026-12-27 to 2026-12-31 at 1 s a request stopped on request 41 or 42,
+ * about 42 s in, having read 40 of Kaufland's 180 categories. 3 s keeps to 20
+ * a minute, so a store's Run takes about 10 minutes, inside the 20 minutes
+ * between the three stores, which share one address.
+ */
+const GLOVO_DELAY_MS = 3000;
+
+/**
  * Every 001 Source (plan.md, research R4, R6, R7, R13). UK runs are spread
  * over the early morning, London time, so one Source runs at a time.
  */
@@ -364,6 +373,7 @@ export const seedSources: readonly SeedSource[] = [
 		kind: "online",
 		coverage: "partial",
 		transport: "direct",
+		requestDelayMs: GLOVO_DELAY_MS,
 		schedule: "0 11 * * *",
 	},
 	{
@@ -373,6 +383,7 @@ export const seedSources: readonly SeedSource[] = [
 		kind: "online",
 		coverage: "partial",
 		transport: "direct",
+		requestDelayMs: GLOVO_DELAY_MS,
 		schedule: "20 11 * * *",
 	},
 	{
@@ -382,6 +393,7 @@ export const seedSources: readonly SeedSource[] = [
 		kind: "online",
 		coverage: "partial",
 		transport: "direct",
+		requestDelayMs: GLOVO_DELAY_MS,
 		schedule: "40 11 * * *",
 	},
 	{

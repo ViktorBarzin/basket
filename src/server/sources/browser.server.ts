@@ -31,8 +31,12 @@ export interface PageDriver {
 	documentStatus(): number | null;
 	/** Names of the cookies the context holds now. */
 	cookieNames(): Promise<string[]>;
-	/** The page's HTML now. */
-	html(): Promise<string>;
+	/**
+	 * The page's HTML now, or null while a navigation is replacing the page
+	 * (a challenge script that reloads it, as Ocado's AWS WAF does once it
+	 * sets its cookie). Ask again on the next poll.
+	 */
+	html(): Promise<string | null>;
 	/**
 	 * One fetch from inside the page, with the page's cookies. `req.cookies`
 	 * is not sent: the browser keeps its own.
@@ -48,6 +52,8 @@ export type ConnectPage = (
 	opts: { allowHosts: RegExp },
 ) => Promise<PageDriver>;
 
+/** playwright-core's message when `page.content()` meets a navigation. */
+const NAVIGATING = /page is navigating and changing the content/;
 const REFUSED_TYPES: ReadonlySet<string> = new Set(["image", "font", "media"]);
 const CONNECT_TIMEOUT_MS = 30_000;
 const FETCH_TIMEOUT_MS = 30_000;
@@ -93,7 +99,14 @@ function driverFor(
 		async cookieNames() {
 			return (await context.cookies()).map((c) => c.name);
 		},
-		html: () => page.content(),
+		async html() {
+			try {
+				return await page.content();
+			} catch (err) {
+				if (err instanceof Error && NAVIGATING.test(err.message)) return null;
+				throw err;
+			}
+		},
 		async fetch(req) {
 			let answer: PageAnswer;
 			try {

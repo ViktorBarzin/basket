@@ -185,12 +185,13 @@ function fixtureName(term: string): string {
 export async function openOcadoSession(
 	driver: PageDriver,
 	timings: SessionTimings = TIMINGS,
+	warmUrl: string = WARM_URL,
 ): Promise<BrowserSession> {
 	let csrf: string | null = null;
 	try {
-		const first = await driver.goto(WARM_URL, GOTO_TIMEOUT_MS);
+		const first = await driver.goto(warmUrl, GOTO_TIMEOUT_MS);
 		if (first !== null && BLOCKING_STATUSES.has(first))
-			throw new SourceBlocked(first, WARM_URL);
+			throw new SourceBlocked(first, warmUrl);
 		const deadline = Date.now() + timings.clearTimeoutMs;
 		let clearedAt: number | null = null;
 		for (;;) {
@@ -201,15 +202,16 @@ export async function openOcadoSession(
 				clearedAt = Date.now();
 			const status = driver.documentStatus();
 			if (status !== null && BLOCKING_STATUSES.has(status))
-				throw new SourceBlocked(status, WARM_URL);
+				throw new SourceBlocked(status, warmUrl);
 			if (clearedAt !== null) {
-				csrf = CSRF.exec(await driver.html())?.[1] ?? null;
+				const html = await driver.html();
+				if (html !== null) csrf = CSRF.exec(html)?.[1] ?? null;
 				if (csrf !== null || Date.now() >= clearedAt + timings.csrfGraceMs)
 					break;
 			} else if (Date.now() >= deadline) {
 				throw new RequestFailed(
 					"timeout",
-					`the AWS WAF challenge on ${WARM_URL} did not clear in ${timings.clearTimeoutMs} ms`,
+					`the AWS WAF challenge on ${warmUrl} did not clear in ${timings.clearTimeoutMs} ms`,
 				);
 			}
 			await driver.wait(timings.pollMs);
