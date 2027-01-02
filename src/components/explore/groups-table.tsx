@@ -8,7 +8,7 @@
  * column is never off screen.
  */
 
-import { Button, cn } from "@viktorbarzin/ui";
+import { Button, cn, ToggleGroup, ToggleGroupItem } from "@viktorbarzin/ui";
 
 import { ProductPhoto } from "#/components/product-photo";
 import { fieldValueLabel } from "#/lib/explore-labels";
@@ -46,44 +46,55 @@ export function GroupPicker({
 	const own = groupBy.filter((f) => f !== "country");
 	const full = own.length >= MAX_GROUP_FIELDS;
 	return (
-		<fieldset
+		<div
 			data-testid="group-picker"
 			className="flex flex-wrap items-center gap-1.5"
 		>
-			<legend className="mr-1 float-left font-heading text-xs font-bold tracking-wider uppercase">
+			<span
+				id="group-picker-label"
+				className="mr-1 font-heading text-xs font-bold tracking-wider uppercase"
+			>
 				{t("explore.groupBy")}
-			</legend>
-			{FIELDS.map((f) => {
-				const at = groupBy.indexOf(f);
-				const on = at >= 0;
-				return (
-					<Button
-						key={f}
-						variant={on ? "default" : "outline"}
-						size="sm"
-						aria-pressed={on}
-						data-field={f}
-						disabled={!on && full}
-						onClick={() => {
-							const next = on
-								? groupBy.filter((g) => g !== f)
-								: [...groupBy, f];
-							if (next.length > 0) onChange(next);
-						}}
-					>
-						{on ? (
-							<span className="tabular-nums text-[11px] opacity-70">
-								{at + 1}
-							</span>
-						) : null}
-						{fieldLabel(f, t)}
-					</Button>
-				);
-			})}
+			</span>
+			<ToggleGroup
+				multiple
+				aria-labelledby="group-picker-label"
+				variant="outline"
+				size="sm"
+				value={[...groupBy]}
+				onValueChange={(next) => {
+					// Keep the picking order: a new field goes last.
+					const added = next.find((f) => !groupBy.includes(f as ViewField));
+					const kept = groupBy.filter((f) => next.includes(f));
+					const picked = added ? [...kept, added as ViewField] : kept;
+					if (picked.length > 0) onChange(picked);
+				}}
+				className="flex-wrap"
+			>
+				{FIELDS.map((f) => {
+					const at = groupBy.indexOf(f);
+					const on = at >= 0;
+					return (
+						<ToggleGroupItem
+							key={f}
+							value={f}
+							data-field={f}
+							disabled={!on && full}
+						>
+							{on ? (
+								<span className="tabular-nums text-[11px] opacity-70">
+									{at + 1}
+								</span>
+							) : null}
+							{fieldLabel(f, t)}
+						</ToggleGroupItem>
+					);
+				})}
+			</ToggleGroup>
 			<span className="text-xs text-muted-foreground">
 				{t("explore.groupMax")}
 			</span>
-		</fieldset>
+		</div>
 	);
 }
 
