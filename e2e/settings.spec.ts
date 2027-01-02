@@ -19,7 +19,10 @@ test("shopper.language: switching to bg shows the pages in Bulgarian and Product
 	await page.goto("/settings");
 	// A click before hydration changes nothing, so retry until the page answers.
 	await expect(async () => {
-		await page.getByTestId("language-setting").getByLabel("Български").click();
+		await page
+			.getByTestId("language-setting")
+			.getByRole("radio", { name: "Български" })
+			.click();
 		await expect(
 			page.getByRole("link", { name: "Касови бележки" }),
 		).toBeVisible({ timeout: 1_000 });
