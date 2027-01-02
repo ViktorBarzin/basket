@@ -80,7 +80,7 @@ function SettingsPage() {
 							htmlFor={`language-${c.code}`}
 							lang={c.code}
 							className={cn(
-								"cursor-pointer items-start gap-3 rounded-lg border-2 bg-card px-4 py-3 font-normal transition-colors",
+								"cursor-pointer items-start gap-3 rounded-lg border-2 bg-card px-4 py-3 text-base leading-normal font-normal transition-colors",
 								current === c.code
 									? "border-foreground"
 									: "border-transparent hover:border-foreground/30",
