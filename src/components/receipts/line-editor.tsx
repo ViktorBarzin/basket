@@ -1,7 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
-import { Button, cn, Input } from "@viktorbarzin/ui";
+import {
+	Button,
+	cn,
+	Input,
+	NativeSelect,
+	NativeSelectOption,
+} from "@viktorbarzin/ui";
 import { type FormEvent, useState } from "react";
-import { NativeSelect } from "#/components/native-select";
+import { Segmented } from "#/components/segmented";
 import type { CountryCode } from "#/lib/format";
 import { typeName, useLanguage } from "#/lib/i18n";
 import { minorText, parseMinor } from "#/lib/money-input";
@@ -101,9 +107,14 @@ export function LineEditor({
 					<NativeSelect
 						name="unit"
 						defaultValue={line?.quantityUnit ?? "piece"}
+						className="w-full"
 					>
-						<option value="piece">{t("receipt.unit.piece")}</option>
-						<option value="kg">{t("receipt.unit.kg")}</option>
+						<NativeSelectOption value="piece">
+							{t("receipt.unit.piece")}
+						</NativeSelectOption>
+						<NativeSelectOption value="kg">
+							{t("receipt.unit.kg")}
+						</NativeSelectOption>
 					</NativeSelect>
 				</label>
 				<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
@@ -117,34 +128,39 @@ export function LineEditor({
 					/>
 				</label>
 			</div>
-			<fieldset className="flex flex-col gap-1">
-				<legend className="mb-1 text-xs font-semibold text-muted-foreground">
+			<div className="flex flex-col gap-1">
+				<span className="mb-1 text-xs font-semibold text-muted-foreground">
 					{t("receipt.kind")}
-				</legend>
-				<div className="grid grid-cols-3 gap-1">
-					{(["item", "discount", "deposit"] as const).map((k) => (
-						<Button
-							key={k}
-							variant={kind === k ? "default" : "outline"}
-							aria-pressed={kind === k}
-							onClick={() => setKind(k)}
-						>
-							{t(`receipt.kind.${k}`)}
-						</Button>
-					))}
-				</div>
-			</fieldset>
+				</span>
+				<Segmented
+					label={t("receipt.kind")}
+					size="default"
+					value={kind}
+					options={(["item", "discount", "deposit"] as const).map((k) => ({
+						value: k,
+						label: t(`receipt.kind.${k}`),
+					}))}
+					onChange={setKind}
+					className="grid w-full grid-cols-3 gap-1"
+				/>
+			</div>
 			{kind !== "item" ? (
 				<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
 					{t("receipt.adjusts")}
-					<NativeSelect name="adjusts" defaultValue={line?.adjustsLineId ?? ""}>
-						<option value="">{t("receipt.adjustsNone")}</option>
+					<NativeSelect
+						name="adjusts"
+						defaultValue={line?.adjustsLineId ?? ""}
+						className="w-full"
+					>
+						<NativeSelectOption value="">
+							{t("receipt.adjustsNone")}
+						</NativeSelectOption>
 						{items
 							.filter((i) => i.id !== line?.id)
 							.map((i) => (
-								<option key={i.id} value={i.id}>
+								<NativeSelectOption key={i.id} value={i.id}>
 									{i.name}
-								</option>
+								</NativeSelectOption>
 							))}
 					</NativeSelect>
 				</label>

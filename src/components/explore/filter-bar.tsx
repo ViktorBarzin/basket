@@ -8,7 +8,7 @@
 
 import { Button, cn, Input } from "@viktorbarzin/ui";
 import { useEffect, useRef, useState } from "react";
-
+import { Segmented } from "#/components/segmented";
 import { addDays } from "#/lib/dates";
 import { type Language, type Translate, typeName } from "#/lib/i18n";
 import {
@@ -19,7 +19,7 @@ import {
 } from "#/lib/view";
 import type { listCategories } from "#/server/categories.functions";
 import type { getCatalog, listExploreStores } from "#/server/explore.functions";
-import { MultiPicker, type PickOption, Popover, Segmented } from "./controls";
+import { FilterPopover, MultiPicker, type PickOption } from "./controls";
 
 export type Catalog = Awaited<ReturnType<typeof getCatalog>>;
 export type StoreOption = Awaited<ReturnType<typeof listExploreStores>>[number];
@@ -210,7 +210,7 @@ export function FilterBar({
 							t={t}
 							onChange={(when) => onChange({ when })}
 						/>
-						<Popover
+						<FilterPopover
 							testId="filter-stale"
 							active={view.stale !== "include"}
 							label={`${t("explore.filter.stale")}: ${t(`explore.stale.${view.stale}`)}`}
@@ -224,8 +224,8 @@ export function FilterBar({
 								}))}
 								onChange={(stale) => onChange({ stale })}
 							/>
-						</Popover>
-						<Popover
+						</FilterPopover>
+						<FilterPopover
 							testId="filter-suspect"
 							active={view.suspect !== "exclude"}
 							label={`${t("explore.filter.suspect")}: ${t(`explore.suspect.${view.suspect}`)}`}
@@ -242,7 +242,7 @@ export function FilterBar({
 								}))}
 								onChange={(suspect) => onChange({ suspect })}
 							/>
-						</Popover>
+						</FilterPopover>
 						<SearchText
 							q={view.q ?? ""}
 							t={t}
@@ -296,7 +296,7 @@ function BrandPicker({
 		setText("");
 	};
 	return (
-		<Popover
+		<FilterPopover
 			testId="filter-brands"
 			active={brands.length > 0}
 			label={
@@ -342,7 +342,7 @@ function BrandPicker({
 					))}
 				</ul>
 			) : null}
-		</Popover>
+		</FilterPopover>
 	);
 }
 
@@ -359,7 +359,7 @@ function WhenPicker({
 }) {
 	const range = when === "current" ? null : when;
 	return (
-		<Popover
+		<FilterPopover
 			testId="filter-when"
 			active={range !== null}
 			label={range ? `${range.from} → ${range.to}` : t("explore.when.current")}
@@ -409,7 +409,7 @@ function WhenPicker({
 					</div>
 				) : null}
 			</div>
-		</Popover>
+		</FilterPopover>
 	);
 }
 

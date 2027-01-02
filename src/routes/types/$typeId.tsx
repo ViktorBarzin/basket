@@ -1,11 +1,10 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { cn } from "@viktorbarzin/ui";
+import { cn, NativeSelect, NativeSelectOption } from "@viktorbarzin/ui";
 import type { CSSProperties } from "react";
 
 import { app } from "#/app.config";
 import { TypeHistoryChart } from "#/components/explore/type-history-chart";
-import { NativeSelect } from "#/components/native-select";
 import { Page, PageTitle } from "#/components/page";
 import {
 	KindChip,
@@ -273,12 +272,15 @@ function TypeView({
 									replace: true,
 								})
 							}
+							className="w-full"
 						>
-							<option value="">{t("type.allStores")}</option>
+							<NativeSelectOption value="">
+								{t("type.allStores")}
+							</NativeSelectOption>
 							{data.stores.map((s) => (
-								<option key={s.id} value={s.id}>
+								<NativeSelectOption key={s.id} value={s.id}>
 									{s.chain}, {s.name}
-								</option>
+								</NativeSelectOption>
 							))}
 						</NativeSelect>
 					</label>

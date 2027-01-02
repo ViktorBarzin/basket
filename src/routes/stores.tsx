@@ -7,17 +7,19 @@ import {
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
 	Button,
-	buttonVariants,
 	cn,
 	Input,
 	Label,
+	NativeSelect,
+	NativeSelectOption,
 	Switch,
 } from "@viktorbarzin/ui";
 import { type CSSProperties, type FormEvent, useState } from "react";
 
 import { app } from "#/app.config";
-import { NativeSelect } from "#/components/native-select";
+import { CountrySwitch } from "#/components/country-switch";
 import { Page, PageTitle } from "#/components/page";
+import { Segmented } from "#/components/segmented";
 import { type CountryCode, money } from "#/lib/format";
 import { useLanguage } from "#/lib/i18n";
 import { minorText, parseMinor } from "#/lib/money-input";
@@ -47,8 +49,6 @@ function mineQuery(country: CountryCode) {
 
 type MyStores = Awaited<ReturnType<typeof listMyStores>>;
 type StoreOption = MyStores["stores"][number];
-
-const COUNTRIES: readonly CountryCode[] = ["GB", "BG"];
 
 /**
  * My stores per Country (specs/003-split contracts/ui.md `/stores`): the
@@ -91,24 +91,7 @@ function StoresPage() {
 			<PageTitle title={t("stores.title")} description={t("stores.lead")} />
 
 			<div className="flex flex-wrap items-center justify-between gap-3">
-				<fieldset data-testid="country-switch" className="flex gap-1.5">
-					<legend className="sr-only">{t("country.label")}</legend>
-					{COUNTRIES.map((code) => (
-						<Link
-							key={code}
-							to="/stores"
-							search={{ country: code }}
-							aria-pressed={country === code}
-							data-country={code}
-							className={buttonVariants({
-								variant: country === code ? "default" : "outline",
-								size: "sm",
-							})}
-						>
-							{t(`country.${code}`)}
-						</Link>
-					))}
-				</fieldset>
+				<CountrySwitch to="/stores" country={country} />
 				<Link
 					to="/split"
 					search={{ country }}
@@ -320,12 +303,15 @@ function StorePicker({
 							data-testid="pick-settlement"
 							value={settlement}
 							onChange={(e) => setSettlement(e.target.value)}
+							className="w-full"
 						>
-							<option value="">{t("stores.chooseSettlement")}</option>
+							<NativeSelectOption value="">
+								{t("stores.chooseSettlement")}
+							</NativeSelectOption>
 							{(settlements.data ?? []).map((s) => (
-								<option key={s.code} value={s.code}>
+								<NativeSelectOption key={s.code} value={s.code}>
 									{s.city} ({s.stores})
-								</option>
+								</NativeSelectOption>
 							))}
 						</NativeSelect>
 					</label>
@@ -336,12 +322,15 @@ function StorePicker({
 						data-testid="pick-chain"
 						value={chainId}
 						onChange={(e) => setChainId(e.target.value)}
+						className="w-full"
 					>
-						<option value="">{t("stores.anyChain")}</option>
+						<NativeSelectOption value="">
+							{t("stores.anyChain")}
+						</NativeSelectOption>
 						{data.chains.map((c) => (
-							<option key={c.id} value={c.id}>
+							<NativeSelectOption key={c.id} value={c.id}>
 								{c.name}
-							</option>
+							</NativeSelectOption>
 						))}
 					</NativeSelect>
 				</label>
@@ -436,11 +425,16 @@ function NewStore({
 				<p className="text-xs text-muted-foreground">{t("stores.newLead")}</p>
 				<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
 					{t("stores.chain")}
-					<NativeSelect name="chainId" data-testid="new-store-chain" required>
+					<NativeSelect
+						name="chainId"
+						data-testid="new-store-chain"
+						required
+						className="w-full"
+					>
 						{chains.map((c) => (
-							<option key={c.id} value={c.id}>
+							<NativeSelectOption key={c.id} value={c.id}>
 								{c.name}
-							</option>
+							</NativeSelectOption>
 						))}
 					</NativeSelect>
 				</label>
@@ -546,23 +540,19 @@ function Settings({
 				<span className="text-xs text-muted-foreground">
 					{t("stores.maxStoresLead")}
 				</span>
-				<fieldset data-testid="max-stores" className="flex gap-1.5">
-					<legend className="sr-only">{t("stores.maxStores")}</legend>
-					{[1, 2, 3, 4, 5].map((n) => (
-						<Button
-							key={n}
-							variant={data.maxStores === n ? "default" : "outline"}
-							size="icon-lg"
-							aria-pressed={data.maxStores === n}
-							data-n={n}
-							disabled={busy}
-							onClick={() => onMaxStores(n)}
-							className="size-11 tabular-nums"
-						>
-							{n}
-						</Button>
-					))}
-				</fieldset>
+				<Segmented
+					testId="max-stores"
+					label={t("stores.maxStores")}
+					size="lg"
+					value={String(data.maxStores)}
+					options={["1", "2", "3", "4", "5"].map((n) => ({
+						value: n,
+						label: n,
+						disabled: busy,
+						props: { "data-n": n, className: "tabular-nums" },
+					}))}
+					onChange={(n) => onMaxStores(Number(n))}
+				/>
 			</div>
 			<form
 				className="flex flex-col gap-1.5"

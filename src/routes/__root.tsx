@@ -8,7 +8,6 @@ import {
 	useMatch,
 } from "@tanstack/react-router";
 import { useRealtimeInvalidation } from "@viktorbarzin/realtime/react";
-import { Button, useSidebar } from "@viktorbarzin/ui";
 import { colorModeScript } from "@viktorbarzin/ui/mode";
 import { AppShell, type NavItem } from "@viktorbarzin/ui/shell";
 import {
@@ -25,10 +24,11 @@ import {
 	StoreIcon,
 	TagsIcon,
 } from "lucide-react";
-import { type ReactNode, useEffect } from "react";
+import type { ReactNode } from "react";
 
 import { app } from "#/app.config";
 import { AppLink } from "#/components/app-link";
+import { Segmented } from "#/components/segmented";
 import { Telemetry } from "#/components/telemetry";
 import { type Language, LanguageProvider, useLanguage } from "#/lib/i18n";
 import { getAccessStatus, type PageAccess } from "#/server/access.functions";
@@ -113,32 +113,17 @@ function Frame({
 			nav={navItems(pathname, access.admin, t)}
 			LinkComponent={AppLink}
 			sidebarFooter={<Account access={access} />}
+			moreLabel={t("nav.more")}
 		>
-			<CloseMenuOnNavigate pathname={pathname} />
 			{children}
 		</AppShell>
 	);
 }
 
 /**
- * Closes the phone menu sheet when the page changes, so a destination
- * picked from it shows at once. Workaround: AppShell in @viktorbarzin/ui
- * 0.1.0 leaves the sheet open after a nav link is clicked (reported as a
- * library gap). Remove this once AppShell closes the sheet itself.
- */
-function CloseMenuOnNavigate({ pathname }: { pathname: string }) {
-	const { setOpenMobile } = useSidebar();
-	// biome-ignore lint/correctness/useExhaustiveDependencies: pathname is the trigger
-	useEffect(() => {
-		setOpenMobile(false);
-	}, [pathname, setOpenMobile]);
-	return null;
-}
-
-/**
  * The app's navigation: one list for the desktop sidebar and the phone tab
- * bar. The tab bar holds the five a Shopper uses most; the rest open from
- * the menu button on each page.
+ * bar. The tab bar holds the first four, the ones a Shopper uses most; its
+ * More tab holds the rest and the Account footer.
  */
 function navItems(
 	pathname: string,
@@ -149,33 +134,16 @@ function navItems(
 		{ label: t("nav.home"), icon: HomeIcon, to: "/" },
 		{ label: t("nav.receipts"), icon: ReceiptIcon, to: "/receipts" },
 		{ label: t("nav.due"), icon: ListChecksIcon, to: "/due" },
-		{ label: t("nav.split"), icon: SplitIcon, to: "/split", phone: false },
-		{ label: t("nav.stores"), icon: StoreIcon, to: "/stores", phone: false },
 		{ label: t("nav.explore"), icon: ChartColumnIcon, to: "/explore" },
-		{ label: t("nav.types"), icon: TagsIcon, to: "/types", phone: false },
-		{
-			label: t("nav.categories"),
-			icon: LayoutGridIcon,
-			to: "/categories",
-			phone: false,
-		},
-		{
-			label: t("nav.sources"),
-			icon: DatabaseIcon,
-			to: "/sources",
-			phone: false,
-		},
-		{ label: t("nav.agents"), icon: BotIcon, to: "/agents", phone: false },
+		{ label: t("nav.split"), icon: SplitIcon, to: "/split" },
+		{ label: t("nav.stores"), icon: StoreIcon, to: "/stores" },
+		{ label: t("nav.types"), icon: TagsIcon, to: "/types" },
+		{ label: t("nav.categories"), icon: LayoutGridIcon, to: "/categories" },
+		{ label: t("nav.sources"), icon: DatabaseIcon, to: "/sources" },
+		{ label: t("nav.agents"), icon: BotIcon, to: "/agents" },
 		{ label: t("nav.settings"), icon: SettingsIcon, to: "/settings" },
 		...(admin
-			? [
-					{
-						label: t("nav.admin"),
-						icon: ShieldIcon,
-						to: "/admin",
-						phone: false,
-					},
-				]
+			? [{ label: t("nav.admin"), icon: ShieldIcon, to: "/admin" }]
 			: []),
 	];
 	return items.map((item) => ({
@@ -201,23 +169,16 @@ function Account({ access }: { access: PageAccess }) {
 	const { language, setLanguage, t } = useLanguage();
 	return (
 		<div className="flex flex-col gap-2 px-2 pb-1 text-sm group-data-[collapsible=icon]:hidden">
-			<fieldset className="flex gap-1 self-start">
-				<legend className="sr-only">{t("nav.language")}</legend>
-				{LANGUAGES.map((l) => (
-					<Button
-						key={l.code}
-						variant={language === l.code ? "default" : "outline"}
-						size="sm"
-						lang={l.code}
-						aria-label={l.name}
-						aria-pressed={language === l.code}
-						onClick={() => setLanguage(l.code)}
-						className="max-md:h-11"
-					>
-						{l.short}
-					</Button>
-				))}
-			</fieldset>
+			<Segmented
+				label={t("nav.language")}
+				value={language}
+				options={LANGUAGES.map((l) => ({
+					value: l.code,
+					label: l.short,
+					props: { lang: l.code, "aria-label": l.name },
+				}))}
+				onChange={setLanguage}
+			/>
 			<span
 				className="min-w-0 break-all text-muted-foreground"
 				data-testid="username"

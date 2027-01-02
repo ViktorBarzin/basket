@@ -1,7 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { Button, Input } from "@viktorbarzin/ui";
+import {
+	Button,
+	Input,
+	NativeSelect,
+	NativeSelectOption,
+} from "@viktorbarzin/ui";
 import { type FormEvent, useState } from "react";
-import { NativeSelect } from "#/components/native-select";
 import { useLanguage } from "#/lib/i18n";
 import { chainsQuery } from "./queries";
 import type { ReceiptView } from "./use-receipt-write";
@@ -84,14 +88,15 @@ export function StorePicker({
 							required
 							defaultValue={receipt.chain?.id ?? ""}
 							key={chains.data ? "loaded" : "loading"}
+							className="w-full"
 						>
-							<option value="" disabled>
+							<NativeSelectOption value="" disabled>
 								{t("receipt.chain")}
-							</option>
+							</NativeSelectOption>
 							{chains.data?.map((c) => (
-								<option key={c.id} value={c.id}>
+								<NativeSelectOption key={c.id} value={c.id}>
 									{c.name} ({c.countryCode})
-								</option>
+								</NativeSelectOption>
 							))}
 						</NativeSelect>
 					</label>

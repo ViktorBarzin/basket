@@ -64,7 +64,7 @@ export function Slip({
 		<div
 			data-testid={testId}
 			className={cn(
-				"slip relative bg-card px-4 py-5 shadow-[0_1px_2px_rgb(0_0_0/0.08),0_8px_24px_-12px_rgb(0_0_0/0.25)]",
+				"slip relative bg-card px-4 py-5 shadow-(--slip-shadow)",
 				className,
 			)}
 		>

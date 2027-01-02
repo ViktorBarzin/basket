@@ -5,9 +5,9 @@ import {
 	useQueryClient,
 } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { NativeSelect, NativeSelectOption } from "@viktorbarzin/ui";
 
 import { app } from "#/app.config";
-import { NativeSelect } from "#/components/native-select";
 import { Page, PageTitle } from "#/components/page";
 import { typeName, useLanguage } from "#/lib/i18n";
 import { memberAccess } from "#/lib/page-access";
@@ -124,12 +124,11 @@ function CategoriesPage() {
 													category: e.target.value,
 												})
 											}
-											className="w-auto"
 										>
 											{categories.data?.map((o) => (
-												<option key={o.slug} value={o.slug}>
+												<NativeSelectOption key={o.slug} value={o.slug}>
 													{name(o)}
-												</option>
+												</NativeSelectOption>
 											))}
 										</NativeSelect>
 									</label>

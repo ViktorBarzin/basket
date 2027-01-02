@@ -5,11 +5,15 @@ import {
 	useQueryClient,
 } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Button, Input } from "@viktorbarzin/ui";
+import {
+	Button,
+	Input,
+	NativeSelect,
+	NativeSelectOption,
+} from "@viktorbarzin/ui";
 import { type FormEvent, useState } from "react";
 
 import { app } from "#/app.config";
-import { NativeSelect } from "#/components/native-select";
 import { Page, PageTitle } from "#/components/page";
 import { KindChip, kindLabel } from "#/components/price-bits";
 import { ProductPhoto } from "#/components/product-photo";
@@ -340,10 +344,16 @@ function MoveType({
 					</label>
 					<label className="flex flex-col gap-1">
 						{t("move.unit")}
-						<NativeSelect name="unit" defaultValue="g">
-							<option value="g">{t("move.unitG")}</option>
-							<option value="ml">{t("move.unitMl")}</option>
-							<option value="piece">{t("move.unitPiece")}</option>
+						<NativeSelect name="unit" defaultValue="g" className="w-full">
+							<NativeSelectOption value="g">
+								{t("move.unitG")}
+							</NativeSelectOption>
+							<NativeSelectOption value="ml">
+								{t("move.unitMl")}
+							</NativeSelectOption>
+							<NativeSelectOption value="piece">
+								{t("move.unitPiece")}
+							</NativeSelectOption>
 						</NativeSelect>
 					</label>
 					<div className="grid grid-cols-2 gap-2">

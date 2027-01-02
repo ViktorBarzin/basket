@@ -1,19 +1,22 @@
 /**
  * Small controls the Explore page shares: field and filter names in the
- * Shopper's language, a segmented switch, a multi-select pop-over and a
+ * Shopper's language, a filter pop-over, a multi-select in one and a
  * sortable column header.
  */
 
 import {
-	Button,
 	buttonVariants,
 	Checkbox,
 	cn,
 	Input,
 	Label,
+	Popover,
+	PopoverContent,
+	PopoverTrigger,
 	TableHead,
 } from "@viktorbarzin/ui";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { ChevronDownIcon } from "lucide-react";
+import { type ReactNode, useState } from "react";
 
 import type { MessageKey, Translate } from "#/lib/i18n";
 import type { FilterKey, SortItem, ViewField } from "#/lib/view";
@@ -40,41 +43,8 @@ export function filterLabel(key: FilterKey, t: Translate): string {
 	return t(`explore.filter.${key}`);
 }
 
-/** A row of buttons, one pressed: Country, stale, dates. */
-export function Segmented<T extends string>({
-	label,
-	value,
-	options,
-	onChange,
-	testId,
-}: {
-	label: string;
-	value: T;
-	options: ReadonlyArray<{ value: T; label: string; disabled?: boolean }>;
-	onChange: (value: T) => void;
-	testId?: string;
-}) {
-	return (
-		<fieldset data-testid={testId} className="flex w-fit flex-wrap gap-1">
-			<legend className="sr-only">{label}</legend>
-			{options.map((o) => (
-				<Button
-					key={o.value}
-					variant={value === o.value ? "default" : "outline"}
-					size="sm"
-					aria-pressed={value === o.value}
-					disabled={o.disabled}
-					onClick={() => onChange(o.value)}
-				>
-					{o.label}
-				</Button>
-			))}
-		</fieldset>
-	);
-}
-
-/** A pop-over that closes on a click outside it or on Escape. */
-export function Popover({
+/** A filter button that opens a pop-over; `active` marks a filter in use. */
+export function FilterPopover({
 	label,
 	active,
 	testId,
@@ -85,52 +55,32 @@ export function Popover({
 	testId?: string;
 	children: ReactNode;
 }) {
-	const ref = useRef<HTMLDetailsElement>(null);
-	useEffect(() => {
-		const close = (event: Event) => {
-			const el = ref.current;
-			if (!el?.open) return;
-			if (event instanceof KeyboardEvent) {
-				if (event.key === "Escape") el.open = false;
-				return;
-			}
-			if (event.target instanceof Node && !el.contains(event.target))
-				el.open = false;
-		};
-		document.addEventListener("pointerdown", close);
-		document.addEventListener("keydown", close);
-		return () => {
-			document.removeEventListener("pointerdown", close);
-			document.removeEventListener("keydown", close);
-		};
-	}, []);
 	return (
-		<details ref={ref} data-testid={testId} className="group relative">
-			<summary
+		<Popover>
+			<PopoverTrigger
+				data-testid={testId}
 				className={cn(
 					buttonVariants({
 						variant: active ? "default" : "outline",
 						size: "sm",
 					}),
-					"list-none select-none [&::-webkit-details-marker]:hidden",
+					"group/filter",
 				)}
 			>
 				{label}
-				<svg
+				<ChevronDownIcon
 					aria-hidden="true"
-					viewBox="0 0 12 12"
-					className="size-3 transition-transform group-open:rotate-180"
-					fill="none"
-					stroke="currentColor"
-					strokeWidth="1.8"
-				>
-					<path d="m3 4.5 3 3 3-3" />
-				</svg>
-			</summary>
-			<div className="absolute top-full left-0 z-20 mt-1.5 w-72 max-w-[85vw] rounded-lg bg-popover p-2 text-popover-foreground shadow-md ring-1 ring-foreground/10">
+					className="size-3 transition-transform group-data-[popup-open]/filter:rotate-180"
+				/>
+			</PopoverTrigger>
+			<PopoverContent
+				align="start"
+				data-testid={testId ? `${testId}-panel` : undefined}
+				className="max-w-[85vw] p-2"
+			>
 				{children}
-			</div>
-		</details>
+			</PopoverContent>
+		</Popover>
 	);
 }
 
@@ -174,7 +124,7 @@ export function MultiPicker({
 		);
 	let lastGroup: string | undefined;
 	return (
-		<Popover
+		<FilterPopover
 			testId={testId}
 			active={selected.length > 0}
 			label={
@@ -229,7 +179,7 @@ export function MultiPicker({
 					];
 				})}
 			</ul>
-		</Popover>
+		</FilterPopover>
 	);
 }
 

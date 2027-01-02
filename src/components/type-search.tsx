@@ -3,8 +3,8 @@ import { Link } from "@tanstack/react-router";
 import { Input } from "@viktorbarzin/ui";
 
 import { app } from "#/app.config";
-import { Segmented } from "#/components/explore/controls";
 import { ProductPhoto } from "#/components/product-photo";
+import { Segmented } from "#/components/segmented";
 import type { CountryCode } from "#/lib/format";
 import { bandText } from "#/lib/format";
 import { typeName, useLanguage } from "#/lib/i18n";
@@ -74,7 +74,7 @@ export function TypeSearch({
 					value={q}
 					maxLength={100}
 					onChange={(event) => onQ(event.target.value)}
-					className="h-11 pl-11 md:text-base"
+					className="pl-11 md:text-base"
 				/>
 			</div>
 			{catalog && query !== "" ? (

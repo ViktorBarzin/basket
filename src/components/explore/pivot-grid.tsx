@@ -7,8 +7,7 @@
  * different items (yoghurt against cheddar), so there a note says so.
  * Labels follow the Shopper's language.
  */
-import { Button, cn } from "@viktorbarzin/ui";
-import { NativeSelect } from "#/components/native-select";
+import { Button, cn, NativeSelect, NativeSelectOption } from "@viktorbarzin/ui";
 import { ProductPhoto } from "#/components/product-photo";
 import { fieldValueLabel, pivotRowLabel } from "#/lib/explore-labels";
 import type { PivotCell } from "#/lib/explore-rows";
@@ -51,12 +50,11 @@ export function PivotPicker({
 					const value = FIELDS.find((f) => f === e.target.value);
 					if (value) onChange({ ...pivot, [which]: value });
 				}}
-				className="w-auto"
 			>
 				{FIELDS.filter((f) => f !== other).map((f) => (
-					<option key={f} value={f}>
+					<NativeSelectOption key={f} value={f}>
 						{fieldLabel(f, t)}
-					</option>
+					</NativeSelectOption>
 				))}
 			</NativeSelect>
 		</label>
@@ -89,12 +87,11 @@ export function PivotPicker({
 						const value = PIVOT_VALUES.find((v) => v === e.target.value);
 						if (value) onChange({ ...pivot, value });
 					}}
-					className="w-auto"
 				>
 					{PIVOT_VALUES.map((v) => (
-						<option key={v} value={v}>
+						<NativeSelectOption key={v} value={v}>
 							{t(`explore.value.${v}`)}
-						</option>
+						</NativeSelectOption>
 					))}
 				</NativeSelect>
 			</label>

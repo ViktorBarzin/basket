@@ -48,10 +48,10 @@ test("explore.view-in-link: changing a filter updates the table in under 1 s and
 	const kinds = page.getByTestId("explore-table").getByTestId("price-kind");
 	expect(await kinds.allInnerTexts()).toContain("SHELF");
 
-	await page.getByTestId("filter-kinds").locator("summary").click();
+	await page.getByTestId("filter-kinds").click();
 	const started = Date.now();
 	await page
-		.getByTestId("filter-kinds")
+		.getByTestId("filter-kinds-panel")
 		.getByRole("checkbox", { name: "Promo" })
 		.check();
 	await expect
@@ -75,21 +75,21 @@ test("explore.view-in-link: copy the link into a new tab, same view", async ({
 
 	// Question 4, built by hand: UK dairy promo prices in the last 7 days, by Chain.
 	await page.getByTestId("explore-tab-groups").click();
-	await page.getByTestId("filter-categories").locator("summary").click();
+	await page.getByTestId("filter-categories").click();
 	await page
-		.getByTestId("filter-categories")
+		.getByTestId("filter-categories-panel")
 		.getByRole("checkbox", { name: "Dairy and eggs" })
 		.check();
 	await page.keyboard.press("Escape");
-	await page.getByTestId("filter-kinds").locator("summary").click();
+	await page.getByTestId("filter-kinds").click();
 	await page
-		.getByTestId("filter-kinds")
+		.getByTestId("filter-kinds-panel")
 		.getByRole("checkbox", { name: "Promo" })
 		.check();
 	await page.keyboard.press("Escape");
-	await page.getByTestId("filter-when").locator("summary").click();
+	await page.getByTestId("filter-when").click();
 	await page
-		.getByTestId("filter-when")
+		.getByTestId("filter-when-panel")
 		.getByRole("button", { name: "Date range" })
 		.click();
 	await page.keyboard.press("Escape");

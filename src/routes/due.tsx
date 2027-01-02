@@ -5,11 +5,17 @@ import {
 	useQueryClient,
 } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Button, buttonVariants, cn, Input } from "@viktorbarzin/ui";
+import {
+	Button,
+	cn,
+	Input,
+	NativeSelect,
+	NativeSelectOption,
+} from "@viktorbarzin/ui";
 import { type CSSProperties, type FormEvent, useState } from "react";
 
 import { app } from "#/app.config";
-import { NativeSelect } from "#/components/native-select";
+import { CountrySwitch } from "#/components/country-switch";
 import { Page, PageTitle } from "#/components/page";
 import { ProductPhoto } from "#/components/product-photo";
 import { type CountryCode, money, shortDate, sizeText } from "#/lib/format";
@@ -36,8 +42,6 @@ function dueQuery(country: CountryCode | undefined) {
 }
 
 type DueList = Awaited<ReturnType<typeof getDueList>>;
-
-const COUNTRIES: readonly CountryCode[] = ["GB", "BG"];
 
 /**
  * The Due list for one Country (contracts/ui.md `/due`): the open Trip's
@@ -85,24 +89,7 @@ function DuePage() {
 			<PageTitle title={t("due.title")} description={t("due.lead")} />
 
 			<div className="flex flex-wrap items-end justify-between gap-3">
-				<fieldset data-testid="country-switch" className="flex gap-1.5">
-					<legend className="sr-only">{t("country.label")}</legend>
-					{COUNTRIES.map((code) => (
-						<Link
-							key={code}
-							to="/due"
-							search={{ country: code }}
-							aria-pressed={country === code}
-							data-country={code}
-							className={buttonVariants({
-								variant: country === code ? "default" : "outline",
-								size: "sm",
-							})}
-						>
-							{t(`country.${code}`)}
-						</Link>
-					))}
-				</fieldset>
+				<CountrySwitch to="/due" country={country} />
 				{list?.trip ? (
 					<label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
 						{t("due.tripDate")}
@@ -495,16 +482,17 @@ function PinBrand({
 							value={pinned ?? ""}
 							disabled={save.isPending || !brands.data}
 							onChange={(e) => save.mutate(e.target.value || null)}
-							className="w-auto"
 						>
-							<option value="">{t("pin.anyOption")}</option>
+							<NativeSelectOption value="">
+								{t("pin.anyOption")}
+							</NativeSelectOption>
 							{pinned && !options.includes(pinned) ? (
-								<option value={pinned}>{pinned}</option>
+								<NativeSelectOption value={pinned}>{pinned}</NativeSelectOption>
 							) : null}
 							{options.map((b) => (
-								<option key={b} value={b}>
+								<NativeSelectOption key={b} value={b}>
 									{b}
-								</option>
+								</NativeSelectOption>
 							))}
 						</NativeSelect>
 					</label>

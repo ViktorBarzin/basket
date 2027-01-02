@@ -46,14 +46,14 @@ test("a member signs in through the provider and searches the Product types", as
 	expect(errors).toEqual([]);
 });
 
-test("on a phone the menu opens the navigation with a long email inside the screen", async ({
+test("on a phone the More tab holds the rest of the navigation with a long email inside the screen", async ({
 	browser,
 }) => {
 	const email = "a-long-family-member-name@example.com";
 	await addUser(email, [app.usersGroup]);
 	const page = await signedInPage(browser, email);
 	await page.setViewportSize({ width: 390, height: 800 });
-	await page.getByRole("button", { name: "Menu" }).click();
+	await page.getByRole("button", { name: "More" }).click();
 	const user = page.getByTestId("username");
 	await expect(user).toBeVisible();
 	await expect(user).toHaveText(email);

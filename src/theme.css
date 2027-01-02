@@ -8,6 +8,7 @@
  *   --card-price  a price that needs the chain's loyalty card
  *   --ok          a Source whose last run succeeded
  *   --photo-matte the backdrop behind product photos, which are shot on white
+ *   --slip-shadow the paper receipt's lift off the page, the same in both modes
  *   --chart-1..8  one line per Chain in the price history chart: the library's
  *                 neutral chart colours are greys, and eight Chains need eight
  *                 hues (dataviz reference palette, validated)
@@ -16,6 +17,8 @@
  * choice, the second a dark device with no choice.
  */
 :root {
+	--slip-shadow:
+		0 1px 2px rgb(0 0 0 / 0.08), 0 8px 24px -12px rgb(0 0 0 / 0.25);
 	--tag: #ffd60a;
 	--tag-foreground: #17150f;
 	--promo: #d7261e;

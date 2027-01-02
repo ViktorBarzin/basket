@@ -5,7 +5,7 @@ import {
 	useQueryClient,
 } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { cn } from "@viktorbarzin/ui";
+import { cn, Label, RadioGroup, RadioGroupItem } from "@viktorbarzin/ui";
 import { ModeSwitch } from "@viktorbarzin/ui/mode";
 
 import { Page, PageTitle } from "#/components/page";
@@ -64,26 +64,32 @@ function SettingsPage() {
 				<p className="text-sm text-muted-foreground">
 					{t("settings.languageLead")}
 				</p>
-				<div className="grid gap-2 sm:grid-cols-2">
+				<RadioGroup
+					aria-label={t("settings.language")}
+					value={current}
+					disabled={save.isPending}
+					onValueChange={(next) => {
+						const choice = CHOICES.find((c) => c.code === next);
+						if (choice) save.mutate(choice.code);
+					}}
+					className="gap-2 sm:grid-cols-2"
+				>
 					{CHOICES.map((c) => (
-						<label
+						<Label
 							key={c.code}
+							htmlFor={`language-${c.code}`}
 							lang={c.code}
 							className={cn(
-								"flex cursor-pointer items-start gap-3 rounded-lg border-2 bg-card px-4 py-3 transition-colors",
+								"cursor-pointer items-start gap-3 rounded-lg border-2 bg-card px-4 py-3 font-normal transition-colors",
 								current === c.code
 									? "border-foreground"
 									: "border-transparent hover:border-foreground/30",
 							)}
 						>
-							<input
-								type="radio"
-								name="language"
+							<RadioGroupItem
+								id={`language-${c.code}`}
 								value={c.code}
-								checked={current === c.code}
-								disabled={save.isPending}
-								onChange={() => save.mutate(c.code)}
-								className="mt-1 size-4 accent-foreground"
+								className="mt-1"
 							/>
 							<span className="flex flex-col">
 								<span className="font-semibold">{c.name}</span>
@@ -91,9 +97,9 @@ function SettingsPage() {
 									{c.sample}
 								</span>
 							</span>
-						</label>
+						</Label>
 					))}
-				</div>
+				</RadioGroup>
 				{save.isSuccess ? (
 					<output className="text-sm text-muted-foreground">
 						{t("settings.saved")}

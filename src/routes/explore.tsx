@@ -19,7 +19,6 @@ import { useEffect, useMemo, useState } from "react";
 
 import { app } from "#/app.config";
 import { AgentCall } from "#/components/explore/agent-call";
-import { Segmented } from "#/components/explore/controls";
 import { ExploreEmpty } from "#/components/explore/explore-empty";
 import { FilterBar } from "#/components/explore/filter-bar";
 import { GroupPicker, GroupsTable } from "#/components/explore/groups-table";
@@ -27,6 +26,7 @@ import { IndexGrid, type StaleChain } from "#/components/explore/index-grid";
 import { PivotGrid, PivotPicker } from "#/components/explore/pivot-grid";
 import { PriceTable } from "#/components/explore/price-table";
 import { Page, PageTitle } from "#/components/page";
+import { Segmented } from "#/components/segmented";
 import { todayIn } from "#/lib/dates";
 import type {
 	GroupRow,

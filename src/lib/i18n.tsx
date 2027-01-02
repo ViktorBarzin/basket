@@ -277,7 +277,7 @@ const en = {
 	"nav.due": "Due list",
 	"nav.settings": "Settings",
 	"nav.home": "Home",
-	"nav.menu": "Menu",
+	"nav.more": "More",
 	"receipts.title": "Receipts",
 	"receipts.lead":
 		"Photograph each paper Receipt. Basket reads the lines and learns what you buy.",
@@ -755,7 +755,7 @@ const bg: Record<MessageKey, string> = {
 	"nav.due": "За купуване",
 	"nav.settings": "Настройки",
 	"nav.home": "Начало",
-	"nav.menu": "Меню",
+	"nav.more": "Още",
 	"receipts.title": "Касови бележки",
 	"receipts.lead":
 		"Снимайте всяка касова бележка. Basket чете редовете и научава какво купувате.",

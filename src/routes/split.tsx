@@ -1,9 +1,9 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { buttonVariants } from "@viktorbarzin/ui";
 import { type CSSProperties, useEffect, useRef } from "react";
 
 import { app } from "#/app.config";
+import { CountrySwitch } from "#/components/country-switch";
 import { Page, PageTitle } from "#/components/page";
 import { KindChip, kindLabel, PriceLabel } from "#/components/price-bits";
 import { ProductPhoto } from "#/components/product-photo";
@@ -34,8 +34,6 @@ function splitQuery(tripId: string) {
 
 type SplitView = Awaited<ReturnType<typeof getSplit>>;
 type SplitResult = SplitView["split"];
-
-const COUNTRIES: readonly CountryCode[] = ["GB", "BG"];
 
 /**
  * The Split of the open Trip (specs/003-split contracts/ui.md `/split`):
@@ -97,24 +95,7 @@ function SplitPage() {
 			<PageTitle title={t("split.title")} description={t("split.lead")} />
 
 			<div className="flex flex-wrap items-center justify-between gap-3">
-				<fieldset data-testid="country-switch" className="flex gap-1.5">
-					<legend className="sr-only">{t("country.label")}</legend>
-					{COUNTRIES.map((code) => (
-						<Link
-							key={code}
-							to="/split"
-							search={{ country: code }}
-							aria-pressed={country === code}
-							data-country={code}
-							className={buttonVariants({
-								variant: country === code ? "default" : "outline",
-								size: "sm",
-							})}
-						>
-							{t(`country.${code}`)}
-						</Link>
-					))}
-				</fieldset>
+				<CountrySwitch to="/split" country={country} />
 				{data ? (
 					<p className="tabular-nums text-xs text-muted-foreground">
 						{t("split.trip", {
